@@ -36,7 +36,7 @@
       statusType: "available",
       statusLabel: "v2.1 · Скачать",
       icon: "assets/icons/icon_hermax.svg",
-      apkUrl: "https://pokvug1honnznbde.public.blob.vercel-storage.com/HerMax.apk?download=1",
+      apkUrl: "https://github.com/10dlz/HerMax/releases/download/v2.1/HerMax.apk",
       mirrorUrl: "https://hermax-app.web.app/download/HerMax.apk",
       repoUrl: "https://github.com/10dlz/HerMax",
       telegramUrl: "https://t.me/HerMaxs",
@@ -81,7 +81,7 @@
       ],
       installSteps: [
         "Полностью удалите оригинальный MAX перед установкой (подписи пакетов различаются). Проверьте клонирование приложений и Второе пространство, чтобы не осталось дубликата.",
-        "Скачайте HerMax.apk по основной кнопке или с зеркала Firebase и разрешите установку из этого источника.",
+        "Скачайте HerMax.apk напрямую с GitHub Releases или с зеркала Firebase и разрешите установку из этого источника.",
         "Последующие обновления приходят автоматически при запуске или через HerMax Studio → Система."
       ]
     },
@@ -560,13 +560,14 @@
         if (!data || !data.modVersionName) continue;
 
         const hm = APPS.hermax;
+        const prevVersion = hm.version;
         hm.version = data.modVersionName;
         if (data.baseVersion) {
           hm.baseVersion = data.baseVersion;
           hm.base = `MAX ${data.baseVersion}`;
         }
         if (data.sizeMb) hm.sizeMb = data.sizeMb;
-        if (data.apkUrl) hm.apkUrl = data.apkUrl;
+        if (data.apkUrl && data.modVersionName !== prevVersion) hm.apkUrl = data.apkUrl;
         if (data.sha256) hm.sha256 = data.sha256;
         if (data.publishedAt) hm.publishedAt = data.publishedAt;
         if (data.telegramUrl) hm.telegramUrl = data.telegramUrl;

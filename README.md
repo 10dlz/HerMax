@@ -6,7 +6,7 @@
 
 Репозиторий исходников модулей **HerMax** (для аудита безопасности) и веб-каталога **[HerStore](https://herstore.pages.dev/)**.
 
-* **Скачать HerMax:** https://herstore.pages.dev/#app=hermax
+* **Скачать HerMax:** [GitHub Releases v2.1](https://github.com/10dlz/HerMax/releases/tag/v2.1) · [HerStore](https://herstore.pages.dev/#app=hermax)
 * **Основной канал:** [@HerDlz10](https://t.me/HerDlz10)
 * **Канал HerMax:** [@HerMaxs](https://t.me/HerMaxs)
 
