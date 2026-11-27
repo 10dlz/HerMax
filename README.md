@@ -6,7 +6,7 @@
 
 Репозиторий исходников модулей **HerMax** (для аудита безопасности) и веб-каталога **[HerStore](https://herstore.pages.dev/)**.
 
-* **Скачать HerMax:** [GitHub Releases v2.1](https://github.com/10dlz/HerMax/releases/tag/v2.1) · [HerStore](https://herstore.pages.dev/#app=hermax)
+* **Скачать HerMax:** [GitHub Releases v2.2](https://github.com/10dlz/HerMax/releases/tag/v2.2) · [HerStore](https://herstore.pages.dev/#app=hermax)
 * **Основной канал:** [@HerDlz10](https://t.me/HerDlz10)
 * **Канал HerMax:** [@HerMaxs](https://t.me/HerMaxs)
 
@@ -37,8 +37,8 @@
 
 | Параметр | Значение |
 | :--- | :--- |
-| **Версия мода** | `2.1` (`versionCode 210`) |
+| **Версия мода** | `2.2` (`versionCode 220`) |
 | **База клиента** | MAX `26.34.1` (`ru.oneme.app`) |
 | **Размер APK** | `74.4 МБ` (`78 035 558` байт) |
 | **Android** | `8.0+` (`minSdk 26`) |
-| **SHA-256** | `89706c9a2ec7ec2c1d00898183f8345d866e1c12732d9707b5d52a493e8c62ce` |
+| **SHA-256** | `d6aecc9d7dd5691c7a2ee23a5bd4de76f910b49fa299ec3308d18a25c3b7353f` |

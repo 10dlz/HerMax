@@ -1165,7 +1165,7 @@
     invoke-direct {v3, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 439
-    const-string v5, "\ud83d\udd04 \u0421\u0438\u043d\u0445\u0440\u043e\u043d\u0438\u0437\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u043f\u0440\u043e\u0444\u0438\u043b\u044c \u0438 \u0434\u0440\u0443\u0437\u0435\u0439 \u0441\u0435\u0439\u0447\u0430\u0441"
+    const-string v5, "\u041e\u0431\u043d\u043e\u0432\u0438\u0442\u044c \u043f\u0440\u043e\u0444\u0438\u043b\u0438 \u0438 \u0441\u0438\u043d\u0445\u0440\u043e\u043d\u0438\u0437\u0430\u0446\u0438\u044e"
 
     invoke-virtual {v3, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -3220,20 +3220,185 @@
     return-void
 .end method
 
-.method static synthetic lambda$buildCloudSyncCard$10(Landroid/app/Activity;Landroid/view/View;)V
-    .locals 1
+.method public static buildBadgeRefreshHintCard(Landroid/app/Activity;Lher/mod/ModPrefs$Palette;)Landroid/widget/LinearLayout;
+    .locals 10
 
-    .line 448
+    new-instance v0, Landroid/widget/LinearLayout;
+
+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    iget v2, p1, Lher/mod/ModPrefs$Palette;->accentSoft:I
+
+    const/high16 v3, 0x41800000    # 16.0f
+
+    invoke-static {p0, v2, v3}, Lher/mod/DuotoneUI;->flatRect(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    const/high16 v2, 0x41400000    # 12.0f
+
+    invoke-static {p0, v2}, Lher/mod/DuotoneUI;->dp(Landroid/content/Context;F)I
+
+    move-result v3
+
+    invoke-virtual {v0, v3, v3, v3, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    new-instance v4, Landroid/widget/TextView;
+
+    invoke-direct {v4, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    const-string v5, "\u041a\u0430\u043a \u0432\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u0437\u043d\u0430\u0447\u043a\u0438 \u0432 \u043f\u0440\u043e\u0444\u0438\u043b\u044f\u0445"
+
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    iget v5, p1, Lher/mod/ModPrefs$Palette;->ink:I
+
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/high16 v5, 0x41500000    # 13.0f
+
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextSize(F)V
+
+    sget-object v6, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
+
+    const/16 v7, 0x258
+
+    invoke-static {p0, v6, v7}, Lher/mod/ModFonts;->resolveTypeface(Landroid/content/Context;Landroid/graphics/Typeface;I)Landroid/graphics/Typeface;
+
+    move-result-object v6
+
+    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const/4 v4, 0x4
+
+    invoke-static {p0, v1, v4}, Lher/mod/DuotoneUI;->spacer(Landroid/content/Context;II)Landroid/view/View;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    new-instance v4, Landroid/widget/TextView;
+
+    invoke-direct {v4, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    const-string v6, "\u0427\u0442\u043e\u0431\u044b \u043f\u043e\u044f\u0432\u0438\u043b\u0438\u0441\u044c \u0437\u043d\u0430\u0447\u043a\u0438, \u043e\u0431\u043d\u043e\u0432\u0438\u0442\u0435 \u043f\u0440\u043e\u0444\u0438\u043b\u0438 \u0438 \u0441\u0438\u043d\u0445\u0440\u043e\u043d\u0438\u0437\u0430\u0446\u0438\u044e \u0441 \u043e\u0431\u043b\u0430\u043a\u043e\u043c."
+
+    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    iget v6, p1, Lher/mod/ModPrefs$Palette;->inkMuted:I
+
+    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setTextColor(I)V
+
+    invoke-virtual {v4, v2}, Landroid/widget/TextView;->setTextSize(F)V
+
+    invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const/16 v4, 0xa
+
+    invoke-static {p0, v1, v4}, Lher/mod/DuotoneUI;->spacer(Landroid/content/Context;II)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    new-instance v1, Landroid/widget/TextView;
+
+    invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    const-string v4, "\u041e\u0431\u043d\u043e\u0432\u0438\u0442\u044c \u043f\u0440\u043e\u0444\u0438\u043b\u0438"
+
+    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const/16 v4, 0x11
+
+    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setGravity(I)V
+
+    iget v4, p1, Lher/mod/ModPrefs$Palette;->onAccent:I
+
+    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setTextColor(I)V
+
+    invoke-virtual {v1, v5}, Landroid/widget/TextView;->setTextSize(F)V
+
+    sget-object v4, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
+
+    invoke-static {p0, v4, v7}, Lher/mod/ModFonts;->resolveTypeface(Landroid/content/Context;Landroid/graphics/Typeface;I)Landroid/graphics/Typeface;
+
+    move-result-object v4
+
+    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    iget v4, p1, Lher/mod/ModPrefs$Palette;->accent:I
+
+    invoke-static {p0, v4}, Lher/mod/DuotoneUI;->pill(Landroid/content/Context;I)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v4
+
+    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    const/high16 v4, 0x41600000    # 14.0f
+
+    invoke-static {p0, v4}, Lher/mod/DuotoneUI;->dp(Landroid/content/Context;F)I
+
+    move-result v4
+
+    const/high16 v5, 0x41100000    # 9.0f
+
+    invoke-static {p0, v5}, Lher/mod/DuotoneUI;->dp(Landroid/content/Context;F)I
+
+    move-result v5
+
+    invoke-virtual {v1, v4, v5, v4, v5}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    invoke-static {v1}, Lher/mod/DuotoneUI;->attachPressSpring(Landroid/view/View;)V
+
+    new-instance v4, Lher/mod/ModStudioExt$$ExternalSyntheticLambda9;
+
+    invoke-direct {v4, p0}, Lher/mod/ModStudioExt$$ExternalSyntheticLambda9;-><init>(Landroid/app/Activity;)V
+
+    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    return-object v0
+.end method
+
+.method static synthetic lambda$buildCloudSyncCard$10(Landroid/app/Activity;Landroid/view/View;)V
+    .locals 4
+
     const/4 p1, 0x1
 
     invoke-static {p0, p1}, Lher/mod/ModCloud;->uploadSelfStateAsync(Landroid/content/Context;Z)V
 
-    .line 449
     invoke-static {p0}, Lher/mod/ModCloud;->fetchKnownPeersAsync(Landroid/content/Context;)V
 
-    .line 450
-    const-string p1, "\u0421\u0438\u043d\u0445\u0440\u043e\u043d\u0438\u0437\u0430\u0446\u0438\u044f \u0441 \u043e\u0431\u043b\u0430\u043a\u043e\u043c HerMax \u0437\u0430\u043f\u0443\u0449\u0435\u043d\u0430"
+    invoke-static {}, Lher/mod/ModCore;->markNeedsRecreate()V
 
+    invoke-static {p0}, Lher/mod/ModBadges;->getSelfUserId(Landroid/content/Context;)J
+
+    move-result-wide v0
+
+    const-wide/16 v2, 0x0
+
+    cmp-long p1, v0, v2
+
+    if-lez p1, :cond_0
+
+    const-string p1, "\u041f\u0440\u043e\u0444\u0438\u043b\u0438 \u0438 \u0437\u043d\u0430\u0447\u043a\u0438 \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u044b"
+
+    goto :goto_0
+
+    :cond_0
+    const-string p1, "\u041e\u0442\u043a\u0440\u043e\u0439\u0442\u0435 \u0441\u0432\u043e\u0439 \u043f\u0440\u043e\u0444\u0438\u043b\u044c \u0432 MAX, \u0437\u0430\u0442\u0435\u043c \u043d\u0430\u0436\u043c\u0438\u0442\u0435 \u043a\u043d\u043e\u043f\u043a\u0443 \u0441\u043d\u043e\u0432\u0430"
+
+    :goto_0
     const/4 v0, 0x0
 
     invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
@@ -3242,7 +3407,6 @@
 
     invoke-virtual {p0}, Landroid/widget/Toast;->show()V
 
-    .line 451
     return-void
 .end method
 

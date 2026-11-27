@@ -18,7 +18,7 @@
 
 .field private static final CHECK_IN_FLIGHT:Ljava/util/concurrent/atomic/AtomicBoolean;
 
-.field public static final DEFAULT_APK_URL:Ljava/lang/String; = "https://pokvug1honnznbde.public.blob.vercel-storage.com/HerMax.apk?download=1"
+.field public static final DEFAULT_APK_URL:Ljava/lang/String; = "https://github.com/10dlz/HerMax/releases/download/v2.2/HerMax.apk"
 
 .field private static final DISMISS_COOLDOWN_MS:J = 0x2932e00L
 
@@ -28,9 +28,9 @@
 
 .field public static final MIRROR_MANIFEST_URL:Ljava/lang/String; = "https://hermax-app.web.app/version.json"
 
-.field public static final MOD_VERSION_CODE:I = 0xd2
+.field public static final MOD_VERSION_CODE:I = 0xdc
 
-.field public static final MOD_VERSION_NAME:Ljava/lang/String; = "2.1"
+.field public static final MOD_VERSION_NAME:Ljava/lang/String; = "2.2"
 
 .field private static final SESSION_CHECKED:Ljava/util/concurrent/atomic/AtomicBoolean;
 
@@ -227,7 +227,7 @@
     .line 618
     if-lez v2, :cond_2
 
-    const/16 v3, 0xd2
+    const/16 v3, 0xdc
 
     if-gt v2, v3, :cond_2
 
@@ -1744,7 +1744,7 @@
     :cond_4
     iget v0, p1, Lher/mod/ModUpdater$UpdateInfo;->modVersionCode:I
 
-    const/16 v2, 0xd2
+    const/16 v2, 0xdc
 
     if-gt v0, v2, :cond_6
 
@@ -1752,7 +1752,7 @@
     if-eqz p2, :cond_5
 
     .line 165
-    const-string p1, "\u0423 \u0432\u0430\u0441 \u0430\u043a\u0442\u0443\u0430\u043b\u044c\u043d\u0430\u044f \u0432\u0435\u0440\u0441\u0438\u044f HerMax 2.1"
+    const-string p1, "\u0423 \u0432\u0430\u0441 \u0430\u043a\u0442\u0443\u0430\u043b\u044c\u043d\u0430\u044f \u0432\u0435\u0440\u0441\u0438\u044f HerMax 2.2"
 
     invoke-static {p0, p1, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
@@ -2599,7 +2599,7 @@
     .line 224
     const-string v0, "https://t.me/HerMaxs"
 
-    const-string v1, "https://pokvug1honnznbde.public.blob.vercel-storage.com/HerMax.apk?download=1"
+    const-string v1, "https://github.com/10dlz/HerMax/releases/download/v2.2/HerMax.apk"
 
     const-string v2, "/"
 

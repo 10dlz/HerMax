@@ -890,6 +890,20 @@
     :cond_7
     invoke-virtual {v1, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    invoke-static {v0, v4, v2}, Lher/mod/DuotoneUI;->spacer(Landroid/content/Context;II)Landroid/view/View;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    iget-object v3, v0, Lher/mod/SettingsActivity;->pal:Lher/mod/ModPrefs$Palette;
+
+    invoke-static {v0, v3}, Lher/mod/ModStudioExt;->buildBadgeRefreshHintCard(Landroid/app/Activity;Lher/mod/ModPrefs$Palette;)Landroid/widget/LinearLayout;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
     .line 759
     invoke-static {v0, v4, v2}, Lher/mod/DuotoneUI;->spacer(Landroid/content/Context;II)Landroid/view/View;
 
@@ -4577,7 +4591,7 @@
     invoke-direct {v4, p0}, Lher/mod/SettingsActivity$$ExternalSyntheticLambda44;-><init>(Lher/mod/SettingsActivity;)V
 
     .line 1015
-    const-string v5, "\u0410\u0432\u0442\u043e\u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0439 (v2.1)"
+    const-string v5, "\u0410\u0432\u0442\u043e\u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0439 (v2.2)"
 
     const-string v6, "\u041f\u0440\u043e\u0432\u0435\u0440\u044f\u0442\u044c \u043d\u043e\u0432\u044b\u0435 \u0441\u0431\u043e\u0440\u043a\u0438 \u043d\u0430 hermax-dihz.vercel.app"
 

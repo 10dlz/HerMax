@@ -27,21 +27,21 @@
       name: "HerMax",
       base: "MAX 26.34.1",
       baseVersion: "26.34.1",
-      version: "2.1",
+      version: "2.2",
       packageName: "ru.oneme.app",
       minAndroid: "Android 8.0+",
       sizeMb: "74.4 МБ",
-      publishedAt: "2026-11-26",
+      publishedAt: "2026-11-27",
       available: true,
       statusType: "available",
-      statusLabel: "v2.1 · Скачать",
+      statusLabel: "v2.2 · Скачать",
       icon: "assets/icons/icon_hermax.svg",
-      apkUrl: "https://github.com/10dlz/HerMax/releases/download/v2.1/HerMax.apk",
+      apkUrl: "https://github.com/10dlz/HerMax/releases/download/v2.2/HerMax.apk",
       mirrorUrl: "https://hermax-app.web.app/download/HerMax.apk",
       repoUrl: "https://github.com/10dlz/HerMax",
       telegramUrl: "https://t.me/HerMaxs",
       telegramLabel: "@HerMaxs",
-      sha256: "89706c9a2ec7ec2c1d00898183f8345d866e1c12732d9707b5d52a493e8c62ce",
+      sha256: "d6aecc9d7dd5691c7a2ee23a5bd4de76f910b49fa299ec3308d18a25c3b7353f",
       shortDesc: "Мод клиента MAX: настройки Material You, музыка и значки в профиле, рамки аватаров, огоньки и обход VPN.",
       tags: ["MAX 26.34.1", "74.4 МБ", "ru.oneme.app"],
       features: [
@@ -56,6 +56,14 @@
         { src: "assets/screens/mockup_welcome_banner_1080x1920.png", title: "Приветственная плашка" }
       ],
       changelog: [
+        {
+          tag: "v2.2",
+          date: "2026-11-27",
+          items: [
+            "Добавлена подсказка и кнопка «Обновить профили» в разделе значков для быстрой синхронизации с облаком",
+            "Обновлён интерфейс раздела значков и облачной синхронизации в едином стиле без эмодзи"
+          ]
+        },
         {
           tag: "v2.1",
           date: "2026-11-26",
