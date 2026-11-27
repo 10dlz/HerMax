@@ -375,6 +375,17 @@ html[data-mode="dark"] #modeIconMoon { display: none; }
   filter: brightness(0.96);
 }
 
+.tg-chip.code-chip {
+  background: transparent;
+  color: var(--md-primary);
+  border: 1px solid var(--md-outline);
+}
+
+.tg-chip.code-chip:hover {
+  filter: none;
+  background: var(--md-surface-low);
+}
+
 /* Main Layout */
 .page-main {
   flex: 1;
