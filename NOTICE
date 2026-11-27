@@ -2,19 +2,21 @@ HerMax & HerStore — Legal & Attribution Notice
 Copyright (c) 2026 @dlz10.xyz (HerMax / HerStore). All Rights Reserved.
 SPDX-License-Identifier: LicenseRef-HerMax-AllRightsReserved-ReadOnly
 
-1. REPOSITORY CONTENTS (SOURCE-AVAILABLE, VIEW ONLY)
+1. REPOSITORY CONTENTS (SOURCE-AVAILABLE, VIEW & AUDIT ONLY)
 All first-party materials published in this repository:
+  - `hermax_mod/smali/her/` — First-party HerMax client mod modules (`her.mod.*`)
+    published for static security/privacy audit (with build-time HMAC badge
+    signing key redacted)
   - `herstore/` — HerStore Material You 3 catalog web app (https://herstore.pages.dev)
   - `README.md`, `LICENSE`, `NOTICE`
 are proprietary property of @dlz10.xyz governed strictly by `LICENSE`
-(All Rights Reserved — View & Analyze Only).
+(All Rights Reserved — View & Audit Only).
 
 2. COMPONENTS INTENTIONALLY EXCLUDED FROM PUBLIC REPOSITORY
-To protect internal infrastructure, signing keys, and third-party rights,
-this repository intentionally excludes:
-  - Internal backend/OTA site configs, build/deploy scripts, and signing tools
-  - Target upstream APK files and decompiled third-party code (`ru.oneme.app`)
-  - Private client patches and prebuilt APK / desktop binaries
+To respect third-party rights and protect private secrets:
+  - Upstream MAX application code and APK binaries (`ru.oneme.app`)
+  - Private HMAC badge-signing secrets and internal deploy/build scripts
+  - Prebuilt APK / desktop binaries (distributed as compiled releases only)
 
 3. THIRD-PARTY TRADEMARKS
   - `MAX` (`ru.oneme.app`) belongs to its respective rights holder.
