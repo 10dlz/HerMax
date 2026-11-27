@@ -972,6 +972,15 @@
     .line 174
     invoke-virtual {v1, v3, v3, v3, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
+    invoke-static {v0}, Lher/mod/ModCat;->buildArchiveCatView(Landroid/content/Context;)Landroid/widget/ImageView;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_cat_skip
+
+    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    :cond_cat_skip
     .line 175
     new-instance v3, Landroid/widget/TextView;
 

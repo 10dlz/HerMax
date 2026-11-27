@@ -3600,6 +3600,8 @@
     .line 116
     invoke-virtual {v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    invoke-static {p0, v8}, Lher/mod/ModCat;->attachStudioTrigger(Landroid/app/Activity;Landroid/view/View;)V
+
     .line 118
     new-instance v8, Landroid/widget/TextView;
 
@@ -3690,6 +3692,8 @@
     invoke-direct {v8, p0}, Lher/mod/SettingsActivity$$ExternalSyntheticLambda17;-><init>(Lher/mod/SettingsActivity;)V
 
     invoke-virtual {v7, v8}, Lher/mod/DuotoneUI$GearSpinnerView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-static {p0, v7}, Lher/mod/ModCat;->attachLongPressTrigger(Landroid/app/Activity;Landroid/view/View;)V
 
     .line 135
     iget-object v7, p0, Lher/mod/SettingsActivity;->gearSpinner:Lher/mod/DuotoneUI$GearSpinnerView;
