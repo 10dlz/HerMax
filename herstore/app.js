@@ -1,0 +1,619 @@
+(function () {
+  const html = document.documentElement;
+  const catalogView = document.getElementById("catalogView");
+  const detailView = document.getElementById("detailView");
+  const appsGrid = document.getElementById("appsGrid");
+  const emptySearch = document.getElementById("emptySearch");
+  const searchInput = document.getElementById("searchInput");
+  const resetSearchBtn = document.getElementById("resetSearchBtn");
+  const snackbar = document.getElementById("snackbar");
+  const lightboxDialog = document.getElementById("lightboxDialog");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxClose = document.getElementById("lightboxClose");
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+  const THEME_COLORS = {
+    violet: { light: "#f8f5fc", dark: "#131118" },
+    ocean: { light: "#f4f8fc", dark: "#0f1419" },
+    sage: { light: "#f4f8f3", dark: "#101511" },
+    mono: { light: "#f6f6f7", dark: "#111114" }
+  };
+
+  const APPS = {
+    hermax: {
+      id: "hermax",
+      category: "messenger",
+      name: "HerMax",
+      base: "MAX 26.34.1",
+      baseVersion: "26.34.1",
+      version: "2.1",
+      packageName: "ru.oneme.app",
+      minAndroid: "Android 8.0+",
+      sizeMb: "74.4 МБ",
+      publishedAt: "2026-11-26",
+      available: true,
+      statusType: "available",
+      statusLabel: "v2.1 · Скачать",
+      icon: "assets/icons/icon_hermax.svg",
+      apkUrl: "https://pokvug1honnznbde.public.blob.vercel-storage.com/HerMax.apk?download=1",
+      mirrorUrl: "https://hermax-app.web.app/download/HerMax.apk",
+      repoUrl: "https://github.com/10dlz/HerMax",
+      telegramUrl: "https://t.me/HerMaxs",
+      telegramLabel: "@HerMaxs",
+      sha256: "89706c9a2ec7ec2c1d00898183f8345d866e1c12732d9707b5d52a493e8c62ce",
+      shortDesc: "Мод клиента MAX: настройки Material You, музыка и значки в профиле, рамки аватаров, огоньки и обход VPN.",
+      tags: ["MAX 26.34.1", "74.4 МБ", "ru.oneme.app"],
+      features: [
+        { title: "Оформление Material You и Liquid Glass", text: "Темы (Фиолет, Океан, Лаванда, Моно), выбор акцента Monet, UI Zoom 85%–130%, стеклянная нижняя панель и свои .ttf/.otf шрифты." },
+        { title: "Музыка и значки с облачной синхронизацией", text: "Поиск треков и 30-сек превью в профиле, 9 рамок с обрезкой аватара (Волна, Сквиркл, Соты, Неон, Кольцо и др.), бейджи HerMax, Галочка и Друг разработчика." },
+        { title: "AyuGram, огоньки и VPN", text: "Анти-удаление и журнал правок с архивом, скрытие прослушивания ГС, нечиталка и оффлайн-режим, огоньки 1-на-1 с заморозкой на 24ч, обход детекта VPN и подтверждение звонка." }
+      ],
+      screens: [
+        { src: "assets/screens/mockup_settings_studio_1080x1920.png", title: "HerMax Studio" },
+        { src: "assets/screens/mockup_profile_music_badges_1080x1920.png", title: "Профиль, музыка и значки" },
+        { src: "assets/screens/mockup_chats_streaks_1080x1920.png", title: "Личные чаты и огоньки" },
+        { src: "assets/screens/mockup_welcome_banner_1080x1920.png", title: "Приветственная плашка" }
+      ],
+      changelog: [
+        {
+          tag: "v2.1",
+          date: "2026-11-26",
+          items: [
+            "Облачная синхронизация значков, выдачи от владельца, 30-сек превью музыки, вайбов и цветов",
+            "Исправлена форма «Волна» + новые рамки (Сквиркл, Соты, Неон): аватар обрезается под форму рамки",
+            "Стеклянная нижняя панель Liquid Glass с анимированной капсулой и скрытием лишних вкладок",
+            "UI Zoom (85%–130%) и выбор собственного цвета акцента Monet прямо в настройках",
+            "Полный AyuGram: реальное анти-удаление и анти-редактирование, Архив, без прослушки ГС, фото 98%",
+            "Видимая плашка «Огоньки в HerMax» в списке чатов, прогресс с 0/3 и заморозка на 24ч"
+          ]
+        },
+        {
+          tag: "v2.0",
+          date: "База 26.34.1",
+          items: [
+            "Новый интерфейс настроек Material You 3 с крутилкой и категориями",
+            "Обход детекта VPN для сообщений и звонков",
+            "Подтверждение звонка и маскировка номера телефона",
+            "Очистка кэша MAX и безопасный откат настроек мода"
+          ]
+        }
+      ],
+      installSteps: [
+        "Полностью удалите оригинальный MAX перед установкой (подписи пакетов различаются). Проверьте клонирование приложений и Второе пространство, чтобы не осталось дубликата.",
+        "Скачайте HerMax.apk по основной кнопке или с зеркала Firebase и разрешите установку из этого источника.",
+        "Последующие обновления приходят автоматически при запуске или через HerMax Studio → Система."
+      ]
+    },
+    hergram: {
+      id: "hergram",
+      category: "messenger",
+      name: "HerGram",
+      base: "Telegram 13.1.1",
+      baseVersion: "13.1.1",
+      version: "2.0",
+      packageName: "com.herdlz.hergram",
+      minAndroid: "Android 6.0+ · arm64",
+      sizeMb: "65.6 МБ",
+      publishedAt: "2026-11-27",
+      available: true,
+      statusType: "available",
+      statusLabel: "v2.0 · Скачать",
+      icon: "assets/icons/icon_hergram.svg",
+      apkUrl: "https://pokvug1honnznbde.public.blob.vercel-storage.com/HerGram.apk?download=1",
+      mirrorUrl: "",
+      telegramUrl: "https://t.me/HerDlz10",
+      telegramLabel: "@HerDlz10",
+      sha256: "a99ac7d47cb3bbfb4894653fb6136230efcd22a36024438c23772d9b799aa8d7",
+      shortDesc: "Мод Telegram в фиолетовом стиле Material You 3: облачный профиль и значки в Firebase, музыка с текстами, серии с 3D-компаньоном и плагины.",
+      tags: ["Telegram 13.1.1", "65.6 МБ", "com.herdlz.hergram"],
+      features: [
+        { title: "Material You 3 и кастомизация", text: "Фиолетовая тема Material You 3, 10 форм аватаров, выбор шрифтов, настраиваемое поле ввода и сменные иконки приложения." },
+        { title: "Музыка, 3D-компаньон и значки Firebase", text: "Облачный профиль и значки через Firebase RTDB, вкладка музыки с текстами (lyrics) и поиском треков, серии общения с 3D-компаньоном." },
+        { title: "Приватность, анти-удаление и плагины", text: "Сохранение удалённых сообщений и правок, режим стримера, числовые ID в профилях, теги/обложки аудио на устройстве и Python-плагины (.marp)." }
+      ],
+      screens: [],
+      changelog: [
+        {
+          tag: "v2.0",
+          date: "2026-11-27",
+          items: [
+            "Фиолетовый стиль Material You 3, облачный профиль и значки в Firebase",
+            "Вкладка музыки с текстами и онлайн-поиском, серии с 3D-компаньоном",
+            "Отдельный пакет com.herdlz.hergram — устанавливается рядом с обычным Telegram",
+            "Python-плагины (.marp), анти-удаление, режим стримера и локальный редактор тегов аудио"
+          ]
+        }
+      ],
+      installSteps: [
+        "У HerGram отдельный пакет com.herdlz.hergram — удалять официальный Telegram не нужно, клиенты работают параллельно (arm64).",
+        "Скачайте HerGram.apk по кнопке выше, разрешите браузеру установку из неизвестных источников и подтвердите установку.",
+        "Обновления и облачные значки подтягиваются через Firebase RTDB проекта."
+      ]
+    },
+    hertok: {
+      id: "hertok",
+      category: "media",
+      name: "HerTok",
+      base: "TikTok 47.2.41",
+      baseVersion: "47.2.41",
+      version: "2.0.0",
+      packageName: "com.zhiliaoapp.musically",
+      minAndroid: "Android 6.0+ · arm64",
+      sizeMb: "376.9 МБ",
+      publishedAt: "2026-11-26",
+      available: true,
+      statusType: "available",
+      statusLabel: "v2.0.0 · Скачать",
+      icon: "assets/icons/icon_hertok.svg",
+      apkUrl: "https://pokvug1honnznbde.public.blob.vercel-storage.com/HerTok.apk?download=1",
+      mirrorUrl: "",
+      telegramUrl: "https://t.me/HerDlz10",
+      telegramLabel: "@HerDlz10",
+      sha256: "5c08bc63bb7a69e7cf2ecde8edae13b13f23847a2222657ba932866c8f3993e5",
+      shortDesc: "Мод TikTok на базе MargyT в стиле Material You 3 Duotone: палитры, Liquid Glass, смена региона, без рекламы и видео без водяного знака.",
+      tags: ["TikTok 47.2.41", "376.9 МБ", "com.zhiliaoapp.musically"],
+      features: [
+        { title: "HerMax Material You 3 и Liquid Glass", text: "Палитры Фиалка, Океан, Лаванда, Моно, динамические цвета Android 12+, стеклянная нижняя панель Liquid Glass и 5 вариантов иконки лаунчера." },
+        { title: "Лента без рекламы и сохранения", text: "Удаление рекламы на уровне FeedItemList, скачивание видео без водяного знака, разблокировка звука, полоса перемотки и выбор региона из 24 стран." },
+        { title: "Огоньки, значки и модули", text: "Огоньки-серии, система значков, поддержка плагинов (.mtp) и стилей (.mtui); работает вход через Google без root." }
+      ],
+      screens: [],
+      changelog: [
+        {
+          tag: "v2.0.0",
+          date: "2026-11-26",
+          items: [
+            "Дизайн HerMax Material You 3 Duotone и палитры Фиалка / Океан / Лаванда / Моно",
+            "Стеклянная нижняя панель Liquid Glass, приветственная капсула и оптимизация работы",
+            "Регион ленты (24 страны), вырезка рекламы, сохранение без водяного знака и скраббер видео",
+            "Поддержка плагинов (.mtp), стилей (.mtui), серий-огоньков и бейджей"
+          ]
+        }
+      ],
+      installSteps: [
+        "У HerTok сохранён пакет com.zhiliaoapp.musically (arm64, без root). Перед установкой полностью удалите официальный TikTok.",
+        "Скачайте HerTok.apk по кнопке выше, разрешите установку APK и войдите в аккаунт (Google-вход работает).",
+        "Все настройки мода находятся в профиле: Настройки и конфиденциальность → HerTok."
+      ]
+    }
+  };
+
+  let currentFilter = "all";
+  let currentQuery = "";
+  let currentDetailTab = "overview";
+  let snackbarTimer = null;
+
+  function showSnackbar(msg) {
+    if (!snackbar) return;
+    snackbar.textContent = msg;
+    snackbar.classList.add("show");
+    clearTimeout(snackbarTimer);
+    snackbarTimer = setTimeout(() => snackbar.classList.remove("show"), 2200);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function applyTheme(seed, mode) {
+    const safeSeed = THEME_COLORS[seed] ? seed : "violet";
+    const safeMode = mode === "dark" ? "dark" : "light";
+    html.setAttribute("data-seed", safeSeed);
+    html.setAttribute("data-mode", safeMode);
+
+    document.querySelectorAll(".seed-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-seed") === safeSeed);
+    });
+
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute("content", THEME_COLORS[safeSeed][safeMode]);
+    }
+
+    try {
+      localStorage.setItem("herstore_seed", safeSeed);
+      localStorage.setItem("herstore_mode", safeMode);
+    } catch (_) {}
+  }
+
+  function initTheme() {
+    let savedSeed = "violet";
+    let savedMode = "light";
+    try {
+      savedSeed = localStorage.getItem("herstore_seed") || "violet";
+      savedMode = localStorage.getItem("herstore_mode") || "light";
+    } catch (_) {}
+    applyTheme(savedSeed, savedMode);
+
+    document.querySelectorAll(".seed-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyTheme(btn.getAttribute("data-seed"), html.getAttribute("data-mode"));
+      });
+    });
+
+    const modeBtn = document.getElementById("modeBtn");
+    if (modeBtn) {
+      modeBtn.addEventListener("click", () => {
+        const nextMode = html.getAttribute("data-mode") === "dark" ? "light" : "dark";
+        applyTheme(html.getAttribute("data-seed"), nextMode);
+      });
+    }
+  }
+
+  function renderCatalog() {
+    const list = Object.values(APPS).filter((app) => {
+      if (currentFilter !== "all" && app.category !== currentFilter) return false;
+      if (currentQuery) {
+        const hay = `${app.name} ${app.base} ${app.packageName} ${app.shortDesc}`.toLowerCase();
+        if (!hay.includes(currentQuery)) return false;
+      }
+      return true;
+    });
+
+    appsGrid.innerHTML = "";
+    emptySearch.classList.toggle("hidden", list.length > 0);
+
+    list.forEach((app) => {
+      const card = document.createElement("article");
+      card.className = `surface-card app-card ${app.apkUrl ? "is-available" : ""} clickable`;
+      card.setAttribute("data-app-card", app.id);
+
+      const metaPills = app.tags
+        .map((tag) => `<span class="meta-pill">${escapeHtml(tag)}</span>`)
+        .join("");
+
+      const actionButtons = app.apkUrl
+        ? `
+          <a class="m3-btn m3-btn-filled grow" href="${escapeHtml(app.apkUrl)}" data-stop-card>Скачать APK</a>
+          <button class="m3-btn m3-btn-tonal" type="button" data-open-app="${escapeHtml(app.id)}">Подробнее</button>
+        `
+        : `
+          <button class="m3-btn m3-btn-tonal grow" type="button" data-open-app="${escapeHtml(app.id)}">Подробнее · ${escapeHtml(app.sizeMb)}</button>
+          <a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.telegramUrl)}" target="_blank" rel="noopener noreferrer" data-stop-card>${escapeHtml(app.telegramLabel || "Telegram")}</a>
+        `;
+
+      card.innerHTML = `
+        <div class="app-card-top">
+          <div class="app-id-block">
+            <img class="app-icon" src="${escapeHtml(app.icon)}" alt="${escapeHtml(app.name)}" width="60" height="60" />
+            <div class="app-title-wrap">
+              <h2 class="app-name">${escapeHtml(app.name)}</h2>
+              <div class="app-base">${escapeHtml(app.base)}</div>
+            </div>
+          </div>
+          <span class="status-badge ${escapeHtml(app.statusType)}">${escapeHtml(app.statusLabel)}</span>
+        </div>
+
+        <p class="app-desc">${escapeHtml(app.shortDesc)}</p>
+
+        <div class="app-meta-row">${metaPills}</div>
+
+        <div class="app-actions">${actionButtons}</div>
+      `;
+
+      card.addEventListener("click", (ev) => {
+        if (ev.target.closest("[data-stop-card]")) return;
+        openApp(app.id);
+      });
+
+      appsGrid.appendChild(card);
+    });
+  }
+
+  function renderDetail(appId) {
+    const app = APPS[appId];
+    if (!app) {
+      showCatalog();
+      return;
+    }
+
+    catalogView.classList.add("hidden");
+    detailView.classList.remove("hidden");
+
+    const tabs = [
+      { id: "overview", label: "Обзор" },
+      ...(app.screens && app.screens.length > 0 ? [{ id: "screens", label: "Скриншоты" }] : []),
+      { id: "changelog", label: "Изменения" },
+      { id: "install", label: "Установка и SHA-256" }
+    ];
+
+    if (!tabs.some((t) => t.id === currentDetailTab)) {
+      currentDetailTab = tabs[0].id;
+    }
+
+    const actionsHtml = app.apkUrl
+      ? `
+        <a class="m3-btn m3-btn-filled" href="${escapeHtml(app.apkUrl)}">Скачать APK (${escapeHtml(app.sizeMb)})</a>
+        ${app.mirrorUrl ? `<a class="m3-btn m3-btn-tonal" href="${escapeHtml(app.mirrorUrl)}" target="_blank" rel="noopener noreferrer">Зеркало Firebase</a>` : ""}
+        ${app.repoUrl ? `<a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>` : ""}
+        <a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.telegramUrl)}" target="_blank" rel="noopener noreferrer">Telegram ${escapeHtml(app.telegramLabel || "")}</a>
+      `
+      : `
+        <button class="m3-btn m3-btn-tonal" type="button" disabled>Ожидает загрузки APK (${escapeHtml(app.sizeMb)})</button>
+        <a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.telegramUrl)}" target="_blank" rel="noopener noreferrer">Канал ${escapeHtml(app.telegramLabel || "")}</a>
+      `;
+
+    const statsHtml = `
+      <div class="stat-item"><span class="stat-label">Версия мода</span><span class="stat-val">${escapeHtml(app.version)}</span></div>
+      <div class="stat-item"><span class="stat-label">База клиента</span><span class="stat-val">${escapeHtml(app.baseVersion)}</span></div>
+      <div class="stat-item"><span class="stat-label">Размер APK</span><span class="stat-val">${escapeHtml(app.sizeMb)}</span></div>
+      <div class="stat-item"><span class="stat-label">Собран</span><span class="stat-val">${escapeHtml(app.publishedAt)}</span></div>
+    `;
+
+    const tabsHtml = tabs
+      .map((t) => `<button class="m3-chip ${t.id === currentDetailTab ? "active" : ""}" type="button" data-detail-tab="${escapeHtml(t.id)}">${escapeHtml(t.label)}</button>`)
+      .join("");
+
+    let panelHtml = "";
+    if (currentDetailTab === "overview") {
+      panelHtml = `
+        ${app.uploadNotice && !app.apkUrl ? `<div class="sha-box" style="margin-top:0;margin-bottom:16px;"><div class="info-text">${escapeHtml(app.uploadNotice)}</div></div>` : ""}
+        <h3>Основные возможности</h3>
+        <ul class="plain-list">
+          ${app.features.map((f) => `<li><strong>${escapeHtml(f.title)}:</strong> ${escapeHtml(f.text)}</li>`).join("")}
+        </ul>
+      `;
+    } else if (currentDetailTab === "screens") {
+      panelHtml = `
+        <h3>Экраны приложения</h3>
+        <div class="screens-rail">
+          ${app.screens
+            .map(
+              (s) => `
+                <button class="screen-thumb" type="button" data-zoom-src="${escapeHtml(s.src)}" data-zoom-title="${escapeHtml(s.title)}">
+                  <img src="${escapeHtml(s.src)}" alt="${escapeHtml(s.title)}" />
+                  <span>${escapeHtml(s.title)}</span>
+                </button>
+              `
+            )
+            .join("")}
+        </div>
+      `;
+    } else if (currentDetailTab === "changelog") {
+      panelHtml = `
+        <h3>История версий</h3>
+        ${app.changelog
+          .map(
+            (rel) => `
+              <div class="release-block">
+                <div class="release-head">
+                  <h4>${escapeHtml(rel.tag)}</h4>
+                  <span class="release-date">${escapeHtml(rel.date)}</span>
+                </div>
+                <ul class="plain-list">
+                  ${rel.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+                </ul>
+              </div>
+            `
+          )
+          .join("")}
+      `;
+    } else if (currentDetailTab === "install") {
+      panelHtml = `
+        <h3>Установка</h3>
+        <ul class="plain-list">
+          ${app.installSteps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}
+        </ul>
+        <div class="sha-box">
+          <div>
+            <div class="stat-label">Контрольная сумма SHA-256 (<code>${escapeHtml(app.packageName)}</code>)</div>
+            <div class="sha-value mono">${escapeHtml(app.sha256)}</div>
+          </div>
+          <button class="m3-btn m3-btn-tonal" type="button" id="copyDetailShaBtn">Копировать SHA-256</button>
+        </div>
+      `;
+    }
+
+    detailView.innerHTML = `
+      <div class="back-row">
+        <button class="m3-btn m3-btn-text" type="button" id="backToCatalogBtn">← Назад в каталог</button>
+      </div>
+
+      <article class="surface-card">
+        <div class="detail-hero">
+          <div class="detail-identity">
+            <img class="detail-icon" src="${escapeHtml(app.icon)}" alt="${escapeHtml(app.name)}" width="78" height="78" />
+            <div>
+              <div class="detail-title-row">
+                <h1 class="detail-title">${escapeHtml(app.name)}</h1>
+                <span class="status-badge ${escapeHtml(app.statusType)}">${escapeHtml(app.statusLabel)}</span>
+              </div>
+              <p class="detail-sub">${escapeHtml(app.base)} · ${escapeHtml(app.minAndroid)} · ${escapeHtml(app.packageName)}</p>
+            </div>
+          </div>
+
+          <div class="detail-actions">${actionsHtml}</div>
+        </div>
+
+        <div class="detail-stats">${statsHtml}</div>
+      </article>
+
+      <div class="detail-tabs" role="tablist">${tabsHtml}</div>
+
+      <section class="surface-card detail-panel">${panelHtml}</section>
+    `;
+
+    const backBtn = document.getElementById("backToCatalogBtn");
+    if (backBtn) {
+      backBtn.addEventListener("click", () => {
+        window.location.hash = "#/";
+      });
+    }
+
+    detailView.querySelectorAll("[data-detail-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentDetailTab = btn.getAttribute("data-detail-tab") || "overview";
+        renderDetail(appId);
+      });
+    });
+
+    detailView.querySelectorAll("[data-zoom-src]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openLightbox(btn.getAttribute("data-zoom-src"), btn.getAttribute("data-zoom-title"));
+      });
+    });
+
+    const copySha = document.getElementById("copyDetailShaBtn");
+    if (copySha) {
+      copySha.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(app.sha256);
+          showSnackbar("SHA-256 скопирован");
+        } catch (_) {
+          showSnackbar(app.sha256);
+        }
+      });
+    }
+  }
+
+  function showCatalog() {
+    detailView.classList.add("hidden");
+    catalogView.classList.remove("hidden");
+    renderCatalog();
+  }
+
+  function openApp(appId) {
+    currentDetailTab = "overview";
+    window.location.hash = `#app=${appId}`;
+  }
+
+  function handleRoute() {
+    const hash = window.location.hash || "";
+    const match = hash.match(/^#app=(hermax|hergram|hertok)$/i);
+    if (match) {
+      renderDetail(match[1].toLowerCase());
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else {
+      showCatalog();
+    }
+  }
+
+  function openLightbox(src, title) {
+    if (!lightboxDialog || !lightboxImg) return;
+    lightboxImg.src = src || "";
+    lightboxImg.alt = title || "";
+    if (lightboxCaption) lightboxCaption.textContent = title || "";
+    if (typeof lightboxDialog.showModal === "function") {
+      lightboxDialog.showModal();
+    }
+  }
+
+  function initControls() {
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.getAttribute("data-filter") || "all";
+        document.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCatalog();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        currentQuery = searchInput.value.trim().toLowerCase();
+        if (!catalogView.classList.contains("hidden")) {
+          renderCatalog();
+        } else if (currentQuery) {
+          window.location.hash = "#/";
+        }
+      });
+    }
+
+    if (resetSearchBtn) {
+      resetSearchBtn.addEventListener("click", () => {
+        currentFilter = "all";
+        currentQuery = "";
+        if (searchInput) searchInput.value = "";
+        document.querySelectorAll("[data-filter]").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-filter") === "all");
+        });
+        renderCatalog();
+      });
+    }
+
+    if (lightboxClose && lightboxDialog) {
+      lightboxClose.addEventListener("click", () => lightboxDialog.close());
+      lightboxDialog.addEventListener("click", (ev) => {
+        if (ev.target === lightboxDialog) lightboxDialog.close();
+      });
+    }
+
+    window.addEventListener("hashchange", handleRoute);
+  }
+
+  async function syncHerMaxManifest() {
+    const endpoints = [
+      "https://hermax-dihz.vercel.app/version.json",
+      "https://hermax-app.web.app/version.json"
+    ];
+
+    for (const url of endpoints) {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) continue;
+        const data = await res.json();
+        if (!data || !data.modVersionName) continue;
+
+        const hm = APPS.hermax;
+        hm.version = data.modVersionName;
+        if (data.baseVersion) {
+          hm.baseVersion = data.baseVersion;
+          hm.base = `MAX ${data.baseVersion}`;
+        }
+        if (data.sizeMb) hm.sizeMb = data.sizeMb;
+        if (data.apkUrl) hm.apkUrl = data.apkUrl;
+        if (data.sha256) hm.sha256 = data.sha256;
+        if (data.publishedAt) hm.publishedAt = data.publishedAt;
+        if (data.telegramUrl) hm.telegramUrl = data.telegramUrl;
+
+        hm.statusLabel = `v${hm.version} · Скачать`;
+        hm.tags = [hm.base, hm.sizeMb, hm.packageName];
+
+        if (Array.isArray(data.changelog) && data.changelog.length > 0) {
+          hm.changelog[0] = {
+            tag: `v${hm.version}`,
+            date: hm.publishedAt,
+            items: data.changelog
+          };
+        }
+
+        handleRoute();
+        return;
+      } catch (_) {}
+    }
+  }
+
+  async function syncHerGramManifest() {
+    try {
+      const res = await fetch("https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/hergram/version.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data) return;
+
+      const hg = APPS.hergram;
+      if (data.version) hg.version = data.version;
+      if (data.about_ru) hg.shortDesc = data.about_ru;
+      const liveApk = data.apk || data.url || data.apkUrl || "";
+      if (liveApk || hg.apkUrl) {
+        if (liveApk) hg.apkUrl = liveApk;
+        hg.statusType = "available";
+        hg.statusLabel = `v${hg.version} · Скачать`;
+        hg.uploadNotice = "";
+      } else {
+        hg.statusLabel = `v${hg.version} · Собран`;
+      }
+      handleRoute();
+    } catch (_) {}
+  }
+
+  initTheme();
+  initControls();
+  handleRoute();
+  syncHerMaxManifest();
+  syncHerGramManifest();
+})();

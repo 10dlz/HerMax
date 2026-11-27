@@ -1,0 +1,20 @@
+HerMax & HerStore — Legal & Attribution Notice
+Copyright (c) 2026 @dlz10.xyz (HerMax / HerStore). All Rights Reserved.
+SPDX-License-Identifier: LicenseRef-HerMax-AllRightsReserved-ReadOnly
+
+1. REPOSITORY CONTENTS (SOURCE-AVAILABLE, VIEW ONLY)
+All first-party materials published in this repository:
+  - `herstore/` — HerStore Material You 3 catalog web app (https://herstore.pages.dev)
+  - `README.md`, `LICENSE`, `NOTICE`
+are proprietary property of @dlz10.xyz governed strictly by `LICENSE`
+(All Rights Reserved — View & Analyze Only).
+
+2. COMPONENTS INTENTIONALLY EXCLUDED FROM PUBLIC REPOSITORY
+To protect internal infrastructure, signing keys, and third-party rights,
+this repository intentionally excludes:
+  - Internal backend/OTA site configs, build/deploy scripts, and signing tools
+  - Target upstream APK files and decompiled third-party code (`ru.oneme.app`)
+  - Private client patches and prebuilt APK / desktop binaries
+
+3. THIRD-PARTY TRADEMARKS
+  - `MAX` (`ru.oneme.app`) belongs to its respective rights holder.

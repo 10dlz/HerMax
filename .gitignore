@@ -1,0 +1,46 @@
+# Binaries & build outputs (publish APKs in GitHub Releases, never in Git)
+*.apk
+*.apks
+*.aab
+*.jar
+*.exe
+*.zip
+*.class
+out_build/
+_pc_out/
+HerMaxDesktop/
+platform-tools-latest-windows/
+project_backup/
+claude_media/
+
+# Internal Firebase website, build scripts & channel assets (kept local only)
+website/
+tg_banners/
+*.bat
+
+# Proprietary target APK decompilation + modules holding HMAC secret
+26.34.1-1.5.3/
+
+# Private badge-signing tools & desktop app (contain DEV_HMAC_SECRET)
+badge_tools/
+desktop/
+
+# Keys, signing certs, env & local secrets
+*.keystore
+*.jks
+*.p12
+*.pem
+.env
+.env.*
+*.secret
+*.key
+
+# Draft notes
+DESING.txt
+
+# Node, Firebase & OS caches
+node_modules/
+website/.firebase/
+*.log
+.DS_Store
+Thumbs.db

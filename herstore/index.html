@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru" data-seed="violet" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HerStore — каталог модов HerMax, HerGram, HerTok</title>
+  <meta name="description" content="HerStore — каталог модов в стиле Material You: HerMax 2.1, HerTok 2.0.0 и HerGram 2.0. Актуальные APK, контрольные суммы и зеркала." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://herstore.pages.dev/" />
+  <meta property="og:title" content="HerStore — HerMax, HerTok, HerGram" />
+  <meta property="og:description" content="Сборки модов в стиле Material You: HerMax 2.1, HerTok 2.0.0 и HerGram 2.0." />
+  <meta property="og:image" content="https://herstore.pages.dev/assets/og_herstore.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#F7F2FA" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon_herstore.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-bar-shell">
+    <div class="container top-bar">
+      <a href="#/" class="brand" id="brandHomeLink" aria-label="HerStore — на главную">
+        <img class="brand-icon" src="assets/icons/icon_herstore.svg" alt="" width="38" height="38" />
+        <span class="brand-meta">
+          <span class="brand-name">HerStore</span>
+          <span class="brand-domain">herstore.pages.dev</span>
+        </span>
+      </a>
+
+      <label class="search-field" aria-label="Поиск по каталогу">
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input id="searchInput" type="search" placeholder="Поиск: HerMax, HerGram, HerTok" autocomplete="off" />
+      </label>
+
+      <div class="bar-actions">
+        <div class="seed-picker" role="group" aria-label="Акцент Material You">
+          <button class="seed-btn active" type="button" data-seed="violet" title="Фиалка" aria-label="Цвет: Фиалка"></button>
+          <button class="seed-btn" type="button" data-seed="ocean" title="Океан" aria-label="Цвет: Океан"></button>
+          <button class="seed-btn" type="button" data-seed="sage" title="Шалфей" aria-label="Цвет: Шалфей"></button>
+          <button class="seed-btn" type="button" data-seed="mono" title="Моно" aria-label="Цвет: Моно"></button>
+        </div>
+
+        <button id="modeBtn" class="icon-btn" type="button" title="Переключить светлую и тёмную тему" aria-label="Переключить тему">
+          <svg id="modeIconSun" class="mode-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="modeIconMoon" class="mode-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <a class="tg-chip gh-chip" href="https://github.com/10dlz/HerMax" target="_blank" rel="noopener noreferrer" aria-label="GitHub 10dlz/HerMax">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <a class="tg-chip" href="https://t.me/HerDlz10" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M9.78 18.65 10.06 14l8.48-7.66c.37-.33-.08-.5-.57-.19L7.48 12.74 2.95 11.3c-.98-.3-.99-.97.22-1.45L20.86 3c.82-.3 1.54.2 1.27 1.45l-3.01 14.18c-.21.99-.81 1.23-1.64.77l-4.54-3.35-2.19 2.11c-.24.24-.45.45-.97.49Z" />
+          </svg>
+          <span>@HerDlz10</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <!-- Store Catalog View -->
+    <section id="catalogView" class="view-section">
+      <div class="catalog-header">
+        <div>
+          <h1 class="page-title">Каталог приложений</h1>
+          <p class="page-subtitle">Моды HerMax, HerGram и HerTok в едином стиле Material You. Актуальные сборки, характеристики и проверка SHA-256.</p>
+        </div>
+
+        <div class="filter-chips" role="tablist" aria-label="Фильтр приложений">
+          <button class="m3-chip active" type="button" data-filter="all">Все · 3</button>
+          <button class="m3-chip" type="button" data-filter="messenger">Мессенджеры · 2</button>
+          <button class="m3-chip" type="button" data-filter="media">Медиа · 1</button>
+        </div>
+      </div>
+
+      <div id="appsGrid" class="apps-grid" aria-live="polite"></div>
+
+      <div id="emptySearch" class="empty-state hidden">
+        <p>Ничего не нашлось по этому запросу.</p>
+        <button id="resetSearchBtn" class="m3-btn m3-btn-tonal" type="button">Сбросить фильтр</button>
+      </div>
+
+      <section class="info-strip" aria-label="Полезные ссылки и проверка файлов">
+        <article class="surface-card info-card">
+          <div class="info-card-head">
+            <h2>Проверка и зеркала</h2>
+            <span class="badge-pill">SHA-256</span>
+          </div>
+          <p class="info-text">
+            Сведения о последней сборке HerMax подгружаются из <code>version.json</code>. На сайте — те же файлы, что уходят на автообновление внутри APK.
+          </p>
+          <div class="link-row">
+            <a class="m3-btn m3-btn-tonal" href="https://hermax-app.web.app/download/HerMax.apk" target="_blank" rel="noopener noreferrer">Зеркало Firebase</a>
+            <a class="m3-btn m3-btn-text" href="https://hermax-dihz.vercel.app/version.json" target="_blank" rel="noopener noreferrer">version.json</a>
+          </div>
+        </article>
+
+        <article class="surface-card info-card">
+          <div class="info-card-head">
+            <h2>Обновления и связь</h2>
+            <span class="badge-pill">Telegram</span>
+          </div>
+          <p class="info-text">
+            Выход новых версий HerMax, новости по разработке HerGram и HerTok, вопросы по установке и выдача значков — в канале проекта.
+          </p>
+          <div class="link-row">
+            <a class="m3-btn m3-btn-tonal" href="https://t.me/HerDlz10" target="_blank" rel="noopener noreferrer">Открыть @HerDlz10</a>
+          </div>
+        </article>
+
+        <article class="surface-card info-card">
+          <div class="info-card-head">
+            <h2>Открытый код на GitHub</h2>
+            <span class="badge-pill">GitHub</span>
+          </div>
+          <p class="info-text">
+            Код каталога HerStore, манифесты и релизы HerMax открыты для просмотра и проверки безопасности (All Rights Reserved).
+          </p>
+          <div class="link-row">
+            <a class="m3-btn m3-btn-tonal" href="https://github.com/10dlz/HerMax" target="_blank" rel="noopener noreferrer">10dlz/HerMax</a>
+          </div>
+        </article>
+      </section>
+    </section>
+
+    <!-- App Detail View -->
+    <section id="detailView" class="view-section hidden" aria-live="polite"></section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>HerStore · herstore.pages.dev</span>
+    <div class="footer-links">
+      <a href="#app=hermax">HerMax</a>
+      <a href="#app=hergram">HerGram</a>
+      <a href="#app=hertok">HerTok</a>
+      <a href="https://github.com/10dlz/HerMax" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://t.me/HerDlz10" target="_blank" rel="noopener noreferrer">Telegram</a>
+    </div>
+  </footer>
+
+  <!-- Screenshot Lightbox -->
+  <dialog id="lightboxDialog" class="lightbox-dialog" aria-label="Просмотр скриншота">
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <p id="lightboxCaption" class="lightbox-caption"></p>
+        <button id="lightboxClose" class="icon-btn" type="button" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <img id="lightboxImg" src="" alt="" />
+    </div>
+  </dialog>
+
+  <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
