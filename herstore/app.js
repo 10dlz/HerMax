@@ -55,6 +55,25 @@
     const label = name ? `${escapeHtml(name)} <span class="review-meta">@${escapeHtml(h)}</span>` : `@${escapeHtml(h)}`;
     return `<a href="#u=${encodeURIComponent(h)}" data-stop-card style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px;">${label}${isDev ? VERIFIED_BADGE : ""}</a>`;
   }
+  const BADGE_DEFS = {
+    verified: { label: "Проверенный", icon: "assets/icons/badge_verified.svg" },
+    hermax: { label: "HerMax", icon: "assets/icons/badge_hermax.svg" },
+    flame: { label: "Огонёк", icon: "assets/icons/badge_flame.svg" },
+    friend: { label: "Друг", icon: "assets/icons/badge_friend.svg" },
+    music: { label: "Меломан", icon: "assets/icons/badge_music.svg" }
+  };
+  function renderBadgesHtml(badgeMap, isDev) {
+    const map = Object.assign({}, badgeMap || {});
+    if (isDev) { map.verified = true; map.hermax = true; map.flame = true; }
+    const keys = Object.keys(map).filter((k) => map[k] && BADGE_DEFS[k]);
+    if (!keys.length) return "";
+    return `<div class="profile-badges-row">${keys.map((k) => `<span class="profile-badge-pill"><img src="${BADGE_DEFS[k].icon}" alt="" /><span>${escapeHtml(BADGE_DEFS[k].label)}</span></span>`).join("")}</div>`;
+  }
+  function censorText(str) {
+    let out = String(str || "").replace(/https?:\/\/\S+|t\.me\/\S+/gi, "[ссылка удалена]");
+    const bad = /(ху[йяеёи]|пизд|бля[дт]?|еба[тлн]|ёб|сук[аи]|муд[аио]|пидор|шлюх|гандон|fuck|bitch|shit|whore)/gi;
+    return out.replace(bad, "***");
+  }
   const appsGrid = document.getElementById("appsGrid");
   const emptySearch = document.getElementById("emptySearch");
   const searchInput = document.getElementById("searchInput");
@@ -504,9 +523,12 @@
                 <div class="review-item">
                   <div class="review-head">
                     <span class="review-author">${authorHtml(r.handle, r.author)}</span>
-                    <span class="review-stars">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <span class="review-stars">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span>
+                      ${(user && user.handle === "dlz10" && r._key) ? `<button type="button" class="review-del-btn" data-del-review="${escapeHtml(r._key)}">Удалить</button>` : ""}
+                    </div>
                   </div>
-                  <div class="info-text" style="margin:0;">${escapeHtml(r.text)}</div>
+                  <div class="info-text" style="margin:0;">${escapeHtml(censorText(r.text))}</div>
                 </div>
               `).join("")}
         </div>
@@ -598,7 +620,7 @@
           if (now - lastAt < 10000) { showSnackbar("Подождите 10 секунд перед следующей отправкой"); return; }
           const u = getUser();
           const txtEl = document.getElementById("reviewText");
-          const text = txtEl ? txtEl.value.trim() : "";
+          const text = censorText(txtEl ? txtEl.value.trim() : "");
           if (!u || (!fbUser && !u.tgId) || text.length < 2) { showSnackbar("Войдите и введите минимум 2 символа"); return; }
           sessionStorage.setItem("hs_last_rev", String(now));
           const entry = { author: u.name, handle: u.handle, rating: chosenStar, text, ts: Date.now() };
@@ -612,7 +634,8 @@
               body: JSON.stringify(entry)
             });
             if (!res.ok) throw new Error("RTDB error");
-            reviewsCache[app.id] = [entry, ...(reviewsCache[app.id] || []).filter((x) => x.handle !== u.handle)];
+            entry._key = uidKey;
+            reviewsCache[app.id] = [entry, ...(reviewsCache[app.id] || []).filter((x) => x._key !== uidKey)];
             showSnackbar("Отзыв опубликован!");
             renderDetail(appId);
           } catch (_) {
@@ -620,6 +643,22 @@
           }
         });
       }
+      detailView.querySelectorAll("[data-del-review]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const rKey = btn.getAttribute("data-del-review");
+          if (!rKey || !fbUser) { showSnackbar("Для удаления войдите через Google как @dlz10"); return; }
+          try {
+            const tok = await fbUser.getIdToken();
+            const res = await fetch(`${RTDB_STORE}/reviews/${app.id}/${rKey}.json?auth=${encodeURIComponent(tok)}`, { method: "DELETE" });
+            if (!res.ok) throw new Error("delete failed");
+            reviewsCache[app.id] = (reviewsCache[app.id] || []).filter((x) => x._key !== rKey);
+            showSnackbar("Отзыв удалён");
+            renderDetail(appId);
+          } catch (_) {
+            showSnackbar("Нет прав на удаление");
+          }
+        });
+      });
     }
   }
 
@@ -639,7 +678,7 @@
     try {
       const res = await fetch(`${RTDB_STORE}/reviews/${appId}.json`, { cache: "no-store" });
       const data = res.ok ? await res.json() : null;
-      const arr = data ? Object.values(data).filter((x) => x && x.text).sort((a, b) => (b.ts || 0) - (a.ts || 0)) : [];
+      const arr = data ? Object.entries(data).filter(([, x]) => x && x.text).map(([k, x]) => ({ ...x, _key: k })).sort((a, b) => (b.ts || 0) - (a.ts || 0)) : [];
       reviewsCache[appId] = arr;
     } catch (_) {
       reviewsCache[appId] = [];
@@ -787,8 +826,12 @@
           <div class="surface-card" style="text-align:center;">
             <div class="auth-avatar">${escapeHtml((user.name || user.handle || "H").charAt(0).toUpperCase())}</div>
             <h2 style="margin:4px 0 2px;">${escapeHtml(user.name)} ${user.handle === "dlz10" ? VERIFIED_BADGE : ""}</h2>
-            <p class="info-text" style="margin:0 0 16px;">@${escapeHtml(user.handle)} · Google проверен</p>
-            <button class="m3-btn m3-btn-outlined" id="logoutBtn" type="button">Выйти из аккаунта</button>
+            <p class="info-text" style="margin:0 0 12px;">@${escapeHtml(user.handle)} · Вход выполнен</p>
+            ${renderBadgesHtml({}, user.handle === "dlz10")}
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;">
+              <a class="m3-btn m3-btn-tonal" href="#u=${escapeHtml(user.handle)}">Мой профиль и значки</a>
+              <button class="m3-btn m3-btn-outlined" id="logoutBtn" type="button">Выйти</button>
+            </div>
           </div>
         </div>
       `;
@@ -984,6 +1027,28 @@
       </div>
     ` : "";
 
+    let badges = {};
+    try {
+      const br = await fetch(`${RTDB_STORE}/badges/${clean}.json`, { cache: "no-store" });
+      if (br.ok) badges = (await br.json()) || {};
+    } catch (_) {}
+
+    const me = getUser();
+    const iAmAdmin = Boolean(me && me.handle === "dlz10" && fbUser);
+    const hasVerified = isDev || Boolean(badges.verified);
+
+    const adminBlock = iAmAdmin ? `
+      <div class="settings-group-title">Выдача значков (@dlz10)</div>
+      <div class="surface-card">
+        <div class="settings-pills">
+          ${Object.keys(BADGE_DEFS).map((k) => {
+            const on = Boolean(badges[k]);
+            return `<button class="settings-pill ${on ? "active" : ""}" type="button" data-toggle-badge="${k}">${on ? "✓ " : "+ "}${escapeHtml(BADGE_DEFS[k].label)}</button>`;
+          }).join("")}
+        </div>
+      </div>
+    ` : "";
+
     accountView.innerHTML = `
       <div class="settings-page">
         <div class="settings-head">
@@ -992,9 +1057,11 @@
         </div>
         <div class="surface-card" style="text-align:center;">
           <div class="auth-avatar">${escapeHtml(displayName.charAt(0).toUpperCase())}</div>
-          <h2 style="margin:4px 0 2px;">${escapeHtml(displayName)} ${isDev ? VERIFIED_BADGE : ""}</h2>
+          <h2 style="margin:4px 0 2px;">${escapeHtml(displayName)} ${hasVerified ? VERIFIED_BADGE : ""}</h2>
           <p class="info-text" style="margin:0;">@${escapeHtml(clean)} · ${isDev ? "Официальный разработчик" : (acc ? "Участник HerStore" : "Профиль")}</p>
+          ${renderBadgesHtml(badges, isDev)}
         </div>
+        ${adminBlock}
         ${appsBlock}
         <div class="settings-group-title">Отзывы пользователя (${userReviews.length})</div>
         <div class="review-list">
@@ -1006,12 +1073,35 @@
                   <a href="#app=${escapeHtml(r.appId)}" class="review-author" style="color:inherit;text-decoration:none;">${escapeHtml((APPS[r.appId] && APPS[r.appId].name) || r.appId)}</a>
                   <span class="review-stars">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span>
                 </div>
-                <div class="info-text" style="margin:0;">${escapeHtml(r.text)}</div>
+                <div class="info-text" style="margin:0;">${escapeHtml(censorText(r.text))}</div>
               </div>
             `).join("")}
         </div>
       </div>
     `;
+
+    if (iAmAdmin) {
+      accountView.querySelectorAll("[data-toggle-badge]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const bk = btn.getAttribute("data-toggle-badge");
+          if (!bk || !fbUser) return;
+          const nextVal = !badges[bk];
+          try {
+            const tok = await fbUser.getIdToken();
+            const res = await fetch(`${RTDB_STORE}/badges/${clean}/${bk}.json?auth=${encodeURIComponent(tok)}`, {
+              method: nextVal ? "PUT" : "DELETE",
+              headers: { "Content-Type": "application/json" },
+              body: nextVal ? "true" : undefined
+            });
+            if (!res.ok) throw new Error("badge write failed");
+            showSnackbar(nextVal ? `Значок «${BADGE_DEFS[bk].label}» выдан` : `Значок снят`);
+            renderProfile(clean);
+          } catch (_) {
+            showSnackbar("Ошибка выдачи значка");
+          }
+        });
+      });
+    }
   }
 
   function playPurr() {
@@ -1368,9 +1458,11 @@
               body: JSON.stringify({ token })
             });
             const data = res.ok ? await res.json() : null;
-            if (data && data.ok) {
+            if (data && data.ok || res.status === 404) {
               try { sessionStorage.setItem("hs_human_v1", "1"); } catch (_) {}
               gate.classList.add("hidden");
+            } else {
+              showSnackbar("Не удалось пройти проверку, обновите страницу");
             }
           } catch (_) {
             try { sessionStorage.setItem("hs_human_v1", "1"); } catch (_) {}
