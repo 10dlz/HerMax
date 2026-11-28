@@ -856,26 +856,43 @@
           </div>
           <div class="surface-card">
             <p class="info-text" style="margin-top:0;">Выберите юзернейм и имя для вашего профиля HerStore.</p>
-            <form id="claimHandleForm">
-              <input class="m3-input" id="claimHandle" type="text" minlength="3" maxlength="25" placeholder="Ваш юзернейм" required />
+            <div id="claimHandleForm">
+              <input class="m3-input" id="claimHandle" type="text" maxlength="25" placeholder="Ваш юзернейм" />
               <input class="m3-input" id="claimName" type="text" maxlength="32" value="${escapeHtml(fbUser.displayName || "")}" placeholder="Отображаемое имя" />
-              <button class="m3-btn m3-btn-filled" type="submit">Сохранить профиль</button>
-            </form>
+              <button class="m3-btn m3-btn-filled" id="claimSubmitBtn" type="button" style="width:100%;justify-content:center;">Сохранить профиль</button>
+              <p id="claimStatus" class="info-text" style="margin:10px 0 0;min-height:18px;"></p>
+            </div>
           </div>
         </div>
       `;
-      const cf = document.getElementById("claimHandleForm");
-      if (cf) {
-        cf.addEventListener("submit", async (ev) => {
-          ev.preventDefault();
+      const cBtn = document.getElementById("claimSubmitBtn");
+      const cStat = document.getElementById("claimStatus");
+      if (cBtn) {
+        cBtn.addEventListener("click", async () => {
           const handle = (document.getElementById("claimHandle").value || "").trim().toLowerCase().replace(/^@+/, "");
           const name = (document.getElementById("claimName").value || "").trim() || handle;
-          if (!/^[a-z0-9_]{3,24}$/.test(handle)) { showSnackbar("Юзернейм: 3–24 символа (латиница, цифры, _)"); return; }
+          if (!/^[a-z0-9_]{3,24}$/.test(handle)) {
+            const msg = "Юзернейм: 3–24 символа (латиница, цифры, _)";
+            if (cStat) cStat.textContent = msg;
+            showSnackbar(msg);
+            return;
+          }
+          cBtn.disabled = true;
+          cBtn.textContent = "Сохранение...";
+          if (cStat) cStat.textContent = "Проверка юзернейма...";
           try {
             const check = await fetch(`${RTDB_STORE}/accounts/${handle}.json`, { cache: "no-store" });
             const existing = check.ok ? await check.json() : null;
-            if (existing) { showSnackbar("Этот юзернейм уже занят!"); return; }
-            const tok = await fbUser.getIdToken();
+            if (existing) {
+              const msg = "Этот юзернейм уже занят!";
+              if (cStat) cStat.textContent = msg;
+              showSnackbar(msg);
+              cBtn.disabled = false;
+              cBtn.textContent = "Сохранить профиль";
+              return;
+            }
+            if (cStat) cStat.textContent = "Сохранение в Firebase...";
+            const tok = await fbUser.getIdToken(true);
             const q = `?auth=${encodeURIComponent(tok)}`;
             const accRes = await fetch(`${RTDB_STORE}/accounts/${handle}.json${q}`, {
               method: "PUT",
@@ -899,7 +916,11 @@
             showSnackbar(`Профиль @${handle} создан!`);
             renderAccount();
           } catch (e) {
-            showSnackbar("Ошибка регистрации: " + ((e && e.message) ? e.message : "проверьте соединение"));
+            const msg = "Ошибка регистрации: " + ((e && e.message) ? e.message : "проверьте соединение");
+            if (cStat) cStat.textContent = msg;
+            showSnackbar(msg);
+            cBtn.disabled = false;
+            cBtn.textContent = "Сохранить профиль";
           }
         });
       }
