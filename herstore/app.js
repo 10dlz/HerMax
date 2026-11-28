@@ -50,7 +50,7 @@
     const h = String(handle || "").toLowerCase();
     const isDev = h === "dlz10";
     const label = name ? `${escapeHtml(name)} <span class="review-meta">@${escapeHtml(h)}</span>` : `@${escapeHtml(h)}`;
-    return `${label}${isDev ? VERIFIED_BADGE : ""}`;
+    return `<a href="#u=${encodeURIComponent(h)}" data-stop-card style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px;">${label}${isDev ? VERIFIED_BADGE : ""}</a>`;
   }
   const appsGrid = document.getElementById("appsGrid");
   const emptySearch = document.getElementById("emptySearch");
@@ -793,11 +793,11 @@
             <h1>Выберите @юз</h1>
           </div>
           <div class="surface-card">
-            <p class="info-text" style="margin-top:0;">Google-аккаунт подключён (${escapeHtml(fbUser.email || fbUser.displayName || "")}). Выберите уникальный @никнейм — его нельзя будет занять повторно.</p>
+            <p class="info-text" style="margin-top:0;">Выберите юзернейм и имя для вашего профиля HerStore.</p>
             <form id="claimHandleForm">
-              <input class="m3-input" id="claimHandle" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" placeholder="Ваш @никнейм (например dlz10)" required />
+              <input class="m3-input" id="claimHandle" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" placeholder="Ваш юзернейм" required />
               <input class="m3-input" id="claimName" type="text" maxlength="32" value="${escapeHtml(fbUser.displayName || "")}" placeholder="Отображаемое имя" />
-              <button class="m3-btn m3-btn-filled" type="submit">Закрепить @никнейм</button>
+              <button class="m3-btn m3-btn-filled" type="submit">Сохранить профиль</button>
             </form>
           </div>
         </div>
@@ -846,7 +846,7 @@
         <div class="surface-card" style="text-align:center;">
           <div class="auth-avatar">H</div>
           <h2 style="margin:4px 0 6px;">Вход в HerStore</h2>
-          <p class="info-text" style="margin:0 0 18px;">Один Google-аккаунт = один уникальный @юз и защита отзывов от накрутки.</p>
+          <p class="info-text" style="margin:0 0 18px;">Войдите через Google, чтобы оставлять отзывы и создать свой профиль.</p>
           <button class="m3-btn m3-btn-filled" id="googleLoginBtn" type="button" style="width:100%;justify-content:center;">Войти через Google</button>
         </div>
       </div>
@@ -864,6 +864,86 @@
     }
   }
 
+  async function renderProfile(handle) {
+    if (!accountView) return;
+    const clean = String(handle || "").trim().toLowerCase().replace(/^@/, "");
+    catalogView.classList.add("hidden");
+    detailView.classList.add("hidden");
+    if (settingsView) settingsView.classList.add("hidden");
+    accountView.classList.remove("hidden");
+
+    accountView.innerHTML = `<div class="settings-page"><div class="settings-head"><a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a><h1>Профиль</h1></div><div class="surface-card"><p class="info-text">Загрузка профиля @${escapeHtml(clean)}...</p></div></div>`;
+
+    let acc = null;
+    try {
+      const r = await fetch(`${RTDB_STORE}/accounts/${clean}.json`, { cache: "no-store" });
+      if (r.ok) acc = await r.json();
+    } catch (_) {}
+
+    const isDev = clean === "dlz10";
+    const displayName = (acc && acc.name) ? acc.name : (isDev ? "dlz10" : clean);
+    const userReviews = [];
+    try {
+      const rr = await fetch(`${RTDB_STORE}/reviews.json`, { cache: "no-store" });
+      const allRevs = rr.ok ? await rr.json() : null;
+      if (allRevs) {
+        Object.keys(allRevs).forEach((appId) => {
+          const map = allRevs[appId] || {};
+          Object.values(map).forEach((rev) => {
+            if (rev && String(rev.handle || "").toLowerCase() === clean) {
+              userReviews.push({ appId, ...rev });
+            }
+          });
+        });
+        userReviews.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      }
+    } catch (_) {}
+
+    const appsBlock = isDev ? `
+      <div class="settings-group-title">Приложения разработчика</div>
+      <div class="settings-stack">
+        ${Object.values(APPS).map((a) => `
+          <a class="settings-card settings-link-row" href="#app=${escapeHtml(a.id)}">
+            <div>
+              <div class="settings-label" style="margin-bottom:2px">${escapeHtml(a.name)} · v${escapeHtml(a.version)}</div>
+              <div class="settings-sub">${escapeHtml(a.base)} · ${escapeHtml(a.sizeMb)}</div>
+            </div>
+            <span class="settings-chev">›</span>
+          </a>
+        `).join("")}
+      </div>
+    ` : "";
+
+    accountView.innerHTML = `
+      <div class="settings-page">
+        <div class="settings-head">
+          <a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a>
+          <h1>Профиль</h1>
+        </div>
+        <div class="surface-card" style="text-align:center;">
+          <div class="auth-avatar">${escapeHtml(displayName.charAt(0).toUpperCase())}</div>
+          <h2 style="margin:4px 0 2px;">${escapeHtml(displayName)} ${isDev ? VERIFIED_BADGE : ""}</h2>
+          <p class="info-text" style="margin:0;">@${escapeHtml(clean)} · ${isDev ? "Официальный разработчик" : (acc ? "Участник HerStore" : "Профиль")}</p>
+        </div>
+        ${appsBlock}
+        <div class="settings-group-title">Отзывы пользователя (${userReviews.length})</div>
+        <div class="review-list">
+          ${userReviews.length === 0
+            ? `<div class="surface-card"><p class="info-text" style="margin:0;">Пока нет отзывов.</p></div>`
+            : userReviews.map((r) => `
+              <div class="review-item">
+                <div class="review-head">
+                  <a href="#app=${escapeHtml(r.appId)}" class="review-author" style="color:inherit;text-decoration:none;">${escapeHtml((APPS[r.appId] && APPS[r.appId].name) || r.appId)}</a>
+                  <span class="review-stars">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span>
+                </div>
+                <div class="info-text" style="margin:0;">${escapeHtml(r.text)}</div>
+              </div>
+            `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
   function handleRoute() {
     const hash = window.location.hash || "";
     if (hash === "#settings") {
@@ -874,6 +954,12 @@
     }
     if (hash === "#account") {
       renderAccount();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+    const uMatch = hash.match(/^#u=([a-z0-9_]+)$/i);
+    if (uMatch) {
+      renderProfile(uMatch[1]);
       window.scrollTo({ top: 0, behavior: "instant" });
       return;
     }
