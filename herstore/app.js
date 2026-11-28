@@ -3,6 +3,9 @@
   const catalogView = document.getElementById("catalogView");
   const detailView = document.getElementById("detailView");
   const settingsView = document.getElementById("settingsView");
+  const accountView = document.getElementById("accountView");
+  const RTDB_STORE = "https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/herstore";
+  const reviewsCache = {};
   const appsGrid = document.getElementById("appsGrid");
   const emptySearch = document.getElementById("emptySearch");
   const searchInput = document.getElementById("searchInput");
@@ -331,6 +334,7 @@
       { id: "overview", label: "Обзор" },
       ...(app.screens && app.screens.length > 0 ? [{ id: "screens", label: "Скриншоты" }] : []),
       { id: "changelog", label: "Изменения" },
+      { id: "reviews", label: "Отзывы" },
       { id: "install", label: "Установка и SHA-256" }
     ];
 
@@ -419,6 +423,44 @@
           <button class="m3-btn m3-btn-tonal" type="button" id="copyDetailShaBtn">Копировать SHA-256</button>
         </div>
       `;
+    } else if (currentDetailTab === "reviews") {
+      const user = getUser();
+      const items = reviewsCache[app.id] || null;
+      const avg = items && items.length ? (items.reduce((s, r) => s + r.rating, 0) / items.length).toFixed(1) : null;
+      panelHtml = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <h3 style="margin:0;">Отзывы ${avg ? `· ★ ${avg} (${items.length})` : ""}</h3>
+        </div>
+        ${user ? `
+          <form id="reviewForm" style="margin-top:14px;">
+            <div class="stars-row" id="starsPicker">
+              ${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="star-btn ${n === 5 ? "active" : ""}" data-star="${n}">★ ${n}</button>`).join("")}
+            </div>
+            <textarea class="m3-input" id="reviewText" maxlength="600" placeholder="Напишите ваш отзыв о ${escapeHtml(app.name)}..." required></textarea>
+            <button class="m3-btn m3-btn-filled" type="submit">Опубликовать от имени @${escapeHtml(user.handle)}</button>
+          </form>
+        ` : `
+          <div class="sha-box" style="margin-top:14px;">
+            <div class="info-text">Войдите или зарегистрируйтесь, чтобы оставить отзыв и оценку.</div>
+            <a class="m3-btn m3-btn-tonal" href="#account">Войти в аккаунт</a>
+          </div>
+        `}
+        <div class="review-list" id="reviewsList">
+          ${items === null
+            ? `<p class="info-text">Загрузка отзывов...</p>`
+            : items.length === 0
+              ? `<p class="info-text">Пока нет отзывов — станьте первым!</p>`
+              : items.map((r) => `
+                <div class="review-item">
+                  <div class="review-head">
+                    <span class="review-author">${escapeHtml(r.author)} <span class="review-meta">@${escapeHtml(r.handle)}</span></span>
+                    <span class="review-stars">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span>
+                  </div>
+                  <div class="info-text" style="margin:0;">${escapeHtml(r.text)}</div>
+                </div>
+              `).join("")}
+        </div>
+      `;
     }
 
     detailView.innerHTML = `
@@ -481,10 +523,77 @@
         }
       });
     }
+
+    if (currentDetailTab === "reviews") {
+      if (reviewsCache[app.id] === undefined) {
+        loadReviews(app.id);
+      }
+      let chosenStar = 5;
+      detailView.querySelectorAll("[data-star]").forEach((b) => {
+        b.addEventListener("click", () => {
+          chosenStar = Number(b.getAttribute("data-star")) || 5;
+          detailView.querySelectorAll("[data-star]").forEach((x) => {
+            x.classList.toggle("active", Number(x.getAttribute("data-star")) === chosenStar);
+          });
+        });
+      });
+      const rForm = document.getElementById("reviewForm");
+      if (rForm) {
+        rForm.addEventListener("submit", async (ev) => {
+          ev.preventDefault();
+          const u = getUser();
+          const txtEl = document.getElementById("reviewText");
+          const text = txtEl ? txtEl.value.trim() : "";
+          if (!u || text.length < 2) { showSnackbar("Минимум 2 символа"); return; }
+          const rid = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+          const entry = { author: u.name, handle: u.handle, rating: chosenStar, text, ts: Date.now() };
+          try {
+            const res = await fetch(`${RTDB_STORE}/reviews/${app.id}/${rid}.json`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(entry)
+            });
+            if (!res.ok) throw new Error("RTDB error");
+            reviewsCache[app.id] = [entry, ...(reviewsCache[app.id] || [])];
+            showSnackbar("Отзыв опубликован!");
+            renderDetail(appId);
+          } catch (_) {
+            showSnackbar("Ошибка отправки отзыва");
+          }
+        });
+      }
+    }
+  }
+
+  function getUser() {
+    try {
+      const raw = localStorage.getItem("herstore_user");
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) { return null; }
+  }
+
+  async function sha256Hex(str) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  async function loadReviews(appId) {
+    try {
+      const res = await fetch(`${RTDB_STORE}/reviews/${appId}.json`, { cache: "no-store" });
+      const data = res.ok ? await res.json() : null;
+      const arr = data ? Object.values(data).filter((x) => x && x.text).sort((a, b) => (b.ts || 0) - (a.ts || 0)) : [];
+      reviewsCache[appId] = arr;
+    } catch (_) {
+      reviewsCache[appId] = [];
+    }
+    if (window.location.hash === `#app=${appId}` && currentDetailTab === "reviews") {
+      renderDetail(appId);
+    }
   }
 
   function showCatalog() {
     if (settingsView) settingsView.classList.add("hidden");
+    if (accountView) accountView.classList.add("hidden");
     detailView.classList.add("hidden");
     catalogView.classList.remove("hidden");
     renderCatalog();
@@ -595,16 +704,122 @@
     }
   }
 
+  function renderAccount() {
+    if (!accountView) return;
+    catalogView.classList.add("hidden");
+    detailView.classList.add("hidden");
+    if (settingsView) settingsView.classList.add("hidden");
+    accountView.classList.remove("hidden");
+
+    const user = getUser();
+    if (user) {
+      accountView.innerHTML = `
+        <div class="settings-page auth-box">
+          <div class="settings-head">
+            <a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a>
+            <h1>Аккаунт</h1>
+          </div>
+          <div class="surface-card" style="text-align:center;">
+            <div class="auth-avatar">${escapeHtml((user.name || user.handle || "H").charAt(0).toUpperCase())}</div>
+            <h2 style="margin:4px 0 2px;">${escapeHtml(user.name)}</h2>
+            <p class="info-text" style="margin:0 0 16px;">@${escapeHtml(user.handle)} · Аккаунт HerStore</p>
+            <button class="m3-btn m3-btn-outlined" id="logoutBtn" type="button">Выйти из аккаунта</button>
+          </div>
+        </div>
+      `;
+      const lo = document.getElementById("logoutBtn");
+      if (lo) {
+        lo.addEventListener("click", () => {
+          localStorage.removeItem("herstore_user");
+          showSnackbar("Вы вышли из аккаунта");
+          renderAccount();
+        });
+      }
+      return;
+    }
+
+    accountView.innerHTML = `
+      <div class="settings-page auth-box">
+        <div class="settings-head">
+          <a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a>
+          <h1>Аккаунт HerStore</h1>
+        </div>
+        <div class="surface-card">
+          <p class="info-text" style="margin-top:0;">Создайте профиль или войдите, чтобы оставлять отзывы и оценки приложениям.</p>
+          <form id="authForm">
+            <input class="m3-input" id="authHandle" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" placeholder="Никнейм (латиница, например dlz_user)" required />
+            <input class="m3-input" id="authName" type="text" maxlength="32" placeholder="Имя (для регистрации, необязательно при входе)" />
+            <input class="m3-input" id="authPass" type="password" minlength="4" placeholder="Пароль (от 4 символов)" required />
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+              <button class="m3-btn m3-btn-filled" type="submit" data-auth-mode="register">Регистрация</button>
+              <button class="m3-btn m3-btn-tonal" type="submit" data-auth-mode="login">Войти</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    `;
+
+    let authMode = "register";
+    accountView.querySelectorAll("[data-auth-mode]").forEach((b) => {
+      b.addEventListener("click", () => { authMode = b.getAttribute("data-auth-mode"); });
+    });
+
+    const form = document.getElementById("authForm");
+    if (form) {
+      form.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const handle = (document.getElementById("authHandle").value || "").trim().toLowerCase();
+        const name = (document.getElementById("authName").value || "").trim() || handle;
+        const pass = document.getElementById("authPass").value || "";
+        if (!/^[a-z0-9_]{3,24}$/.test(handle)) { showSnackbar("Ник: 3–24 символа (a-z, 0-9, _)"); return; }
+        const passHash = await sha256Hex(pass);
+        const accUrl = `${RTDB_STORE}/accounts/${handle}.json`;
+        try {
+          const check = await fetch(accUrl, { cache: "no-store" });
+          const existing = check.ok ? await check.json() : null;
+          if (authMode === "login") {
+            if (!existing) { showSnackbar("Аккаунт не найден"); return; }
+            if (existing.passHash !== passHash) { showSnackbar("Неверный пароль"); return; }
+            localStorage.setItem("herstore_user", JSON.stringify({ handle: existing.handle, name: existing.name }));
+            showSnackbar(`С возвращением, ${existing.name}!`);
+            renderAccount();
+          } else {
+            if (existing) { showSnackbar("Этот никнейм уже занят — нажмите «Войти»"); return; }
+            const payload = { handle, name, passHash, createdAt: Date.now() };
+            const put = await fetch(accUrl, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
+            if (!put.ok) throw new Error("register failed");
+            localStorage.setItem("herstore_user", JSON.stringify({ handle, name }));
+            showSnackbar(`Аккаунт @${handle} создан!`);
+            renderAccount();
+          }
+        } catch (_) {
+          showSnackbar("Ошибка подключения к серверу");
+        }
+      });
+    }
+  }
+
   function handleRoute() {
     const hash = window.location.hash || "";
     if (hash === "#settings") {
+      if (accountView) accountView.classList.add("hidden");
       renderSettings();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+    if (hash === "#account") {
+      renderAccount();
       window.scrollTo({ top: 0, behavior: "instant" });
       return;
     }
     const match = hash.match(/^#app=(hermax|hergram|hertok)$/i);
     if (match) {
       if (settingsView) settingsView.classList.add("hidden");
+      if (accountView) accountView.classList.add("hidden");
       renderDetail(match[1].toLowerCase());
       window.scrollTo({ top: 0, behavior: "instant" });
     } else {
