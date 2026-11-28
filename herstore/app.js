@@ -857,7 +857,7 @@
           <div class="surface-card">
             <p class="info-text" style="margin-top:0;">Выберите юзернейм и имя для вашего профиля HerStore.</p>
             <form id="claimHandleForm">
-              <input class="m3-input" id="claimHandle" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" placeholder="Ваш юзернейм" required />
+              <input class="m3-input" id="claimHandle" type="text" minlength="3" maxlength="25" placeholder="Ваш юзернейм" required />
               <input class="m3-input" id="claimName" type="text" maxlength="32" value="${escapeHtml(fbUser.displayName || "")}" placeholder="Отображаемое имя" />
               <button class="m3-btn m3-btn-filled" type="submit">Сохранить профиль</button>
             </form>
@@ -868,13 +868,13 @@
       if (cf) {
         cf.addEventListener("submit", async (ev) => {
           ev.preventDefault();
-          const handle = (document.getElementById("claimHandle").value || "").trim().toLowerCase();
+          const handle = (document.getElementById("claimHandle").value || "").trim().toLowerCase().replace(/^@+/, "");
           const name = (document.getElementById("claimName").value || "").trim() || handle;
-          if (!/^[a-z0-9_]{3,24}$/.test(handle)) { showSnackbar("Ник: 3–24 символа (a-z, 0-9, _)"); return; }
+          if (!/^[a-z0-9_]{3,24}$/.test(handle)) { showSnackbar("Юзернейм: 3–24 символа (латиница, цифры, _)"); return; }
           try {
             const check = await fetch(`${RTDB_STORE}/accounts/${handle}.json`, { cache: "no-store" });
             const existing = check.ok ? await check.json() : null;
-            if (existing) { showSnackbar("Этот @никнейм уже занят!"); return; }
+            if (existing) { showSnackbar("Этот юзернейм уже занят!"); return; }
             const tok = await fbUser.getIdToken();
             const q = `?auth=${encodeURIComponent(tok)}`;
             const accRes = await fetch(`${RTDB_STORE}/accounts/${handle}.json${q}`, {
@@ -882,17 +882,24 @@
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ uid: fbUser.uid, handle, name, createdAt: Date.now() })
             });
-            if (!accRes.ok) throw new Error("account claim error");
-            await fetch(`${RTDB_STORE}/uidMap/${fbUser.uid}.json${q}`, {
+            if (!accRes.ok) {
+              const errTxt = await accRes.text().catch(() => "");
+              throw new Error(`account ${accRes.status}: ${errTxt}`);
+            }
+            const mapRes = await fetch(`${RTDB_STORE}/uidMap/${fbUser.uid}.json${q}`, {
               method: "PUT",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ handle, name })
             });
+            if (!mapRes.ok) {
+              const errTxt = await mapRes.text().catch(() => "");
+              throw new Error(`uidMap ${mapRes.status}: ${errTxt}`);
+            }
             localStorage.setItem("herstore_user", JSON.stringify({ uid: fbUser.uid, handle, name }));
-            showSnackbar(`@никнейм @${handle} закреплён!`);
+            showSnackbar(`Профиль @${handle} создан!`);
             renderAccount();
-          } catch (_) {
-            showSnackbar("Ошибка сохранения @никнейма");
+          } catch (e) {
+            showSnackbar("Ошибка регистрации: " + ((e && e.message) ? e.message : "проверьте соединение"));
           }
         });
       }
@@ -925,7 +932,11 @@
         try {
           await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
         } catch (err) {
-          showSnackbar((err && err.message) ? err.message : "Вход через Google отменён");
+          if (err && (err.code === "auth/popup-blocked" || err.code === "auth/cancelled-popup-request")) {
+            await fbAuth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());
+          } else {
+            showSnackbar((err && err.message) ? err.message : "Вход через Google отменён");
+          }
         }
       });
     }
