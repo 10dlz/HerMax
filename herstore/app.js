@@ -97,46 +97,47 @@
       id: "hergram",
       category: "messenger",
       name: "HerGram",
-      base: "Telegram 13.1.1",
+      base: "Telegram Android",
       baseVersion: "13.1.1",
       version: "2.0",
-      packageName: "com.herdlz.hergram",
+      packageName: "xyz.dlz10.hergram",
       minAndroid: "Android 6.0+ · arm64",
-      sizeMb: "65.6 МБ",
-      publishedAt: "2026-11-27",
+      sizeMb: "37.8 МБ",
+      publishedAt: "2026-11-28",
       available: true,
       statusType: "available",
       statusLabel: "v2.0 · Скачать",
       icon: "assets/icons/icon_hergram.svg",
-      apkUrl: "https://pokvug1honnznbde.public.blob.vercel-storage.com/HerGram.apk?download=1",
+      apkUrl: "https://github.com/10dlz/HerGram/releases/download/v2.0/HerGram-2.0-arm64.apk",
       mirrorUrl: "",
+      repoUrl: "https://github.com/10dlz/HerGram",
       telegramUrl: "https://t.me/HerDlz10",
       telegramLabel: "@HerDlz10",
-      sha256: "a99ac7d47cb3bbfb4894653fb6136230efcd22a36024438c23772d9b799aa8d7",
-      shortDesc: "Мод Telegram в фиолетовом стиле Material You 3: облачный профиль и значки в Firebase, музыка с текстами, серии с 3D-компаньоном и плагины.",
-      tags: ["Telegram 13.1.1", "65.6 МБ", "com.herdlz.hergram"],
+      sha256: "c95f01ec89d89537aea0e168331acd3fd81ae8c331c0b8baffbd58accd661bea",
+      shortDesc: "Чистый клиент Telegram на базе открытых модулей xyz.dlz10.hergram: Material You 3 Violet, облачные бейджи и профиль в Firebase, анти-удаление, котики HerMax.",
+      tags: ["Telegram", "37.8 МБ", "xyz.dlz10.hergram"],
       features: [
-        { title: "Material You 3 и кастомизация", text: "Фиолетовая тема Material You 3, 10 форм аватаров, выбор шрифтов, настраиваемое поле ввода и сменные иконки приложения." },
-        { title: "Музыка, 3D-компаньон и значки Firebase", text: "Облачный профиль и значки через Firebase RTDB, вкладка музыки с текстами (lyrics) и поиском треков, серии общения с 3D-компаньоном." },
-        { title: "Приватность, анти-удаление и плагины", text: "Сохранение удалённых сообщений и правок, режим стримера, числовые ID в профилях, теги/обложки аудио на устройстве и Python-плагины (.marp)." }
+        { title: "HerMax Material You 3 Violet", text: "Тёмно-фиолетовая палитра, динамические цвета Android 12+, 4 формы аватарок и 6 иконок лаунчера со скруглённой H без подписки." },
+        { title: "Облачные бейджи и профиль Firebase", text: "Автосинхронизация бейджей в чатах, сообщениях и профиле через Firebase RTDB, облачный баннер и градиент профиля без ботов." },
+        { title: "Анти-удаление, чистые ссылки и котики", text: "Локальное сохранение удалённых сообщений [Удалено], история правок, очистка UTM/fbclid-меток, режим стримера и 4 маскота HerKittyVault с мурлыканьем." }
       ],
       screens: [],
       changelog: [
         {
           tag: "v2.0",
-          date: "2026-11-27",
+          date: "2026-11-28",
           items: [
-            "Фиолетовый стиль Material You 3, облачный профиль и значки в Firebase",
-            "Вкладка музыки с текстами и онлайн-поиском, серии с 3D-компаньоном",
-            "Отдельный пакет com.herdlz.hergram — устанавливается рядом с обычным Telegram",
-            "Python-плагины (.marp), анти-удаление, режим стримера и локальный редактор тегов аудио"
+            "Полностью переписанная clean-room архитектура xyz.dlz10.hergram (код и патч хуков открыты на GitHub)",
+            "Фирменная тема Material You 3 Violet, облачные бейджи и профиль через Firebase RTDB",
+            "Исправлена вечная загрузка при входе (таймауты, 15-сек watchdog и выбор прокси)",
+            "Анти-удаление, история правок, очистка трекинг-ссылок, режим стримера и пасхалка HerKittyVault"
           ]
         }
       ],
       installSteps: [
-        "У HerGram отдельный пакет com.herdlz.hergram — удалять официальный Telegram не нужно, клиенты работают параллельно (arm64).",
-        "Скачайте HerGram.apk по кнопке выше, разрешите браузеру установку из неизвестных источников и подтвердите установку.",
-        "Обновления и облачные значки подтягиваются через Firebase RTDB проекта."
+        "У HerGram отдельный пакет xyz.dlz10.hergram — удалять официальный Telegram не нужно, клиенты работают параллельно (arm64).",
+        "Скачайте HerGram-2.0-arm64.apk напрямую с GitHub Releases и разрешите установку из этого источника.",
+        "Обновления и облачные значки подтягиваются автоматически через Firebase RTDB проекта."
       ]
     },
     hertok: {
