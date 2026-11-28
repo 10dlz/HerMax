@@ -717,6 +717,13 @@
 
         <div class="settings-group-title">О магазине HerStore</div>
         <div class="settings-stack">
+          <a class="settings-card settings-link-row" href="download/HerStore.apk" download>
+            <div>
+              <div class="settings-label" style="margin-bottom:2px">Скачать приложение HerStore (APK)</div>
+              <div class="settings-sub">Версия 1.0 · xyz.dlz10.herstore · Android 7.0+</div>
+            </div>
+            <span class="settings-chev">›</span>
+          </a>
           <a class="settings-card settings-link-row" href="https://t.me/HerDlz10" target="_blank" rel="noopener noreferrer">
             <div>
               <div class="settings-label" style="margin-bottom:2px">Telegram-канал @HerDlz10</div>
