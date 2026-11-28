@@ -846,8 +846,9 @@
         <div class="surface-card" style="text-align:center;">
           <div class="auth-avatar">H</div>
           <h2 style="margin:4px 0 6px;">Вход в HerStore</h2>
-          <p class="info-text" style="margin:0 0 18px;">Войдите через Google, чтобы оставлять отзывы и создать свой профиль.</p>
+          <p class="info-text" style="margin:0 0 18px;">Войдите через Google или Telegram, чтобы оставлять отзывы и создать свой профиль.</p>
           <button class="m3-btn m3-btn-filled" id="googleLoginBtn" type="button" style="width:100%;justify-content:center;">Войти через Google</button>
+          <div id="tgLoginWrap" style="margin-top:12px;display:flex;justify-content:center;min-height:40px;"></div>
         </div>
       </div>
     `;
@@ -861,6 +862,56 @@
           showSnackbar((err && err.message) ? err.message : "Вход через Google отменён");
         }
       });
+    }
+    const tgWrap = document.getElementById("tgLoginWrap");
+    if (tgWrap) {
+      window.onTelegramAuth = async (tgUser) => {
+        if (!tgUser || !tgUser.id) return;
+        const handle = (tgUser.username || `tg_${tgUser.id}`).toLowerCase().replace(/[^a-z0-9_]/g, "");
+        const name = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") || handle;
+        try {
+          if (fbAuth && !fbAuth.currentUser) {
+            await fbAuth.signInAnonymously();
+          }
+          const cur = fbAuth ? fbAuth.currentUser : null;
+          if (cur) {
+            const tok = await cur.getIdToken();
+            const q = `?auth=${encodeURIComponent(tok)}`;
+            const check = await fetch(`${RTDB_STORE}/uidMap/${cur.uid}.json`, { cache: "no-store" });
+            const existingMap = check.ok ? await check.json() : null;
+            if (!existingMap || !existingMap.handle) {
+              const accCheck = await fetch(`${RTDB_STORE}/accounts/${handle}.json`, { cache: "no-store" });
+              const accExists = accCheck.ok ? await accCheck.json() : null;
+              if (!accExists) {
+                await fetch(`${RTDB_STORE}/accounts/${handle}.json${q}`, {
+                  method: "PUT",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ uid: cur.uid, handle, name, tgId: tgUser.id, createdAt: Date.now() })
+                });
+                await fetch(`${RTDB_STORE}/uidMap/${cur.uid}.json${q}`, {
+                  method: "PUT",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ handle, name })
+                });
+                localStorage.setItem("herstore_user", JSON.stringify({ uid: cur.uid, handle, name }));
+              }
+            }
+          }
+          showSnackbar(`Вход через Telegram: ${name}`);
+          renderAccount();
+        } catch (err) {
+          showSnackbar((err && err.message) ? err.message : "Включите Anonymous в Firebase Auth для Telegram");
+        }
+      };
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://telegram.org/js/telegram-widget.js?22";
+      s.setAttribute("data-telegram-login", "herstorebot");
+      s.setAttribute("data-size", "large");
+      s.setAttribute("data-radius", "14");
+      s.setAttribute("data-onauth", "onTelegramAuth(user)");
+      s.setAttribute("data-request-access", "write");
+      tgWrap.appendChild(s);
     }
   }
 
