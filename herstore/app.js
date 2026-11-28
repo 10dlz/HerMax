@@ -148,41 +148,42 @@
       version: "2.0.0",
       packageName: "com.zhiliaoapp.musically",
       minAndroid: "Android 6.0+ · arm64",
-      sizeMb: "376.9 МБ",
-      publishedAt: "2026-11-26",
+      sizeMb: "359.3 МБ",
+      publishedAt: "2026-11-28",
       available: true,
       statusType: "available",
       statusLabel: "v2.0.0 · Скачать",
       icon: "assets/icons/icon_hertok.svg",
-      apkUrl: "https://pokvug1honnznbde.public.blob.vercel-storage.com/HerTok.apk?download=1",
+      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v2.0.0/HerTok.apk",
       mirrorUrl: "",
+      repoUrl: "https://github.com/10dlz/HerTok",
       telegramUrl: "https://t.me/HerDlz10",
       telegramLabel: "@HerDlz10",
-      sha256: "5c08bc63bb7a69e7cf2ecde8edae13b13f23847a2222657ba932866c8f3993e5",
-      shortDesc: "Мод TikTok на базе MargyT в стиле Material You 3 Duotone: палитры, Liquid Glass, смена региона, без рекламы и видео без водяного знака.",
-      tags: ["TikTok 47.2.41", "376.9 МБ", "com.zhiliaoapp.musically"],
+      sha256: "6ee012c49fc5081a60dd628e999287bd85c92fe91af1fa5b30167badfdcc2126",
+      shortDesc: "Чистый мод TikTok 47.2.41 в стиле Material You 3 Duotone: Liquid Glass с GPU-блюром, без рекламы, SponsorSkip, 60 регионов, скачивание без водяного знака.",
+      tags: ["TikTok 47.2.41", "359.3 МБ", "com.zhiliaoapp.musically"],
       features: [
-        { title: "HerMax Material You 3 и Liquid Glass", text: "Палитры Фиалка, Океан, Лаванда, Моно, динамические цвета Android 12+, стеклянная нижняя панель Liquid Glass и 5 вариантов иконки лаунчера." },
-        { title: "Лента без рекламы и сохранения", text: "Удаление рекламы на уровне FeedItemList, скачивание видео без водяного знака, разблокировка звука, полоса перемотки и выбор региона из 24 стран." },
-        { title: "Огоньки, значки и модули", text: "Огоньки-серии, система значков, поддержка плагинов (.mtp) и стилей (.mtui); работает вход через Google без root." }
+        { title: "Material You 3 и Liquid Glass", text: "Палитры Violet, Ocean, Lavender, Mono, перекраска акцента по всему приложению, плавающая капсула с живым GPU-блюром Android 12+ и долгое нажатие «Профиль» для входа в Studio." },
+        { title: "Лента без рекламы, плеер 120 Гц и скачивание", text: "Блокировка рекламы в ленте, поиске и splash, SponsorBlock-интро, скорость 0.75x–4x (Speed Lock), волнистый скраббер, защита глаз BurnEye и сохранение видео/MP3 без водяного знака." },
+        { title: "60+ регионов, приватность и бейджи", text: "Смена страны и SIM (MCC/MNC), режим Призрак, огоньки, копирование комментариев и стикеров, AB-флаги, экспорт/импорт настроек JSON и вход Google через браузер." }
       ],
       screens: [],
       changelog: [
         {
           tag: "v2.0.0",
-          date: "2026-11-26",
+          date: "2026-11-28",
           items: [
-            "Дизайн HerMax Material You 3 Duotone и палитры Фиалка / Океан / Лаванда / Моно",
-            "Стеклянная нижняя панель Liquid Glass, приветственная капсула и оптимизация работы",
-            "Регион ленты (24 страны), вырезка рекламы, сохранение без водяного знака и скраббер видео",
-            "Поддержка плагинов (.mtp), стилей (.mtui), серий-огоньков и бейджей"
+            "Полностью новая clean-room архитектура HerTok Studio 2.0 (23 Java-модуля без сторонних баз, открыта для аудита на GitHub)",
+            "Material You 3 Duotone (Violet / Ocean / Lavender / Mono), акцент по всему TikTok и Liquid Glass с GPU-блюром",
+            "Блокировка рекламы, фильтр по свежести и чёрный список слов, 120 Гц, скорость до 4x, SponsorSkip и волнистый ползунок",
+            "60+ стран региона, скачивание без водяного знака, чистые ссылки, режим Призрак, огоньки и бэкап настроек в JSON"
           ]
         }
       ],
       installSteps: [
         "У HerTok сохранён пакет com.zhiliaoapp.musically (arm64, без root). Перед установкой полностью удалите официальный TikTok.",
-        "Скачайте HerTok.apk по кнопке выше, разрешите установку APK и войдите в аккаунт (Google-вход работает).",
-        "Все настройки мода находятся в профиле: Настройки и конфиденциальность → HerTok."
+        "Скачайте HerTok.apk напрямую с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт в Studio включён браузерный OAuth-обход.",
+        "Откройте HerTok Studio через баннер в настройках TikTok или долгим нажатием на вкладку «Профиль»."
       ]
     }
   };
