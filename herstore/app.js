@@ -2,6 +2,7 @@
   const html = document.documentElement;
   const catalogView = document.getElementById("catalogView");
   const detailView = document.getElementById("detailView");
+  const settingsView = document.getElementById("settingsView");
   const appsGrid = document.getElementById("appsGrid");
   const emptySearch = document.getElementById("emptySearch");
   const searchInput = document.getElementById("searchInput");
@@ -237,6 +238,7 @@
     try {
       savedSeed = localStorage.getItem("herstore_seed") || "violet";
       savedMode = localStorage.getItem("herstore_mode") || "light";
+      if (localStorage.getItem("herstore_compact") === "1") document.body.classList.add("compact-cards");
     } catch (_) {}
     applyTheme(savedSeed, savedMode);
 
@@ -482,6 +484,7 @@
   }
 
   function showCatalog() {
+    if (settingsView) settingsView.classList.add("hidden");
     detailView.classList.add("hidden");
     catalogView.classList.remove("hidden");
     renderCatalog();
@@ -492,10 +495,116 @@
     window.location.hash = `#app=${appId}`;
   }
 
+  function renderSettings() {
+    if (!settingsView) return;
+    catalogView.classList.add("hidden");
+    detailView.classList.add("hidden");
+    settingsView.classList.remove("hidden");
+
+    const curSeed = html.getAttribute("data-seed") || "violet";
+    const curMode = html.getAttribute("data-mode") || "light";
+    let compact = false;
+    try { compact = localStorage.getItem("herstore_compact") === "1"; } catch (_) {}
+
+    const seeds = [
+      { id: "violet", label: "Фиолет" },
+      { id: "ocean", label: "Океан" },
+      { id: "sage", label: "Шалфей" },
+      { id: "mono", label: "Моно" }
+    ];
+
+    settingsView.innerHTML = `
+      <div class="settings-page">
+        <div class="settings-head">
+          <a class="m3-btn m3-btn-tonal" href="#/">← Назад</a>
+          <h1>Настройки</h1>
+        </div>
+
+        <div class="settings-group-title">Внешний вид</div>
+        <div class="settings-stack">
+          <div class="settings-card">
+            <div class="settings-label">Тема оформления</div>
+            <div class="settings-pills">
+              <button class="settings-pill ${curMode === "light" ? "active" : ""}" data-set-mode="light" type="button">Светлая</button>
+              <button class="settings-pill ${curMode === "dark" ? "active" : ""}" data-set-mode="dark" type="button">Тёмная</button>
+            </div>
+          </div>
+          <div class="settings-card">
+            <div class="settings-label">Палитра Material You 3</div>
+            <div class="settings-pills">
+              ${seeds.map((s) => `<button class="settings-pill ${curSeed === s.id ? "active" : ""}" data-set-seed="${s.id}" type="button">${s.label}</button>`).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group-title">Каталог</div>
+        <div class="settings-stack">
+          <div class="settings-card settings-row">
+            <div>
+              <div class="settings-label" style="margin-bottom:2px">Компактные карточки</div>
+              <div class="settings-sub">Скрывать теги версии и пакета на главной странице</div>
+            </div>
+            <button id="compactSwitch" class="m3-switch" type="button" role="switch" aria-checked="${compact ? "true" : "false"}" aria-label="Компактные карточки"></button>
+          </div>
+        </div>
+
+        <div class="settings-group-title">О магазине HerStore</div>
+        <div class="settings-stack">
+          <a class="settings-card settings-link-row" href="https://t.me/HerDlz10" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="settings-label" style="margin-bottom:2px">Telegram-канал @HerDlz10</div>
+              <div class="settings-sub">Новости обновлений HerMax, HerGram и HerTok</div>
+            </div>
+            <span class="settings-chev">›</span>
+          </a>
+          <a class="settings-card settings-link-row" href="https://t.me/dlz10" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="settings-label" style="margin-bottom:2px">Разработчик @dlz10</div>
+              <div class="settings-sub">Обратная связь и вопросы по модам</div>
+            </div>
+            <span class="settings-chev">›</span>
+          </a>
+          <div class="settings-card">
+            <div class="settings-label" style="margin-bottom:2px">Права и лицензия</div>
+            <div class="settings-sub">HerStore · @dlz10.xyz · All Rights Reserved (Read-Only audit).</div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    settingsView.querySelectorAll("[data-set-mode]").forEach((b) => {
+      b.addEventListener("click", () => {
+        applyTheme(html.getAttribute("data-seed"), b.getAttribute("data-set-mode"));
+        renderSettings();
+      });
+    });
+    settingsView.querySelectorAll("[data-set-seed]").forEach((b) => {
+      b.addEventListener("click", () => {
+        applyTheme(b.getAttribute("data-set-seed"), html.getAttribute("data-mode"));
+        renderSettings();
+      });
+    });
+    const sw = document.getElementById("compactSwitch");
+    if (sw) {
+      sw.addEventListener("click", () => {
+        const next = sw.getAttribute("aria-checked") !== "true";
+        sw.setAttribute("aria-checked", next ? "true" : "false");
+        document.body.classList.toggle("compact-cards", next);
+        try { localStorage.setItem("herstore_compact", next ? "1" : "0"); } catch (_) {}
+      });
+    }
+  }
+
   function handleRoute() {
     const hash = window.location.hash || "";
+    if (hash === "#settings") {
+      renderSettings();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
     const match = hash.match(/^#app=(hermax|hergram|hertok)$/i);
     if (match) {
+      if (settingsView) settingsView.classList.add("hidden");
       renderDetail(match[1].toLowerCase());
       window.scrollTo({ top: 0, behavior: "instant" });
     } else {
