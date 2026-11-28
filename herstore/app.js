@@ -771,10 +771,10 @@
             </div>
             <span class="settings-chev">›</span>
           </a>
-          <a class="settings-card settings-link-row" href="download/HerStore.mobileconfig" download>
+          <a class="settings-card settings-link-row" href="https://github.com/10dlz/HerStore/releases/download/v1.0/HerStore.ipa">
             <div>
-              <div class="settings-label" style="margin-bottom:2px">Скачать HerStore для iPhone (.mobileconfig)</div>
-              <div class="settings-sub">Файл профиля установки приложения для iOS</div>
+              <div class="settings-label" style="margin-bottom:2px">Скачать HerStore для iPhone (.ipa)</div>
+              <div class="settings-sub">Версия 1.0 · iOS 15.0+ · AltStore / SideStore / ESign</div>
             </div>
             <span class="settings-chev">›</span>
           </a>
@@ -1347,7 +1347,7 @@
               </div>
               <div class="app-promo-actions">
                 <a class="m3-btn m3-btn-filled" href="download/HerStore.apk" download>Android · 1.0 · APK</a>
-                <a class="m3-btn m3-btn-outlined" href="download/HerStore.mobileconfig" download>iPhone · Профиль</a>
+                <a class="m3-btn m3-btn-outlined" href="https://github.com/10dlz/HerStore/releases/download/v1.0/HerStore.ipa">iPhone · 1.0 · IPA</a>
               </div>
             </div>
             <div class="surface-card" style="margin-bottom:12px;">
@@ -1361,9 +1361,9 @@
             <div class="surface-card">
               <h3 style="margin-top:0;">Как поставить на iPhone</h3>
               <ol class="plain-list">
-                <li>Скачайте файл <code>HerStore.mobileconfig</code> в Safari.</li>
-                <li>Откройте <strong>Настройки iPhone → Профиль загружен → Установить</strong>.</li>
-                <li>На рабочем столе появится приложение <strong>HerStore</strong> в полноэкранном режиме (без AltStore и сертификатов).</li>
+                <li>Скачайте <code>HerStore.ipa</code>.</li>
+                <li>Поставьте её через AltStore, SideStore, Feather, ESign или LiveContainer, как любую другую IPA.</li>
+                <li>Если ставите без компьютера, можно также установить <a href="download/HerStore.mobileconfig" download style="color:var(--md-primary);">профиль HerStore.mobileconfig</a>.</li>
               </ol>
             </div>
           </div>
