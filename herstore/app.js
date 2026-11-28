@@ -6,6 +6,45 @@
   const accountView = document.getElementById("accountView");
   const RTDB_STORE = "https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/herstore";
   const reviewsCache = {};
+  let fbAuth = null;
+  let fbUser = null;
+  if (typeof firebase !== "undefined") {
+    try {
+      if (!firebase.apps.length) {
+        firebase.initializeApp({
+          apiKey: "AIzaSyCNgBSYNdVmwewbW-8yybKvpxweZZjLhsY",
+          authDomain: "hermax-app.firebaseapp.com",
+          databaseURL: "https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app",
+          projectId: "hermax-app",
+          appId: "1:526126871825:web:e91072e8c0f77e177548b0"
+        });
+      }
+      fbAuth = firebase.auth();
+      fbAuth.onAuthStateChanged(async (u) => {
+        fbUser = u || null;
+        if (fbUser) {
+          try {
+            const res = await fetch(`${RTDB_STORE}/uidMap/${fbUser.uid}.json`, { cache: "no-store" });
+            const mapped = res.ok ? await res.json() : null;
+            if (mapped && mapped.handle) {
+              localStorage.setItem("herstore_user", JSON.stringify({
+                uid: fbUser.uid,
+                handle: mapped.handle,
+                name: mapped.name || fbUser.displayName || mapped.handle
+              }));
+            } else {
+              localStorage.removeItem("herstore_user");
+            }
+          } catch (_) {}
+        } else {
+          localStorage.removeItem("herstore_user");
+        }
+        if (window.location.hash === "#account" || window.location.hash.startsWith("#app=")) {
+          handleRoute();
+        }
+      });
+    } catch (_) {}
+  }
   const VERIFIED_BADGE = `<span class="verified-badge" title="Подтверждённый разработчик"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 14.9 4.2l3.6-.3 1.1 3.4 3 2-1.1 3.4 1.1 3.4-3 2-1.1 3.4-3.6-.3L12 22l-2.9-2.2-3.6.3-1.1-3.4-3-2 1.1-3.4-1.1-3.4 3-2 1.1-3.4 3.6.3L12 2zm-1.2 13.3 5.5-5.5-1.4-1.4-4.1 4.1-1.9-1.9-1.4 1.4 3.3 3.3z"/></svg></span>`;
   function authorHtml(handle, name) {
     const h = String(handle || "").toLowerCase();
@@ -551,17 +590,17 @@
           const u = getUser();
           const txtEl = document.getElementById("reviewText");
           const text = txtEl ? txtEl.value.trim() : "";
-          if (!u || text.length < 2) { showSnackbar("Минимум 2 символа"); return; }
-          const rid = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+          if (!u || !fbUser || text.length < 2) { showSnackbar("Войдите через Google и введите минимум 2 символа"); return; }
           const entry = { author: u.name, handle: u.handle, rating: chosenStar, text, ts: Date.now() };
           try {
-            const res = await fetch(`${RTDB_STORE}/reviews/${app.id}/${rid}.json`, {
+            const tok = await fbUser.getIdToken();
+            const res = await fetch(`${RTDB_STORE}/reviews/${app.id}/${fbUser.uid}.json?auth=${encodeURIComponent(tok)}`, {
               method: "PUT",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify(entry)
             });
             if (!res.ok) throw new Error("RTDB error");
-            reviewsCache[app.id] = [entry, ...(reviewsCache[app.id] || [])];
+            reviewsCache[app.id] = [entry, ...(reviewsCache[app.id] || []).filter((x) => x.handle !== u.handle)];
             showSnackbar("Отзыв опубликован!");
             renderDetail(appId);
           } catch (_) {
@@ -719,7 +758,7 @@
     accountView.classList.remove("hidden");
 
     const user = getUser();
-    if (user) {
+    if (fbUser && user) {
       accountView.innerHTML = `
         <div class="settings-page auth-box">
           <div class="settings-head">
@@ -729,17 +768,70 @@
           <div class="surface-card" style="text-align:center;">
             <div class="auth-avatar">${escapeHtml((user.name || user.handle || "H").charAt(0).toUpperCase())}</div>
             <h2 style="margin:4px 0 2px;">${escapeHtml(user.name)} ${user.handle === "dlz10" ? VERIFIED_BADGE : ""}</h2>
-            <p class="info-text" style="margin:0 0 16px;">@${escapeHtml(user.handle)} · Аккаунт HerStore</p>
+            <p class="info-text" style="margin:0 0 16px;">@${escapeHtml(user.handle)} · Google проверен</p>
             <button class="m3-btn m3-btn-outlined" id="logoutBtn" type="button">Выйти из аккаунта</button>
           </div>
         </div>
       `;
       const lo = document.getElementById("logoutBtn");
       if (lo) {
-        lo.addEventListener("click", () => {
+        lo.addEventListener("click", async () => {
           localStorage.removeItem("herstore_user");
+          if (fbAuth) await fbAuth.signOut();
           showSnackbar("Вы вышли из аккаунта");
           renderAccount();
+        });
+      }
+      return;
+    }
+
+    if (fbUser && !user) {
+      accountView.innerHTML = `
+        <div class="settings-page auth-box">
+          <div class="settings-head">
+            <a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a>
+            <h1>Выберите @юз</h1>
+          </div>
+          <div class="surface-card">
+            <p class="info-text" style="margin-top:0;">Google-аккаунт подключён (${escapeHtml(fbUser.email || fbUser.displayName || "")}). Выберите уникальный @никнейм — его нельзя будет занять повторно.</p>
+            <form id="claimHandleForm">
+              <input class="m3-input" id="claimHandle" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" placeholder="Ваш @никнейм (например dlz10)" required />
+              <input class="m3-input" id="claimName" type="text" maxlength="32" value="${escapeHtml(fbUser.displayName || "")}" placeholder="Отображаемое имя" />
+              <button class="m3-btn m3-btn-filled" type="submit">Закрепить @никнейм</button>
+            </form>
+          </div>
+        </div>
+      `;
+      const cf = document.getElementById("claimHandleForm");
+      if (cf) {
+        cf.addEventListener("submit", async (ev) => {
+          ev.preventDefault();
+          const handle = (document.getElementById("claimHandle").value || "").trim().toLowerCase();
+          const name = (document.getElementById("claimName").value || "").trim() || handle;
+          if (!/^[a-z0-9_]{3,24}$/.test(handle)) { showSnackbar("Ник: 3–24 символа (a-z, 0-9, _)"); return; }
+          try {
+            const check = await fetch(`${RTDB_STORE}/accounts/${handle}.json`, { cache: "no-store" });
+            const existing = check.ok ? await check.json() : null;
+            if (existing) { showSnackbar("Этот @никнейм уже занят!"); return; }
+            const tok = await fbUser.getIdToken();
+            const q = `?auth=${encodeURIComponent(tok)}`;
+            const accRes = await fetch(`${RTDB_STORE}/accounts/${handle}.json${q}`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ uid: fbUser.uid, handle, name, createdAt: Date.now() })
+            });
+            if (!accRes.ok) throw new Error("account claim error");
+            await fetch(`${RTDB_STORE}/uidMap/${fbUser.uid}.json${q}`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ handle, name })
+            });
+            localStorage.setItem("herstore_user", JSON.stringify({ uid: fbUser.uid, handle, name }));
+            showSnackbar(`@никнейм @${handle} закреплён!`);
+            renderAccount();
+          } catch (_) {
+            showSnackbar("Ошибка сохранения @никнейма");
+          }
         });
       }
       return;
@@ -751,60 +843,22 @@
           <a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a>
           <h1>Аккаунт HerStore</h1>
         </div>
-        <div class="surface-card">
-          <p class="info-text" style="margin-top:0;">Создайте профиль или войдите, чтобы оставлять отзывы и оценки приложениям.</p>
-          <form id="authForm">
-            <input class="m3-input" id="authHandle" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" placeholder="Никнейм (латиница, например dlz_user)" required />
-            <input class="m3-input" id="authName" type="text" maxlength="32" placeholder="Имя (для регистрации, необязательно при входе)" />
-            <input class="m3-input" id="authPass" type="password" minlength="4" placeholder="Пароль (от 4 символов)" required />
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
-              <button class="m3-btn m3-btn-filled" type="submit" data-auth-mode="register">Регистрация</button>
-              <button class="m3-btn m3-btn-tonal" type="submit" data-auth-mode="login">Войти</button>
-            </div>
-          </form>
+        <div class="surface-card" style="text-align:center;">
+          <div class="auth-avatar">H</div>
+          <h2 style="margin:4px 0 6px;">Вход в HerStore</h2>
+          <p class="info-text" style="margin:0 0 18px;">Один Google-аккаунт = один уникальный @юз и защита отзывов от накрутки.</p>
+          <button class="m3-btn m3-btn-filled" id="googleLoginBtn" type="button" style="width:100%;justify-content:center;">Войти через Google</button>
         </div>
       </div>
     `;
-
-    let authMode = "register";
-    accountView.querySelectorAll("[data-auth-mode]").forEach((b) => {
-      b.addEventListener("click", () => { authMode = b.getAttribute("data-auth-mode"); });
-    });
-
-    const form = document.getElementById("authForm");
-    if (form) {
-      form.addEventListener("submit", async (ev) => {
-        ev.preventDefault();
-        const handle = (document.getElementById("authHandle").value || "").trim().toLowerCase();
-        const name = (document.getElementById("authName").value || "").trim() || handle;
-        const pass = document.getElementById("authPass").value || "";
-        if (!/^[a-z0-9_]{3,24}$/.test(handle)) { showSnackbar("Ник: 3–24 символа (a-z, 0-9, _)"); return; }
-        const passHash = await sha256Hex(pass);
-        const accUrl = `${RTDB_STORE}/accounts/${handle}.json`;
+    const gBtn = document.getElementById("googleLoginBtn");
+    if (gBtn) {
+      gBtn.addEventListener("click", async () => {
+        if (!fbAuth) { showSnackbar("Firebase Auth не загружен"); return; }
         try {
-          const check = await fetch(accUrl, { cache: "no-store" });
-          const existing = check.ok ? await check.json() : null;
-          if (authMode === "login") {
-            if (!existing) { showSnackbar("Аккаунт не найден"); return; }
-            if (existing.passHash !== passHash) { showSnackbar("Неверный пароль"); return; }
-            localStorage.setItem("herstore_user", JSON.stringify({ handle: existing.handle, name: existing.name }));
-            showSnackbar(`С возвращением, ${existing.name}!`);
-            renderAccount();
-          } else {
-            if (existing) { showSnackbar("Этот никнейм уже занят — нажмите «Войти»"); return; }
-            const payload = { handle, name, passHash, createdAt: Date.now() };
-            const put = await fetch(accUrl, {
-              method: "PUT",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(payload)
-            });
-            if (!put.ok) throw new Error("register failed");
-            localStorage.setItem("herstore_user", JSON.stringify({ handle, name }));
-            showSnackbar(`Аккаунт @${handle} создан!`);
-            renderAccount();
-          }
-        } catch (_) {
-          showSnackbar("Ошибка подключения к серверу");
+          await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+        } catch (err) {
+          showSnackbar((err && err.message) ? err.message : "Вход через Google отменён");
         }
       });
     }
