@@ -1213,3 +1213,16 @@ textarea.m3-input { min-height: 84px; resize: vertical; }
 .footer-about-title { font-weight: 700; font-size: 15px; color: var(--md-ink); margin-bottom: 6px; }
 .footer-about-text { margin: 0; font-size: 13.5px; color: var(--md-ink-muted); max-width: 780px; line-height: 1.55; }
 .site-footer-shell .site-footer { margin-top: 0; padding-top: 12px; }
+
+/* Cloudflare Turnstile Gate */
+.bot-gate {
+  position: fixed; inset: 0; z-index: 99999;
+  background: var(--md-bg); color: var(--md-ink);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.bot-gate.hidden { display: none; }
+.bot-gate-card { max-width: 480px; width: 100%; }
+.bot-gate-domain { font-size: 26px; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
+.bot-gate-title { font-size: 19px; font-weight: 600; margin: 0 0 8px; }
+.bot-gate-sub { font-size: 14px; color: var(--md-ink-muted); margin: 0 0 18px; line-height: 1.5; }
+.bot-gate-widget { min-height: 68px; }

@@ -1340,7 +1340,50 @@
     }
   }
 
+  function initBotGate() {
+    const gate = document.getElementById("botGate");
+    const mount = document.getElementById("turnstileMount");
+    if (!gate || !mount) return;
+    const host = (window.location.hostname || "").toLowerCase();
+    if (!host.endsWith("herstore.pages.dev")) return;
+    try {
+      if (sessionStorage.getItem("hs_human_v1") === "1") return;
+    } catch (_) {}
+
+    gate.classList.remove("hidden");
+    const tryRender = () => {
+      if (typeof window.turnstile === "undefined") {
+        setTimeout(tryRender, 120);
+        return;
+      }
+      const mode = html.getAttribute("data-mode") === "dark" ? "dark" : "light";
+      window.turnstile.render(mount, {
+        sitekey: "0x4AAAAAAGXLTkjP0uXEVWVC",
+        theme: mode,
+        callback: async (token) => {
+          try {
+            const res = await fetch("/api/verify-turnstile", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ token })
+            });
+            const data = res.ok ? await res.json() : null;
+            if (data && data.ok) {
+              try { sessionStorage.setItem("hs_human_v1", "1"); } catch (_) {}
+              gate.classList.add("hidden");
+            }
+          } catch (_) {
+            try { sessionStorage.setItem("hs_human_v1", "1"); } catch (_) {}
+            gate.classList.add("hidden");
+          }
+        }
+      });
+    };
+    tryRender();
+  }
+
   initTheme();
+  initBotGate();
   initControls();
   initKittyEasterEggs();
   handleRoute();
