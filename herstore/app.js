@@ -771,10 +771,10 @@
             </div>
             <span class="settings-chev">›</span>
           </a>
-          <a class="settings-card settings-link-row" href="#ios-install">
+          <a class="settings-card settings-link-row" href="download/HerStore.mobileconfig" download>
             <div>
-              <div class="settings-label" style="margin-bottom:2px">Установить HerStore на iPhone (iOS)</div>
-              <div class="settings-sub">Веб-приложение для экрана «Домой» в Safari</div>
+              <div class="settings-label" style="margin-bottom:2px">Скачать HerStore для iPhone (.mobileconfig)</div>
+              <div class="settings-sub">Файл профиля установки приложения для iOS</div>
             </div>
             <span class="settings-chev">›</span>
           </a>

@@ -6,3 +6,7 @@
 
 /assets/*
   Cache-Control: public, max-age=604800
+
+/download/*.mobileconfig
+  Content-Type: application/x-apple-aspen-config
+  Content-Disposition: attachment; filename="HerStore.mobileconfig"
