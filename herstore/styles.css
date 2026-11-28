@@ -1122,3 +1122,57 @@ textarea.m3-input { min-height: 84px; resize: vertical; }
   color: var(--md-primary); font-weight: 600; font-size: 12.5px;
 }
 .verified-badge svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+/* Animations & Kitty Easter Eggs */
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes viewFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes kittyBounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(-2deg); }
+}
+@keyframes pawFloat {
+  0% { opacity: 1; transform: translateY(0) scale(0.8); }
+  100% { opacity: 0; transform: translateY(-54px) scale(1.35); }
+}
+.app-card {
+  animation: cardIn 0.38s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+  transition: transform 0.24s cubic-bezier(0.2, 0.9, 0.2, 1.25), box-shadow 0.24s ease, border-color 0.24s ease;
+}
+.app-card:nth-child(2) { animation-delay: 0.06s; }
+.app-card:nth-child(3) { animation-delay: 0.12s; }
+.app-card:hover { transform: translateY(-4px); }
+.app-card:hover .app-icon { transform: scale(1.06) rotate(-3deg); transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.2, 1.3); }
+.app-icon { transition: transform 0.25s ease; }
+.view-section:not(.hidden) { animation: viewFade 0.26s ease both; }
+.m3-btn { transition: transform 0.16s cubic-bezier(0.2, 0.9, 0.2, 1.3), background 0.16s ease, box-shadow 0.16s ease; }
+.m3-btn:active { transform: scale(0.95); }
+
+.kitty-peek {
+  position: fixed; right: 18px; bottom: 0; z-index: 40;
+  width: 68px; height: 68px; border: 0; background: transparent; padding: 0;
+  cursor: pointer; transform: translateY(22px);
+  transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.2, 1.3);
+}
+.kitty-peek:hover { transform: translateY(4px) scale(1.08); }
+.kitty-peek img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px 20px 0 0; box-shadow: 0 6px 20px rgba(0,0,0,0.22); }
+
+.kitty-vault-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+.kitty-card {
+  background: var(--md-surface-low); border: 1px solid var(--md-outline);
+  border-radius: 20px; padding: 14px; text-align: center; cursor: pointer; position: relative;
+  transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.2, 1.3);
+}
+.kitty-card:hover { transform: translateY(-4px) scale(1.02); }
+.kitty-card img { width: 108px; height: 108px; border-radius: 18px; object-fit: cover; animation: kittyBounce 3.2s ease-in-out infinite; }
+.kitty-card-title { font-weight: 600; font-size: 14px; margin-top: 8px; }
+.kitty-card-sub { font-size: 12px; color: var(--md-ink-muted); margin-top: 2px; }
+.paw-particle {
+  position: fixed; pointer-events: none; z-index: 9999; font-size: 20px;
+  animation: pawFloat 0.85s ease-out forwards;
+}

@@ -994,8 +994,103 @@
     `;
   }
 
+  function playPurr() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      const osc = ctx.createOscillator();
+      const lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = 68;
+      lfo.frequency.value = 26;
+      lfoGain.gain.value = 18;
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.11, ctx.currentTime + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      lfo.start();
+      osc.stop(ctx.currentTime + 0.58);
+      lfo.stop(ctx.currentTime + 0.58);
+    } catch (_) {}
+  }
+
+  function spawnPaws(x, y) {
+    const icons = ["🐾", "💜", "✨", "🐱"];
+    for (let i = 0; i < 4; i++) {
+      const el = document.createElement("span");
+      el.className = "paw-particle";
+      el.textContent = icons[Math.floor(Math.random() * icons.length)];
+      el.style.left = `${(x || window.innerWidth / 2) + (Math.random() * 54 - 27)}px`;
+      el.style.top = `${(y || window.innerHeight / 2) + (Math.random() * 24 - 12)}px`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 900);
+    }
+  }
+
+  function renderKittyVault() {
+    if (!accountView) return;
+    catalogView.classList.add("hidden");
+    detailView.classList.add("hidden");
+    if (settingsView) settingsView.classList.add("hidden");
+    accountView.classList.remove("hidden");
+
+    let pets = 0;
+    try { pets = Number(localStorage.getItem("herstore_kitty_pets") || 0); } catch (_) {}
+
+    const kitties = [
+      { img: "assets/cats/kitty_h_lavender.webp", title: "Лавандовый Котик", sub: "Талисман HerStore и HerMax" },
+      { img: "assets/cats/kitty_send_purple.webp", title: "Котик-Почтальон", sub: "Доставляет сообщения в HerGram" },
+      { img: "assets/cats/kitty_music_purple.webp", title: "Котик-Меломан", sub: "Слушает треки и ищет тексты" },
+      { img: "assets/cats/kitty_h_dark.webp", title: "Ночной Котик", sub: "Хранитель тёмной темы AMOLED" }
+    ];
+
+    accountView.innerHTML = `
+      <div class="settings-page">
+        <div class="settings-head">
+          <a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a>
+          <h1>Кошачий тайник</h1>
+        </div>
+        <div class="surface-card">
+          <p class="info-text" style="margin-top:0;">Нажми на любого котика, чтобы погладить его (со звуком мурлыканья!). Всего поглаживаний: <strong id="kittyPetsCount">${pets}</strong></p>
+          <div class="kitty-vault-grid">
+            ${kitties.map((k) => `
+              <div class="kitty-card" data-pet-kitty>
+                <img src="${k.img}" alt="${escapeHtml(k.title)}" />
+                <div class="kitty-card-title">${escapeHtml(k.title)}</div>
+                <div class="kitty-card-sub">${escapeHtml(k.sub)}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+    `;
+    accountView.querySelectorAll("[data-pet-kitty]").forEach((card) => {
+      card.addEventListener("click", (ev) => {
+        pets += 1;
+        try { localStorage.setItem("herstore_kitty_pets", String(pets)); } catch (_) {}
+        const cnt = document.getElementById("kittyPetsCount");
+        if (cnt) cnt.textContent = String(pets);
+        playPurr();
+        spawnPaws(ev.clientX, ev.clientY);
+        showSnackbar("Муррр~ 🐾");
+      });
+    });
+  }
+
   function handleRoute() {
     const hash = window.location.hash || "";
+    if (hash === "#kitties") {
+      renderKittyVault();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
     if (hash === "#settings") {
       if (accountView) accountView.classList.add("hidden");
       renderSettings();
@@ -1143,8 +1238,52 @@
     } catch (_) {}
   }
 
+  function initKittyEasterEggs() {
+    const peek = document.createElement("button");
+    peek.className = "kitty-peek";
+    peek.type = "button";
+    peek.title = "Мяу? Нажми!";
+    peek.setAttribute("aria-label", "Секретный котик HerStore");
+    peek.innerHTML = `<img src="assets/cats/kitty_h_lavender.webp" alt="Котик HerStore" />`;
+    peek.addEventListener("click", (ev) => {
+      playPurr();
+      spawnPaws(ev.clientX, ev.clientY);
+      window.location.hash = "#kitties";
+    });
+    document.body.appendChild(peek);
+
+    const brand = document.getElementById("brandHomeLink");
+    let taps = 0;
+    let tapTimer = null;
+    if (brand) {
+      brand.addEventListener("click", (ev) => {
+        taps += 1;
+        clearTimeout(tapTimer);
+        tapTimer = setTimeout(() => { taps = 0; }, 1400);
+        if (taps >= 5) {
+          ev.preventDefault();
+          taps = 0;
+          playPurr();
+          spawnPaws(ev.clientX, ev.clientY);
+          window.location.hash = "#kitties";
+        }
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        const v = searchInput.value.trim().toLowerCase();
+        if (v === "мяу" || v === "meow" || v === "kitty" || v === "кот") {
+          playPurr();
+          window.location.hash = "#kitties";
+        }
+      });
+    }
+  }
+
   initTheme();
   initControls();
+  initKittyEasterEggs();
   handleRoute();
   syncHerMaxManifest();
   syncHerGramManifest();
