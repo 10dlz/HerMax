@@ -6,6 +6,13 @@
   const accountView = document.getElementById("accountView");
   const RTDB_STORE = "https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/herstore";
   const reviewsCache = {};
+  const VERIFIED_BADGE = `<span class="verified-badge" title="Подтверждённый разработчик"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 14.9 4.2l3.6-.3 1.1 3.4 3 2-1.1 3.4 1.1 3.4-3 2-1.1 3.4-3.6-.3L12 22l-2.9-2.2-3.6.3-1.1-3.4-3-2 1.1-3.4-1.1-3.4 3-2 1.1-3.4 3.6.3L12 2zm-1.2 13.3 5.5-5.5-1.4-1.4-4.1 4.1-1.9-1.9-1.4 1.4 3.3 3.3z"/></svg></span>`;
+  function authorHtml(handle, name) {
+    const h = String(handle || "").toLowerCase();
+    const isDev = h === "dlz10";
+    const label = name ? `${escapeHtml(name)} <span class="review-meta">@${escapeHtml(h)}</span>` : `@${escapeHtml(h)}`;
+    return `${label}${isDev ? VERIFIED_BADGE : ""}`;
+  }
   const appsGrid = document.getElementById("appsGrid");
   const emptySearch = document.getElementById("emptySearch");
   const searchInput = document.getElementById("searchInput");
@@ -298,7 +305,7 @@
             <img class="app-icon" src="${escapeHtml(app.icon)}" alt="${escapeHtml(app.name)}" width="60" height="60" />
             <div class="app-title-wrap">
               <h2 class="app-name">${escapeHtml(app.name)}</h2>
-              <div class="app-base">${escapeHtml(app.base)}</div>
+              <div class="app-base">${escapeHtml(app.base)} · ${authorHtml("dlz10")}</div>
             </div>
           </div>
           <span class="status-badge ${escapeHtml(app.statusType)}">${escapeHtml(app.statusLabel)}</span>
@@ -453,7 +460,7 @@
               : items.map((r) => `
                 <div class="review-item">
                   <div class="review-head">
-                    <span class="review-author">${escapeHtml(r.author)} <span class="review-meta">@${escapeHtml(r.handle)}</span></span>
+                    <span class="review-author">${authorHtml(r.handle, r.author)}</span>
                     <span class="review-stars">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span>
                   </div>
                   <div class="info-text" style="margin:0;">${escapeHtml(r.text)}</div>
@@ -477,7 +484,7 @@
                 <h1 class="detail-title">${escapeHtml(app.name)}</h1>
                 <span class="status-badge ${escapeHtml(app.statusType)}">${escapeHtml(app.statusLabel)}</span>
               </div>
-              <p class="detail-sub">${escapeHtml(app.base)} · ${escapeHtml(app.minAndroid)} · ${escapeHtml(app.packageName)}</p>
+              <p class="detail-sub">${escapeHtml(app.base)} · ${escapeHtml(app.minAndroid)} · ${escapeHtml(app.packageName)} · Автор: ${authorHtml("dlz10")}</p>
             </div>
           </div>
 
@@ -721,7 +728,7 @@
           </div>
           <div class="surface-card" style="text-align:center;">
             <div class="auth-avatar">${escapeHtml((user.name || user.handle || "H").charAt(0).toUpperCase())}</div>
-            <h2 style="margin:4px 0 2px;">${escapeHtml(user.name)}</h2>
+            <h2 style="margin:4px 0 2px;">${escapeHtml(user.name)} ${user.handle === "dlz10" ? VERIFIED_BADGE : ""}</h2>
             <p class="info-text" style="margin:0 0 16px;">@${escapeHtml(user.handle)} · Аккаунт HerStore</p>
             <button class="m3-btn m3-btn-outlined" id="logoutBtn" type="button">Выйти из аккаунта</button>
           </div>
