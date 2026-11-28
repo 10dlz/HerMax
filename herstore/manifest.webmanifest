@@ -1,0 +1,21 @@
+{
+  "name": "HerStore — каталог модов @dlz10",
+  "short_name": "HerStore",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#131118",
+  "theme_color": "#6750a4",
+  "icons": [
+    {
+      "src": "assets/icons/icon_hermax_1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon_herstore.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

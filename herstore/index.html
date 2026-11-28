@@ -15,11 +15,16 @@
   <meta property="og:image" content="https://herstore.pages.dev/assets/og_herstore.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#F7F2FA" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="HerStore" />
+  <link rel="apple-touch-icon" href="assets/icons/icon_hermax_1024.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="assets/icons/icon_herstore.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <div id="botGate" class="bot-gate hidden" role="dialog" aria-modal="true" aria-label="Проверка безопасности">
@@ -104,6 +109,20 @@
           <button class="m3-chip active" type="button" data-filter="all">Все · 3</button>
           <button class="m3-chip" type="button" data-filter="messenger">Мессенджеры · 2</button>
           <button class="m3-chip" type="button" data-filter="media">Медиа · 1</button>
+        </div>
+      </div>
+
+      <div id="appBanner" class="surface-card app-promo-banner">
+        <div class="app-promo-left">
+          <img src="assets/icons/icon_herstore.svg" alt="HerStore" width="44" height="44" class="app-promo-icon" />
+          <div>
+            <div class="app-promo-title">Установи приложение HerStore</div>
+            <div class="app-promo-sub">Быстрый доступ к модам и обновлениям на Android и iPhone</div>
+          </div>
+        </div>
+        <div class="app-promo-actions">
+          <a class="m3-btn m3-btn-filled" href="download/HerStore.apk" download>Android APK</a>
+          <a class="m3-btn m3-btn-tonal" href="#ios-install">iPhone (iOS)</a>
         </div>
       </div>
 
@@ -194,6 +213,6 @@
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

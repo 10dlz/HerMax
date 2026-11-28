@@ -1253,3 +1253,34 @@ textarea.m3-input { min-height: 84px; resize: vertical; }
 }
 .avatar-preset-btn:hover { transform: scale(1.08); border-color: var(--md-primary); }
 .avatar-preset-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* App Promo Banner & Mobile Responsiveness */
+.app-promo-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 14px 18px; margin-bottom: 18px; flex-wrap: wrap;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--md-primary-container) 55%, var(--md-surface)), var(--md-surface-low));
+}
+.app-promo-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 240px; }
+.app-promo-icon { border-radius: 12px; flex-shrink: 0; }
+.app-promo-title { font-weight: 700; font-size: 15px; color: var(--md-ink); }
+.app-promo-sub { font-size: 13px; color: var(--md-ink-muted); margin-top: 2px; }
+.app-promo-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+@media (max-width: 640px) {
+  .container { padding-left: 14px; padding-right: 14px; }
+  .top-bar { flex-wrap: wrap; gap: 10px; padding-top: 10px; padding-bottom: 10px; }
+  .search-field { order: 3; width: 100%; max-width: none; flex: 1 1 100%; }
+  .bar-actions { margin-left: auto; gap: 6px; }
+  .seed-picker { display: none; }
+  .tg-chip span { display: none; }
+  .tg-chip { padding: 8px 10px; }
+  .page-title { font-size: 24px; }
+  .catalog-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .app-promo-banner { padding: 14px; }
+  .app-promo-actions { width: 100%; }
+  .app-promo-actions .m3-btn { flex: 1 1 0; justify-content: center; }
+  .detail-hero { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .detail-actions { width: 100%; }
+  .detail-actions .m3-btn { flex: 1 1 auto; justify-content: center; }
+  .kitty-peek { width: 54px; height: 54px; right: 10px; }
+}

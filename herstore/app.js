@@ -766,8 +766,15 @@
         <div class="settings-stack">
           <a class="settings-card settings-link-row" href="download/HerStore.apk" download>
             <div>
-              <div class="settings-label" style="margin-bottom:2px">Скачать приложение HerStore (APK)</div>
+              <div class="settings-label" style="margin-bottom:2px">Скачать приложение HerStore (Android APK)</div>
               <div class="settings-sub">Версия 1.0 · xyz.dlz10.herstore · Android 7.0+</div>
+            </div>
+            <span class="settings-chev">›</span>
+          </a>
+          <a class="settings-card settings-link-row" href="#ios-install">
+            <div>
+              <div class="settings-label" style="margin-bottom:2px">Установить HerStore на iPhone (iOS)</div>
+              <div class="settings-sub">Веб-приложение для экрана «Домой» в Safari</div>
             </div>
             <span class="settings-chev">›</span>
           </a>
@@ -1318,6 +1325,39 @@
 
   function handleRoute() {
     const hash = window.location.hash || "";
+    if (hash === "#ios-install") {
+      if (accountView) {
+        catalogView.classList.add("hidden");
+        detailView.classList.add("hidden");
+        if (settingsView) settingsView.classList.add("hidden");
+        accountView.classList.remove("hidden");
+        accountView.innerHTML = `
+          <div class="settings-page">
+            <div class="settings-head">
+              <a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a>
+              <h1>HerStore для iPhone</h1>
+            </div>
+            <div class="surface-card">
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+                <img src="assets/icons/icon_herstore.svg" alt="HerStore" width="52" height="52" style="border-radius:14px;" />
+                <div>
+                  <h2 style="margin:0;font-size:18px;">Установка на iOS (Safari)</h2>
+                  <div class="info-text" style="margin:2px 0 0;">Работает как отдельное приложение без App Store</div>
+                </div>
+              </div>
+              <ol class="plain-list">
+                <li>Откройте <strong>herstore.pages.dev</strong> в браузере <strong>Safari</strong> на iPhone или iPad.</li>
+                <li>Нажмите кнопку <strong>«Поделиться»</strong> (квадрат со стрелкой вверх внизу экрана).</li>
+                <li>Пролистайте вниз и выберите <strong>«На экран «Домой»»</strong> (Add to Home Screen).</li>
+                <li>Нажмите <strong>«Добавить»</strong> — иконка HerStore появится на рабочем столе!</li>
+              </ol>
+            </div>
+          </div>
+        `;
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
     if (hash === "#privacy" || hash === "#terms") {
       renderLegal(hash.slice(1));
       window.scrollTo({ top: 0, behavior: "instant" });
