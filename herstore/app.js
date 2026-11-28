@@ -40,8 +40,10 @@
           const curLocal = getUser();
           if (!curLocal || !curLocal.tgId) localStorage.removeItem("herstore_user");
         }
-        if (window.location.hash === "#account" || window.location.hash.startsWith("#app=")) {
-          handleRoute();
+        if (fbUser || getUser()) {
+          if (window.location.hash === "#account" || window.location.hash.startsWith("#app=")) {
+            handleRoute();
+          }
         }
       });
     } catch (_) {}
@@ -484,6 +486,7 @@
               ${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="star-btn ${n === 5 ? "active" : ""}" data-star="${n}">★ ${n}</button>`).join("")}
             </div>
             <textarea class="m3-input" id="reviewText" maxlength="600" placeholder="Напишите ваш отзыв о ${escapeHtml(app.name)}..." required></textarea>
+            <input type="text" id="reviewHp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" aria-hidden="true" />
             <button class="m3-btn m3-btn-filled" type="submit">Опубликовать от имени @${escapeHtml(user.handle)}</button>
           </form>
         ` : `
@@ -588,10 +591,16 @@
       if (rForm) {
         rForm.addEventListener("submit", async (ev) => {
           ev.preventDefault();
+          const hp = document.getElementById("reviewHp");
+          if (hp && hp.value) return;
+          const now = Date.now();
+          const lastAt = Number(sessionStorage.getItem("hs_last_rev") || 0);
+          if (now - lastAt < 10000) { showSnackbar("Подождите 10 секунд перед следующей отправкой"); return; }
           const u = getUser();
           const txtEl = document.getElementById("reviewText");
           const text = txtEl ? txtEl.value.trim() : "";
           if (!u || (!fbUser && !u.tgId) || text.length < 2) { showSnackbar("Войдите и введите минимум 2 символа"); return; }
+          sessionStorage.setItem("hs_last_rev", String(now));
           const entry = { author: u.name, handle: u.handle, rating: chosenStar, text, ts: Date.now() };
           if (u.tgId) entry.tgId = u.tgId;
           try {
@@ -851,7 +860,11 @@
           <h2 style="margin:4px 0 6px;">Вход в HerStore</h2>
           <p class="info-text" style="margin:0 0 18px;">Войдите через Google или Telegram, чтобы оставлять отзывы и создать свой профиль.</p>
           <button class="m3-btn m3-btn-filled" id="googleLoginBtn" type="button" style="width:100%;justify-content:center;">Войти через Google</button>
-          <div id="tgLoginWrap" style="margin-top:12px;display:flex;justify-content:center;min-height:40px;"></div>
+          <div class="tg-login-box" role="button" aria-label="Войти через Telegram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65 10.06 14l8.48-7.66c.37-.33-.08-.5-.57-.19L7.48 12.74 2.95 11.3c-.98-.3-.99-.97.22-1.45L20.86 3c.82-.3 1.54.2 1.27 1.45l-3.01 14.18c-.21.99-.81 1.23-1.64.77l-4.54-3.35-2.19 2.11c-.24.24-.45.45-.97.49Z"/></svg>
+            <span>Войти через Telegram</span>
+            <div id="tgLoginWrap" class="tg-widget-overlay"></div>
+          </div>
         </div>
       </div>
     `;
@@ -1084,8 +1097,47 @@
     });
   }
 
+  function renderLegal(type) {
+    if (!accountView) return;
+    catalogView.classList.add("hidden");
+    detailView.classList.add("hidden");
+    if (settingsView) settingsView.classList.add("hidden");
+    accountView.classList.remove("hidden");
+    const isPrivacy = type === "privacy";
+    accountView.innerHTML = `
+      <div class="settings-page">
+        <div class="settings-head">
+          <a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a>
+          <h1>${isPrivacy ? "Конфиденциальность" : "Пользовательское соглашение"}</h1>
+        </div>
+        <div class="surface-card">
+          ${isPrivacy ? `
+            <p class="info-text" style="margin-top:0;"><strong>Какие данные хранит HerStore:</strong></p>
+            <ul class="plain-list">
+              <li>При входе через Google или Telegram сохраняются только ваш выбранный <code>@юз</code>, отображаемое имя и идентификатор для привязки отзывов.</li>
+              <li>Настройки оформления (тема, акцент, компактный режим) и счётчик поглаживаний котиков хранятся локально в вашем браузере (<code>localStorage</code>).</li>
+              <li>Мы не продаём данные и не используем рекламные трекеры.</li>
+            </ul>
+          ` : `
+            <p class="info-text" style="margin-top:0;"><strong>Условия использования HerStore и сборок @dlz10:</strong></p>
+            <ul class="plain-list">
+              <li>Все фирменные модули, ассеты и оформление <strong>HerMax</strong>, <strong>HerGram</strong> и <strong>HerTok</strong> защищены лицензией <code>All Rights Reserved — Read-Only</code>.</li>
+              <li>Открытый код публикуется исключительно для аудита безопасности. Копирование, пересборка, удаление копирайтов <code>@dlz10</code> и распространение от чужого имени запрещены.</li>
+              <li>Отзывы должны быть корректными; спам и автоматическая накрутка блокируются.</li>
+            </ul>
+          `}
+        </div>
+      </div>
+    `;
+  }
+
   function handleRoute() {
     const hash = window.location.hash || "";
+    if (hash === "#privacy" || hash === "#terms") {
+      renderLegal(hash.slice(1));
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
     if (hash === "#kitties") {
       renderKittyVault();
       window.scrollTo({ top: 0, behavior: "instant" });

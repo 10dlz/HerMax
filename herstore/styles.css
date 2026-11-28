@@ -1176,3 +1176,40 @@ textarea.m3-input { min-height: 84px; resize: vertical; }
   position: fixed; pointer-events: none; z-index: 9999; font-size: 20px;
   animation: pawFloat 0.85s ease-out forwards;
 }
+
+/* Enhanced animations, Footer & Telegram button */
+.app-card { position: relative; overflow: hidden; }
+.app-card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(380px circle at 50% 0%, color-mix(in srgb, var(--md-primary) 12%, transparent), transparent 70%);
+  transition: opacity 0.28s ease;
+}
+.app-card:hover::after { opacity: 1; }
+.brand-icon { transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.2, 1.3); }
+.brand:hover .brand-icon { transform: rotate(-8deg) scale(1.08); }
+.m3-chip { transition: transform 0.16s ease, background 0.18s ease, color 0.18s ease; }
+.m3-chip:active { transform: scale(0.95); }
+
+.tg-login-box {
+  margin-top: 10px; position: relative; width: 100%; height: 44px;
+  border-radius: 999px; overflow: hidden;
+  background: #2aabee; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-weight: 600; font-size: 14px;
+  transition: transform 0.16s cubic-bezier(0.2, 0.9, 0.2, 1.3), filter 0.18s ease;
+}
+.tg-login-box:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.tg-login-box:active { transform: scale(0.97); }
+.tg-widget-overlay {
+  position: absolute; inset: 0; opacity: 0.015; display: flex;
+  align-items: center; justify-content: center; overflow: hidden;
+}
+.tg-widget-overlay iframe { transform: scale(2.2); cursor: pointer; }
+
+.footer-about {
+  padding: 20px 0 14px; border-top: 1px solid var(--md-outline);
+  margin-top: 28px;
+}
+.footer-about-title { font-weight: 700; font-size: 15px; color: var(--md-ink); margin-bottom: 6px; }
+.footer-about-text { margin: 0; font-size: 13.5px; color: var(--md-ink-muted); max-width: 780px; line-height: 1.55; }
+.site-footer-shell .site-footer { margin-top: 0; padding-top: 12px; }
