@@ -1325,6 +1325,53 @@
 
   function handleRoute() {
     const hash = window.location.hash || "";
+    if (hash === "#download") {
+      if (accountView) {
+        catalogView.classList.add("hidden");
+        detailView.classList.add("hidden");
+        if (settingsView) settingsView.classList.add("hidden");
+        accountView.classList.remove("hidden");
+        accountView.innerHTML = `
+          <div class="settings-page">
+            <div class="settings-head">
+              <a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a>
+              <h1>Скачать HerStore</h1>
+            </div>
+            <div class="surface-card app-promo-banner" style="margin-bottom:16px;">
+              <div class="app-promo-left">
+                <img src="assets/icons/icon_herstore.svg" alt="HerStore" width="56" height="56" class="app-promo-icon" />
+                <div>
+                  <h2 style="margin:0 0 4px;font-size:20px;">HerStore</h2>
+                  <div class="app-promo-sub">Для Android 7+ и iPhone (iOS 15+)</div>
+                </div>
+              </div>
+              <div class="app-promo-actions">
+                <a class="m3-btn m3-btn-filled" href="download/HerStore.apk" download>Android · 1.0 · APK</a>
+                <a class="m3-btn m3-btn-outlined" href="download/HerStore.mobileconfig" download>iPhone · Профиль</a>
+              </div>
+            </div>
+            <div class="surface-card" style="margin-bottom:12px;">
+              <h3 style="margin-top:0;">Как поставить на Android</h3>
+              <ol class="plain-list">
+                <li>Скачайте <code>HerStore.apk</code> и откройте файл.</li>
+                <li>Если система спросит, разрешите установку из этого источника.</li>
+                <li>Откройте приложение HerStore и войдите через Google или Telegram для отзывов.</li>
+              </ol>
+            </div>
+            <div class="surface-card">
+              <h3 style="margin-top:0;">Как поставить на iPhone</h3>
+              <ol class="plain-list">
+                <li>Скачайте файл <code>HerStore.mobileconfig</code> в Safari.</li>
+                <li>Откройте <strong>Настройки iPhone → Профиль загружен → Установить</strong>.</li>
+                <li>На рабочем столе появится приложение <strong>HerStore</strong> в полноэкранном режиме (без AltStore и сертификатов).</li>
+              </ol>
+            </div>
+          </div>
+        `;
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
     if (hash === "#ios-install") {
       if (accountView) {
         catalogView.classList.add("hidden");
