@@ -192,7 +192,7 @@
       repoUrl: "https://github.com/10dlz/HerGram",
       telegramUrl: "https://t.me/HerGramMod",
       telegramLabel: "@HerGramMod",
-      sha256: "c95f01ec89d89537aea0e168331acd3fd81ae8c331c0b8baffbd58accd661bea",
+      sha256: "11870c90a5b83367c379d21aee3bf77371396d827fdd4aa711dbac1547314854",
       shortDesc: "Чистый клиент Telegram на базе открытых модулей xyz.dlz10.hergram: Material You 3 Violet, облачные бейджи и профиль в Firebase, анти-удаление, котики HerMax.",
       tags: ["Telegram", "37.8 МБ", "xyz.dlz10.hergram"],
       features: [
