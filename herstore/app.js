@@ -37,7 +37,8 @@
             }
           } catch (_) {}
         } else {
-          localStorage.removeItem("herstore_user");
+          const curLocal = getUser();
+          if (!curLocal || !curLocal.tgId) localStorage.removeItem("herstore_user");
         }
         if (window.location.hash === "#account" || window.location.hash.startsWith("#app=")) {
           handleRoute();
@@ -590,11 +591,13 @@
           const u = getUser();
           const txtEl = document.getElementById("reviewText");
           const text = txtEl ? txtEl.value.trim() : "";
-          if (!u || !fbUser || text.length < 2) { showSnackbar("Войдите через Google и введите минимум 2 символа"); return; }
+          if (!u || (!fbUser && !u.tgId) || text.length < 2) { showSnackbar("Войдите и введите минимум 2 символа"); return; }
           const entry = { author: u.name, handle: u.handle, rating: chosenStar, text, ts: Date.now() };
+          if (u.tgId) entry.tgId = u.tgId;
           try {
-            const tok = await fbUser.getIdToken();
-            const res = await fetch(`${RTDB_STORE}/reviews/${app.id}/${fbUser.uid}.json?auth=${encodeURIComponent(tok)}`, {
+            const uidKey = fbUser ? fbUser.uid : `tg_${u.tgId}`;
+            const q = fbUser ? `?auth=${encodeURIComponent(await fbUser.getIdToken())}` : "";
+            const res = await fetch(`${RTDB_STORE}/reviews/${app.id}/${uidKey}.json${q}`, {
               method: "PUT",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify(entry)
@@ -758,7 +761,7 @@
     accountView.classList.remove("hidden");
 
     const user = getUser();
-    if (fbUser && user) {
+    if ((fbUser && user) || (user && user.tgId)) {
       accountView.innerHTML = `
         <div class="settings-page auth-box">
           <div class="settings-head">
@@ -869,38 +872,34 @@
         if (!tgUser || !tgUser.id) return;
         const handle = (tgUser.username || `tg_${tgUser.id}`).toLowerCase().replace(/[^a-z0-9_]/g, "");
         const name = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") || handle;
+        const uidKey = `tg_${tgUser.id}`;
         try {
-          if (fbAuth && !fbAuth.currentUser) {
-            await fbAuth.signInAnonymously();
-          }
-          const cur = fbAuth ? fbAuth.currentUser : null;
-          if (cur) {
-            const tok = await cur.getIdToken();
-            const q = `?auth=${encodeURIComponent(tok)}`;
-            const check = await fetch(`${RTDB_STORE}/uidMap/${cur.uid}.json`, { cache: "no-store" });
-            const existingMap = check.ok ? await check.json() : null;
-            if (!existingMap || !existingMap.handle) {
-              const accCheck = await fetch(`${RTDB_STORE}/accounts/${handle}.json`, { cache: "no-store" });
-              const accExists = accCheck.ok ? await accCheck.json() : null;
-              if (!accExists) {
-                await fetch(`${RTDB_STORE}/accounts/${handle}.json${q}`, {
-                  method: "PUT",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({ uid: cur.uid, handle, name, tgId: tgUser.id, createdAt: Date.now() })
-                });
-                await fetch(`${RTDB_STORE}/uidMap/${cur.uid}.json${q}`, {
-                  method: "PUT",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({ handle, name })
-                });
-                localStorage.setItem("herstore_user", JSON.stringify({ uid: cur.uid, handle, name }));
-              }
+          const check = await fetch(`${RTDB_STORE}/uidMap/${uidKey}.json`, { cache: "no-store" });
+          const existingMap = check.ok ? await check.json() : null;
+          let finalHandle = existingMap && existingMap.handle ? existingMap.handle : handle;
+          let finalName = existingMap && existingMap.name ? existingMap.name : name;
+          if (!existingMap || !existingMap.handle) {
+            const accCheck = await fetch(`${RTDB_STORE}/accounts/${finalHandle}.json`, { cache: "no-store" });
+            const accExists = accCheck.ok ? await accCheck.json() : null;
+            if (accExists && accExists.tgId !== tgUser.id) {
+              finalHandle = `tg_${tgUser.id}`;
             }
+            await fetch(`${RTDB_STORE}/accounts/${finalHandle}.json`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ uid: uidKey, handle: finalHandle, name: finalName, tgId: tgUser.id, createdAt: Date.now() })
+            });
+            await fetch(`${RTDB_STORE}/uidMap/${uidKey}.json`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ handle: finalHandle, name: finalName, tgId: tgUser.id })
+            });
           }
-          showSnackbar(`Вход через Telegram: ${name}`);
+          localStorage.setItem("herstore_user", JSON.stringify({ uid: uidKey, handle: finalHandle, name: finalName, tgId: tgUser.id }));
+          showSnackbar(`Вход через Telegram: ${finalName}`);
           renderAccount();
-        } catch (err) {
-          showSnackbar((err && err.message) ? err.message : "Включите Anonymous в Firebase Auth для Telegram");
+        } catch (_) {
+          showSnackbar("Ошибка входа через Telegram");
         }
       };
       const s = document.createElement("script");
