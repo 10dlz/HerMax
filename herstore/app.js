@@ -49,11 +49,18 @@
     } catch (_) {}
   }
   const VERIFIED_BADGE = `<span class="verified-badge" title="Подтверждённый разработчик"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 14.9 4.2l3.6-.3 1.1 3.4 3 2-1.1 3.4 1.1 3.4-3 2-1.1 3.4-3.6-.3L12 22l-2.9-2.2-3.6.3-1.1-3.4-3-2 1.1-3.4-1.1-3.4 3-2 1.1-3.4 3.6.3L12 2zm-1.2 13.3 5.5-5.5-1.4-1.4-4.1 4.1-1.9-1.9-1.4 1.4 3.3 3.3z"/></svg></span>`;
-  function authorHtml(handle, name) {
+  function avatarInnerHtml(avatar, label) {
+    if (avatar && (avatar.startsWith("http") || avatar.startsWith("data:image/") || avatar.startsWith("assets/"))) {
+      return `<img src="${escapeHtml(avatar)}" alt="" />`;
+    }
+    return escapeHtml(String(label || "H").charAt(0).toUpperCase());
+  }
+  function authorHtml(handle, name, avatar) {
     const h = String(handle || "").toLowerCase();
     const isDev = h === "dlz10";
-    const label = name ? `${escapeHtml(name)} <span class="review-meta">@${escapeHtml(h)}</span>` : `@${escapeHtml(h)}`;
-    return `<a href="#u=${encodeURIComponent(h)}" data-stop-card style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px;">${label}${isDev ? VERIFIED_BADGE : ""}</a>`;
+    const av = name ? `<span class="mini-avatar">${avatarInnerHtml(avatar, name)}</span>` : "";
+    const label = name ? `${av}${escapeHtml(name)} <span class="review-meta">@${escapeHtml(h)}</span>` : `@${escapeHtml(h)}`;
+    return `<a href="#u=${encodeURIComponent(h)}" data-stop-card style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">${label}${isDev ? VERIFIED_BADGE : ""}</a>`;
   }
   const BADGE_DEFS = {
     verified: { label: "Проверенный", icon: "assets/icons/badge_verified.svg" },
@@ -522,7 +529,7 @@
               : items.map((r) => `
                 <div class="review-item">
                   <div class="review-head">
-                    <span class="review-author">${authorHtml(r.handle, r.author)}</span>
+                    <span class="review-author">${authorHtml(r.handle, r.author, r.avatar)}</span>
                     <div style="display:flex;align-items:center;gap:8px;">
                       <span class="review-stars">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span>
                       ${(user && user.handle === "dlz10" && r._key) ? `<button type="button" class="review-del-btn" data-del-review="${escapeHtml(r._key)}">Удалить</button>` : ""}
@@ -624,6 +631,7 @@
           if (!u || (!fbUser && !u.tgId) || text.length < 2) { showSnackbar("Войдите и введите минимум 2 символа"); return; }
           sessionStorage.setItem("hs_last_rev", String(now));
           const entry = { author: u.name, handle: u.handle, rating: chosenStar, text, ts: Date.now() };
+          if (u.avatar) entry.avatar = u.avatar;
           if (u.tgId) entry.tgId = u.tgId;
           try {
             const uidKey = fbUser ? fbUser.uid : `tg_${u.tgId}`;
@@ -824,17 +832,65 @@
             <h1>Аккаунт</h1>
           </div>
           <div class="surface-card" style="text-align:center;">
-            <div class="auth-avatar">${escapeHtml((user.name || user.handle || "H").charAt(0).toUpperCase())}</div>
+            <div class="auth-avatar">${avatarInnerHtml(user.avatar, user.name || user.handle)}</div>
             <h2 style="margin:4px 0 2px;">${escapeHtml(user.name)} ${user.handle === "dlz10" ? VERIFIED_BADGE : ""}</h2>
             <p class="info-text" style="margin:0 0 12px;">@${escapeHtml(user.handle)} · Вход выполнен</p>
             ${renderBadgesHtml({}, user.handle === "dlz10")}
-            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;">
-              <a class="m3-btn m3-btn-tonal" href="#u=${escapeHtml(user.handle)}">Мой профиль и значки</a>
+            <div class="avatar-presets">
+              ${["assets/cats/kitty_h_lavender.webp", "assets/cats/kitty_send_purple.webp", "assets/cats/kitty_music_purple.webp", "assets/cats/kitty_h_dark.webp"].map((p) => `<button type="button" class="avatar-preset-btn" data-set-avatar="${p}" title="Поставить котика"><img src="${p}" alt="" /></button>`).join("")}
+            </div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+              <label class="m3-btn m3-btn-tonal" style="cursor:pointer;">Загрузить фото<input id="avatarFileInput" type="file" accept="image/*" hidden /></label>
+              <a class="m3-btn m3-btn-tonal" href="#u=${escapeHtml(user.handle)}">Мой профиль</a>
               <button class="m3-btn m3-btn-outlined" id="logoutBtn" type="button">Выйти</button>
             </div>
           </div>
         </div>
       `;
+      const saveNewAvatar = async (avVal) => {
+        try {
+          const q = fbUser ? `?auth=${encodeURIComponent(await fbUser.getIdToken())}` : "";
+          const body = { avatar: avVal };
+          if (user.tgId) body.tgId = user.tgId;
+          const res = await fetch(`${RTDB_STORE}/accounts/${user.handle}.json${q}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+          });
+          if (!res.ok) throw new Error("avatar save failed");
+          user.avatar = avVal;
+          localStorage.setItem("herstore_user", JSON.stringify(user));
+          showSnackbar("Аватарка обновлена!");
+          renderAccount();
+        } catch (_) {
+          showSnackbar("Ошибка сохранения аватарки");
+        }
+      };
+      accountView.querySelectorAll("[data-set-avatar]").forEach((b) => {
+        b.addEventListener("click", () => saveNewAvatar(b.getAttribute("data-set-avatar")));
+      });
+      const avFile = document.getElementById("avatarFileInput");
+      if (avFile) {
+        avFile.addEventListener("change", () => {
+          const file = avFile.files && avFile.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement("canvas");
+              canvas.width = 144;
+              canvas.height = 144;
+              const ctx = canvas.getContext("2d");
+              const min = Math.min(img.width, img.height);
+              ctx.drawImage(img, (img.width - min) / 2, (img.height - min) / 2, min, min, 0, 0, 144, 144);
+              saveNewAvatar(canvas.toDataURL("image/webp", 0.82));
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
       const lo = document.getElementById("logoutBtn");
       if (lo) {
         lo.addEventListener("click", async () => {
@@ -897,7 +953,7 @@
             const accRes = await fetch(`${RTDB_STORE}/accounts/${handle}.json${q}`, {
               method: "PUT",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ uid: fbUser.uid, handle, name, createdAt: Date.now() })
+              body: JSON.stringify({ uid: fbUser.uid, handle, name, avatar: fbUser.photoURL || "", createdAt: Date.now() })
             });
             if (!accRes.ok) {
               const errTxt = await accRes.text().catch(() => "");
@@ -1088,7 +1144,7 @@
           <h1>Профиль</h1>
         </div>
         <div class="surface-card" style="text-align:center;">
-          <div class="auth-avatar">${escapeHtml(displayName.charAt(0).toUpperCase())}</div>
+          <div class="auth-avatar">${avatarInnerHtml(acc && acc.avatar, displayName)}</div>
           <h2 style="margin:4px 0 2px;">${escapeHtml(displayName)} ${hasVerified ? VERIFIED_BADGE : ""}</h2>
           <p class="info-text" style="margin:0;">@${escapeHtml(clean)} · ${isDev ? "Официальный разработчик" : (acc ? "Участник HerStore" : "Профиль")}</p>
           ${renderBadgesHtml(badges, isDev)}
