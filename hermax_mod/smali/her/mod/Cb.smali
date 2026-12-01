@@ -180,6 +180,8 @@
     :cond_1
     invoke-static {p1}, Lher/mod/ModUpdater;->onActivityResumed(Landroid/app/Activity;)V
 
+    invoke-static {p1}, Lher/mod/HerBadgesV3;->checkActivityIntent(Landroid/app/Activity;)V
+
     .line 42
     :cond_2
     return-void

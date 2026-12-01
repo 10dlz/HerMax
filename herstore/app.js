@@ -157,26 +157,26 @@
       name: "HerMax",
       base: "MAX 26.34.1",
       baseVersion: "26.34.1",
-      version: "2.2",
+      version: "2.3",
       packageName: "ru.oneme.app",
       minAndroid: "Android 8.0+",
       sizeMb: "74.6 МБ",
-      publishedAt: "2026-11-27",
+      publishedAt: "2026-12-01",
       available: true,
       statusType: "available",
-      statusLabel: "v2.2 · Скачать",
+      statusLabel: "v2.3 · Скачать",
       icon: "assets/icons/icon_hermax.svg",
-      apkUrl: "https://github.com/10dlz/HerMax/releases/download/v2.2/HerMax.apk",
+      apkUrl: "https://github.com/10dlz/HerMax/releases/download/v2.3/HerMax.apk",
       mirrorUrl: "https://hermax-app.web.app/download/HerMax.apk",
       repoUrl: "https://github.com/10dlz/HerMax",
       telegramUrl: "https://t.me/HerMaxs",
       telegramLabel: "@HerMaxs",
-      sha256: "d1a2914003b01e4f7f2f0c6a6e8b4b73eaac4fa8228d3a5e72a695ca69d89010",
-      shortDesc: "Мод клиента MAX: настройки Material You, музыка и значки в профиле, рамки аватаров, огоньки и обход VPN.",
+      sha256: "236603cfd4391d432bdcc1761889bc912acbf04a8fb315707d96a622b151eabe",
+      shortDesc: "Мод клиента MAX: настройки Material You, 34 облачных значка для профилей, групп и каналов, рамки аватаров, музыка и огоньки.",
       tags: ["MAX 26.34.1", "74.6 МБ", "ru.oneme.app"],
       features: [
         { title: "Оформление Material You и Liquid Glass", text: "Темы (Фиолет, Океан, Лаванда, Моно), выбор акцента Monet, UI Zoom 85%–130%, стеклянная нижняя панель и свои .ttf/.otf шрифты." },
-        { title: "Музыка и значки с облачной синхронизацией", text: "Поиск треков и 30-сек превью в профиле, 9 рамок с обрезкой аватара (Волна, Сквиркл, Соты, Неон, Кольцо и др.), бейджи HerMax, Галочка и Друг разработчика." },
+        { title: "34 значка для профилей, групп и каналов + коды", text: "Все 34 векторных бейджа Material You 3 (Саппортер, VIP, Спонсор, Меценат, Котик и др.), поддержка групп и каналов, активация сложных кодов и ссылок hermax://redeem внутри приложения." },
         { title: "AyuGram, огоньки и VPN", text: "Анти-удаление и журнал правок с архивом, скрытие прослушивания ГС, нечиталка и оффлайн-режим, огоньки 1-на-1 с заморозкой на 24ч, обход детекта VPN и подтверждение звонка." }
       ],
       screens: [
@@ -186,6 +186,15 @@
         { src: "assets/screens/mockup_welcome_banner_1080x1920.png", title: "Приветственная плашка" }
       ],
       changelog: [
+        {
+          tag: "v2.3",
+          date: "2026-12-01",
+          items: [
+            "34 векторных значка Material You 3 Duotone (Саппортер за донат, VIP, Спонсор, Меценат, Бустер, Котик HerMax, Легенда и др.)",
+            "Значки и копирование ID работают не только в личных чатах, но и в группах и каналах (шапка, список чатов, профиль)",
+            "Активация сложных кодов (ABCD_123FHG456) и глубоких ссылок hermax://redeem прямо внутри приложения и в Настройках"
+          ]
+        },
         {
           tag: "v2.2",
           date: "2026-11-27",
