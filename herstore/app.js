@@ -86,7 +86,7 @@
     hergram:    { label: "HerGram",        icon: "assets/icons/badge_hergram.svg" },
     hertok:     { label: "HerTok",         icon: "assets/icons/badge_hertok.svg" },
     herstore:   { label: "HerStore",       icon: "assets/icons/badge_herstore.svg" },
-    friend:     { label: "Друг @dlz10",    icon: "assets/icons/badge_friend.svg" },
+    friend:     { label: "Друг @HerDlz",   icon: "assets/icons/badge_friend.svg" },
     kitty:      { label: "Котик HerMax",   icon: "assets/icons/badge_kitty.svg" },
     heart:      { label: "Любимчик",       icon: "assets/icons/badge_heart.svg" },
     flame:      { label: "Огонёк",        icon: "assets/icons/badge_flame.svg" },
@@ -317,7 +317,7 @@
       repoUrl: "https://github.com/10dlz/HerTok",
       telegramUrl: "https://t.me/HerT0k",
       telegramLabel: "@HerT0k",
-      sha256: "40d3f53550afa1401c60605d8a96daee08f4e336719646a929ea94773747d551",
+      sha256: "126f93c470b1daa8a7781cdf2fb7187a90c0900b181790902101ba423d3509a1",
       shortDesc: "Открытый мод TikTok 47.2.41 в стиле Material You 3: Total Glass с GPU-блюром, 7 разделов Studio, 32 значка, жесты, X-Ray, скачивание MP4/MP3/слайдов и огоньки «Авто 3 дня».",
       tags: ["TikTok 47.2.41", "348.3 МБ", "com.zhiliaoapp.musically"],
       features: [
@@ -1017,7 +1017,7 @@
     detailView.querySelectorAll("[data-del-review]").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const rKey = btn.getAttribute("data-del-review");
-        if (!rKey || !fbUser) { showSnackbar("Для удаления войдите через Google как @dlz10"); return; }
+        if (!rKey || !fbUser) { showSnackbar("Для удаления войдите через Google как @HerDlz"); return; }
         try {
           const tok = await fbUser.getIdToken();
           const res = await fetch(`${RTDB_STORE}/reviews/${app.id}/${rKey}.json?auth=${encodeURIComponent(tok)}`, { method: "DELETE" });
@@ -1170,9 +1170,9 @@
             </div>
             <span class="settings-chev">›</span>
           </a>
-          <a class="settings-card settings-link-row" style="--i:${n()}" href="https://t.me/dlz10" target="_blank" rel="noopener noreferrer">
+          <a class="settings-card settings-link-row" style="--i:${n()}" href="https://t.me/HerDlz" target="_blank" rel="noopener noreferrer">
             <div>
-              <div class="settings-label" style="margin-bottom:2px">Разработчик @dlz10</div>
+              <div class="settings-label" style="margin-bottom:2px">Разработчик @HerDlz</div>
               <div class="settings-sub">Обратная связь и вопросы по модам</div>
             </div>
             <span class="settings-chev">›</span>
@@ -1722,9 +1722,9 @@
         </div>
         <div class="surface-card">
           <h3 style="margin-top:0;">Значок Саппортера за поддержку проекта</h3>
-          <p class="info-text" style="margin-top:0;">Поддержите развитие проекта и получите от <strong>@dlz10</strong> персональный код или прямую ссылку на значок <strong>Саппортер</strong> для приложения.</p>
+          <p class="info-text" style="margin-top:0;">Поддержите развитие проекта и получите от <strong>@HerDlz</strong> персональный код или прямую ссылку на значок <strong>Саппортер</strong> для приложения.</p>
           <div style="display:flex;flex-wrap:wrap;gap:10px;">
-            <a class="m3-btn m3-btn-filled" href="https://t.me/dlz10" target="_blank" rel="noopener noreferrer">Написать @dlz10</a>
+            <a class="m3-btn m3-btn-filled" href="https://t.me/HerDlz" target="_blank" rel="noopener noreferrer">Написать @HerDlz</a>
             <a class="m3-btn m3-btn-tonal" href="https://t.me/HerDlz10" target="_blank" rel="noopener noreferrer">Канал @HerDlz10</a>
             <a class="m3-btn m3-btn-outlined" href="${appMeta.back}">Скачать ${appMeta.name}</a>
           </div>
@@ -1784,7 +1784,7 @@
     async function inspectCode(codeVal) {
       const c = String(codeVal || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
       if (!c) {
-        resEl.innerHTML = `<p class="info-text">Введите сложный код от @dlz10 (например <code>ABCD_123FHG456</code>), чтобы проверить его статус и открыть активацию в приложении.</p>`;
+        resEl.innerHTML = `<p class="info-text">Введите сложный код от @HerDlz (например <code>ABCD_123FHG456</code>), чтобы проверить его статус и открыть активацию в приложении.</p>`;
         return;
       }
       resEl.innerHTML = `<p class="info-text">Проверяю код <code>${escapeHtml(c)}</code>...</p>`;
@@ -1828,7 +1828,7 @@
             : `<span class="badge-pill">${escapeHtml(p)}</span>`;
         }).join("");
         const title = doc.title_ru || doc.title || `Значок ${targetMeta.name}`;
-        const about = doc.about_ru || doc.about || "Выдан разработчиком @dlz10";
+        const about = doc.about_ru || doc.about || "Выдан разработчиком @HerDlz";
         const allowChats = doc.allow_chats !== 0;
         const deepUrl = targetMeta.scheme(c);
         resEl.innerHTML = `
@@ -1893,10 +1893,10 @@
               <li>Мы не продаём данные и не используем рекламные трекеры.</li>
             </ul>
           ` : `
-            <p class="info-text" style="margin-top:0;"><strong>Условия использования HerStore и сборок @dlz10:</strong></p>
+            <p class="info-text" style="margin-top:0;"><strong>Условия использования HerStore и сборок @HerDlz:</strong></p>
             <ul class="plain-list">
               <li>Исходный код фирменных модулей <strong>HerMax</strong>, <strong>HerGram</strong> и <strong>HerTok</strong> открыт в репозиториях <a href="https://github.com/10dlz" target="_blank" rel="noopener noreferrer">github.com/10dlz</a> и доступен через кнопку «Открытый код».</li>
-              <li>При использовании или публикации сборок на основе открытого кода сохраняйте ссылку на первоисточник <code>@dlz10</code> и оригинальный репозиторий.</li>
+              <li>При использовании или публикации сборок на основе открытого кода сохраняйте ссылку на первоисточник <code>@HerDlz</code> и оригинальный репозиторий.</li>
               <li>Отзывы должны быть корректными; спам и автоматическая накрутка блокируются.</li>
             </ul>
           `}
