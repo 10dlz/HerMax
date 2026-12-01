@@ -1137,6 +1137,8 @@
     .line 828
     const-string v10, "MAX ID \u043f\u043e\u043b\u0443\u0447\u0430\u0442\u0435\u043b\u044f"
 
+    const-string v9, ""
+
     invoke-direct {v0, v10, v9}, Lher/mod/SettingsActivity;->makeInput(Ljava/lang/String;Ljava/lang/String;)Landroid/widget/EditText;
 
     move-result-object v9
@@ -1159,6 +1161,8 @@
     move-result-object v10
 
     .line 833
+    const-string v7, "HerMax"
+
     const-string v11, "\u0414\u0440\u0443\u0433"
 
     const-string v12, "\u0412\u0441\u0435 (7)"
@@ -1168,6 +1172,8 @@
     move-result-object v7
 
     .line 834
+    const/4 v6, 0x4
+
     const/4 v11, 0x7
 
     filled-new-array {v5, v6, v11}, [I
@@ -4453,7 +4459,7 @@
     invoke-direct {v4, p0}, Lher/mod/SettingsActivity$$ExternalSyntheticLambda44;-><init>(Lher/mod/SettingsActivity;)V
 
     .line 1015
-    const-string v5, "\u0410\u0432\u0442\u043e\u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0439 (v2.3)"
+    const-string v5, "\u0410\u0432\u0442\u043e\u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0439 (v2.3.1)"
 
     const-string v6, "\u041f\u0440\u043e\u0432\u0435\u0440\u044f\u0442\u044c \u043d\u043e\u0432\u044b\u0435 \u0441\u0431\u043e\u0440\u043a\u0438 \u043d\u0430 hermax-dihz.vercel.app"
 

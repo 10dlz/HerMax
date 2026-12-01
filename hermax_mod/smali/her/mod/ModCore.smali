@@ -610,7 +610,7 @@
 .end method
 
 .method public static attachProfileUI(Ljava/lang/Object;Landroid/view/View;)V
-    .locals 10
+    .locals 11
 
     .line 300
     :try_start_0
@@ -664,7 +664,7 @@
 
     .line 308
     :goto_0
-    move v9, v3
+    move v10, v3
 
     if-gez p0, :cond_her_track_chat
 
@@ -817,14 +817,14 @@
     .line 338
     :cond_7
     :goto_1
-    if-nez v9, :cond_her_skip_grp_fetch
+    if-nez v10, :cond_her_skip_grp_fetch
 
     if-eqz p0, :cond_her_skip_grp_fetch
 
     invoke-static {v0, v1, v2}, Lher/mod/ModCloud;->scheduleFetchPeer(Landroid/content/Context;J)V
 
     :cond_her_skip_grp_fetch
-    invoke-static {v0, v5, v1, v2, v9}, Lher/mod/HerCoreV3;->attachProfileBadgesView(Landroid/content/Context;Landroid/widget/LinearLayout;JZ)V
+    invoke-static {v0, v5, v1, v2, v10}, Lher/mod/HerCoreV3;->attachProfileBadgesView(Landroid/content/Context;Landroid/widget/LinearLayout;JZ)V
 
     if-eqz p0, :cond_9
 
@@ -3268,7 +3268,7 @@
 .method private static extractProfileUserId(Ljava/lang/Object;)J
     .locals 2
 
-    invoke-static {p0}, Lher/mod/HerCoreV3;->extractEntityIdForProfile(Ljava/lang/Object;)J
+    invoke-static {p0}, Lher/mod/HerCoreV3;->extractProfileEntityId(Ljava/lang/Object;)J
 
     move-result-wide v0
 
