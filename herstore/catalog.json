@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "apps": [
+    {
+      "id": "hermax",
+      "category": "messenger",
+      "name": "HerMax",
+      "base": "MAX 26.34.1",
+      "baseVersion": "26.34.1",
+      "version": "2.2",
+      "packageName": "ru.oneme.app",
+      "minAndroid": "Android 8.0+",
+      "sizeMb": "74.6 МБ",
+      "publishedAt": "2026-11-27",
+      "available": true,
+      "statusType": "available",
+      "statusLabel": "v2.2 · Скачать",
+      "icon": "assets/icons/icon_hermax.svg",
+      "apkUrl": "https://github.com/10dlz/HerMax/releases/download/v2.2/HerMax.apk",
+      "mirrorUrl": "https://hermax-app.web.app/download/HerMax.apk",
+      "repoUrl": "https://github.com/10dlz/HerMax",
+      "telegramUrl": "https://t.me/HerMaxs",
+      "telegramLabel": "@HerMaxs",
+      "sha256": "d1a2914003b01e4f7f2f0c6a6e8b4b73eaac4fa8228d3a5e72a695ca69d89010",
+      "shortDesc": "Мод клиента MAX: настройки Material You, музыка и значки в профиле, рамки аватаров, огоньки и обход VPN.",
+      "tags": [
+        "MAX 26.34.1",
+        "74.6 МБ",
+        "ru.oneme.app"
+      ],
+      "features": [
+        {
+          "title": "Оформление Material You и Liquid Glass",
+          "text": "Темы (Фиолет, Океан, Лаванда, Моно), выбор акцента Monet, UI Zoom 85%–130%, стеклянная нижняя панель и свои .ttf/.otf шрифты."
+        },
+        {
+          "title": "Музыка и значки с облачной синхронизацией",
+          "text": "Поиск треков и 30-сек превью в профиле, 9 рамок с обрезкой аватара (Волна, Сквиркл, Соты, Неон, Кольцо и др.), бейджи HerMax, Галочка и Друг разработчика."
+        },
+        {
+          "title": "AyuGram, огоньки и VPN",
+          "text": "Анти-удаление и журнал правок с архивом, скрытие прослушивания ГС, нечиталка и оффлайн-режим, огоньки 1-на-1 с заморозкой на 24ч, обход детекта VPN и подтверждение звонка."
+        }
+      ],
+      "screens": [
+        {
+          "src": "assets/screens/mockup_settings_studio_1080x1920.png",
+          "title": "HerMax Studio"
+        },
+        {
+          "src": "assets/screens/mockup_profile_music_badges_1080x1920.png",
+          "title": "Профиль, музыка и значки"
+        },
+        {
+          "src": "assets/screens/mockup_chats_streaks_1080x1920.png",
+          "title": "Личные чаты и огоньки"
+        },
+        {
+          "src": "assets/screens/mockup_welcome_banner_1080x1920.png",
+          "title": "Приветственная плашка"
+        }
+      ],
+      "changelog": [
+        {
+          "tag": "v2.2",
+          "date": "2026-11-27",
+          "items": [
+            "Добавлена подсказка и кнопка «Обновить профили» в разделе значков для быстрой синхронизации с облаком",
+            "Обновлён интерфейс раздела значков и облачной синхронизации в едином стиле без эмодзи"
+          ]
+        },
+        {
+          "tag": "v2.1",
+          "date": "2026-11-26",
+          "items": [
+            "Облачная синхронизация значков, выдачи от владельца, 30-сек превью музыки, вайбов и цветов",
+            "Исправлена форма «Волна» + новые рамки (Сквиркл, Соты, Неон): аватар обрезается под форму рамки",
+            "Стеклянная нижняя панель Liquid Glass с анимированной капсулой и скрытием лишних вкладок",
+            "UI Zoom (85%–130%) и выбор собственного цвета акцента Monet прямо в настройках",
+            "Полный AyuGram: реальное анти-удаление и анти-редактирование, Архив, без прослушки ГС, фото 98%",
+            "Видимая плашка «Огоньки в HerMax» в списке чатов, прогресс с 0/3 и заморозка на 24ч"
+          ]
+        },
+        {
+          "tag": "v2.0",
+          "date": "База 26.34.1",
+          "items": [
+            "Новый интерфейс настроек Material You 3 с крутилкой и категориями",
+            "Обход детекта VPN для сообщений и звонков",
+            "Подтверждение звонка и маскировка номера телефона",
+            "Очистка кэша MAX и безопасный откат настроек мода"
+          ]
+        }
+      ],
+      "installSteps": [
+        "Полностью удалите оригинальный MAX перед установкой (подписи пакетов различаются). Проверьте клонирование приложений и Второе пространство, чтобы не осталось дубликата.",
+        "Скачайте HerMax.apk напрямую с GitHub Releases или с зеркала Firebase и разрешите установку из этого источника.",
+        "Последующие обновления приходят автоматически при запуске или через HerMax Studio → Система."
+      ]
+    },
+    {
+      "id": "hergram",
+      "category": "messenger",
+      "name": "HerGram",
+      "base": "Telegram Android",
+      "baseVersion": "13.1.1",
+      "version": "2.1",
+      "packageName": "xyz.dlz10.hergram",
+      "minAndroid": "Android 6.0+ · arm64",
+      "sizeMb": "37.8 МБ",
+      "publishedAt": "2026-12-01",
+      "available": true,
+      "statusType": "available",
+      "statusLabel": "v2.1 · Скачать",
+      "icon": "assets/icons/icon_hergram.svg",
+      "apkUrl": "https://github.com/10dlz/HerGram/releases/download/v2.1/HerGram-2.1-arm64.apk",
+      "mirrorUrl": "",
+      "repoUrl": "https://github.com/10dlz/HerGram",
+      "telegramUrl": "https://t.me/HerDlz10",
+      "telegramLabel": "@HerDlz10",
+      "sha256": "0858b29759ea8ab20a74b7cf5164d755c7e38f2404d0d00c1512da76caf682eb",
+      "shortDesc": "Чистый клиент Telegram на базе открытых модулей xyz.dlz10.hergram: Material You 3 (10 тем + 8 форм аватарок), 28 облачных значков с кодами и Саппортером, AyuGram 2.0 и котики HerMax.",
+      "tags": [
+        "Telegram",
+        "37.8 МБ",
+        "xyz.dlz10.hergram"
+      ],
+      "features": [
+        {
+          "title": "Кастомизация Material You 3",
+          "text": "10 палитр + свой HEX-цвет, Android 12+ Monet, насыщенность и скругление пузырей (4–22 dp), размер текста (13–20 sp), 8 форм аватарок и 6 иконок лаунчера."
+        },
+        {
+          "title": "28 облачных значков, коды и Саппортер",
+          "text": "Значки для профилей, групп и каналов, активация сложных кодов и ссылок с ECDSA-проверкой и лимитом N активаций, значок Саппортера за донат."
+        },
+        {
+          "title": "AyuGram 2.0, защита и котики",
+          "text": "Удалённые сообщения в мягком сером стиле с меткой «удалено», плавные правки 420 мс с diff-историей, подтверждение звонка, ID в профиле, CleanLink и котики HerKittyVault."
+        }
+      ],
+      "screens": [],
+      "changelog": [
+        {
+          "tag": "v2.1",
+          "date": "2026-12-01",
+          "items": [
+            "28 векторных облачных значков (4 формы герба, градиенты, до 3 значков рядом), включая Саппортер / Патрон / Донат-Котик",
+            "Активация сложных кодов (ABCD_123FHG456) и ссылок прямо в приложении и на сайте, полная поддержка групп, супергрупп и каналов",
+            "AyuGram 2.0: удалённые сообщения становятся приглушённо-серыми с пометкой «удалено», плавные изменения (420 мс) + анимированный diff правок",
+            "10 палитр + свой HEX-цвет, скругление пузырей (4–22 dp), размер шрифта, 8 форм аватарок, подтверждение звонка и копирование Telegram ID в профиле"
+          ]
+        },
+        {
+          "tag": "v2.0",
+          "date": "2026-11-28",
+          "items": [
+            "Полностью переписанная clean-room архитектура xyz.dlz10.hergram (код и патч хуков открыты на GitHub)",
+            "Фирменная тема Material You 3 Violet, облачные бейджи и профиль через Firebase RTDB",
+            "Исправлена вечная загрузка при входе (реальные API ключи, таймауты, 15-сек watchdog и выбор прокси)"
+          ]
+        }
+      ],
+      "installSteps": [
+        "У HerGram отдельный пакет xyz.dlz10.hergram — удалять официальный Telegram не нужно, клиенты работают параллельно (arm64).",
+        "Скачайте HerGram-2.1-arm64.apk напрямую с GitHub Releases и разрешите установку из этого источника.",
+        "Для активации кода значка откройте ссылку или введите код в Настройки → HerGram Studio → Облачные значки."
+      ]
+    },
+    {
+      "id": "hertok",
+      "category": "media",
+      "name": "HerTok",
+      "base": "TikTok 47.2.41",
+      "baseVersion": "47.2.41",
+      "version": "2.0.0",
+      "packageName": "com.zhiliaoapp.musically",
+      "minAndroid": "Android 6.0+ · arm64",
+      "sizeMb": "360.5 МБ",
+      "publishedAt": "2026-11-28",
+      "available": true,
+      "statusType": "available",
+      "statusLabel": "v2.0.0 · Скачать",
+      "icon": "assets/icons/icon_hertok.svg",
+      "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.0.0/HerTok.apk",
+      "mirrorUrl": "",
+      "repoUrl": "https://github.com/10dlz/HerTok",
+      "telegramUrl": "https://t.me/HerT0k",
+      "telegramLabel": "@HerT0k",
+      "sha256": "5b2e2beee12d771d414e80c2b04317873ff7d24df60cf188a072722798b0584c",
+      "shortDesc": "Чистый мод TikTok 47.2.41 в стиле Material You 3 Duotone: Liquid Glass с GPU-блюром, без рекламы, SponsorSkip, 60 регионов, скачивание без водяного знака.",
+      "tags": [
+        "TikTok 47.2.41",
+        "360.5 МБ",
+        "com.zhiliaoapp.musically"
+      ],
+      "features": [
+        {
+          "title": "Material You 3 и Liquid Glass",
+          "text": "Палитры Violet, Ocean, Lavender, Mono, перекраска акцента по всему приложению, плавающая капсула с живым GPU-блюром Android 12+ и долгое нажатие «Профиль» для входа в Studio."
+        },
+        {
+          "title": "Лента без рекламы, плеер 120 Гц и скачивание",
+          "text": "Блокировка рекламы в ленте, поиске и splash, SponsorBlock-интро, скорость 0.75x–4x (Speed Lock), волнистый скраббер, защита глаз BurnEye и сохранение видео/MP3 без водяного знака."
+        },
+        {
+          "title": "60+ регионов, приватность и бейджи",
+          "text": "Смена страны и SIM (MCC/MNC), режим Призрак, огоньки, копирование комментариев и стикеров, AB-флаги, экспорт/импорт настроек JSON и вход Google через браузер."
+        }
+      ],
+      "screens": [],
+      "changelog": [
+        {
+          "tag": "v2.0.0",
+          "date": "2026-11-28",
+          "items": [
+            "Полностью новая clean-room архитектура HerTok Studio 2.0 (23 Java-модуля без сторонних баз, открыта для аудита на GitHub)",
+            "Material You 3 Duotone (Violet / Ocean / Lavender / Mono), акцент по всему TikTok и Liquid Glass с GPU-блюром",
+            "Блокировка рекламы, фильтр по свежести и чёрный список слов, 120 Гц, скорость до 4x, SponsorSkip и волнистый ползунок",
+            "60+ стран региона, скачивание без водяного знака, чистые ссылки, режим Призрак, огоньки и бэкап настроек в JSON"
+          ]
+        }
+      ],
+      "installSteps": [
+        "У HerTok сохранён пакет com.zhiliaoapp.musically (arm64, без root). Перед установкой полностью удалите официальный TikTok.",
+        "Скачайте HerTok.apk напрямую с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт в Studio включён браузерный OAuth-обход.",
+        "Откройте HerTok Studio через баннер в настройках TikTok или долгим нажатием на вкладку «Профиль»."
+      ]
+    }
+  ]
+}

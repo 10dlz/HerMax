@@ -6,6 +6,8 @@
   const accountView = document.getElementById("accountView");
   const RTDB_STORE = "https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/herstore";
   const reviewsCache = {};
+  const reviewErrors = {};
+  const reviewDrafts = {};
   let fbAuth = null;
   let fbUser = null;
   if (typeof firebase !== "undefined") {
@@ -27,10 +29,12 @@
             const res = await fetch(`${RTDB_STORE}/uidMap/${fbUser.uid}.json`, { cache: "no-store" });
             const mapped = res.ok ? await res.json() : null;
             if (mapped && mapped.handle) {
+              const previous = getUser();
               localStorage.setItem("herstore_user", JSON.stringify({
                 uid: fbUser.uid,
                 handle: mapped.handle,
-                name: mapped.name || fbUser.displayName || mapped.handle
+                name: mapped.name || fbUser.displayName || mapped.handle,
+                avatar: previous && previous.uid === fbUser.uid ? previous.avatar || fbUser.photoURL || "" : fbUser.photoURL || ""
               }));
             } else {
               localStorage.removeItem("herstore_user");
@@ -41,17 +45,21 @@
           if (!curLocal || !curLocal.tgId) localStorage.removeItem("herstore_user");
         }
         if (fbUser || getUser()) {
-          if (window.location.hash === "#account" || window.location.hash.startsWith("#app=")) {
+          if (window.location.hash === "#account" || window.location.hash.startsWith("#app=") || window.location.hash === "#messages" || window.location.hash.startsWith("#chat=")) {
             handleRoute();
           }
+        } else if(window.location.hash==="#messages" || window.location.hash.startsWith("#chat=")) {
+          if(window.HSMessages) window.HSMessages.clear();
+          handleRoute();
         }
       });
     } catch (_) {}
   }
   const VERIFIED_BADGE = `<span class="verified-badge" title="Подтверждённый разработчик"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 14.9 4.2l3.6-.3 1.1 3.4 3 2-1.1 3.4 1.1 3.4-3 2-1.1 3.4-3.6-.3L12 22l-2.9-2.2-3.6.3-1.1-3.4-3-2 1.1-3.4-1.1-3.4 3-2 1.1-3.4 3.6.3L12 2zm-1.2 13.3 5.5-5.5-1.4-1.4-4.1 4.1-1.9-1.9-1.4 1.4 3.3 3.3z"/></svg></span>`;
   function avatarInnerHtml(avatar, label) {
-    if (avatar && (avatar.startsWith("http") || avatar.startsWith("data:image/") || avatar.startsWith("assets/"))) {
-      return `<img src="${escapeHtml(avatar)}" alt="" />`;
+    const source = typeof avatar === "string" ? avatar : "";
+    if (/^https?:\/\//i.test(source) || source.startsWith("data:image/") || source.startsWith("assets/")) {
+      return `<img src="${escapeHtml(source)}" alt="" loading="lazy" />`;
     }
     return escapeHtml(String(label || "H").charAt(0).toUpperCase());
   }
@@ -63,18 +71,61 @@
     return `<a href="#u=${encodeURIComponent(h)}" data-stop-card style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">${label}${isDev ? VERIFIED_BADGE : ""}</a>`;
   }
   const BADGE_DEFS = {
-    verified: { label: "Проверенный", icon: "assets/icons/badge_verified.svg" },
-    hermax: { label: "HerMax", icon: "assets/icons/badge_hermax.svg" },
-    flame: { label: "Огонёк", icon: "assets/icons/badge_flame.svg" },
-    friend: { label: "Друг", icon: "assets/icons/badge_friend.svg" },
-    music: { label: "Меломан", icon: "assets/icons/badge_music.svg" }
+    verified:   { label: "Проверенный",    icon: "assets/icons/badge_verified.svg" },
+    owner:      { label: "Создатель",      icon: "assets/icons/badge_owner.svg" },
+    dev:        { label: "Разработчик",    icon: "assets/icons/badge_dev.svg" },
+    team:       { label: "Команда HerMax", icon: "assets/icons/badge_team.svg" },
+    partner:    { label: "Партнёр / Канал",icon: "assets/icons/badge_partner.svg" },
+    supporter:  { label: "Саппортер",      icon: "assets/icons/badge_supporter.svg" },
+    vip:        { label: "VIP",            icon: "assets/icons/badge_vip.svg" },
+    sponsor:    { label: "Спонсор",        icon: "assets/icons/badge_sponsor.svg" },
+    donor:      { label: "Меценат",        icon: "assets/icons/badge_donor.svg" },
+    booster:    { label: "Бустер",         icon: "assets/icons/badge_booster.svg" },
+    early:      { label: "Ранний доступ",  icon: "assets/icons/badge_early.svg" },
+    hermax:     { label: "HerMax",         icon: "assets/icons/badge_hermax.svg" },
+    hergram:    { label: "HerGram",        icon: "assets/icons/badge_hergram.svg" },
+    hertok:     { label: "HerTok",         icon: "assets/icons/badge_hertok.svg" },
+    herstore:   { label: "HerStore",       icon: "assets/icons/badge_herstore.svg" },
+    friend:     { label: "Друг @dlz10",    icon: "assets/icons/badge_friend.svg" },
+    kitty:      { label: "Котик HerMax",   icon: "assets/icons/badge_kitty.svg" },
+    heart:      { label: "Любимчик",       icon: "assets/icons/badge_heart.svg" },
+    flame:      { label: "Огонёк",        icon: "assets/icons/badge_flame.svg" },
+    music:      { label: "Меломан",        icon: "assets/icons/badge_music.svg" },
+    dj:         { label: "Вайб / DJ",      icon: "assets/icons/badge_dj.svg" },
+    sound:      { label: "Аудиофил",       icon: "assets/icons/badge_sound.svg" },
+    star:       { label: "Звезда",         icon: "assets/icons/badge_star.svg" },
+    gift:       { label: "Подарочный",     icon: "assets/icons/badge_gift.svg" },
+    legend:     { label: "Легенда",        icon: "assets/icons/badge_legend.svg" },
+    trophy:     { label: "Чемпион",        icon: "assets/icons/badge_trophy.svg" },
+    bug_hunter: { label: "Баг-хантер",     icon: "assets/icons/badge_bug_hunter.svg" },
+    beta:       { label: "Бета-тестер",    icon: "assets/icons/badge_beta.svg" },
+    designer:   { label: "Дизайнер",       icon: "assets/icons/badge_designer.svg" },
+    media:      { label: "Контент-мейкер", icon: "assets/icons/badge_media.svg" },
+    night:      { label: "AMOLED",         icon: "assets/icons/badge_night.svg" },
+    ghost:      { label: "Призрак",        icon: "assets/icons/badge_ghost.svg" },
+    gamer:      { label: "Геймер",         icon: "assets/icons/badge_gamer.svg" },
+    chill:      { label: "Чилл",           icon: "assets/icons/badge_chill.svg" }
   };
+  const BADGE_ALIASES = {
+    creator: "owner", patron: "donor", official: "partner", mod: "team",
+    og: "early", fire: "flame", lightning: "booster", sparkles: "legend",
+    rocket: "early", moon: "night", coffee: "chill", headphones: "dj",
+    donor_gold: "donor", donor_cat: "kitty", paw: "kitty", h: "hermax",
+    channel: "partner", bot: "verified", creator_media: "media", spark: "legend"
+  };
+  function resolveBadgeDef(key) {
+    const clean = String(key || "").toLowerCase().trim();
+    return BADGE_DEFS[clean] || BADGE_DEFS[BADGE_ALIASES[clean]] || null;
+  }
   function renderBadgesHtml(badgeMap, isDev) {
     const map = Object.assign({}, badgeMap || {});
-    if (isDev) { map.verified = true; map.hermax = true; map.flame = true; }
-    const keys = Object.keys(map).filter((k) => map[k] && BADGE_DEFS[k]);
+    if (isDev) { map.owner = true; map.dev = true; map.verified = true; map.hermax = true; map.flame = true; }
+    const keys = Object.keys(map).filter((k) => map[k] && resolveBadgeDef(k));
     if (!keys.length) return "";
-    return `<div class="profile-badges-row">${keys.map((k) => `<span class="profile-badge-pill"><img src="${BADGE_DEFS[k].icon}" alt="" /><span>${escapeHtml(BADGE_DEFS[k].label)}</span></span>`).join("")}</div>`;
+    return `<div class="profile-badges-row">${keys.map((k, i) => {
+      const def = resolveBadgeDef(k);
+      return `<span class="profile-badge-pill" style="--i:${i}"><img src="${def.icon}" alt="" /><span>${escapeHtml(def.label)}</span></span>`;
+    }).join("")}</div>`;
   }
   function censorText(str) {
     let out = String(str || "").replace(/https?:\/\/\S+|t\.me\/\S+/gi, "[ссылка удалена]");
@@ -178,45 +229,54 @@
       name: "HerGram",
       base: "Telegram Android",
       baseVersion: "13.1.1",
-      version: "2.0",
+      version: "2.1",
       packageName: "xyz.dlz10.hergram",
       minAndroid: "Android 6.0+ · arm64",
       sizeMb: "37.8 МБ",
-      publishedAt: "2026-11-28",
+      publishedAt: "2026-12-01",
       available: true,
       statusType: "available",
-      statusLabel: "v2.0 · Скачать",
+      statusLabel: "v2.1 · Скачать",
       icon: "assets/icons/icon_hergram.svg",
-      apkUrl: "https://github.com/10dlz/HerGram/releases/download/v2.0/HerGram-2.0-arm64.apk",
+      apkUrl: "https://github.com/10dlz/HerGram/releases/download/v2.1/HerGram-2.1-arm64.apk",
       mirrorUrl: "",
       repoUrl: "https://github.com/10dlz/HerGram",
-      telegramUrl: "https://t.me/HerGramMod",
-      telegramLabel: "@HerGramMod",
-      sha256: "11870c90a5b83367c379d21aee3bf77371396d827fdd4aa711dbac1547314854",
-      shortDesc: "Чистый клиент Telegram на базе открытых модулей xyz.dlz10.hergram: Material You 3 Violet, облачные бейджи и профиль в Firebase, анти-удаление, котики HerMax.",
+      telegramUrl: "https://t.me/HerDlz10",
+      telegramLabel: "@HerDlz10",
+      sha256: "0858b29759ea8ab20a74b7cf5164d755c7e38f2404d0d00c1512da76caf682eb",
+      shortDesc: "Чистый клиент Telegram на базе открытых модулей xyz.dlz10.hergram: Material You 3 (10 тем + 8 форм аватарок), 28 облачных значков с кодами и Саппортером, AyuGram 2.0 и котики HerMax.",
       tags: ["Telegram", "37.8 МБ", "xyz.dlz10.hergram"],
       features: [
-        { title: "HerMax Material You 3 Violet", text: "Тёмно-фиолетовая палитра, динамические цвета Android 12+, 4 формы аватарок и 6 иконок лаунчера со скруглённой H без подписки." },
-        { title: "Облачные бейджи и профиль Firebase", text: "Автосинхронизация бейджей в чатах, сообщениях и профиле через Firebase RTDB, облачный баннер и градиент профиля без ботов." },
-        { title: "Анти-удаление, чистые ссылки и котики", text: "Локальное сохранение удалённых сообщений [Удалено], история правок, очистка UTM/fbclid-меток, режим стримера и 4 маскота HerKittyVault с мурлыканьем." }
+        { title: "Кастомизация Material You 3", text: "10 палитр + свой HEX-цвет, Android 12+ Monet, насыщенность и скругление пузырей (4–22 dp), размер текста (13–20 sp), 8 форм аватарок и 6 иконок лаунчера." },
+        { title: "28 облачных значков, коды и Саппортер", text: "Значки для профилей, групп и каналов, активация сложных кодов и ссылок с ECDSA-проверкой и лимитом N активаций, значок Саппортера за донат." },
+        { title: "AyuGram 2.0, защита и котики", text: "Удалённые сообщения в мягком сером стиле с меткой «удалено», плавные правки 420 мс с diff-историей, подтверждение звонка, ID в профиле, CleanLink и котики HerKittyVault." }
       ],
       screens: [],
       changelog: [
+        {
+          tag: "v2.1",
+          date: "2026-12-01",
+          items: [
+            "28 векторных облачных значков (4 формы герба, градиенты, до 3 значков рядом), включая Саппортер / Патрон / Донат-Котик",
+            "Активация сложных кодов (ABCD_123FHG456) и ссылок прямо в приложении и на сайте, полная поддержка групп, супергрупп и каналов",
+            "AyuGram 2.0: удалённые сообщения становятся приглушённо-серыми с пометкой «удалено», плавные изменения (420 мс) + анимированный diff правок",
+            "10 палитр + свой HEX-цвет, скругление пузырей (4–22 dp), размер шрифта, 8 форм аватарок, подтверждение звонка и копирование Telegram ID в профиле"
+          ]
+        },
         {
           tag: "v2.0",
           date: "2026-11-28",
           items: [
             "Полностью переписанная clean-room архитектура xyz.dlz10.hergram (код и патч хуков открыты на GitHub)",
             "Фирменная тема Material You 3 Violet, облачные бейджи и профиль через Firebase RTDB",
-            "Исправлена вечная загрузка при входе (таймауты, 15-сек watchdog и выбор прокси)",
-            "Анти-удаление, история правок, очистка трекинг-ссылок, режим стримера и пасхалка HerKittyVault"
+            "Исправлена вечная загрузка при входе (реальные API ключи, таймауты, 15-сек watchdog и выбор прокси)"
           ]
         }
       ],
       installSteps: [
         "У HerGram отдельный пакет xyz.dlz10.hergram — удалять официальный Telegram не нужно, клиенты работают параллельно (arm64).",
-        "Скачайте HerGram-2.0-arm64.apk напрямую с GitHub Releases и разрешите установку из этого источника.",
-        "Обновления и облачные значки подтягиваются автоматически через Firebase RTDB проекта."
+        "Скачайте HerGram-2.1-arm64.apk напрямую с GitHub Releases и разрешите установку из этого источника.",
+        "Для активации кода значка откройте ссылку или введите код в Настройки → HerGram Studio → Облачные значки."
       ]
     },
     hertok: {
@@ -273,12 +333,38 @@
   let currentDetailTab = "overview";
   let snackbarTimer = null;
 
+  async function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { await navigator.clipboard.writeText(text); return; } catch (_) {}
+    }
+    const field = document.createElement("textarea");
+    const previous = document.activeElement;
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.cssText = "position:fixed;opacity:0;left:0;top:0";
+    document.body.appendChild(field);
+    field.select();
+    try {
+      if (!document.execCommand("copy")) throw new Error("copy failed");
+    } finally {
+      field.remove();
+      if (previous && previous.isConnected) previous.focus({ preventScroll: true });
+    }
+  }
+
+  async function fetchWithTimeout(url, options = {}) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    try { return await fetch(url, { ...options, signal: controller.signal }); }
+    finally { clearTimeout(timer); }
+  }
+
   function showSnackbar(msg) {
     if (!snackbar) return;
     snackbar.textContent = msg;
     snackbar.classList.add("show");
     clearTimeout(snackbarTimer);
-    snackbarTimer = setTimeout(() => snackbar.classList.remove("show"), 2200);
+    snackbarTimer = setTimeout(() => snackbar.classList.remove("show"), Math.min(5200, 2000 + String(msg).length * 28));
   }
 
   function escapeHtml(str) {
@@ -290,7 +376,7 @@
       .replace(/'/g, "&#39;");
   }
 
-  function applyTheme(seed, mode) {
+  function applyTheme(seed, mode, persist) {
     const safeSeed = THEME_COLORS[seed] ? seed : "violet";
     const safeMode = mode === "dark" ? "dark" : "light";
     html.setAttribute("data-seed", safeSeed);
@@ -298,44 +384,91 @@
 
     document.querySelectorAll(".seed-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.getAttribute("data-seed") === safeSeed);
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-seed") === safeSeed));
     });
+    const modeButton = document.getElementById("modeBtn");
+    if (modeButton) modeButton.setAttribute("aria-label", safeMode === "dark" ? "Включить светлую тему" : "Включить тёмную тему");
 
     if (themeColorMeta) {
       themeColorMeta.setAttribute("content", THEME_COLORS[safeSeed][safeMode]);
     }
 
+    if (persist === false) return;
     try {
       localStorage.setItem("herstore_seed", safeSeed);
-      localStorage.setItem("herstore_mode", safeMode);
+      if (persist !== "seed") localStorage.setItem("herstore_mode", safeMode);
     } catch (_) {}
+  }
+
+  function systemMode() {
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
+  function themeSwap(ev, update) {
+    const ui = window.HSUI;
+    if (!ui) {
+      update();
+      return;
+    }
+    const el = ev && ev.currentTarget && ev.currentTarget.getBoundingClientRect ? ev.currentTarget : null;
+    const r = el ? el.getBoundingClientRect() : null;
+    ui.themeTransition(update, r ? r.left + r.width / 2 : undefined, r ? r.top + r.height / 2 : undefined);
   }
 
   function initTheme() {
     let savedSeed = "violet";
-    let savedMode = "light";
+    let savedMode = systemMode();
     try {
       savedSeed = localStorage.getItem("herstore_seed") || "violet";
-      savedMode = localStorage.getItem("herstore_mode") || "light";
+      savedMode = localStorage.getItem("herstore_mode") || systemMode();
       if (localStorage.getItem("herstore_compact") === "1") document.body.classList.add("compact-cards");
     } catch (_) {}
-    applyTheme(savedSeed, savedMode);
+    applyTheme(savedSeed, savedMode, false);
+
+    if (window.matchMedia) {
+      const mq = window.matchMedia("(prefers-color-scheme: dark)");
+      const onSystemChange = () => {
+        let saved = null;
+        try { saved = localStorage.getItem("herstore_mode"); } catch (_) {}
+        if (!saved) applyTheme(html.getAttribute("data-seed"), systemMode(), false);
+      };
+      if (mq.addEventListener) mq.addEventListener("change", onSystemChange);
+    }
 
     document.querySelectorAll(".seed-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        applyTheme(btn.getAttribute("data-seed"), html.getAttribute("data-mode"));
+      btn.addEventListener("click", (ev) => {
+        themeSwap(ev, () => applyTheme(btn.getAttribute("data-seed"), html.getAttribute("data-mode"), "seed"));
       });
     });
 
     const modeBtn = document.getElementById("modeBtn");
     if (modeBtn) {
-      modeBtn.addEventListener("click", () => {
+      modeBtn.addEventListener("click", (ev) => {
         const nextMode = html.getAttribute("data-mode") === "dark" ? "light" : "dark";
-        applyTheme(html.getAttribute("data-seed"), nextMode);
+        themeSwap(ev, () => applyTheme(html.getAttribute("data-seed"), nextMode));
       });
     }
   }
 
+  function appIconHtml(app, cls, size) {
+    const ui = window.HSUI;
+    const inner = ui ? ui.iconSvg(app.id) : `<img src="${escapeHtml(app.icon)}" alt="" width="${size}" height="${size}" />`;
+    return `<span class="${cls} hs-icon" role="img" aria-label="${escapeHtml(app.name)}" style="view-transition-name: icon-${escapeHtml(app.id)}">${inner}</span>`;
+  }
+
+  let lastCatalogIds = "";
+  let lastCatalogSig = "";
+  const APP_PRESENTATION = {
+    hermax: { category: 'Общение', caption: 'Привычный MAX. Твой характер.', motif: 'spark' },
+    hergram: { category: 'Общение', caption: 'Telegram с твоими правилами.', motif: 'send' },
+    hertok: { category: 'Видео и медиа', caption: 'Твоя лента. Твой ритм.', motif: 'play' }
+  };
+
   function renderCatalog() {
+    document.querySelectorAll('[data-release-label]').forEach(label=>{
+      const app=APPS[label.dataset.releaseLabel];
+      if(app)label.textContent='v'+app.version;
+    });
     const list = Object.values(APPS).filter((app) => {
       if (currentFilter !== "all" && app.category !== currentFilter) return false;
       if (currentQuery) {
@@ -345,22 +478,40 @@
       return true;
     });
 
-    appsGrid.innerHTML = "";
     emptySearch.classList.toggle("hidden", list.length > 0);
+    const resultCount = document.getElementById("catalogResultCount");
+    if (resultCount) resultCount.textContent = `${list.length} ${plural(list.length, ["приложение", "приложения", "приложений"])}`;
+    const clearButton = document.getElementById("clearSearchBtn");
+    if (clearButton) clearButton.hidden = !currentQuery;
 
-    list.forEach((app) => {
+    const ids = list.map((a) => a.id).join("|");
+    const sig = list.map((a) => [a.id, a.version, a.statusLabel, a.apkUrl, a.shortDesc, a.sizeMb, a.tags.join(",")].join("~")).join("|");
+    if (ids === lastCatalogIds && sig === lastCatalogSig && appsGrid.childElementCount === list.length) return;
+    const sameSet = ids === lastCatalogIds && appsGrid.childElementCount === list.length;
+    lastCatalogIds = ids;
+    lastCatalogSig = sig;
+
+    appsGrid.innerHTML = "";
+
+    list.forEach((app, index) => {
       const card = document.createElement("article");
-      card.className = `surface-card app-card ${app.apkUrl ? "is-available" : ""} clickable`;
+      card.className = `surface-card app-card ${app.apkUrl ? "is-available" : ""} clickable${sameSet ? " no-enter" : ""}`;
       card.setAttribute("data-app-card", app.id);
+      card.setAttribute("data-motion-scene", "");
+      card.style.setProperty("--i", String(index));
 
-      const metaPills = app.tags
+      const presentation=APP_PRESENTATION[app.id];
+      const metaPills = [app.minAndroid,app.sizeMb]
         .map((tag) => `<span class="meta-pill">${escapeHtml(tag)}</span>`)
         .join("");
 
       const actionButtons = app.apkUrl
         ? `
-          <a class="m3-btn m3-btn-filled grow" href="${escapeHtml(app.apkUrl)}" data-stop-card>Скачать APK</a>
-          <button class="m3-btn m3-btn-tonal" type="button" data-open-app="${escapeHtml(app.id)}">Подробнее</button>
+          <a class="m3-btn m3-btn-filled grow" href="${escapeHtml(app.apkUrl)}" data-stop-card>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11" /><path d="m7 10 5 5 5-5" /><path d="M5 20h14" /></svg>
+            <span>Скачать APK</span>
+          </a>
+          <a class="m3-btn m3-btn-tonal" href="#app=${escapeHtml(app.id)}" data-stop-card>Подробнее</a>
         `
         : `
           <button class="m3-btn m3-btn-tonal grow" type="button" data-open-app="${escapeHtml(app.id)}">Подробнее · ${escapeHtml(app.sizeMb)}</button>
@@ -369,21 +520,26 @@
 
       card.innerHTML = `
         <div class="app-card-top">
-          <div class="app-id-block">
-            <img class="app-icon" src="${escapeHtml(app.icon)}" alt="${escapeHtml(app.name)}" width="60" height="60" />
-            <div class="app-title-wrap">
-              <h2 class="app-name">${escapeHtml(app.name)}</h2>
-              <div class="app-base">${escapeHtml(app.base)} · ${authorHtml("dlz10")}</div>
-            </div>
-          </div>
+          <span class="app-cover-category">${escapeHtml(presentation.category)}</span>
+          ${appIconHtml(app, "app-icon", 64)}
           <span class="status-badge ${escapeHtml(app.statusType)}">${escapeHtml(app.statusLabel)}</span>
+          <span class="app-cover-motif" aria-hidden="true">${svgIcon(presentation.motif,100)}</span>
+          <span class="card-art" aria-hidden="true"><span></span><span></span><span></span></span>
+        </div>
+
+        <div class="app-card-content">
+        <div class="app-title-wrap">
+          <h3 class="app-name"><a href="#app=${escapeHtml(app.id)}" data-stop-card>${escapeHtml(app.name)}</a></h3>
+          <div class="app-caption">${escapeHtml(presentation.caption)}</div>
+          <div class="app-base">${escapeHtml(app.base)} · ${authorHtml("dlz10")}</div>
         </div>
 
         <p class="app-desc">${escapeHtml(app.shortDesc)}</p>
 
-        <div class="app-meta-row">${metaPills}</div>
+        <div class="app-meta-row card-tags">${metaPills}</div>
 
         <div class="app-actions">${actionButtons}</div>
+        </div>
       `;
 
       card.addEventListener("click", (ev) => {
@@ -395,6 +551,38 @@
     });
   }
 
+  const ICON_PATHS = {
+    version: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z" /><circle cx="7.5" cy="7.5" r="1.5" />',
+    base: '<rect x="6" y="2.5" width="12" height="19" rx="3" /><path d="M11 18.5h2" />',
+    size: '<path d="M21 8 12 3 3 8v8l9 5 9-5V8z" /><path d="m3 8 9 5 9-5" /><path d="M12 13v8" />',
+    date: '<rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M8 3v4M16 3v4M3.5 10.5h17" />',
+    back: '<path d="M19 12H5" /><path d="m11 18-6-6 6-6" />',
+    download: '<path d="M12 4v11" /><path d="m7 10 5 5 5-5" /><path d="M5 20h14" />',
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M5 15V6a2 2 0 0 1 2-2h9" />',
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5" />',
+    star: '<path d="m12 3 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.6l6.2-.9Z"/>',
+    paw: '<ellipse cx="12" cy="16" rx="6" ry="4.5"/><ellipse cx="5" cy="8" rx="2" ry="3"/><ellipse cx="10" cy="5.5" rx="2" ry="3"/><ellipse cx="15" cy="5.5" rx="2" ry="3"/><ellipse cx="20" cy="8" rx="2" ry="3"/>',
+    heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',
+    spark: '<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/>',
+    send: '<path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/>',
+    play: '<rect x="3" y="3" width="18" height="18" rx="6"/><path d="m10 8 6 4-6 4V8Z"/>',
+    share: '<path d="M12 16V3m-4 4 4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>'
+  };
+
+  function svgIcon(name, size) {
+    const s = size || 20;
+    return `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name] || ""}</svg>`;
+  }
+
+  function clampRating(v) {
+    return Math.max(0, Math.min(5, Math.round(Number(v) || 0)));
+  }
+
+  function starsText(v) {
+    const n = clampRating(v);
+    return [1,2,3,4,5].map(i=>`<span class="rating-star${i<=n?' is-filled':''}">${svgIcon('star',18)}</span>`).join('');
+  }
+
   function renderDetail(appId) {
     const app = APPS[appId];
     if (!app) {
@@ -402,8 +590,15 @@
       return;
     }
 
+    const isRerender = !detailView.classList.contains("hidden") && detailView.getAttribute("data-rendered") === appId;
+    const focusedElement = detailView.contains(document.activeElement) ? document.activeElement : null;
+    const focusedId = focusedElement && focusedElement.id;
+    const focusedSelection = focusedElement && typeof focusedElement.selectionStart === "number" ? [focusedElement.selectionStart, focusedElement.selectionEnd] : null;
+    const isSamePanel = isRerender && detailView.getAttribute("data-tab") === currentDetailTab;
+    detailView.setAttribute("data-tab", currentDetailTab);
     catalogView.classList.add("hidden");
     detailView.classList.remove("hidden");
+    detailView.setAttribute("data-rendered", appId);
 
     const tabs = [
       { id: "overview", label: "Обзор" },
@@ -416,10 +611,12 @@
     if (!tabs.some((t) => t.id === currentDetailTab)) {
       currentDetailTab = tabs[0].id;
     }
+    detailView.setAttribute("data-tab", currentDetailTab);
 
     const actionsHtml = app.apkUrl
       ? `
-        <a class="m3-btn m3-btn-filled" href="${escapeHtml(app.apkUrl)}">Скачать APK (${escapeHtml(app.sizeMb)})</a>
+        <a class="m3-btn m3-btn-filled m3-btn-lg" href="${escapeHtml(app.apkUrl)}">${svgIcon("download", 18)}<span>Скачать APK (${escapeHtml(app.sizeMb)})</span></a>
+        ${app.id === "hergram" ? `<a class="m3-btn m3-btn-tonal" href="#hergram-badges">Активировать код значка</a>` : ""}
         ${app.mirrorUrl ? `<a class="m3-btn m3-btn-tonal" href="${escapeHtml(app.mirrorUrl)}" target="_blank" rel="noopener noreferrer">Зеркало Firebase</a>` : ""}
         ${app.repoUrl ? `<a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 18-6-6 6-6" /><path d="m16 6 6 6-6 6" /></svg><span>Открытый код</span></a>` : ""}
         <a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.telegramUrl)}" target="_blank" rel="noopener noreferrer">Telegram ${escapeHtml(app.telegramLabel || "")}</a>
@@ -429,15 +626,21 @@
         <a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.telegramUrl)}" target="_blank" rel="noopener noreferrer">Канал ${escapeHtml(app.telegramLabel || "")}</a>
       `;
 
-    const statsHtml = `
-      <div class="stat-item"><span class="stat-label">Версия мода</span><span class="stat-val">${escapeHtml(app.version)}</span></div>
-      <div class="stat-item"><span class="stat-label">База клиента</span><span class="stat-val">${escapeHtml(app.baseVersion)}</span></div>
-      <div class="stat-item"><span class="stat-label">Размер APK</span><span class="stat-val">${escapeHtml(app.sizeMb)}</span></div>
-      <div class="stat-item"><span class="stat-label">Собран</span><span class="stat-val">${escapeHtml(app.publishedAt)}</span></div>
-    `;
+    const stats = [
+      { icon: "version", label: "Версия мода", val: app.version },
+      { icon: "base", label: "База клиента", val: app.baseVersion },
+      { icon: "size", label: "Размер APK", val: app.sizeMb },
+      { icon: "date", label: "Собран", val: app.publishedAt }
+    ];
+    const statsHtml = stats.map((st, i) => `
+      <div class="stat-item" style="--i:${i}">
+        <span class="stat-icon">${svgIcon(st.icon, 19)}</span>
+        <span class="stat-text"><span class="stat-label">${escapeHtml(st.label)}</span><span class="stat-val">${escapeHtml(st.val)}</span></span>
+      </div>
+    `).join("");
 
     const tabsHtml = tabs
-      .map((t) => `<button class="m3-chip ${t.id === currentDetailTab ? "active" : ""}" type="button" data-detail-tab="${escapeHtml(t.id)}">${escapeHtml(t.label)}</button>`)
+      .map((t) => `<button id="tab-${t.id}" class="m3-chip ${t.id === currentDetailTab ? "active" : ""}" type="button" role="tab" tabindex="${t.id === currentDetailTab ? "0" : "-1"}" aria-controls="detailPanel" aria-selected="${t.id === currentDetailTab ? "true" : "false"}" data-detail-tab="${escapeHtml(t.id)}">${escapeHtml(t.label)}</button>`)
       .join("");
 
     let panelHtml = "";
@@ -445,9 +648,15 @@
       panelHtml = `
         ${app.uploadNotice && !app.apkUrl ? `<div class="sha-box" style="margin-top:0;margin-bottom:16px;"><div class="info-text">${escapeHtml(app.uploadNotice)}</div></div>` : ""}
         <h3>Основные возможности</h3>
-        <ul class="plain-list">
-          ${app.features.map((f) => `<li><strong>${escapeHtml(f.title)}:</strong> ${escapeHtml(f.text)}</li>`).join("")}
-        </ul>
+        <div class="feature-grid">
+          ${app.features.map((f, i) => `
+            <article class="feature-tile" style="--i:${i}">
+              <span class="feature-num" aria-hidden="true">${i + 1}</span>
+              <h4>${escapeHtml(f.title)}</h4>
+              <p>${escapeHtml(f.text)}</p>
+            </article>
+          `).join("")}
+        </div>
       `;
     } else if (currentDetailTab === "screens") {
       panelHtml = `
@@ -455,9 +664,9 @@
         <div class="screens-rail">
           ${app.screens
             .map(
-              (s) => `
-                <button class="screen-thumb" type="button" data-zoom-src="${escapeHtml(s.src)}" data-zoom-title="${escapeHtml(s.title)}">
-                  <img src="${escapeHtml(s.src)}" alt="${escapeHtml(s.title)}" />
+              (s, i) => `
+                <button class="screen-thumb" type="button" style="--i:${i}" data-zoom-src="${escapeHtml(s.src)}" data-zoom-title="${escapeHtml(s.title)}">
+                  <img src="${escapeHtml(s.src)}" alt="${escapeHtml(s.title)}" loading="lazy" decoding="async" />
                   <span>${escapeHtml(s.title)}</span>
                 </button>
               `
@@ -468,90 +677,58 @@
     } else if (currentDetailTab === "changelog") {
       panelHtml = `
         <h3>История версий</h3>
-        ${app.changelog
-          .map(
-            (rel) => `
-              <div class="release-block">
-                <div class="release-head">
-                  <h4>${escapeHtml(rel.tag)}</h4>
-                  <span class="release-date">${escapeHtml(rel.date)}</span>
-                </div>
-                <ul class="plain-list">
-                  ${rel.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
-                </ul>
-              </div>
-            `
-          )
-          .join("")}
+        <ol class="timeline">
+          ${app.changelog
+            .map(
+              (rel, i) => `
+                <li class="timeline-item ${i === 0 ? "is-latest" : ""}" style="--i:${i}">
+                  <div class="timeline-head">
+                    <span class="version-chip">${escapeHtml(rel.tag)}</span>
+                    <span class="release-date">${escapeHtml(rel.date)}</span>
+                    ${i === 0 ? `<span class="badge-pill">Последняя</span>` : ""}
+                  </div>
+                  <ul class="plain-list">
+                    ${rel.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+                  </ul>
+                </li>
+              `
+            )
+            .join("")}
+        </ol>
       `;
     } else if (currentDetailTab === "install") {
       panelHtml = `
         <h3>Установка</h3>
-        <ul class="plain-list">
+        <ol class="plain-list">
           ${app.installSteps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}
-        </ul>
+        </ol>
         <div class="sha-box">
           <div>
             <div class="stat-label">Контрольная сумма SHA-256 (<code>${escapeHtml(app.packageName)}</code>)</div>
             <div class="sha-value mono">${escapeHtml(app.sha256)}</div>
           </div>
-          <button class="m3-btn m3-btn-tonal" type="button" id="copyDetailShaBtn">Копировать SHA-256</button>
+          <button class="m3-btn m3-btn-tonal" type="button" id="copyDetailShaBtn">${svgIcon("copy", 17)}<span>Копировать SHA-256</span></button>
         </div>
       `;
     } else if (currentDetailTab === "reviews") {
-      const user = getUser();
-      const items = reviewsCache[app.id] || null;
-      const avg = items && items.length ? (items.reduce((s, r) => s + r.rating, 0) / items.length).toFixed(1) : null;
-      panelHtml = `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-          <h3 style="margin:0;">Отзывы ${avg ? `· ★ ${avg} (${items.length})` : ""}</h3>
-        </div>
-        ${user ? `
-          <form id="reviewForm" style="margin-top:14px;">
-            <div class="stars-row" id="starsPicker">
-              ${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="star-btn ${n === 5 ? "active" : ""}" data-star="${n}">★ ${n}</button>`).join("")}
-            </div>
-            <textarea class="m3-input" id="reviewText" maxlength="600" placeholder="Напишите ваш отзыв о ${escapeHtml(app.name)}..." required></textarea>
-            <input type="text" id="reviewHp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" aria-hidden="true" />
-            <button class="m3-btn m3-btn-filled" type="submit">Опубликовать от имени @${escapeHtml(user.handle)}</button>
-          </form>
-        ` : `
-          <div class="sha-box" style="margin-top:14px;">
-            <div class="info-text">Войдите или зарегистрируйтесь, чтобы оставить отзыв и оценку.</div>
-            <a class="m3-btn m3-btn-tonal" href="#account">Войти в аккаунт</a>
-          </div>
-        `}
-        <div class="review-list" id="reviewsList">
-          ${items === null
-            ? `<p class="info-text">Загрузка отзывов...</p>`
-            : items.length === 0
-              ? `<p class="info-text">Пока нет отзывов — станьте первым!</p>`
-              : items.map((r) => `
-                <div class="review-item">
-                  <div class="review-head">
-                    <span class="review-author">${authorHtml(r.handle, r.author, r.avatar)}</span>
-                    <div style="display:flex;align-items:center;gap:8px;">
-                      <span class="review-stars">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span>
-                      ${(user && user.handle === "dlz10" && r._key) ? `<button type="button" class="review-del-btn" data-del-review="${escapeHtml(r._key)}">Удалить</button>` : ""}
-                    </div>
-                  </div>
-                  <div class="info-text" style="margin:0;">${escapeHtml(censorText(r.text))}</div>
-                </div>
-              `).join("")}
-        </div>
-      `;
+      panelHtml = reviewsPanelHtml(app);
     }
+
+    const prevTabs = detailView.querySelector(".detail-tabs");
+    const prevTabsScroll = isRerender && prevTabs ? prevTabs.scrollLeft : 0;
 
     detailView.innerHTML = `
       <div class="back-row">
-        <button class="m3-btn m3-btn-text" type="button" id="backToCatalogBtn">← Назад в каталог</button>
+        <button class="m3-btn m3-btn-text back-btn" type="button" id="backToCatalogBtn">${svgIcon("back", 18)}<span>Назад в каталог</span></button>
+        <button class="m3-btn m3-btn-tonal share-app-btn" type="button" data-share-app>${svgIcon('share',17)}<span>Поделиться</span></button>
       </div>
 
-      <article class="surface-card">
+      <article class="surface-card detail-hero-card ${isRerender ? "no-enter" : ""}" data-app-theme="${escapeHtml(app.id)}">
         <div class="detail-hero">
           <div class="detail-identity">
-            <img class="detail-icon" src="${escapeHtml(app.icon)}" alt="${escapeHtml(app.name)}" width="78" height="78" />
+            ${appIconHtml(app, "detail-icon", 96)}
             <div>
+              <span class="section-eyebrow">${escapeHtml(APP_PRESENTATION[app.id].category)} · HERSTORE</span>
               <div class="detail-title-row">
                 <h1 class="detail-title">${escapeHtml(app.name)}</h1>
                 <span class="status-badge ${escapeHtml(app.statusType)}">${escapeHtml(app.statusLabel)}</span>
@@ -560,17 +737,124 @@
             </div>
           </div>
 
+          <p class="detail-summary">${escapeHtml(app.shortDesc)}</p>
           <div class="detail-actions">${actionsHtml}</div>
         </div>
 
         <div class="detail-stats">${statsHtml}</div>
       </article>
 
-      <div class="detail-tabs" role="tablist">${tabsHtml}</div>
+      <div class="detail-tabs" role="tablist" aria-label="Разделы приложения" data-indicator-group="detail"${isRerender ? "" : " data-indicator-reset"}>${tabsHtml}</div>
 
-      <section class="surface-card detail-panel">${panelHtml}</section>
+      <section id="detailPanel" class="surface-card detail-panel ${isSamePanel ? "no-enter" : ""}" role="tabpanel" aria-labelledby="tab-${currentDetailTab}" tabindex="0">${panelHtml}</section>
+      ${app.apkUrl?`<aside class="download-dock" aria-label="Скачать ${escapeHtml(app.name)}" inert>
+        <span class="hs-icon" data-icon="${escapeHtml(app.id)}" aria-hidden="true"></span>
+        <span class="download-dock-copy"><strong>${escapeHtml(app.name)}</strong><small>v${escapeHtml(app.version)} · ${escapeHtml(app.sizeMb)}</small></span>
+        <a href="${escapeHtml(app.apkUrl)}" class="m3-btn m3-btn-filled">${svgIcon('download',18)}<span>Скачать APK</span></a>
+      </aside>`:''}
+    `;
+    if(window.HSUI?.syncDownload)window.HSUI.syncDownload();
+
+    const tabsRow = detailView.querySelector(".detail-tabs");
+    const activeTab = tabsRow && tabsRow.querySelector(".m3-chip.active");
+    if (tabsRow && activeTab && tabsRow.scrollWidth > tabsRow.clientWidth) {
+      tabsRow.scrollLeft = prevTabsScroll;
+      const target = activeTab.offsetLeft - (tabsRow.clientWidth - activeTab.offsetWidth) / 2;
+      const reduced = window.HSUI && window.HSUI.isReduced();
+      tabsRow.scrollTo({ left: Math.max(0, target), behavior: reduced ? "auto" : "smooth" });
+    }
+
+    wireDetail(app, appId);
+    if (focusedId) {
+      const replacement = document.getElementById(focusedId);
+      if (replacement) {
+        replacement.focus({ preventScroll: true });
+        if (focusedSelection && replacement.setSelectionRange) replacement.setSelectionRange(...focusedSelection);
+      }
+    }
+  }
+
+  function plural(n, forms) {
+    const m10 = n % 10;
+    const m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return forms[0];
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return forms[1];
+    return forms[2];
+  }
+
+  function reviewsPanelHtml(app) {
+    const user = getUser();
+    const draft = reviewDrafts[app.id] || { text: "", rating: 5 };
+    const items = reviewsCache[app.id] || null;
+    const ratings = items ? items.map((r) => clampRating(r.rating)) : [];
+    const avgNum = ratings.length ? ratings.reduce((sum, n) => sum + n, 0) / ratings.length : 0;
+    const summary = ratings.length ? `
+      <div class="rating-summary">
+        <div class="rating-big">
+          <strong>${avgNum.toFixed(1)}</strong>
+          <span class="review-stars" aria-hidden="true">${starsText(avgNum)}</span>
+          <span>${ratings.length} ${plural(ratings.length, ["отзыв", "отзыва", "отзывов"])}</span>
+        </div>
+        <div class="rating-bars">
+          ${[5, 4, 3, 2, 1].map((n, i) => {
+            const c = ratings.filter((x) => x === n).length;
+            return `<div class="rating-bar" style="--i:${i}"><span>${n}</span><span class="bar"><i style="--w:${Math.round((c / ratings.length) * 100)}%"></i></span><span>${c}</span></div>`;
+          }).join("")}
+        </div>
+      </div>
+    ` : "";
+
+    const formHtml = user ? `
+      <form id="reviewForm" class="review-form">
+        <div class="stars-row" id="starsPicker" role="group" aria-label="Оценка">
+          ${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="star-btn ${n <= draft.rating ? "filled" : ""} ${n === draft.rating ? "active" : ""}" data-star="${n}" aria-label="${n} из 5" aria-pressed="${n === draft.rating ? "true" : "false"}">${svgIcon('star',26)}</button>`).join("")}
+        </div>
+        <textarea class="m3-input" id="reviewText" aria-label="Ваш отзыв о ${escapeHtml(app.name)}" maxlength="600" placeholder="Напишите ваш отзыв о ${escapeHtml(app.name)}..." required>${escapeHtml(draft.text)}</textarea>
+        <input type="text" id="reviewHp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" aria-hidden="true" />
+        <button class="m3-btn m3-btn-filled" type="submit">Опубликовать от имени @${escapeHtml(user.handle)}</button>
+      </form>
+    ` : `
+      <div class="sha-box" style="margin-top:0;">
+        <div class="info-text">Войдите или зарегистрируйтесь, чтобы оставить отзыв и оценку.</div>
+        <a class="m3-btn m3-btn-tonal" href="#account">Войти в аккаунт</a>
+      </div>
     `;
 
+    const listHtml = reviewErrors[app.id]
+      ? `<div class="review-load-error"><p class="info-text">Не удалось загрузить отзывы. Проверьте соединение и попробуйте ещё раз.</p><button class="m3-btn m3-btn-tonal" type="button" id="retryReviewsBtn">Повторить загрузку</button></div>`
+      : items === null
+      ? [0, 1, 2].map((i) => `<div class="review-item" style="--i:${i}" aria-hidden="true"><span class="skeleton skeleton-line w-40"></span><span class="skeleton skeleton-line w-90"></span><span class="skeleton skeleton-line w-70"></span></div>`).join("")
+      : items.length === 0
+        ? `<p class="info-text">Пока нет отзывов — станьте первым!</p>`
+        : items.map((r, i) => `
+          <div class="review-item" style="--i:${Math.min(i, 8)}">
+            <div class="review-head">
+              <span class="review-author">${authorHtml(r.handle, r.author, r.avatar)}</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="review-stars" aria-label="Оценка ${clampRating(r.rating)} из 5">${starsText(r.rating)}</span>
+                ${(user && user.handle === "dlz10" && r._key) ? `<button type="button" class="review-del-btn" data-del-review="${escapeHtml(r._key)}">Удалить</button>` : ""}
+              </div>
+            </div>
+            <div class="info-text" style="margin:0;">${escapeHtml(censorText(r.text))}</div>
+          </div>
+        `).join("");
+
+    return `
+      <h3>Отзывы</h3>
+      ${summary}
+      ${formHtml}
+      <div class="review-list" id="reviewsList">${listHtml}</div>
+    `;
+  }
+
+  function wireDetail(app, appId) {
+    detailView.querySelector('[data-share-app]')?.addEventListener('click',async()=>{
+      const url='https://herstore.pages.dev/#app='+appId;
+      try {
+        if(navigator.share)await navigator.share({title:app.name+' — HerStore',url});
+        else {await copyText(url);showSnackbar('Ссылка на '+app.name+' скопирована');}
+      }catch(error){if(error.name!=='AbortError')showSnackbar('Не удалось поделиться ссылкой. Попробуйте ещё раз.');}
+    });
     const backBtn = document.getElementById("backToCatalogBtn");
     if (backBtn) {
       backBtn.addEventListener("click", () => {
@@ -580,8 +864,11 @@
 
     detailView.querySelectorAll("[data-detail-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        currentDetailTab = btn.getAttribute("data-detail-tab") || "overview";
+        const next = btn.getAttribute("data-detail-tab") || "overview";
+        if (next === currentDetailTab) return;
+        currentDetailTab = next;
         renderDetail(appId);
+        detailView.querySelector(`[data-detail-tab="${next}"]`).focus({ preventScroll: true });
       });
     });
 
@@ -595,85 +882,117 @@
     if (copySha) {
       copySha.addEventListener("click", async () => {
         try {
-          await navigator.clipboard.writeText(app.sha256);
+          await copyText(app.sha256);
           showSnackbar("SHA-256 скопирован");
+          copySha.classList.add("is-done");
+          copySha.innerHTML = `${svgIcon("check", 17)}<span>Скопировано</span>`;
+          setTimeout(() => {
+            if (!copySha.isConnected) return;
+            copySha.classList.remove("is-done");
+            copySha.innerHTML = `${svgIcon("copy", 17)}<span>Копировать SHA-256</span>`;
+          }, 1800);
         } catch (_) {
           showSnackbar(app.sha256);
         }
       });
     }
 
-    if (currentDetailTab === "reviews") {
-      if (reviewsCache[app.id] === undefined) {
-        loadReviews(app.id);
-      }
-      let chosenStar = 5;
-      detailView.querySelectorAll("[data-star]").forEach((b) => {
-        b.addEventListener("click", () => {
-          chosenStar = Number(b.getAttribute("data-star")) || 5;
-          detailView.querySelectorAll("[data-star]").forEach((x) => {
-            x.classList.toggle("active", Number(x.getAttribute("data-star")) === chosenStar);
-          });
+    if (currentDetailTab !== "reviews") return;
+
+    if (reviewsCache[app.id] === undefined && !reviewErrors[app.id]) {
+      loadReviews(app.id);
+    }
+    const retryReviews = document.getElementById("retryReviewsBtn");
+    if (retryReviews) retryReviews.addEventListener("click", () => {
+      delete reviewErrors[app.id];
+      delete reviewsCache[app.id];
+      renderDetail(appId);
+    });
+    let chosenStar = (reviewDrafts[app.id] || {}).rating || 5;
+    const reviewText = document.getElementById("reviewText");
+    const saveDraft = () => { reviewDrafts[app.id] = { text: reviewText ? reviewText.value : "", rating: chosenStar }; };
+    if (reviewText) reviewText.addEventListener("input", saveDraft);
+    detailView.querySelectorAll("[data-star]").forEach((b) => {
+      b.addEventListener("click", () => {
+        chosenStar = Number(b.getAttribute("data-star")) || 5;
+        saveDraft();
+        detailView.querySelectorAll("[data-star]").forEach((x) => {
+          const n = Number(x.getAttribute("data-star"));
+          x.classList.toggle("filled", n <= chosenStar);
+          x.classList.toggle("active", n === chosenStar);
+          x.setAttribute("aria-pressed", n === chosenStar ? "true" : "false");
         });
       });
-      const rForm = document.getElementById("reviewForm");
-      if (rForm) {
-        rForm.addEventListener("submit", async (ev) => {
-          ev.preventDefault();
-          const hp = document.getElementById("reviewHp");
-          if (hp && hp.value) return;
-          const now = Date.now();
-          const lastAt = Number(sessionStorage.getItem("hs_last_rev") || 0);
-          if (now - lastAt < 10000) { showSnackbar("Подождите 10 секунд перед следующей отправкой"); return; }
-          const u = getUser();
-          const txtEl = document.getElementById("reviewText");
-          const text = censorText(txtEl ? txtEl.value.trim() : "");
-          if (!u || (!fbUser && !u.tgId) || text.length < 2) { showSnackbar("Войдите и введите минимум 2 символа"); return; }
-          sessionStorage.setItem("hs_last_rev", String(now));
-          const entry = { author: u.name, handle: u.handle, rating: chosenStar, text, ts: Date.now() };
-          if (u.avatar) entry.avatar = u.avatar;
-          if (u.tgId) entry.tgId = u.tgId;
-          try {
-            const uidKey = fbUser ? fbUser.uid : `tg_${u.tgId}`;
-            const q = fbUser ? `?auth=${encodeURIComponent(await fbUser.getIdToken())}` : "";
-            const res = await fetch(`${RTDB_STORE}/reviews/${app.id}/${uidKey}.json${q}`, {
-              method: "PUT",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(entry)
-            });
-            if (!res.ok) throw new Error("RTDB error");
-            entry._key = uidKey;
-            reviewsCache[app.id] = [entry, ...(reviewsCache[app.id] || []).filter((x) => x._key !== uidKey)];
-            showSnackbar("Отзыв опубликован!");
-            renderDetail(appId);
-          } catch (_) {
-            showSnackbar("Ошибка отправки отзыва");
-          }
-        });
-      }
-      detailView.querySelectorAll("[data-del-review]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const rKey = btn.getAttribute("data-del-review");
-          if (!rKey || !fbUser) { showSnackbar("Для удаления войдите через Google как @dlz10"); return; }
-          try {
-            const tok = await fbUser.getIdToken();
-            const res = await fetch(`${RTDB_STORE}/reviews/${app.id}/${rKey}.json?auth=${encodeURIComponent(tok)}`, { method: "DELETE" });
-            if (!res.ok) throw new Error("delete failed");
-            reviewsCache[app.id] = (reviewsCache[app.id] || []).filter((x) => x._key !== rKey);
-            showSnackbar("Отзыв удалён");
-            renderDetail(appId);
-          } catch (_) {
-            showSnackbar("Нет прав на удаление");
-          }
-        });
+    });
+    const rForm = document.getElementById("reviewForm");
+    if (rForm) {
+      rForm.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const hp = document.getElementById("reviewHp");
+        if (hp && hp.value) return;
+        const now = Date.now();
+        let lastAt = 0;
+        try { lastAt = Number(sessionStorage.getItem("hs_last_rev") || 0); } catch (_) {}
+        if (now - lastAt < 10000) { showSnackbar("Подождите 10 секунд перед следующей отправкой"); return; }
+        const u = getUser();
+        const txtEl = document.getElementById("reviewText");
+        const text = censorText(txtEl ? txtEl.value.trim() : "");
+        if (!u || (!fbUser && !u.tgId) || text.length < 2) {
+          rForm.classList.remove("is-shaking");
+          void rForm.offsetWidth;
+          rForm.classList.add("is-shaking");
+          showSnackbar("Войдите и введите минимум 2 символа");
+          return;
+        }
+        const submitBtn = rForm.querySelector("button[type='submit']");
+        if (submitBtn) submitBtn.disabled = true;
+        const entry = { author: u.name, handle: u.handle, rating: chosenStar, text, ts: Date.now() };
+        if (u.avatar) entry.avatar = u.avatar;
+        if (u.tgId) entry.tgId = u.tgId;
+        try {
+          const uidKey = fbUser ? fbUser.uid : `tg_${u.tgId}`;
+          const q = fbUser ? `?auth=${encodeURIComponent(await fbUser.getIdToken())}` : "";
+          const res = await fetch(`${RTDB_STORE}/reviews/${app.id}/${uidKey}.json${q}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(entry)
+          });
+          if (!res.ok) throw new Error("RTDB error");
+          try { sessionStorage.setItem("hs_last_rev", String(now)); } catch (_) {}
+          delete reviewDrafts[app.id];
+          entry._key = uidKey;
+          reviewsCache[app.id] = [entry, ...(reviewsCache[app.id] || []).filter((x) => x._key !== uidKey)];
+          showSnackbar("Отзыв опубликован!");
+          if (window.location.hash.toLowerCase() === `#app=${appId}` && currentDetailTab === "reviews") renderDetail(appId);
+        } catch (_) {
+          if (submitBtn) submitBtn.disabled = false;
+          showSnackbar("Ошибка отправки отзыва");
+        }
       });
     }
+    detailView.querySelectorAll("[data-del-review]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const rKey = btn.getAttribute("data-del-review");
+        if (!rKey || !fbUser) { showSnackbar("Для удаления войдите через Google как @dlz10"); return; }
+        try {
+          const tok = await fbUser.getIdToken();
+          const res = await fetch(`${RTDB_STORE}/reviews/${app.id}/${rKey}.json?auth=${encodeURIComponent(tok)}`, { method: "DELETE" });
+          if (!res.ok) throw new Error("delete failed");
+          reviewsCache[app.id] = (reviewsCache[app.id] || []).filter((x) => x._key !== rKey);
+          showSnackbar("Отзыв удалён");
+          renderDetail(appId);
+        } catch (_) {
+          showSnackbar("Нет прав на удаление");
+        }
+      });
+    });
   }
 
   function getUser() {
     try {
       const raw = localStorage.getItem("herstore_user");
-      return raw ? JSON.parse(raw) : null;
+      const user = raw ? JSON.parse(raw) : null;
+      return user && typeof user === "object" && typeof user.handle === "string" && /^[a-z0-9_]{3,64}$/i.test(user.handle) ? user : null;
     } catch (_) { return null; }
   }
 
@@ -684,14 +1003,15 @@
 
   async function loadReviews(appId) {
     try {
-      const res = await fetch(`${RTDB_STORE}/reviews/${appId}.json`, { cache: "no-store" });
-      const data = res.ok ? await res.json() : null;
+      const res = await fetchWithTimeout(`${RTDB_STORE}/reviews/${appId}.json`, { cache: "no-store" });
+      if (!res.ok) throw new Error("reviews unavailable");
+      const data = await res.json();
       const arr = data ? Object.entries(data).filter(([, x]) => x && x.text).map(([k, x]) => ({ ...x, _key: k })).sort((a, b) => (b.ts || 0) - (a.ts || 0)) : [];
       reviewsCache[appId] = arr;
     } catch (_) {
-      reviewsCache[appId] = [];
+      reviewErrors[appId] = true;
     }
-    if (window.location.hash === `#app=${appId}` && currentDetailTab === "reviews") {
+    if (window.location.hash.toLowerCase() === `#app=${appId}` && currentDetailTab === "reviews") {
       renderDetail(appId);
     }
   }
@@ -700,6 +1020,7 @@
     if (settingsView) settingsView.classList.add("hidden");
     if (accountView) accountView.classList.add("hidden");
     detailView.classList.add("hidden");
+    detailView.removeAttribute("data-rendered");
     catalogView.classList.remove("hidden");
     renderCatalog();
   }
@@ -711,14 +1032,21 @@
 
   function renderSettings() {
     if (!settingsView) return;
+    const isRerender = !settingsView.classList.contains("hidden");
     catalogView.classList.add("hidden");
     detailView.classList.add("hidden");
     settingsView.classList.remove("hidden");
 
     const curSeed = html.getAttribute("data-seed") || "violet";
-    const curMode = html.getAttribute("data-mode") || "light";
     let compact = false;
-    try { compact = localStorage.getItem("herstore_compact") === "1"; } catch (_) {}
+    let savedMode = null;
+    let reducedMotion = false;
+    try {
+      compact = localStorage.getItem("herstore_compact") === "1";
+      savedMode = localStorage.getItem("herstore_mode");
+      reducedMotion = localStorage.getItem("herstore_motion") === "reduced";
+    } catch (_) {}
+    const modeChoice = savedMode === "light" || savedMode === "dark" ? savedMode : "system";
 
     const seeds = [
       { id: "violet", label: "Фиолет" },
@@ -726,9 +1054,16 @@
       { id: "sage", label: "Шалфей" },
       { id: "mono", label: "Моно" }
     ];
+    const modes = [
+      { id: "light", label: "Светлая" },
+      { id: "dark", label: "Тёмная" },
+      { id: "system", label: "Как в системе" }
+    ];
+    let i = 0;
+    const n = () => i++;
 
     settingsView.innerHTML = `
-      <div class="settings-page">
+      <div class="settings-page ${isRerender ? "no-enter" : ""}">
         <div class="settings-head">
           <a class="m3-btn m3-btn-tonal" href="#/">← Назад</a>
           <h1>Настройки</h1>
@@ -736,27 +1071,33 @@
 
         <div class="settings-group-title">Внешний вид</div>
         <div class="settings-stack">
-          <div class="settings-card">
+          <div class="settings-card" style="--i:${n()}">
             <div class="settings-label">Тема оформления</div>
             <div class="settings-pills">
-              <button class="settings-pill ${curMode === "light" ? "active" : ""}" data-set-mode="light" type="button">Светлая</button>
-              <button class="settings-pill ${curMode === "dark" ? "active" : ""}" data-set-mode="dark" type="button">Тёмная</button>
+              ${modes.map((m) => `<button class="settings-pill ${modeChoice === m.id ? "active" : ""}" data-set-mode="${m.id}" type="button" aria-pressed="${modeChoice === m.id ? "true" : "false"}">${m.label}</button>`).join("")}
             </div>
           </div>
-          <div class="settings-card">
+          <div class="settings-card" style="--i:${n()}">
             <div class="settings-label">Палитра Material You 3</div>
             <div class="settings-pills">
-              ${seeds.map((s) => `<button class="settings-pill ${curSeed === s.id ? "active" : ""}" data-set-seed="${s.id}" type="button">${s.label}</button>`).join("")}
+              ${seeds.map((sd) => `<button class="settings-pill ${curSeed === sd.id ? "active" : ""}" data-set-seed="${sd.id}" type="button" aria-pressed="${curSeed === sd.id ? "true" : "false"}"><span class="pill-swatch" data-seed-swatch="${sd.id}"></span>${sd.label}</button>`).join("")}
             </div>
+          </div>
+          <div class="settings-card settings-row" style="--i:${n()}">
+            <div>
+              <div class="settings-label" style="margin-bottom:2px">Уменьшить анимацию</div>
+              <div class="settings-sub">Отключает пружинные переходы, параллакс и вращение фигур</div>
+            </div>
+            <button id="motionSwitch" class="m3-switch" type="button" role="switch" aria-checked="${reducedMotion ? "true" : "false"}" aria-label="Уменьшить анимацию"></button>
           </div>
         </div>
 
         <div class="settings-group-title">Каталог</div>
         <div class="settings-stack">
-          <div class="settings-card settings-row">
+          <div class="settings-card settings-row" style="--i:${n()}">
             <div>
               <div class="settings-label" style="margin-bottom:2px">Компактные карточки</div>
-              <div class="settings-sub">Скрывать теги версии и пакета на главной странице</div>
+              <div class="settings-sub">Скрывать описание и теги версии и пакета на главной странице</div>
             </div>
             <button id="compactSwitch" class="m3-switch" type="button" role="switch" aria-checked="${compact ? "true" : "false"}" aria-label="Компактные карточки"></button>
           </div>
@@ -764,35 +1105,35 @@
 
         <div class="settings-group-title">О магазине HerStore</div>
         <div class="settings-stack">
-          <a class="settings-card settings-link-row" href="download/HerStore.apk" download>
+          <a class="settings-card settings-link-row" style="--i:${n()}" href="download/HerStore.apk" download>
             <div>
               <div class="settings-label" style="margin-bottom:2px">Скачать приложение HerStore (Android APK)</div>
-              <div class="settings-sub">Версия 1.0 · xyz.dlz10.herstore · Android 7.0+</div>
+              <div class="settings-sub">Версия 2.0.1 · нативное приложение · Android 7.0+</div>
             </div>
             <span class="settings-chev">›</span>
           </a>
-          <a class="settings-card settings-link-row" href="https://github.com/10dlz/HerStore/releases/download/v1.0/HerStore.ipa">
+          <a class="settings-card settings-link-row" style="--i:${n()}" href="https://github.com/10dlz/HerStore/releases/download/v2.0.1/HerStore.ipa">
             <div>
               <div class="settings-label" style="margin-bottom:2px">Скачать HerStore для iPhone (.ipa)</div>
-              <div class="settings-sub">Версия 1.0 · iOS 15.0+ · AltStore / SideStore / ESign</div>
+              <div class="settings-sub">Версия 2.0.1 · iOS 15.0+ · нужна подпись через AltStore / SideStore</div>
             </div>
             <span class="settings-chev">›</span>
           </a>
-          <a class="settings-card settings-link-row" href="https://t.me/HerDlz10" target="_blank" rel="noopener noreferrer">
+          <a class="settings-card settings-link-row" style="--i:${n()}" href="https://t.me/HerDlz10" target="_blank" rel="noopener noreferrer">
             <div>
               <div class="settings-label" style="margin-bottom:2px">Telegram-канал @HerDlz10</div>
               <div class="settings-sub">Новости обновлений HerMax, HerGram и HerTok</div>
             </div>
             <span class="settings-chev">›</span>
           </a>
-          <a class="settings-card settings-link-row" href="https://t.me/dlz10" target="_blank" rel="noopener noreferrer">
+          <a class="settings-card settings-link-row" style="--i:${n()}" href="https://t.me/dlz10" target="_blank" rel="noopener noreferrer">
             <div>
               <div class="settings-label" style="margin-bottom:2px">Разработчик @dlz10</div>
               <div class="settings-sub">Обратная связь и вопросы по модам</div>
             </div>
             <span class="settings-chev">›</span>
           </a>
-          <div class="settings-card">
+          <div class="settings-card" style="--i:${n()}">
             <div class="settings-label" style="margin-bottom:2px">Права и лицензия</div>
             <div class="settings-sub">HerStore · @dlz10.xyz · All Rights Reserved (Read-Only audit).</div>
           </div>
@@ -801,17 +1142,37 @@
     `;
 
     settingsView.querySelectorAll("[data-set-mode]").forEach((b) => {
-      b.addEventListener("click", () => {
-        applyTheme(html.getAttribute("data-seed"), b.getAttribute("data-set-mode"));
-        renderSettings();
+      b.addEventListener("click", (ev) => {
+        const choice = b.getAttribute("data-set-mode");
+        themeSwap(ev, () => {
+          if (choice === "system") {
+            try { localStorage.removeItem("herstore_mode"); } catch (_) {}
+            applyTheme(html.getAttribute("data-seed"), systemMode(), "seed");
+          } else {
+            applyTheme(html.getAttribute("data-seed"), choice);
+          }
+          renderSettings();
+        });
       });
     });
     settingsView.querySelectorAll("[data-set-seed]").forEach((b) => {
-      b.addEventListener("click", () => {
-        applyTheme(b.getAttribute("data-set-seed"), html.getAttribute("data-mode"));
-        renderSettings();
+      b.addEventListener("click", (ev) => {
+        themeSwap(ev, () => {
+          applyTheme(b.getAttribute("data-set-seed"), html.getAttribute("data-mode"), "seed");
+          renderSettings();
+        });
       });
     });
+    const motionSw = document.getElementById("motionSwitch");
+    if (motionSw) {
+      motionSw.addEventListener("click", () => {
+        const next = motionSw.getAttribute("aria-checked") !== "true";
+        motionSw.setAttribute("aria-checked", next ? "true" : "false");
+        html.classList.toggle("reduce-motion", next);
+        try { localStorage.setItem("herstore_motion", next ? "reduced" : "full"); } catch (_) {}
+        showSnackbar(next ? "Анимации уменьшены" : "Анимации включены");
+      });
+    }
     const sw = document.getElementById("compactSwitch");
     if (sw) {
       sw.addEventListener("click", () => {
@@ -823,7 +1184,7 @@
     }
   }
 
-  function renderAccount() {
+  function renderAccount(forceLogin = false) {
     if (!accountView) return;
     catalogView.classList.add("hidden");
     detailView.classList.add("hidden");
@@ -831,22 +1192,24 @@
     accountView.classList.remove("hidden");
 
     const user = getUser();
-    if ((fbUser && user) || (user && user.tgId)) {
+    if (!forceLogin && ((fbUser && user) || (user && user.tgId))) {
       accountView.innerHTML = `
         <div class="settings-page auth-box">
           <div class="settings-head">
             <a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a>
             <h1>Аккаунт</h1>
           </div>
-          <div class="surface-card" style="text-align:center;">
+          <div class="surface-card profile-card">
             <div class="auth-avatar">${avatarInnerHtml(user.avatar, user.name || user.handle)}</div>
             <h2 style="margin:4px 0 2px;">${escapeHtml(user.name)} ${user.handle === "dlz10" ? VERIFIED_BADGE : ""}</h2>
             <p class="info-text" style="margin:0 0 12px;">@${escapeHtml(user.handle)} · Вход выполнен</p>
-            ${renderBadgesHtml({}, user.handle === "dlz10")}
+            <div data-account-badges>${renderBadgesHtml({}, user.handle === "dlz10")}</div>
             <div class="avatar-presets">
               ${["assets/cats/kitty_h_lavender.webp", "assets/cats/kitty_send_purple.webp", "assets/cats/kitty_music_purple.webp", "assets/cats/kitty_h_dark.webp"].map((p) => `<button type="button" class="avatar-preset-btn" data-set-avatar="${p}" title="Поставить котика"><img src="${p}" alt="" /></button>`).join("")}
             </div>
-            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+            <div class="profile-actions">
+              <a class="m3-btn m3-btn-filled" href="#messages">Сообщения</a>
+              ${user.tgId ? '<button class="m3-btn m3-btn-tonal" id="verifyTelegramBtn" type="button">Подтвердить вход для ЛС</button>' : ''}
               <label class="m3-btn m3-btn-tonal" style="cursor:pointer;">Загрузить фото<input id="avatarFileInput" type="file" accept="image/*" hidden /></label>
               <a class="m3-btn m3-btn-tonal" href="#u=${escapeHtml(user.handle)}">Мой профиль</a>
               <button class="m3-btn m3-btn-outlined" id="logoutBtn" type="button">Выйти</button>
@@ -854,8 +1217,24 @@
           </div>
         </div>
       `;
+      if(window.HSAccount)window.HSAccount.mountAccount(accountView);
+      fetchWithTimeout(`${RTDB_STORE}/badges/${encodeURIComponent(user.handle)}.json`, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((bData) => {
+          const box = accountView && accountView.querySelector("[data-account-badges]");
+          if (box && bData) box.innerHTML = renderBadgesHtml(bData, user.handle === "dlz10");
+        })
+        .catch(() => {});
       const saveNewAvatar = async (avVal) => {
         try {
+          if (user.tgId) {
+            await window.HSMessages.request({action:"avatar",avatar:avVal});
+            user.avatar=avVal;
+            localStorage.setItem("herstore_user",JSON.stringify(user));
+            showSnackbar("Аватарка обновлена!");
+            if(window.location.hash==="#account") renderAccount();
+            return;
+          }
           const q = fbUser ? `?auth=${encodeURIComponent(await fbUser.getIdToken())}` : "";
           const body = { avatar: avVal };
           if (user.tgId) body.tgId = user.tgId;
@@ -868,11 +1247,13 @@
           user.avatar = avVal;
           localStorage.setItem("herstore_user", JSON.stringify(user));
           showSnackbar("Аватарка обновлена!");
-          renderAccount();
+          if (window.location.hash === "#account") renderAccount();
         } catch (_) {
           showSnackbar("Ошибка сохранения аватарки");
         }
       };
+      const verifyTelegram=document.getElementById("verifyTelegramBtn");
+      if(verifyTelegram) verifyTelegram.addEventListener("click",()=>renderAccount(true));
       accountView.querySelectorAll("[data-set-avatar]").forEach((b) => {
         b.addEventListener("click", () => saveNewAvatar(b.getAttribute("data-set-avatar")));
       });
@@ -901,6 +1282,11 @@
       const lo = document.getElementById("logoutBtn");
       if (lo) {
         lo.addEventListener("click", async () => {
+          if (window.HSMessages) {
+            await window.HSMessages.request({action:"logout"}).catch(()=>{});
+            window.HSMessages.clear();
+            window.HSAccount?.clear();
+          }
           localStorage.removeItem("herstore_user");
           if (fbAuth) await fbAuth.signOut();
           showSnackbar("Вы вышли из аккаунта");
@@ -977,7 +1363,7 @@
             }
             localStorage.setItem("herstore_user", JSON.stringify({ uid: fbUser.uid, handle, name }));
             showSnackbar(`Профиль @${handle} создан!`);
-            renderAccount();
+            if (window.location.hash === "#account") renderAccount();
           } catch (e) {
             const msg = "Ошибка регистрации: " + ((e && e.message) ? e.message : "проверьте соединение");
             if (cStat) cStat.textContent = msg;
@@ -996,15 +1382,17 @@
           <a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a>
           <h1>Аккаунт HerStore</h1>
         </div>
-        <div class="surface-card" style="text-align:center;">
+        <div class="surface-card profile-card">
           <div class="auth-avatar">H</div>
           <h2 style="margin:4px 0 6px;">Вход в HerStore</h2>
           <p class="info-text" style="margin:0 0 18px;">Войдите через Google или Telegram, чтобы оставлять отзывы и создать свой профиль.</p>
-          <button class="m3-btn m3-btn-filled" id="googleLoginBtn" type="button" style="width:100%;justify-content:center;">Войти через Google</button>
+          <div class="login-stack">
+          <button class="m3-btn m3-btn-filled m3-btn-lg" id="googleLoginBtn" type="button" style="width:100%;">Войти через Google</button>
           <div class="tg-login-box" role="button" aria-label="Войти через Telegram">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65 10.06 14l8.48-7.66c.37-.33-.08-.5-.57-.19L7.48 12.74 2.95 11.3c-.98-.3-.99-.97.22-1.45L20.86 3c.82-.3 1.54.2 1.27 1.45l-3.01 14.18c-.21.99-.81 1.23-1.64.77l-4.54-3.35-2.19 2.11c-.24.24-.45.45-.97.49Z"/></svg>
             <span>Войти через Telegram</span>
             <div id="tgLoginWrap" class="tg-widget-overlay"></div>
+          </div>
           </div>
         </div>
       </div>
@@ -1028,36 +1416,14 @@
     if (tgWrap) {
       window.onTelegramAuth = async (tgUser) => {
         if (!tgUser || !tgUser.id) return;
-        const handle = (tgUser.username || `tg_${tgUser.id}`).toLowerCase().replace(/[^a-z0-9_]/g, "");
-        const name = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") || handle;
-        const uidKey = `tg_${tgUser.id}`;
         try {
-          const check = await fetch(`${RTDB_STORE}/uidMap/${uidKey}.json`, { cache: "no-store" });
-          const existingMap = check.ok ? await check.json() : null;
-          let finalHandle = existingMap && existingMap.handle ? existingMap.handle : handle;
-          let finalName = existingMap && existingMap.name ? existingMap.name : name;
-          if (!existingMap || !existingMap.handle) {
-            const accCheck = await fetch(`${RTDB_STORE}/accounts/${finalHandle}.json`, { cache: "no-store" });
-            const accExists = accCheck.ok ? await accCheck.json() : null;
-            if (accExists && accExists.tgId !== tgUser.id) {
-              finalHandle = `tg_${tgUser.id}`;
-            }
-            await fetch(`${RTDB_STORE}/accounts/${finalHandle}.json`, {
-              method: "PUT",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ uid: uidKey, handle: finalHandle, name: finalName, tgId: tgUser.id, createdAt: Date.now() })
-            });
-            await fetch(`${RTDB_STORE}/uidMap/${uidKey}.json`, {
-              method: "PUT",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ handle: finalHandle, name: finalName, tgId: tgUser.id })
-            });
-          }
-          localStorage.setItem("herstore_user", JSON.stringify({ uid: uidKey, handle: finalHandle, name: finalName, tgId: tgUser.id }));
-          showSnackbar(`Вход через Telegram: ${finalName}`);
-          renderAccount();
-        } catch (_) {
-          showSnackbar("Ошибка входа через Telegram");
+          const verified=await window.HSMessages.request({action:"telegram-login",user:tgUser});
+          localStorage.setItem("herstore_user",JSON.stringify({...verified.user,uid:verified.uid,tgId:verified.tgId}));
+          if(fbAuth && fbUser) await fbAuth.signOut();
+          showSnackbar(`Вход через Telegram: ${verified.user.name}`);
+          if (window.location.hash === "#account") renderAccount();
+        } catch (error) {
+          showSnackbar(error.message || "Ошибка входа через Telegram");
         }
       };
       const s = document.createElement("script");
@@ -1072,15 +1438,18 @@
     }
   }
 
+  let profileRequest = 0;
   async function renderProfile(handle) {
     if (!accountView) return;
+    const requestId = ++profileRequest;
     const clean = String(handle || "").trim().toLowerCase().replace(/^@/, "");
+    const profileRoute = window.location.hash.toLowerCase();
     catalogView.classList.add("hidden");
     detailView.classList.add("hidden");
     if (settingsView) settingsView.classList.add("hidden");
     accountView.classList.remove("hidden");
 
-    accountView.innerHTML = `<div class="settings-page"><div class="settings-head"><a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a><h1>Профиль</h1></div><div class="surface-card"><p class="info-text">Загрузка профиля @${escapeHtml(clean)}...</p></div></div>`;
+    if (routeChanged) accountView.innerHTML = `<div class="settings-page"><div class="settings-head"><a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a><h1>Профиль</h1></div><div class="surface-card profile-card" aria-busy="true"><span class="skeleton skeleton-avatar"></span><span class="skeleton skeleton-line w-40" style="margin:16px auto 0;height:20px;"></span><span class="skeleton skeleton-line w-70" style="margin:12px auto 0;"></span><p class="sr-only">Загрузка профиля @${escapeHtml(clean)}...</p></div></div>`;
 
     let acc = null;
     try {
@@ -1128,35 +1497,23 @@
       if (br.ok) badges = (await br.json()) || {};
     } catch (_) {}
 
+    if (requestId !== profileRequest || window.location.hash.toLowerCase() !== profileRoute) return;
     const me = getUser();
-    const iAmAdmin = Boolean(me && me.handle === "dlz10" && fbUser);
     const hasVerified = isDev || Boolean(badges.verified);
 
-    const adminBlock = iAmAdmin ? `
-      <div class="settings-group-title">Выдача значков (@dlz10)</div>
-      <div class="surface-card">
-        <div class="settings-pills">
-          ${Object.keys(BADGE_DEFS).map((k) => {
-            const on = Boolean(badges[k]);
-            return `<button class="settings-pill ${on ? "active" : ""}" type="button" data-toggle-badge="${k}">${on ? "✓ " : "+ "}${escapeHtml(BADGE_DEFS[k].label)}</button>`;
-          }).join("")}
-        </div>
-      </div>
-    ` : "";
-
     accountView.innerHTML = `
-      <div class="settings-page">
+      <div class="settings-page no-enter">
         <div class="settings-head">
           <a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a>
           <h1>Профиль</h1>
         </div>
-        <div class="surface-card" style="text-align:center;">
+        <div class="surface-card profile-card">
           <div class="auth-avatar">${avatarInnerHtml(acc && acc.avatar, displayName)}</div>
           <h2 style="margin:4px 0 2px;">${escapeHtml(displayName)} ${hasVerified ? VERIFIED_BADGE : ""}</h2>
           <p class="info-text" style="margin:0;">@${escapeHtml(clean)} · ${isDev ? "Официальный разработчик" : (acc ? "Участник HerStore" : "Профиль")}</p>
           ${renderBadgesHtml(badges, isDev)}
+          ${acc && (!me || me.handle!==clean) ? `<div class="profile-actions"><a class="m3-btn m3-btn-filled" href="#chat=${escapeHtml(clean)}">Написать сообщение</a></div>` : acc ? '<div class="profile-actions"><a class="m3-btn m3-btn-filled" href="#messages">Мои сообщения</a></div>' : ''}
         </div>
-        ${adminBlock}
         ${appsBlock}
         <div class="settings-group-title">Отзывы пользователя (${userReviews.length})</div>
         <div class="review-list">
@@ -1166,7 +1523,7 @@
               <div class="review-item">
                 <div class="review-head">
                   <a href="#app=${escapeHtml(r.appId)}" class="review-author" style="color:inherit;text-decoration:none;">${escapeHtml((APPS[r.appId] && APPS[r.appId].name) || r.appId)}</a>
-                  <span class="review-stars">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span>
+                  <span class="review-stars">${starsText(r.rating)}</span>
                 </div>
                 <div class="info-text" style="margin:0;">${escapeHtml(censorText(r.text))}</div>
               </div>
@@ -1174,29 +1531,6 @@
         </div>
       </div>
     `;
-
-    if (iAmAdmin) {
-      accountView.querySelectorAll("[data-toggle-badge]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const bk = btn.getAttribute("data-toggle-badge");
-          if (!bk || !fbUser) return;
-          const nextVal = !badges[bk];
-          try {
-            const tok = await fbUser.getIdToken();
-            const res = await fetch(`${RTDB_STORE}/badges/${clean}/${bk}.json?auth=${encodeURIComponent(tok)}`, {
-              method: nextVal ? "PUT" : "DELETE",
-              headers: { "Content-Type": "application/json" },
-              body: nextVal ? "true" : undefined
-            });
-            if (!res.ok) throw new Error("badge write failed");
-            showSnackbar(nextVal ? `Значок «${BADGE_DEFS[bk].label}» выдан` : `Значок снят`);
-            renderProfile(clean);
-          } catch (_) {
-            showSnackbar("Ошибка выдачи значка");
-          }
-        });
-      });
-    }
   }
 
   function playPurr() {
@@ -1223,19 +1557,29 @@
       lfo.start();
       osc.stop(ctx.currentTime + 0.58);
       lfo.stop(ctx.currentTime + 0.58);
+      osc.onended = () => { ctx.close().catch(() => {}); };
     } catch (_) {}
   }
 
   function spawnPaws(x, y) {
-    const icons = ["🐾", "💜", "✨", "🐱"];
-    for (let i = 0; i < 4; i++) {
+    const icons = ["paw", "heart", "spark", "star"];
+    const cx = x || window.innerWidth / 2;
+    const cy = y || window.innerHeight / 2;
+    const count = window.HSUI && window.HSUI.isReduced() ? 2 : 7;
+    for (let i = 0; i < count; i++) {
       const el = document.createElement("span");
       el.className = "paw-particle";
-      el.textContent = icons[Math.floor(Math.random() * icons.length)];
-      el.style.left = `${(x || window.innerWidth / 2) + (Math.random() * 54 - 27)}px`;
-      el.style.top = `${(y || window.innerHeight / 2) + (Math.random() * 24 - 12)}px`;
+      el.innerHTML = svgIcon(icons[Math.floor(Math.random() * icons.length)],22);
+      const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
+      const dist = 50 + Math.random() * 60;
+      el.style.setProperty("--x", `${cx - 10}px`);
+      el.style.setProperty("--y", `${cy - 12}px`);
+      el.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+      el.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+      el.style.setProperty("--r", `${(Math.random() - 0.5) * 70}deg`);
+      el.style.animationDelay = `${i * 25}ms`;
       document.body.appendChild(el);
-      setTimeout(() => el.remove(), 900);
+      setTimeout(() => el.remove(), 1100 + i * 25);
     }
   }
 
@@ -1263,10 +1607,10 @@
           <h1>Кошачий тайник</h1>
         </div>
         <div class="surface-card">
-          <p class="info-text" style="margin-top:0;">Нажми на любого котика, чтобы погладить его (со звуком мурлыканья!). Всего поглаживаний: <strong id="kittyPetsCount">${pets}</strong></p>
+          <p class="info-text" style="margin-top:0;">Нажми на любого котика, чтобы погладить его (со звуком мурлыканья!). Всего поглаживаний: <strong id="kittyPetsCount" class="pet-counter">${pets}</strong></p>
           <div class="kitty-vault-grid">
-            ${kitties.map((k) => `
-              <div class="kitty-card" data-pet-kitty>
+            ${kitties.map((k, i) => `
+              <div class="kitty-card" style="--i:${i}" data-pet-kitty>
                 <img src="${k.img}" alt="${escapeHtml(k.title)}" />
                 <div class="kitty-card-title">${escapeHtml(k.title)}</div>
                 <div class="kitty-card-sub">${escapeHtml(k.sub)}</div>
@@ -1281,12 +1625,202 @@
         pets += 1;
         try { localStorage.setItem("herstore_kitty_pets", String(pets)); } catch (_) {}
         const cnt = document.getElementById("kittyPetsCount");
-        if (cnt) cnt.textContent = String(pets);
+        if (cnt) {
+          cnt.textContent = String(pets);
+          cnt.classList.remove("bump");
+          void cnt.offsetWidth;
+          cnt.classList.add("bump");
+        }
+        card.classList.remove("is-petted");
+        void card.offsetWidth;
+        card.classList.add("is-petted");
         playPurr();
         spawnPaws(ev.clientX, ev.clientY);
-        showSnackbar("Муррр~ 🐾");
+        showSnackbar("Муррр~");
       });
     });
+  }
+
+  function renderAppBadgePage(appHint, initialCode) {
+    if (!accountView) return;
+    catalogView.classList.add("hidden");
+    detailView.classList.add("hidden");
+    if (settingsView) settingsView.classList.add("hidden");
+    accountView.classList.remove("hidden");
+
+    const appId = ["hermax", "hergram", "hertok"].includes(appHint) ? appHint : "hermax";
+    const appMeta = {
+      hermax:  { name: "HerMax",  back: "#app=hermax",  scheme: (c) => `hermax://redeem?code=${encodeURIComponent(c)}`, hint: "HerMax Studio → Значки → Активировать код" },
+      hergram: { name: "HerGram", back: "#app=hergram", scheme: (c) => `tg://hergram?badge=${encodeURIComponent(c)}`,     hint: "Настройки → HerGram Studio → Активировать код значка" },
+      hertok:  { name: "HerTok",  back: "#app=hertok",  scheme: (c) => `hertok://redeem?code=${encodeURIComponent(c)}`,  hint: "HerTok Studio → Значки → Активировать код" }
+    }[appId];
+
+    const cleanCode = String(initialCode || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+    accountView.innerHTML = `
+      <div class="settings-page">
+        <div class="settings-head">
+          <a class="m3-btn m3-btn-tonal" href="${appMeta.back}">← К ${appMeta.name}</a>
+          <h1>Значки ${appMeta.name}</h1>
+        </div>
+        <div class="surface-card" style="margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+            <span class="hs-icon" data-icon="${appId}" style="width:52px;height:52px;border-radius:16px;"></span>
+            <div>
+              <h2 style="margin:0;font-size:19px;">Активация кода и Саппортер</h2>
+              <div class="info-text" style="margin:2px 0 0;">Выдаётся в приложении ${appMeta.name} (для профиля, групп и каналов)</div>
+            </div>
+          </div>
+          <form id="appCodeForm" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <input id="appCodeInput" class="m3-input" type="text" placeholder="Код, напр. ABCD_123FHG456" value="${escapeHtml(cleanCode)}" style="flex:1;min-width:210px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;min-height:44px;resize:none;" />
+            <button type="submit" class="m3-btn m3-btn-filled">Проверить код</button>
+          </form>
+          <div id="appCodeResult" style="margin-top:14px;"></div>
+        </div>
+        <div class="surface-card">
+          <h3 style="margin-top:0;">Значок Саппортера за поддержку проекта</h3>
+          <p class="info-text" style="margin-top:0;">Поддержите развитие проекта и получите от <strong>@dlz10</strong> персональный код или прямую ссылку на значок <strong>Саппортер</strong> для приложения.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a class="m3-btn m3-btn-filled" href="https://t.me/dlz10" target="_blank" rel="noopener noreferrer">Написать @dlz10</a>
+            <a class="m3-btn m3-btn-tonal" href="https://t.me/HerDlz10" target="_blank" rel="noopener noreferrer">Канал @HerDlz10</a>
+            <a class="m3-btn m3-btn-outlined" href="${appMeta.back}">Скачать ${appMeta.name}</a>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const resEl = document.getElementById("appCodeResult");
+    const inputEl = document.getElementById("appCodeInput");
+    const formEl = document.getElementById("appCodeForm");
+
+    async function lookupCodeForApp(candidateApp, codeStr) {
+      let hadNetworkError = false;
+      try {
+        const resp = await fetchWithTimeout(`https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/${candidateApp}/codes/${encodeURIComponent(codeStr)}.json`, { cache: "no-store" });
+        if (resp.ok) {
+          const doc = await resp.json();
+          if (doc && (doc.cid || doc.m || doc.presets || doc.preset)) {
+            return { candidateApp, doc, claims: null, networkError: false };
+          }
+          return { candidateApp, doc: null, claims: null, networkError: false };
+        }
+        hadNetworkError = true;
+      } catch (_) {
+        hadNetworkError = true;
+      }
+      try {
+        const pResp = await fetchWithTimeout(`/api/hergram-badges?action=code&app=${encodeURIComponent(candidateApp)}&code=${encodeURIComponent(codeStr)}`, { cache: "no-store" });
+        if (pResp.ok) {
+          const payload = await pResp.json();
+          if (payload && payload.ok) {
+            if (payload.found && payload.doc) {
+              return { candidateApp, doc: payload.doc, claims: payload.claims || null, networkError: false };
+            }
+            return { candidateApp, doc: null, claims: null, networkError: false };
+          }
+        }
+        hadNetworkError = true;
+      } catch (_) {
+        hadNetworkError = true;
+      }
+      return { candidateApp, doc: null, claims: null, networkError: hadNetworkError };
+    }
+
+    async function lookupAcrossApps(codeStr) {
+      const allApps = ["hergram", "hermax", "hertok"];
+      const order = appHint ? [appId, ...allApps.filter((x) => x !== appId)] : ["hermax", "hergram", "hertok"];
+      let allFailed = true;
+      for (const candidateApp of order) {
+        const res = await lookupCodeForApp(candidateApp, codeStr);
+        if (!res.networkError) allFailed = false;
+        if (res.doc) return { ...res, allFailed: false };
+      }
+      return { doc: null, allFailed };
+    }
+
+    async function inspectCode(codeVal) {
+      const c = String(codeVal || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+      if (!c) {
+        resEl.innerHTML = `<p class="info-text">Введите сложный код от @dlz10 (например <code>ABCD_123FHG456</code>), чтобы проверить его статус и открыть активацию в приложении.</p>`;
+        return;
+      }
+      resEl.innerHTML = `<p class="info-text">Проверяю код <code>${escapeHtml(c)}</code>...</p>`;
+      try {
+        const hit = await lookupAcrossApps(c);
+        if (!hit || !hit.doc) {
+          const msg = hit && hit.allFailed
+            ? `Ошибка сети при проверке кода <code>${escapeHtml(c)}</code>. Попробуйте ещё раз.`
+            : `Код <code>${escapeHtml(c)}</code> не найден или отозван.`;
+          resEl.innerHTML = `<div class="sha-box" style="margin:0;"><div class="info-text" style="margin:0;">${msg}</div></div>`;
+          return;
+        }
+        const targetApp = hit.candidateApp;
+        const doc = hit.doc;
+        const targetMeta = {
+          hermax: { name: "HerMax", scheme: (x) => `hermax://redeem?code=${encodeURIComponent(x)}`, hint: "HerMax Studio → Значки → Активировать код" },
+          hergram: { name: "HerGram", scheme: (x) => `tg://hergram?badge=${encodeURIComponent(x)}`, hint: "Настройки → HerGram Studio → Активировать код значка" },
+          hertok: { name: "HerTok", scheme: (x) => `hertok://redeem?code=${encodeURIComponent(x)}`, hint: "HerTok Studio → Значки → Активировать код" }
+        }[targetApp];
+
+        let used = 0;
+        if (hit.claims !== null && hit.claims !== undefined) {
+          const cData = hit.claims;
+          if (Array.isArray(cData)) used = cData.filter(Boolean).length;
+          else if (cData && typeof cData === "object") used = Object.keys(cData).length;
+        } else if (doc.cid) {
+          try {
+            const cResp = await fetchWithTimeout(`https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/${targetApp}/vclaims/${encodeURIComponent(doc.cid)}/s.json`, { cache: "no-store" });
+            const cData = cResp.ok ? await cResp.json() : null;
+            if (Array.isArray(cData)) used = cData.filter(Boolean).length;
+            else if (cData && typeof cData === "object") used = Object.keys(cData).length;
+          } catch (_) {}
+        }
+        const max = Math.max(1, Number(doc.max || 1));
+        const left = Math.max(0, max - used);
+        const rawPresets = String(doc.presets || doc.preset || "supporter").split(/[,\s]+/).filter(Boolean);
+        const badgePills = rawPresets.map((p) => {
+          const def = resolveBadgeDef(p);
+          return def
+            ? `<span class="profile-badge-pill"><img src="${def.icon}" alt="" /><span>${escapeHtml(def.label)}</span></span>`
+            : `<span class="badge-pill">${escapeHtml(p)}</span>`;
+        }).join("");
+        const title = doc.title_ru || doc.title || `Значок ${targetMeta.name}`;
+        const about = doc.about_ru || doc.about || "Выдан разработчиком @dlz10";
+        const allowChats = doc.allow_chats !== 0;
+        const deepUrl = targetMeta.scheme(c);
+        resEl.innerHTML = `
+          <div class="sha-box" style="margin:0;flex-direction:column;align-items:flex-start;gap:10px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              ${badgePills}
+              <span class="badge-pill">${escapeHtml(title)}</span>
+              <span class="badge-pill">${left > 0 ? `Осталось ${left} из ${max}` : `Исчерпан (${used}/${max})`}</span>
+              ${targetApp !== "hertok" ? `<span class="badge-pill">${allowChats ? "Профиль / Группа / Канал" : "Только профиль"}</span>` : ""}
+            </div>
+            <div class="info-text" style="margin:0;">${escapeHtml(about)}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;">
+              ${left > 0 ? `<a class="m3-btn m3-btn-filled" href="${escapeHtml(deepUrl)}">Открыть и активировать в ${targetMeta.name}</a>` : ""}
+              <button type="button" class="m3-btn m3-btn-tonal" id="appCopyCodeBtn">Скопировать код (${escapeHtml(c)})</button>
+            </div>
+            <div class="info-text" style="margin:0;font-size:12px;">В приложении: <strong>${escapeHtml(targetMeta.hint)}</strong></div>
+          </div>
+        `;
+        document.getElementById("appCopyCodeBtn")?.addEventListener("click", async () => {
+          await copyText(c);
+          showSnackbar("Код скопирован: " + c);
+        });
+      } catch (_) {
+        resEl.innerHTML = `<div class="sha-box" style="margin:0;"><div class="info-text" style="margin:0;">Ошибка сети при проверке кода.</div></div>`;
+      }
+    }
+
+    if (formEl) {
+      formEl.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = (inputEl ? inputEl.value : "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+        if (val) window.location.hash = `#${appId}-code=${val}`;
+        else inspectCode("");
+      });
+    }
+    inspectCode(cleanCode);
   }
 
   function renderLegal(type) {
@@ -1306,7 +1840,11 @@
           ${isPrivacy ? `
             <p class="info-text" style="margin-top:0;"><strong>Какие данные хранит HerStore:</strong></p>
             <ul class="plain-list">
-              <li>При входе через Google или Telegram сохраняются только ваш выбранный <code>@юз</code>, отображаемое имя и идентификатор для привязки отзывов.</li>
+              <li>При входе через Google или Telegram сохраняются ваш <code>@юз</code>, отображаемое имя, выбранная фотография и идентификатор для привязки профиля, отзывов и личных сообщений.</li>
+              <li>Личные сообщения, время отправки, отметки о прочтении и блокировки хранятся в Firebase. Доступ к переписке через сайт разрешён только её участникам; сквозное шифрование не используется. Блокировка запрещает новые сообщения в обе стороны, но не удаляет историю.</li>
+              <li>Для подтверждённого входа через Telegram используется защищённый <code>HttpOnly</code>-cookie сроком до 7 дней. При выходе из аккаунта этот cookie удаляется.</li>
+              <li>Фотографии в ЛС хранятся отдельно от текста и выдаются только участникам диалога. Статус «печатает» автоматически исчезает через несколько секунд. Настройки входящих сообщений и подписки на обновления сохраняются в профиле.</li>
+              <li>При входе мобильного приложения используется одноразовый код с проверкой PKCE. Сеансы приложения можно отключить в аккаунте; токены не передаются в ссылках возврата.</li>
               <li>Настройки оформления (тема, акцент, компактный режим) и счётчик поглаживаний котиков хранятся локально в вашем браузере (<code>localStorage</code>).</li>
               <li>Мы не продаём данные и не используем рекламные трекеры.</li>
             </ul>
@@ -1323,8 +1861,39 @@
     `;
   }
 
+  let lastRoutedHash = null;
+  let routeChanged = true;
+  let catalogScrollY = 0;
+
+  function scrollTopOnRoute() {
+    if (routeChanged) window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
   function handleRoute() {
     const hash = window.location.hash || "";
+    if(window.HSMessages) window.HSMessages.stop();
+    profileRequest += 1;
+    const isFirstRoute = lastRoutedHash === null;
+    routeChanged = hash !== lastRoutedHash;
+    if (routeChanged && !isFirstRoute && !catalogView.classList.contains("hidden")) {
+      catalogScrollY = window.scrollY || 0;
+    }
+    lastRoutedHash = hash;
+    const loginMatch=hash.match(/^#app-login=([A-Za-z0-9_-]{32})$/);
+    if(loginMatch&&window.HSAccount){catalogView.classList.add('hidden');detailView.classList.add('hidden');settingsView?.classList.add('hidden');accountView.classList.remove('hidden');window.HSAccount.mountLogin(accountView,loginMatch[1]);scrollTopOnRoute();return;}
+    const chatMatch=hash.match(/^#chat=([a-z0-9_]{3,64})$/i);
+    if(hash==="#messages" || chatMatch) {
+      catalogView.classList.add("hidden");
+      detailView.classList.add("hidden");
+      if(settingsView) settingsView.classList.add("hidden");
+      if(accountView) {
+        accountView.classList.remove("hidden");
+        window.HSMessages.mount(accountView,chatMatch?chatMatch[1].toLowerCase():null);
+      }
+      scrollTopOnRoute();
+      return;
+    }
+    if (accountView) accountView.classList.toggle("is-static", !routeChanged);
     if (hash === "#download") {
       if (accountView) {
         catalogView.classList.add("hidden");
@@ -1339,15 +1908,15 @@
             </div>
             <div class="surface-card app-promo-banner" style="margin-bottom:16px;">
               <div class="app-promo-left">
-                <img src="assets/icons/icon_herstore.svg" alt="HerStore" width="56" height="56" class="app-promo-icon" />
+                <span class="app-promo-icon hs-icon" data-icon="herstore" role="img" aria-label="HerStore" style="width:56px;height:56px;"></span>
                 <div>
                   <h2 style="margin:0 0 4px;font-size:20px;">HerStore</h2>
                   <div class="app-promo-sub">Для Android 7+ и iPhone (iOS 15+)</div>
                 </div>
               </div>
               <div class="app-promo-actions">
-                <a class="m3-btn m3-btn-filled" href="download/HerStore.apk" download>Android · 1.0 · APK</a>
-                <a class="m3-btn m3-btn-outlined" href="https://github.com/10dlz/HerStore/releases/download/v1.0/HerStore.ipa">iPhone · 1.0 · IPA</a>
+                <a class="m3-btn m3-btn-filled" href="download/HerStore.apk" download>Android · 2.0.1 · APK</a>
+                <a class="m3-btn m3-btn-outlined" href="https://github.com/10dlz/HerStore/releases/download/v2.0.1/HerStore.ipa">iPhone · 2.0.1 · IPA</a>
               </div>
             </div>
             <div class="surface-card" style="margin-bottom:12px;">
@@ -1355,21 +1924,23 @@
               <ol class="plain-list">
                 <li>Скачайте <code>HerStore.apk</code> и откройте файл.</li>
                 <li>Если система спросит, разрешите установку из этого источника.</li>
-                <li>Откройте приложение HerStore и войдите через Google или Telegram для отзывов.</li>
+                <li>Откройте HerStore и нажмите «Войти через браузер». На сайте войдите в существующий профиль или зарегистрируйтесь.</li>
+                <li>Подтвердите вход — браузер вернёт вас в приложение. Каталог и личные сообщения работают в нативных экранах.</li>
               </ol>
             </div>
             <div class="surface-card">
               <h3 style="margin-top:0;">Как поставить на iPhone</h3>
               <ol class="plain-list">
                 <li>Скачайте <code>HerStore.ipa</code>.</li>
-                <li>Поставьте её через AltStore, SideStore, Feather, ESign или LiveContainer, как любую другую IPA.</li>
-                <li>Если ставите без компьютера, можно также установить <a href="download/HerStore.mobileconfig" download style="color:var(--md-primary);">профиль HerStore.mobileconfig</a>.</li>
+                <li>Подпишите и установите IPA через AltStore или SideStore с вашей учётной записью Apple. Сборка не распространяется через App Store и требует собственной подписи.</li>
+                <li>Откройте приложение и войдите через браузер, как на Android. Нужен профиль HerStore.</li>
+                <li>Если приложение устанавливать не хотите, можно <a href="#ios-install" style="color:var(--md-primary);">добавить сайт на экран «Домой»</a>. Это ярлык сайта, не нативная IPA.</li>
               </ol>
             </div>
           </div>
         `;
       }
-      window.scrollTo({ top: 0, behavior: "instant" });
+      scrollTopOnRoute();
       return;
     }
     if (hash === "#ios-install") {
@@ -1386,10 +1957,10 @@
             </div>
             <div class="surface-card">
               <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
-                <img src="assets/icons/icon_herstore.svg" alt="HerStore" width="52" height="52" style="border-radius:14px;" />
+                <span class="hs-icon" data-icon="herstore" role="img" aria-label="HerStore" style="width:52px;height:52px;border-radius:15px;"></span>
                 <div>
-                  <h2 style="margin:0;font-size:18px;">Установка на iOS (Safari)</h2>
-                  <div class="info-text" style="margin:2px 0 0;">Работает как отдельное приложение без App Store</div>
+                  <h2 style="margin:0;font-size:18px;">Ярлык сайта на iOS (Safari)</h2>
+                  <div class="info-text" style="margin:2px 0 0;">Открывает сайт с экрана «Домой». Нативная версия доступна отдельно в <a href="#download">IPA</a>.</div>
                 </div>
               </div>
               <ol class="plain-list">
@@ -1402,44 +1973,65 @@
           </div>
         `;
       }
-      window.scrollTo({ top: 0, behavior: "instant" });
+      scrollTopOnRoute();
       return;
     }
     if (hash === "#privacy" || hash === "#terms") {
       renderLegal(hash.slice(1));
-      window.scrollTo({ top: 0, behavior: "instant" });
+      scrollTopOnRoute();
       return;
     }
     if (hash === "#kitties") {
       renderKittyVault();
-      window.scrollTo({ top: 0, behavior: "instant" });
+      scrollTopOnRoute();
+      return;
+    }
+    const appBadgePage = hash.match(/^#(hermax|hergram|hertok)-badges$/i);
+    if (appBadgePage) {
+      renderAppBadgePage(appBadgePage[1].toLowerCase(), "");
+      scrollTopOnRoute();
+      return;
+    }
+    const appCodeMatch = hash.match(/^#(hermax|hergram|hertok)-code=([A-Za-z0-9_-]{4,64})$/i);
+    if (appCodeMatch) {
+      renderAppBadgePage(appCodeMatch[1].toLowerCase(), appCodeMatch[2]);
+      scrollTopOnRoute();
+      return;
+    }
+    const redeemMatch = hash.match(/^#redeem=([A-Za-z0-9_-]{4,64})$/i);
+    if (redeemMatch) {
+      renderAppBadgePage("", redeemMatch[1]);
+      scrollTopOnRoute();
       return;
     }
     if (hash === "#settings") {
       if (accountView) accountView.classList.add("hidden");
       renderSettings();
-      window.scrollTo({ top: 0, behavior: "instant" });
+      scrollTopOnRoute();
       return;
     }
     if (hash === "#account") {
       renderAccount();
-      window.scrollTo({ top: 0, behavior: "instant" });
+      scrollTopOnRoute();
       return;
     }
     const uMatch = hash.match(/^#u=([a-z0-9_]+)$/i);
     if (uMatch) {
       renderProfile(uMatch[1]);
-      window.scrollTo({ top: 0, behavior: "instant" });
+      scrollTopOnRoute();
       return;
     }
     const match = hash.match(/^#app=(hermax|hergram|hertok)$/i);
     if (match) {
+      const appId = match[1].toLowerCase();
+      if (detailView.getAttribute("data-rendered") !== appId) currentDetailTab = "overview";
       if (settingsView) settingsView.classList.add("hidden");
       if (accountView) accountView.classList.add("hidden");
-      renderDetail(match[1].toLowerCase());
-      window.scrollTo({ top: 0, behavior: "instant" });
+      renderDetail(appId);
+      scrollTopOnRoute();
     } else {
       showCatalog();
+      if (routeChanged && !isFirstRoute) window.scrollTo({ top: catalogScrollY, behavior: "instant" });
     }
   }
 
@@ -1450,10 +2042,21 @@
     if (lightboxCaption) lightboxCaption.textContent = title || "";
     if (typeof lightboxDialog.showModal === "function") {
       lightboxDialog.showModal();
+      document.documentElement.classList.add("lightbox-open");
     }
   }
 
   function initControls() {
+    const applyLayout=layout=>{
+      const next=layout==='list'?'list':'grid';
+      appsGrid.dataset.layout=next;
+      document.querySelectorAll('[data-catalog-layout]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.catalogLayout===next)));
+    };
+    try{applyLayout(localStorage.getItem('herstore_catalog_layout'));}catch(_){applyLayout('grid');}
+    document.querySelectorAll('[data-catalog-layout]').forEach(button=>button.addEventListener('click',()=>{
+      applyLayout(button.dataset.catalogLayout);
+      try{localStorage.setItem('herstore_catalog_layout',appsGrid.dataset.layout);}catch(_){}
+    }));
     document.querySelectorAll("[data-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
         currentFilter = btn.getAttribute("data-filter") || "all";
@@ -1464,8 +2067,15 @@
     });
 
     if (searchInput) {
+      const clearSearch = document.getElementById("clearSearchBtn");
+      if (clearSearch) clearSearch.addEventListener("click", () => {
+        searchInput.value = "";
+        searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+        searchInput.focus();
+      });
       searchInput.addEventListener("input", () => {
         currentQuery = searchInput.value.trim().toLowerCase();
+        if (clearSearch) clearSearch.hidden = !currentQuery;
         if (!catalogView.classList.contains("hidden")) {
           renderCatalog();
         } else if (currentQuery) {
@@ -1487,13 +2097,26 @@
     }
 
     if (lightboxClose && lightboxDialog) {
+      lightboxDialog.addEventListener("close", () => html.classList.remove("lightbox-open"));
       lightboxClose.addEventListener("click", () => lightboxDialog.close());
       lightboxDialog.addEventListener("click", (ev) => {
         if (ev.target === lightboxDialog) lightboxDialog.close();
       });
     }
 
-    window.addEventListener("hashchange", handleRoute);
+    window.addEventListener("hashchange", () => {
+      if (lightboxDialog && lightboxDialog.open) lightboxDialog.close();
+      if (window.HSUI) window.HSUI.transition(handleRoute);
+      else handleRoute();
+    });
+  }
+
+  function refreshAppData(appId) {
+    renderCatalog();
+    if (window.location.hash.toLowerCase() !== `#app=${appId}`) return;
+    // A background release check must not replace a review being written.
+    if (currentDetailTab === "reviews" || (lightboxDialog && lightboxDialog.open)) return;
+    renderDetail(appId);
   }
 
   async function syncHerMaxManifest() {
@@ -1504,20 +2127,19 @@
 
     for (const url of endpoints) {
       try {
-        const res = await fetch(url, { cache: "no-store" });
+        const res = await fetchWithTimeout(url, { cache: "no-store" });
         if (!res.ok) continue;
         const data = await res.json();
         if (!data || !data.modVersionName) continue;
 
         const hm = APPS.hermax;
-        const prevVersion = hm.version;
         hm.version = data.modVersionName;
         if (data.baseVersion) {
           hm.baseVersion = data.baseVersion;
           hm.base = `MAX ${data.baseVersion}`;
         }
         if (data.sizeMb) hm.sizeMb = data.sizeMb;
-        if (data.apkUrl && data.modVersionName !== prevVersion) hm.apkUrl = data.apkUrl;
+        if (data.apkUrl && /^https?:\/\//i.test(data.apkUrl)) hm.apkUrl = data.apkUrl;
         if (data.sha256) hm.sha256 = data.sha256;
         if (data.publishedAt) hm.publishedAt = data.publishedAt;
         if (data.telegramUrl) hm.telegramUrl = data.telegramUrl;
@@ -1533,7 +2155,7 @@
           };
         }
 
-        handleRoute();
+        refreshAppData("hermax");
         return;
       } catch (_) {}
     }
@@ -1541,7 +2163,7 @@
 
   async function syncHerGramManifest() {
     try {
-      const res = await fetch("https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/hergram/version.json", { cache: "no-store" });
+      const res = await fetchWithTimeout("https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/hergram/version.json", { cache: "no-store" });
       if (!res.ok) return;
       const data = await res.json();
       if (!data) return;
@@ -1551,14 +2173,14 @@
       if (data.about_ru) hg.shortDesc = data.about_ru;
       const liveApk = data.apk || data.url || data.apkUrl || "";
       if (liveApk || hg.apkUrl) {
-        if (liveApk) hg.apkUrl = liveApk;
+        if (typeof liveApk === "string" && /^https?:\/\//i.test(liveApk)) hg.apkUrl = liveApk;
         hg.statusType = "available";
         hg.statusLabel = `v${hg.version} · Скачать`;
         hg.uploadNotice = "";
       } else {
         hg.statusLabel = `v${hg.version} · Собран`;
       }
-      handleRoute();
+      refreshAppData("hergram");
     } catch (_) {}
   }
 
@@ -1610,45 +2232,126 @@
     const mount = document.getElementById("turnstileMount");
     if (!gate || !mount) return;
     const host = (window.location.hostname || "").toLowerCase();
-    if (!host.endsWith("herstore.pages.dev")) return;
+    if (host !== "herstore.pages.dev" && !host.endsWith(".herstore.pages.dev")) return;
     try {
       if (sessionStorage.getItem("hs_human_v1") === "1") return;
     } catch (_) {}
 
     gate.classList.remove("hidden");
+    const status = document.createElement("p");
+    status.className = "info-text";
+    status.setAttribute("role", "status");
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "m3-btn m3-btn-tonal";
+    retry.textContent = "Повторить проверку";
+    retry.hidden = true;
+    mount.after(status, retry);
+    let widgetId = null;
+    let verificationAttempt = 0;
+    let completed = false;
+    let pollTimer = null;
+    const showError = (message) => {
+      verificationAttempt += 1;
+      gate.setAttribute("aria-busy", "false");
+      status.textContent = message;
+      retry.hidden = false;
+    };
+
+    // Bound both the request and reading its body: response headers alone
+    // do not mean that verification has finished.
+    const verifyToken = async (token) => {
+      const controller = new AbortController();
+      let timeout;
+      try {
+        return await Promise.race([
+          (async () => {
+            const response = await fetch("/api/verify-turnstile", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ token }),
+              signal: controller.signal
+            });
+            if (response.status === 403) throw new Error("Проверка не подтверждена. Пройдите её ещё раз.");
+            if (!response.ok || !(response.headers.get("content-type") || "").includes("application/json")) {
+              throw new Error("Сервис проверки временно недоступен. Повторите попытку позже.");
+            }
+            const data = await response.json();
+            if (!data || data.ok !== true) throw new Error("Не удалось подтвердить проверку. Попробуйте ещё раз.");
+          })(),
+          new Promise((_, reject) => {
+            timeout = setTimeout(() => {
+              controller.abort();
+              reject(new Error("Сервер проверки не ответил вовремя. Повторите попытку."));
+            }, 10000);
+          })
+        ]);
+      } finally {
+        clearTimeout(timeout);
+      }
+    };
+
+    let started = Date.now();
     const tryRender = () => {
+      if (completed) return;
       if (typeof window.turnstile === "undefined") {
-        setTimeout(tryRender, 120);
+        if (Date.now() - started >= 12000) {
+          showError("Не удалось загрузить проверку. Проверьте соединение и попробуйте ещё раз.");
+          return;
+        }
+        pollTimer = setTimeout(tryRender, 120);
         return;
       }
       const mode = html.getAttribute("data-mode") === "dark" ? "dark" : "light";
-      window.turnstile.render(mount, {
+      status.textContent = "Подтвердите, что вы не робот.";
+      try {
+        widgetId = window.turnstile.render(mount, {
         sitekey: "0x4AAAAAAGXLTkjP0uXEVWVC",
         theme: mode,
+        "error-callback": () => { showError("Ошибка проверки. Попробуйте ещё раз."); },
+        "expired-callback": () => { showError("Время проверки истекло. Повторите проверку."); },
         callback: async (token) => {
+          if (completed) return;
+          const attempt = ++verificationAttempt;
+          gate.setAttribute("aria-busy", "true");
+          status.textContent = "Проверка пройдена. Получаем подтверждение сервера…";
+          retry.hidden = true;
           try {
-            const res = await fetch("/api/verify-turnstile", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ token })
-            });
-            const data = res.ok ? await res.json() : null;
-            if (data && data.ok || res.status === 404) {
-              try { sessionStorage.setItem("hs_human_v1", "1"); } catch (_) {}
-              gate.classList.add("hidden");
-            } else {
-              showSnackbar("Не удалось пройти проверку, обновите страницу");
-            }
-          } catch (_) {
+            await verifyToken(token);
+            if (attempt !== verificationAttempt) return;
+            completed = true;
             try { sessionStorage.setItem("hs_human_v1", "1"); } catch (_) {}
+            gate.setAttribute("aria-busy", "false");
             gate.classList.add("hidden");
+          } catch (error) {
+            if (attempt !== verificationAttempt) return;
+            showError(error instanceof TypeError ? "Нет соединения с сервером проверки. Повторите попытку." : error.message || "Не удалось подтвердить проверку. Попробуйте ещё раз.");
           }
         }
-      });
+        });
+      } catch (_) {
+        showError("Не удалось запустить проверку. Повторите попытку.");
+      }
     };
+    retry.addEventListener("click", () => {
+      verificationAttempt += 1;
+      clearTimeout(pollTimer);
+      gate.setAttribute("aria-busy", "false");
+      retry.hidden = true;
+      status.textContent = "Подтвердите, что вы не робот.";
+      if (widgetId !== null && window.turnstile) {
+        try { window.turnstile.reset(widgetId); }
+        catch (_) { showError("Не удалось перезапустить проверку. Обновите страницу."); }
+      } else {
+        started = Date.now();
+        tryRender();
+      }
+    });
     tryRender();
   }
 
+  if(window.HSMessages) window.HSMessages.configure({getUser,getToken:async()=>fbUser?fbUser.getIdToken():null,notify:showSnackbar});
+  if(window.HSAccount) window.HSAccount.configure({getUser,notify:showSnackbar});
   initTheme();
   initBotGate();
   initControls();

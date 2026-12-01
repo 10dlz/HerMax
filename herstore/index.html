@@ -2,33 +2,63 @@
 <html lang="ru" data-seed="violet" data-mode="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>HerStore — каталог модов HerMax, HerGram, HerTok</title>
-  <meta name="description" content="HerStore — каталог модов в стиле Material You: HerMax 2.2, HerTok 2.0.0 и HerGram 2.0. Актуальные APK, контрольные суммы и зеркала." />
+  <meta name="description" content="HerStore — каталог модов в стиле Material You: HerMax 2.2, HerTok 2.0.0 и HerGram 2.1. Актуальные APK, контрольные суммы и зеркала." />
   <meta name="keywords" content="HerStore, HerMax, HerGram, HerTok, dlz10, скачать HerMax, скачать HerGram, скачать HerTok, моды Android" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://herstore.pages.dev/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://herstore.pages.dev/" />
   <meta property="og:title" content="HerStore — HerMax, HerTok, HerGram" />
-  <meta property="og:description" content="Сборки модов в стиле Material You: HerMax 2.2, HerTok 2.0.0 и HerGram 2.0." />
+  <meta property="og:description" content="Сборки модов в стиле Material You: HerMax 2.2, HerTok 2.0.0 и HerGram 2.1." />
   <meta property="og:image" content="https://herstore.pages.dev/assets/og_herstore.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#F7F2FA" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="HerStore" />
   <link rel="apple-touch-icon" href="assets/icons/icon_hermax_1024.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="assets/icons/icon_herstore.svg" />
+  <script>
+    (function () {
+      try {
+        var d = document.documentElement;
+        var seed = localStorage.getItem("herstore_seed");
+        var mode = localStorage.getItem("herstore_mode");
+        if (!mode && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) mode = "dark";
+        if (seed) d.setAttribute("data-seed", seed);
+        if (mode) d.setAttribute("data-mode", mode);
+        if (localStorage.getItem("herstore_motion") === "reduced") d.classList.add("reduce-motion");
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="storefront.css?v=15" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "HerStore — каталог модов @dlz10",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "item": { "@type": "SoftwareApplication", "name": "HerMax", "operatingSystem": "Android 8.0+", "applicationCategory": "CommunicationApplication", "url": "https://herstore.pages.dev/#app=hermax", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" } } },
+        { "@type": "ListItem", "position": 2, "item": { "@type": "SoftwareApplication", "name": "HerGram", "operatingSystem": "Android 6.0+", "applicationCategory": "CommunicationApplication", "url": "https://herstore.pages.dev/#app=hergram", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" } } },
+        { "@type": "ListItem", "position": 3, "item": { "@type": "SoftwareApplication", "name": "HerTok", "operatingSystem": "Android 6.0+", "applicationCategory": "MultimediaApplication", "url": "https://herstore.pages.dev/#app=hertok", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" } } }
+      ]
+    }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#appsGrid" data-scroll-to="appsGrid">Перейти к каталогу</a>
+
   <div id="botGate" class="bot-gate hidden" role="dialog" aria-modal="true" aria-label="Проверка безопасности">
     <div class="bot-gate-card">
+      <div class="bot-gate-mark" aria-hidden="true"><span class="hs-icon" data-icon="herstore"></span></div>
       <div class="bot-gate-domain">herstore.pages.dev</div>
       <h2 class="bot-gate-title">Выполнение проверки безопасности</h2>
       <p class="bot-gate-sub">Этот сайт использует Cloudflare Turnstile для защиты от автоматических ботов и накрутки.</p>
@@ -36,23 +66,27 @@
     </div>
   </div>
 
-  <header class="top-bar-shell">
+  <header class="top-bar-shell" id="topBar">
     <div class="container top-bar">
       <a href="#/" class="brand" id="brandHomeLink" aria-label="HerStore — на главную">
-        <img class="brand-icon" src="assets/icons/icon_herstore.svg" alt="" width="38" height="38" />
+        <span class="brand-icon hs-icon" data-icon="herstore"><img src="assets/icons/icon_herstore.svg" alt="" width="40" height="40" /></span>
         <span class="brand-meta">
           <span class="brand-name">HerStore</span>
           <span class="brand-domain">herstore.pages.dev</span>
         </span>
       </a>
 
-      <label class="search-field" aria-label="Поиск по каталогу">
-        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" />
-          <path d="m20 20-3.5-3.5" />
-        </svg>
-        <input id="searchInput" type="search" placeholder="Поиск: HerMax, HerGram, HerTok" autocomplete="off" />
-      </label>
+      <nav class="desktop-nav" aria-label="Разделы магазина">
+        <a href="#/" data-store-nav="catalog" aria-current="page">Каталог</a>
+        <a href="#messages" data-store-nav="messages">Сообщения</a>
+      </nav>
+
+      <div class="search-field" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input id="searchInput" type="search" aria-label="Поиск по каталогу" placeholder="Найти своё приложение" autocomplete="off" enterkeyhint="search" />
+        <button id="clearSearchBtn" class="search-clear" type="button" aria-label="Очистить поиск" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
 
       <div class="bar-actions">
         <div class="seed-picker" role="group" aria-label="Акцент Material You">
@@ -63,83 +97,124 @@
         </div>
 
         <button id="modeBtn" class="icon-btn" type="button" title="Переключить светлую и тёмную тему" aria-label="Переключить тему">
-          <svg id="modeIconSun" class="mode-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-          </svg>
-          <svg id="modeIconMoon" class="mode-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
+          <svg id="modeIconSun" class="mode-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+          <svg id="modeIconMoon" class="mode-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
         </button>
 
         <a id="accountBtn" class="icon-btn" href="#account" title="Аккаунт HerStore" aria-label="Аккаунт">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-            <circle cx="12" cy="7" r="4" />
-          </svg>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
         </a>
 
-        <a id="settingsBtn" class="icon-btn" href="#settings" title="Настройки HerStore" aria-label="Настройки">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="3" />
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-          </svg>
+        <a id="settingsBtn" class="icon-btn icon-btn-gear" href="#settings" title="Настройки HerStore" aria-label="Настройки">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
         </a>
 
-        <a class="tg-chip" href="#download" title="Скачать приложение HerStore">
+        <a class="tg-chip tg-chip-accent" href="#download" title="Скачать приложение HerStore">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11" /><path d="m7 10 5 5 5-5" /><path d="M5 20h14" /></svg>
           <span>Скачать</span>
         </a>
 
-        <a class="tg-chip" href="https://t.me/HerDlz10" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-            <path d="M9.78 18.65 10.06 14l8.48-7.66c.37-.33-.08-.5-.57-.19L7.48 12.74 2.95 11.3c-.98-.3-.99-.97.22-1.45L20.86 3c.82-.3 1.54.2 1.27 1.45l-3.01 14.18c-.21.99-.81 1.23-1.64.77l-4.54-3.35-2.19 2.11c-.24.24-.45.45-.97.49Z" />
-          </svg>
+        <a class="tg-chip" href="https://t.me/HerDlz10" target="_blank" rel="noopener noreferrer" title="Telegram-канал @HerDlz10">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65 10.06 14l8.48-7.66c.37-.33-.08-.5-.57-.19L7.48 12.74 2.95 11.3c-.98-.3-.99-.97.22-1.45L20.86 3c.82-.3 1.54.2 1.27 1.45l-3.01 14.18c-.21.99-.81 1.23-1.64.77l-4.54-3.35-2.19 2.11c-.24.24-.45.45-.97.49Z" /></svg>
           <span>@HerDlz10</span>
         </a>
       </div>
     </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
-  <main class="container page-main">
+  <main class="container page-main" id="main">
     <!-- Store Catalog View -->
     <section id="catalogView" class="view-section">
-      <div class="catalog-header">
-        <div>
-          <h1 class="page-title">Каталог приложений</h1>
-          <p class="page-subtitle">Моды HerMax, HerGram и HerTok в едином стиле Material You. Актуальные сборки, характеристики и проверка SHA-256.</p>
+      <section class="hero" aria-labelledby="heroTitle" data-motion-scene>
+        <div class="hero-copy">
+          <span class="hero-eyebrow"><span class="hero-eyebrow-dot" aria-hidden="true"></span>Небольшой каталог. Большие возможности.</span>
+          <h1 class="hero-title" id="heroTitle">Больше свободы.<br /><span class="hero-accent">В твоём стиле.</span></h1>
+          <p class="hero-sub">MAX, Telegram и TikTok с новым характером. Выбирай оформление, открывай возможности и забирай свежую сборку.</p>
+          <div class="hero-actions">
+            <a class="m3-btn m3-btn-filled m3-btn-lg" href="#appsGrid" data-scroll-to="appsGrid">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14" /><path d="m6 13 6 6 6-6" /></svg>
+              <span>Выбрать приложение</span>
+            </a>
+            <a class="m3-btn m3-btn-tonal m3-btn-lg" href="#download">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" /><path d="M11 18.5h2" /></svg>
+              <span>Приложение HerStore</span>
+            </a>
+          </div>
+          <ul class="hero-stats" aria-label="Коротко о каталоге">
+            <li><strong>3</strong><span>мода в каталоге</span></li>
+            <li><strong>Без оплаты</strong><span>прямое скачивание</span></li>
+            <li><strong>Твой стиль</strong><span>Material You внутри</span></li>
+          </ul>
         </div>
 
-        <div class="filter-chips" role="tablist" aria-label="Фильтр приложений">
-          <button class="m3-chip active" type="button" data-filter="all">Все · 3</button>
-          <button class="m3-chip" type="button" data-filter="messenger">Мессенджеры · 2</button>
-          <button class="m3-chip" type="button" data-filter="media">Медиа · 1</button>
+        <div class="hero-art">
+          <div class="hero-orbit" aria-hidden="true"></div>
+          <div class="scene-spark scene-spark-one" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="currentColor"><path d="m12 0 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/></svg></div>
+          <div class="scene-spark scene-spark-two" aria-hidden="true"><svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="m12 0 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/></svg></div>
+          <div class="scene-label" aria-hidden="true"><span></span>Android · APK</div>
+          <div class="hero-collection">
+            <div class="collection-heading"><span>СЕЙЧАС В HERSTORE</span><span class="collection-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="m12 0 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/></svg></span></div>
+            <a class="collection-app" href="#app=hermax"><span class="hs-icon" data-icon="hermax"></span><span class="collection-copy"><strong>HerMax</strong><span>Общение по-новому</span></span><span class="collection-version" data-release-label="hermax">v2.2</span><span class="collection-arrow" aria-hidden="true">↗</span></a>
+            <a class="collection-app" href="#app=hergram"><span class="hs-icon" data-icon="hergram"></span><span class="collection-copy"><strong>HerGram</strong><span>Твой Telegram, твой стиль</span></span><span class="collection-version" data-release-label="hergram">v2.1</span><span class="collection-arrow" aria-hidden="true">↗</span></a>
+            <a class="collection-app" href="#app=hertok"><span class="hs-icon" data-icon="hertok"></span><span class="collection-copy"><strong>HerTok</strong><span>Только то, что нравится</span></span><span class="collection-version" data-release-label="hertok">v2.0.0</span><span class="collection-arrow" aria-hidden="true">↗</span></a>
+            <div class="collection-footer"><span class="collection-dot" aria-hidden="true"></span>Бесплатно · Прямые ссылки на релизы</div>
+          </div>
+          <div class="scene-sticker" aria-hidden="true">Твой стиль.<br /><strong>Твой HerStore.</strong><span>↗</span></div>
+        </div>
+      </section>
+
+      <div class="catalog-header" id="catalog">
+        <div>
+          <span class="section-eyebrow">СОБРАНО РАЗРАБОТЧИКОМ</span>
+          <div class="catalog-title-row"><h2 class="section-title">Выбери своё</h2><span id="catalogResultCount" class="catalog-count" role="status" aria-live="polite">3 приложения</span></div>
+          <p class="page-subtitle">Возможности, история обновлений и всё для установки — в карточке приложения.</p>
+        </div>
+
+        <div class="catalog-tools">
+          <div class="filter-chips" role="tablist" aria-label="Фильтр приложений" data-indicator-group="filter">
+          <button class="m3-chip active" type="button" role="tab" aria-selected="true" aria-controls="appsGrid" data-filter="all">Все <span class="chip-count">3</span></button>
+          <button class="m3-chip" type="button" role="tab" aria-selected="false" aria-controls="appsGrid" tabindex="-1" data-filter="messenger">Мессенджеры <span class="chip-count">2</span></button>
+          <button class="m3-chip" type="button" role="tab" aria-selected="false" aria-controls="appsGrid" tabindex="-1" data-filter="media">Медиа <span class="chip-count">1</span></button>
+          </div>
+          <div class="layout-picker" role="group" aria-label="Вид каталога">
+            <button type="button" class="layout-btn" data-catalog-layout="grid" aria-label="Карточки" aria-pressed="true" title="Карточки"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+            <button type="button" class="layout-btn" data-catalog-layout="list" aria-label="Список" aria-pressed="false" title="Список"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12"/><rect x="2" y="3" width="3" height="4" rx="1"/><rect x="2" y="10" width="3" height="4" rx="1"/><rect x="2" y="17" width="3" height="4" rx="1"/></svg></button>
+          </div>
         </div>
       </div>
 
-      <div id="appBanner" class="surface-card app-promo-banner">
+      <div id="appsGrid" class="apps-grid" aria-label="Приложения каталога"></div>
+      <noscript><p class="surface-card">Для поиска и просмотра карточек включите JavaScript. Скачать приложения можно на <a href="https://github.com/10dlz" target="_blank" rel="noopener noreferrer">GitHub разработчика</a>.</p></noscript>
+
+      <div id="emptySearch" class="empty-state hidden">
+        <span class="empty-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4-4" /></svg>
+        </span>
+        <p class="empty-title">Ничего не нашлось</p>
+        <p class="empty-sub">Попробуйте другой запрос или сбросьте фильтр.</p>
+        <button id="resetSearchBtn" class="m3-btn m3-btn-tonal" type="button">Сбросить фильтр</button>
+      </div>
+
+      <div id="appBanner" class="surface-card app-promo-banner reveal">
         <div class="app-promo-left">
-          <img src="assets/icons/icon_herstore.svg" alt="HerStore" width="44" height="44" class="app-promo-icon" />
+          <span class="app-promo-icon hs-icon" data-icon="herstore"><img src="assets/icons/icon_herstore.svg" alt="" width="52" height="52" /></span>
           <div>
-            <div class="app-promo-title">Установи приложение HerStore</div>
-            <div class="app-promo-sub">Быстрый доступ к модам и обновлениям на Android и iPhone</div>
+            <span class="section-eyebrow">ВСЕГДА ПОД РУКОЙ</span>
+            <div class="app-promo-title">Твой магазин. Теперь в приложении.</div>
+            <div class="app-promo-sub">Каталог, обновления и твой профиль — в HerStore для Android и iPhone.</div>
           </div>
         </div>
         <div class="app-promo-actions">
           <a class="m3-btn m3-btn-filled" href="download/HerStore.apk" download>Android APK</a>
-          <a class="m3-btn m3-btn-tonal" href="https://github.com/10dlz/HerStore/releases/download/v1.0/HerStore.ipa">iPhone (.ipa)</a>
+          <a class="m3-btn m3-btn-tonal" href="https://github.com/10dlz/HerStore/releases/download/v2.0.1/HerStore.ipa">iPhone (.ipa)</a>
         </div>
       </div>
 
-      <div id="appsGrid" class="apps-grid" aria-live="polite"></div>
-
-      <div id="emptySearch" class="empty-state hidden">
-        <p>Ничего не нашлось по этому запросу.</p>
-        <button id="resetSearchBtn" class="m3-btn m3-btn-tonal" type="button">Сбросить фильтр</button>
-      </div>
-
       <section class="info-strip" aria-label="Полезные ссылки и проверка файлов">
-        <article class="surface-card info-card">
+        <article class="surface-card info-card reveal">
           <div class="info-card-head">
+            <span class="info-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.4 7.5 9.5 4.4-1.1 7.5-4.9 7.5-9.5V6L12 3z" /><path d="m9 12 2.2 2.2L15.5 10" /></svg></span>
             <h2>Проверка и зеркала</h2>
             <span class="badge-pill">SHA-256</span>
           </div>
@@ -153,8 +228,9 @@
           </div>
         </article>
 
-        <article class="surface-card info-card">
+        <article class="surface-card info-card reveal">
           <div class="info-card-head">
+            <span class="info-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M9.78 18.65 10.06 14l8.48-7.66c.37-.33-.08-.5-.57-.19L7.48 12.74 2.95 11.3c-.98-.3-.99-.97.22-1.45L20.86 3c.82-.3 1.54.2 1.27 1.45l-3.01 14.18c-.21.99-.81 1.23-1.64.77l-4.54-3.35-2.19 2.11c-.24.24-.45.45-.97.49Z" /></svg></span>
             <h2>Обновления и связь</h2>
             <span class="badge-pill">Telegram</span>
           </div>
@@ -178,45 +254,91 @@
     <section id="accountView" class="view-section hidden" aria-live="polite"></section>
   </main>
 
-  <footer class="container site-footer-shell">
-    <div class="footer-about">
-      <div class="footer-about-title">HerStore · Каталог модов @dlz10</div>
-      <p class="footer-about-text">
-        Официальная витрина Android-клиентов в стиле Material You 3: <strong>HerMax</strong>, <strong>HerGram</strong> и <strong>HerTok</strong>. Прямые релизы, проверка SHA-256 и отзывы участников.
-      </p>
-    </div>
-    <div class="site-footer">
-      <span>HerStore · @dlz10.xyz</span>
-      <div class="footer-links">
-        <a href="download/HerStore.apk" download>Скачать HerStore APK</a>
-        <a href="#privacy">Конфиденциальность</a>
-        <a href="#terms">Пользовательское соглашение</a>
-        <a href="https://t.me/HerDlz10" target="_blank" rel="noopener noreferrer">Telegram @HerDlz10</a>
-        <a href="#settings">Настройки</a>
+  <footer class="site-footer-shell">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="footer-brand" href="#/"><span class="hs-icon" data-icon="herstore"><img src="assets/icons/icon_herstore.svg" alt="" width="36" height="36" /></span><span>HerStore · Каталог модов @dlz10</span></a>
+          <p class="footer-about-text">
+            Официальная витрина Android-клиентов в стиле Material You 3: <strong>HerMax</strong>, <strong>HerGram</strong> и <strong>HerTok</strong>. Прямые релизы, проверка SHA-256 и отзывы участников.
+          </p>
+        </div>
+        <nav class="footer-col" aria-label="Приложения">
+          <h3>Приложения</h3>
+          <a href="#app=hermax">HerMax</a>
+          <a href="#app=hergram">HerGram</a>
+          <a href="#app=hertok">HerTok</a>
+        </nav>
+        <nav class="footer-col" aria-label="HerStore">
+          <h3>HerStore</h3>
+          <a href="#download">Скачать приложение</a>
+          <a href="download/HerStore.apk" download>Скачать HerStore APK</a>
+          <a href="#settings">Настройки</a>
+          <a href="#account">Аккаунт</a>
+        </nav>
+        <nav class="footer-col" aria-label="Связь и документы">
+          <h3>Связь и документы</h3>
+          <a href="https://t.me/HerDlz10" target="_blank" rel="noopener noreferrer">Telegram @HerDlz10</a>
+          <a href="#privacy">Конфиденциальность</a>
+          <a href="#terms">Пользовательское соглашение</a>
+        </nav>
+      </div>
+      <div class="site-footer">
+        <span>HerStore · @dlz10.xyz</span>
+        <span class="footer-note">Material You 3 · All Rights Reserved</span>
       </div>
     </div>
   </footer>
+
+  <nav class="mobile-nav" aria-label="Основная навигация">
+    <a href="#/" class="mobile-nav-item active" data-nav="catalog" aria-current="page">
+      <span class="mobile-nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span>Каталог</span>
+    </a>
+    <a href="#download" class="mobile-nav-item" data-nav="download">
+      <span class="mobile-nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></svg></span><span>Скачать</span>
+    </a>
+    <a href="#account" class="mobile-nav-item" data-nav="account">
+      <span class="mobile-nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg></span><span>Профиль</span>
+    </a>
+    <a href="#settings" class="mobile-nav-item" data-nav="settings">
+      <span class="mobile-nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="8" cy="7" r="3" fill="var(--md-surface)"/><circle cx="16" cy="17" r="3" fill="var(--md-surface)"/></svg></span><span>Настройки</span>
+    </a>
+  </nav>
 
   <!-- Screenshot Lightbox -->
   <dialog id="lightboxDialog" class="lightbox-dialog" aria-label="Просмотр скриншота">
     <div class="lightbox-inner">
       <div class="lightbox-head">
         <p id="lightboxCaption" class="lightbox-caption"></p>
+        <span id="lightboxCounter" class="lightbox-counter"></span>
         <button id="lightboxClose" class="icon-btn" type="button" aria-label="Закрыть">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <path d="M18 6 6 18M6 6l12 12" />
-          </svg>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
       </div>
-      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-stage">
+        <button id="lightboxPrev" class="icon-btn lightbox-nav lightbox-prev" type="button" aria-label="Предыдущий скриншот">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+        </button>
+        <img id="lightboxImg" alt="" />
+        <button id="lightboxNext" class="icon-btn lightbox-nav lightbox-next" type="button" aria-label="Следующий скриншот">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+        </button>
+      </div>
     </div>
   </dialog>
 
   <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
 
+  <button id="toTopBtn" class="fab-top" type="button" aria-label="Наверх" title="Наверх">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5" /><path d="m6 11 6-6 6 6" /></svg>
+  </button>
+
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="app.js?v=5"></script>
+  <script src="ui.js?v=15"></script>
+  <script src="messages.js?v=15"></script>
+  <script src="account-tools.js?v=15"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>
