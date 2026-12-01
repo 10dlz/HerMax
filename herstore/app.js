@@ -303,45 +303,57 @@
       name: "HerTok",
       base: "TikTok 47.2.41",
       baseVersion: "47.2.41",
-      version: "2.0.0",
+      version: "2.1.0",
       packageName: "com.zhiliaoapp.musically",
       minAndroid: "Android 6.0+ · arm64",
       sizeMb: "360.5 МБ",
-      publishedAt: "2026-11-28",
+      publishedAt: "2026-12-01",
       available: true,
       statusType: "available",
-      statusLabel: "v2.0.0 · Скачать",
+      statusLabel: "v2.1.0 · Скачать",
       icon: "assets/icons/icon_hertok.svg",
-      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v2.0.0/HerTok.apk",
+      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v2.1.0/HerTok.apk",
       mirrorUrl: "",
       repoUrl: "https://github.com/10dlz/HerTok",
       telegramUrl: "https://t.me/HerT0k",
       telegramLabel: "@HerT0k",
-      sha256: "5b2e2beee12d771d414e80c2b04317873ff7d24df60cf188a072722798b0584c",
-      shortDesc: "Чистый мод TikTok 47.2.41 в стиле Material You 3 Duotone: Liquid Glass с GPU-блюром, без рекламы, SponsorSkip, 60 регионов, скачивание без водяного знака.",
+      sha256: "15d34fadbe689c816dfecf8b1e8ca335de7d58fb5f28085f7849447d691839ef",
+      shortDesc: "Открытый мод TikTok 47.2.41 в стиле Material You 3: Total Glass с GPU-блюром, 7 разделов Studio, 32 значка, жесты, X-Ray, скачивание MP4/MP3/слайдов и огоньки «Авто 3 дня».",
       tags: ["TikTok 47.2.41", "360.5 МБ", "com.zhiliaoapp.musically"],
       features: [
-        { title: "Material You 3 и Liquid Glass", text: "Палитры Violet, Ocean, Lavender, Mono, перекраска акцента по всему приложению, плавающая капсула с живым GPU-блюром Android 12+ и долгое нажатие «Профиль» для входа в Studio." },
-        { title: "Лента без рекламы, плеер 120 Гц и скачивание", text: "Блокировка рекламы в ленте, поиске и splash, SponsorBlock-интро, скорость 0.75x–4x (Speed Lock), волнистый скраббер, защита глаз BurnEye и сохранение видео/MP3 без водяного знака." },
-        { title: "60+ регионов, приватность и бейджи", text: "Смена страны и SIM (MCC/MNC), режим Призрак, огоньки, копирование комментариев и стикеров, AB-флаги, экспорт/импорт настроек JSON и вход Google через браузер." }
+        { title: "Material You 3, Total Glass и редактор UI", text: "7 палитр, свой RGB/HEX-цвет акцента и фона, AMOLED, плавающий док LiveGlass с GPU-блюром и Ambilight, конструктор вкладок и визуальное скрытие лишних кнопок." },
+        { title: "Плеер, жесты, X-Ray и загрузки", text: "Свайпы яркости и громкости по краям, пропуск сегментов HerSegmentSkip, фигурный скраббер HerSeekBar, 0.75x–4x, X-Ray статистика, история до 180 видео и сохранение MP4/MP3/слайдов без водяного знака." },
+        { title: "HerTok Studio, 32 значка и приватность", text: "7 разделов с поиском и 5-шаговым гайдом, 32 облачных значка профиля, 60+ регионов (MCC/MNC), огоньки «Авто 3 дня», режим Призрака с архивом удалённых ЛС, экономия батареи и чистые ссылки." }
       ],
       screens: [],
       changelog: [
         {
+          tag: "v2.1.0",
+          date: "2026-12-01",
+          items: [
+            "Обновлённый HerTok Studio 2.1: 29 чистых Java-модулей, 7 разделов с мгновенным поиском и встроенный 5-шаговый интерактивный гайд",
+            "Темы Material You 3: 7 палитр (Violet, Ocean, Lavender, Coral, Mint, Gold, Mono), свои RGB/HEX-цвета, AMOLED, Total Glass / LiveGlass с GPU-блюром и Ambilight-подсветкой",
+            "Конструктор нижней панели, визуальный редактор лишних кнопок и 32 облачных значка профиля с активацией по коду и ссылкам hertok://redeem",
+            "Плеер и загрузки: жесты яркости/громкости по краям, фигурный скраббер HerSeekBar, пропуск сегментов HerSegmentSkip, X-Ray статистика и сохранение MP4/MP3 и всех слайдов без водяного знака",
+            "Лента и приватность: Zen-режим, дата публикаций, анти-повтор и история до 180 роликов, очистка ссылок HerTokShareCleaner, центр огоньков «Авто 3 дня», режим Призрака с архивом удалённых ЛС и экономия батареи",
+            "Переписаны с нуля HerNavStyler, HerGlassEngine, HerProfileDecor, HerTokFeedUI, HerTokProvider и добавлена проверка обновлений через HerStore"
+          ]
+        },
+        {
           tag: "v2.0.0",
           date: "2026-11-28",
           items: [
-            "Полностью новая clean-room архитектура HerTok Studio 2.0 (23 Java-модуля без сторонних баз, открыта для аудита на GitHub)",
-            "Material You 3 Duotone (Violet / Ocean / Lavender / Mono), акцент по всему TikTok и Liquid Glass с GPU-блюром",
-            "Блокировка рекламы, фильтр по свежести и чёрный список слов, 120 Гц, скорость до 4x, SponsorSkip и волнистый ползунок",
-            "60+ стран региона, скачивание без водяного знака, чистые ссылки, режим Призрак, огоньки и бэкап настроек в JSON"
+            "Запуск модульной архитектуры HerTok Studio 2.0 для TikTok 47.2.41 с открытым исходным кодом на GitHub",
+            "Material You 3 Duotone (Violet / Ocean / Lavender / Mono), акцент по всему TikTok и плавающая панель навигации",
+            "Блокировка рекламы, фильтр по свежести и чёрный список слов, скорость до 4x и загрузка без водяного знака",
+            "60+ регионов и SIM-спуфинг, режим Призрак, огоньки и экспорт/импорт настроек в JSON"
           ]
         }
       ],
       installSteps: [
         "У HerTok сохранён пакет com.zhiliaoapp.musically (arm64, без root). Перед установкой полностью удалите официальный TikTok.",
-        "Скачайте HerTok.apk напрямую с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт в Studio включён браузерный OAuth-обход.",
-        "Откройте HerTok Studio через баннер в настройках TikTok или долгим нажатием на вкладку «Профиль»."
+        "Скачайте HerTok.apk (v2.1.0) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт в Studio включён браузерный OAuth-обход.",
+        "Откройте HerTok Studio через строку в настройках TikTok или долгим нажатием на вкладку «Профиль»."
       ]
     }
   };
@@ -523,6 +535,15 @@
         .map((tag) => `<span class="meta-pill">${escapeHtml(tag)}</span>`)
         .join("");
 
+      const repoButton = app.repoUrl
+        ? `
+          <a class="m3-btn m3-btn-outlined m3-btn-source" href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer" data-stop-card>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 18-6-6 6-6" /><path d="m16 6 6 6-6 6" /></svg>
+            <span>Открытый код</span>
+          </a>
+        `
+        : "";
+
       const actionButtons = app.apkUrl
         ? `
           <a class="m3-btn m3-btn-filled grow" href="${escapeHtml(app.apkUrl)}" data-stop-card>
@@ -530,10 +551,12 @@
             <span>Скачать APK</span>
           </a>
           <a class="m3-btn m3-btn-tonal" href="#app=${escapeHtml(app.id)}" data-stop-card>Подробнее</a>
+          ${repoButton}
         `
         : `
           <button class="m3-btn m3-btn-tonal grow" type="button" data-open-app="${escapeHtml(app.id)}">Подробнее · ${escapeHtml(app.sizeMb)}</button>
           <a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.telegramUrl)}" target="_blank" rel="noopener noreferrer" data-stop-card>${escapeHtml(app.telegramLabel || "Telegram")}</a>
+          ${repoButton}
         `;
 
       card.innerHTML = `
@@ -631,16 +654,20 @@
     }
     detailView.setAttribute("data-tab", currentDetailTab);
 
+    const repoBtnHtml = app.repoUrl
+      ? `<a class="m3-btn m3-btn-outlined m3-btn-source" href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 18-6-6 6-6" /><path d="m16 6 6 6-6 6" /></svg><span>Открытый код</span></a>`
+      : "";
     const actionsHtml = app.apkUrl
       ? `
         <a class="m3-btn m3-btn-filled m3-btn-lg" href="${escapeHtml(app.apkUrl)}">${svgIcon("download", 18)}<span>Скачать APK (${escapeHtml(app.sizeMb)})</span></a>
-        ${app.id === "hergram" ? `<a class="m3-btn m3-btn-tonal" href="#hergram-badges">Активировать код значка</a>` : ""}
+        ${(app.id === "hergram" || app.id === "hertok") ? `<a class="m3-btn m3-btn-tonal" href="#${escapeHtml(app.id)}-badges">Активировать код значка</a>` : ""}
         ${app.mirrorUrl ? `<a class="m3-btn m3-btn-tonal" href="${escapeHtml(app.mirrorUrl)}" target="_blank" rel="noopener noreferrer">Зеркало Firebase</a>` : ""}
-        ${app.repoUrl ? `<a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 18-6-6 6-6" /><path d="m16 6 6 6-6 6" /></svg><span>Открытый код</span></a>` : ""}
+        ${repoBtnHtml}
         <a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.telegramUrl)}" target="_blank" rel="noopener noreferrer">Telegram ${escapeHtml(app.telegramLabel || "")}</a>
       `
       : `
         <button class="m3-btn m3-btn-tonal" type="button" disabled>Ожидает загрузки APK (${escapeHtml(app.sizeMb)})</button>
+        ${repoBtnHtml}
         <a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.telegramUrl)}" target="_blank" rel="noopener noreferrer">Канал ${escapeHtml(app.telegramLabel || "")}</a>
       `;
 
@@ -1152,8 +1179,8 @@
             <span class="settings-chev">›</span>
           </a>
           <div class="settings-card" style="--i:${n()}">
-            <div class="settings-label" style="margin-bottom:2px">Права и лицензия</div>
-            <div class="settings-sub">HerStore · @dlz10.xyz · All Rights Reserved (Read-Only audit).</div>
+            <div class="settings-label" style="margin-bottom:2px">Открытый код и лицензия</div>
+            <div class="settings-sub">HerStore · @dlz10.xyz · Открытый исходный код модулей на GitHub.</div>
           </div>
         </div>
       </div>
@@ -1869,8 +1896,8 @@
           ` : `
             <p class="info-text" style="margin-top:0;"><strong>Условия использования HerStore и сборок @dlz10:</strong></p>
             <ul class="plain-list">
-              <li>Все фирменные модули, ассеты и оформление <strong>HerMax</strong>, <strong>HerGram</strong> и <strong>HerTok</strong> защищены лицензией <code>All Rights Reserved — Read-Only</code>.</li>
-              <li>Открытый код публикуется исключительно для аудита безопасности. Копирование, пересборка, удаление копирайтов <code>@dlz10</code> и распространение от чужого имени запрещены.</li>
+              <li>Исходный код фирменных модулей <strong>HerMax</strong>, <strong>HerGram</strong> и <strong>HerTok</strong> открыт в репозиториях <a href="https://github.com/10dlz" target="_blank" rel="noopener noreferrer">github.com/10dlz</a> и доступен через кнопку «Открытый код».</li>
+              <li>При использовании или публикации сборок на основе открытого кода сохраняйте ссылку на первоисточник <code>@dlz10</code> и оригинальный репозиторий.</li>
               <li>Отзывы должны быть корректными; спам и автоматическая накрутка блокируются.</li>
             </ul>
           `}
@@ -1888,10 +1915,28 @@
   }
 
   function handleRoute() {
-    const hash = window.location.hash || "";
+    let hash = window.location.hash || "";
+    const isFirstRoute = lastRoutedHash === null;
+    if (!hash && isFirstRoute) {
+      const pathMatch = window.location.pathname.match(/^\/(hermax|hergram|hertok)\/?$/i);
+      const codeParam = new URLSearchParams(window.location.search).get("code");
+      if (pathMatch) {
+        const appId = pathMatch[1].toLowerCase();
+        hash = codeParam
+          ? `#${appId}-code=${encodeURIComponent(codeParam)}`
+          : `#app=${appId}`;
+        try {
+          window.history.replaceState(null, "", "/" + hash);
+        } catch (_) {}
+      } else if (codeParam) {
+        hash = `#redeem=${encodeURIComponent(codeParam)}`;
+        try {
+          window.history.replaceState(null, "", "/" + hash);
+        } catch (_) {}
+      }
+    }
     if(window.HSMessages) window.HSMessages.stop();
     profileRequest += 1;
-    const isFirstRoute = lastRoutedHash === null;
     routeChanged = hash !== lastRoutedHash;
     if (routeChanged && !isFirstRoute && !catalogView.classList.contains("hidden")) {
       catalogScrollY = window.scrollY || 0;
@@ -2202,6 +2247,32 @@
     } catch (_) {}
   }
 
+  async function syncHerTokManifest() {
+    try {
+      const res = await fetchWithTimeout("/hertok/version.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || !data.version) return;
+
+      const ht = APPS.hertok;
+      ht.version = data.version;
+      if (data.baseVersion) {
+        ht.baseVersion = data.baseVersion;
+        ht.base = `TikTok ${data.baseVersion}`;
+      }
+      if (data.sizeMb) ht.sizeMb = data.sizeMb;
+      if (data.publishedAt) ht.publishedAt = data.publishedAt;
+      if (data.sha256) ht.sha256 = data.sha256;
+      const liveApk = data.apkUrl || data.url || "";
+      if (typeof liveApk === "string" && /^https?:\/\//i.test(liveApk)) ht.apkUrl = liveApk;
+      if (typeof data.repoUrl === "string" && /^https?:\/\//i.test(data.repoUrl)) ht.repoUrl = data.repoUrl;
+      ht.statusType = "available";
+      ht.statusLabel = `v${ht.version} · Скачать`;
+      ht.tags = [ht.base, ht.sizeMb, ht.packageName];
+      refreshAppData("hertok");
+    } catch (_) {}
+  }
+
   function initKittyEasterEggs() {
     const peek = document.createElement("button");
     peek.className = "kitty-peek";
@@ -2377,4 +2448,5 @@
   handleRoute();
   syncHerMaxManifest();
   syncHerGramManifest();
+  syncHerTokManifest();
 })();
