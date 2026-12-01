@@ -194,7 +194,7 @@
       "version": "2.1.0",
       "packageName": "com.zhiliaoapp.musically",
       "minAndroid": "Android 6.0+ · arm64",
-      "sizeMb": "360.5 МБ",
+      "sizeMb": "348.3 МБ",
       "publishedAt": "2026-12-01",
       "available": true,
       "statusType": "available",
@@ -205,21 +205,21 @@
       "repoUrl": "https://github.com/10dlz/HerTok",
       "telegramUrl": "https://t.me/HerT0k",
       "telegramLabel": "@HerT0k",
-      "sha256": "15d34fadbe689c816dfecf8b1e8ca335de7d58fb5f28085f7849447d691839ef",
+      "sha256": "40d3f53550afa1401c60605d8a96daee08f4e336719646a929ea94773747d551",
       "shortDesc": "Открытый мод TikTok 47.2.41 в стиле Material You 3: Total Glass с GPU-блюром, 7 разделов Studio, 32 значка, жесты, X-Ray, скачивание MP4/MP3/слайдов и огоньки «Авто 3 дня».",
       "tags": [
         "TikTok 47.2.41",
-        "360.5 МБ",
+        "348.3 МБ",
         "com.zhiliaoapp.musically"
       ],
       "features": [
         {
           "title": "Material You 3, Total Glass и редактор UI",
-          "text": "7 палитр, свой RGB/HEX-цвет акцента и фона, AMOLED, плавающий док LiveGlass с GPU-блюром и Ambilight, конструктор вкладок и визуальное скрытие лишних кнопок."
+          "text": "8 палитр, свой RGB/HEX-цвет акцента и фона, AMOLED, плавающий док LiveGlass с GPU-блюром и Ambilight, конструктор вкладок и визуальное скрытие лишних кнопок."
         },
         {
           "title": "Плеер, жесты, X-Ray и загрузки",
-          "text": "Свайпы яркости и громкости по краям, пропуск сегментов HerSegmentSkip, фигурный скраббер HerSeekBar, 0.75x–4x, X-Ray статистика, история до 180 видео и сохранение MP4/MP3/слайдов без водяного знака."
+          "text": "Опциональные свайпы яркости и громкости по краю экрана, пропуск сегментов HerSegmentSkip, фигурный скраббер HerSeekBar, 0.75x–4x, X-Ray статистика, история до 180 видео и сохранение MP4/MP3/слайдов без водяного знака."
         },
         {
           "title": "HerTok Studio, 32 значка и приватность",
@@ -232,12 +232,11 @@
           "tag": "v2.1.0",
           "date": "2026-12-01",
           "items": [
-            "Обновлённый HerTok Studio 2.1: 29 чистых Java-модулей, 7 разделов с мгновенным поиском и встроенный 5-шаговый интерактивный гайд",
-            "Темы Material You 3: 7 палитр (Violet, Ocean, Lavender, Coral, Mint, Gold, Mono), свои RGB/HEX-цвета, AMOLED, Total Glass / LiveGlass с GPU-блюром и Ambilight-подсветкой",
-            "Конструктор нижней панели, визуальный редактор лишних кнопок и 32 облачных значка профиля с активацией по коду и ссылкам hertok://redeem",
-            "Плеер и загрузки: жесты яркости/громкости по краям, фигурный скраббер HerSeekBar, пропуск сегментов HerSegmentSkip, X-Ray статистика и сохранение MP4/MP3 и всех слайдов без водяного знака",
-            "Лента и приватность: Zen-режим, дата публикаций, анти-повтор и история до 180 роликов, очистка ссылок HerTokShareCleaner, центр огоньков «Авто 3 дня», режим Призрака с архивом удалённых ЛС и экономия батареи",
-            "Переписаны с нуля HerNavStyler, HerGlassEngine, HerProfileDecor, HerTokFeedUI, HerTokProvider и добавлена проверка обновлений через HerStore"
+            "Обновлённый HerTok Studio 2.1: чистый Material You 3 без эмодзи, единый экран настроек без системного ActionBar, 7 разделов с поиском и 5-шаговый гайд",
+            "Темы Material You 3: 8 палитр (Pixel Lime, Blossom, Ocean, Sage, Lavender, Violet, Amber, Mono), свои RGB/HEX-цвета, AMOLED, LiveGlass и Ambilight",
+            "Фирменные Material You диалоги и BottomSheet вместо системных окон, стабильная нижняя панель на всех вкладках и обновлённый визуальный редактор элементов",
+            "Плеер и загрузки: опциональные жесты яркости/громкости (отключены по умолчанию), скраббер HerSeekBar, пропуск сегментов, X-Ray и сохранение MP4/MP3/слайдов",
+            "Лента и приватность: Zen-режим, дата публикаций, анти-повтор, очистка ссылок HerTokShareCleaner, центр огоньков «Авто 3 дня» и режим Призрака"
           ]
         },
         {
