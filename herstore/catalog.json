@@ -7,21 +7,21 @@
       "name": "HerMax",
       "base": "MAX 26.34.1",
       "baseVersion": "26.34.1",
-      "version": "2.3",
+      "version": "2.3.1",
       "packageName": "ru.oneme.app",
       "minAndroid": "Android 8.0+",
       "sizeMb": "74.6 МБ",
       "publishedAt": "2026-12-01",
       "available": true,
       "statusType": "available",
-      "statusLabel": "v2.3 · Скачать",
+      "statusLabel": "v2.3.1 · Скачать",
       "icon": "assets/icons/icon_hermax.svg",
-      "apkUrl": "https://github.com/10dlz/HerMax/releases/download/v2.3/HerMax.apk",
+      "apkUrl": "https://github.com/10dlz/HerMax/releases/download/v2.3.1/HerMax.apk",
       "mirrorUrl": "https://hermax-app.web.app/download/HerMax.apk",
       "repoUrl": "https://github.com/10dlz/HerMax",
       "telegramUrl": "https://t.me/HerMaxs",
       "telegramLabel": "@HerMaxs",
-      "sha256": "236603cfd4391d432bdcc1761889bc912acbf04a8fb315707d96a622b151eabe",
+      "sha256": "77b9e8271848810f8b186ae80d782539bcf5c9bd888de700dd7b9400a628000a",
       "shortDesc": "Мод клиента MAX: настройки Material You, 34 облачных значка для профилей, групп и каналов, рамки аватаров, музыка и огоньки.",
       "tags": [
         "MAX 26.34.1",
@@ -61,6 +61,15 @@
         }
       ],
       "changelog": [
+        {
+          "tag": "v2.3.1",
+          "date": "2026-12-01",
+          "items": [
+            "Исправлен вылет при открытии «Настроек MAX / HerMax Studio» (VerifyError) и профилей пользователей/чатов",
+            "34 векторных значка Material You 3 Duotone (Саппортер, VIP, Спонсор, Меценат, Бустер, Котик HerMax, Легенда и др.)",
+            "Значки и копирование ID работают в личных чатах, группах и каналах + активация кодов и ссылок hermax://redeem"
+          ]
+        },
         {
           "tag": "v2.3",
           "date": "2026-12-01",
