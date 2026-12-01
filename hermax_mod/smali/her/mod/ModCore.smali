@@ -626,17 +626,7 @@
 
     move-result-object v0
 
-    .line 302
-    invoke-static {p0}, Lher/mod/ModCore;->isContactProfile(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-nez v1, :cond_1
-
-    return-void
-
     .line 304
-    :cond_1
     invoke-static {p0}, Lher/mod/ModCore;->extractProfileUserId(Ljava/lang/Object;)J
 
     move-result-wide v1
@@ -674,6 +664,13 @@
 
     .line 308
     :goto_0
+    move v9, v3
+
+    if-gez p0, :cond_her_track_chat
+
+    invoke-static {v0, v1, v2}, Lher/mod/HerBadgesV3;->setLastViewedChatId(Landroid/content/Context;J)V
+
+    :cond_her_track_chat
     if-lez p0, :cond_3
 
     .line 309
@@ -820,7 +817,16 @@
     .line 338
     :cond_7
     :goto_1
-    if-lez p0, :cond_9
+    if-nez v9, :cond_her_skip_grp_fetch
+
+    if-eqz p0, :cond_her_skip_grp_fetch
+
+    invoke-static {v0, v1, v2}, Lher/mod/ModCloud;->scheduleFetchPeer(Landroid/content/Context;J)V
+
+    :cond_her_skip_grp_fetch
+    invoke-static {v0, v5, v1, v2, v9}, Lher/mod/HerCoreV3;->attachProfileBadgesView(Landroid/content/Context;Landroid/widget/LinearLayout;JZ)V
+
+    if-eqz p0, :cond_9
 
     .line 339
     invoke-virtual {v5}, Landroid/widget/LinearLayout;->getChildCount()I
@@ -1116,7 +1122,7 @@
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 245
-    if-lez p0, :cond_2
+    if-eqz p0, :cond_2
 
     .line 246
     new-instance p0, Lher/mod/ModCore$$ExternalSyntheticLambda1;
@@ -2466,8 +2472,20 @@
     .line 815
     const-wide/16 v6, 0x0
 
-    if-eqz v10, :cond_5
+    if-eqz v10, :cond_5_grp
 
+    goto :goto_0_dm
+
+    :cond_5_grp
+    sget-object v0, Lher/mod/Boot;->app:Landroid/app/Application;
+
+    invoke-static {v0, v3}, Lher/mod/HerCoreV3;->resolveHeaderGroupServerId(Landroid/content/Context;Ljava/lang/Object;)J
+
+    move-result-wide v3
+
+    goto :goto_1
+
+    :goto_0_dm
     .line 817
     :try_start_1
     invoke-virtual {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -2544,13 +2562,13 @@
     nop
 
     .line 829
-    if-eqz v10, :cond_7
-
     cmp-long v1, v3, v6
 
-    if-lez v1, :cond_7
+    if-eqz v1, :cond_7
 
     .line 830
+    if-eqz v10, :cond_6
+
     invoke-static {v0}, Lher/mod/ModBadges;->getSelfUserId(Landroid/content/Context;)J
 
     move-result-wide v1
@@ -2579,6 +2597,8 @@
     invoke-static {v0, v3, v4}, Lher/mod/ModCloud;->scheduleFetchPeer(Landroid/content/Context;J)V
 
     :cond_her_hdr_vibe
+    if-eqz v10, :cond_her_hdr_novibe
+
     move-wide v2, v3
 
     move v4, v5
@@ -2587,6 +2607,7 @@
 
     move-result-object v1
 
+    :cond_her_hdr_novibe
     move-object v7, v1
 
     goto :goto_2
@@ -2881,7 +2902,17 @@
 
     if-nez v21, :cond_c
 
-    return-object p2
+    move-object v0, v8
+
+    move-object/from16 v1, p1
+
+    move-object/from16 v2, p2
+
+    invoke-static {v0, v1, v2}, Lher/mod/HerCoreV3;->decorateNonDmListTitle(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+
+    move-result-object v0
+
+    return-object v0
 
     .line 1112
     :cond_c
@@ -2985,8 +3016,27 @@
 
     if-lez v3, :cond_10
 
-    if-eqz v1, :cond_10
+    if-nez v1, :cond_her_dm_badge
 
+    cmp-long v0, v11, v19
+
+    if-nez v0, :cond_her_dm_s0
+
+    move v0, v4
+
+    goto :goto_her_dm_s
+
+    :cond_her_dm_s0
+    move v0, v5
+
+    :goto_her_dm_s
+    invoke-static {v8, v11, v12, v0}, Lher/mod/HerBadgesV3;->hasAnyBadges(Landroid/content/Context;JZ)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_10
+
+    :cond_her_dm_badge
     .line 1121
     cmp-long v0, v11, v19
 
@@ -3216,62 +3266,12 @@
 .end method
 
 .method private static extractProfileUserId(Ljava/lang/Object;)J
-    .locals 6
+    .locals 2
 
-    .line 259
-    const-wide/16 v0, 0x0
-
-    :try_start_0
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object v2
-
-    const-string v3, "w1"
-
-    const/4 v4, 0x0
-
-    new-array v5, v4, [Ljava/lang/Class;
-
-    invoke-virtual {v2, v3, v5}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
-
-    move-result-object v2
-
-    new-array v3, v4, [Ljava/lang/Object;
-
-    invoke-virtual {v2, p0, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object p0
-
-    .line 260
-    if-nez p0, :cond_0
-
-    return-wide v0
-
-    .line 261
-    :cond_0
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object v2
-
-    const-string v3, "c"
-
-    invoke-virtual {v2, v3}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
-
-    move-result-object v2
-
-    invoke-virtual {v2, p0}, Ljava/lang/reflect/Field;->getLong(Ljava/lang/Object;)J
+    invoke-static {p0}, Lher/mod/HerCoreV3;->extractEntityIdForProfile(Ljava/lang/Object;)J
 
     move-result-wide v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    return-wide v0
-
-    .line 262
-    :catchall_0
-    move-exception p0
-
-    .line 263
     return-wide v0
 .end method
 

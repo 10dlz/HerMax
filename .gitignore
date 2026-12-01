@@ -8,6 +8,11 @@
 *.class
 out_build/
 _pc_out/
+hermax_v3_src/build/
+hermax_v3_src/out_smali/
+herstore_backup_*/
+tg_stickers/
+video_assets/
 HerMaxDesktop/
 platform-tools-latest-windows/
 project_backup/

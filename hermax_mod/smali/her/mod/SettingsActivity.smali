@@ -912,155 +912,13 @@
     invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 760
-    new-instance v3, Landroid/widget/LinearLayout;
+    iget-object v3, v0, Lher/mod/SettingsActivity;->pal:Lher/mod/ModPrefs$Palette;
 
-    invoke-direct {v3, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 761
-    invoke-virtual {v3, v8}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 762
-    and-int/lit8 v6, v5, 0x1
-
-    if-eqz v6, :cond_8
-
-    move v6, v4
-
-    goto :goto_6
-
-    :cond_8
-    move v6, v8
-
-    :goto_6
-    const-string v7, "HerMax"
-
-    invoke-direct {v0, v7, v8, v6}, Lher/mod/SettingsActivity;->badgeChip(Ljava/lang/String;IZ)Landroid/widget/LinearLayout;
-
-    move-result-object v6
-
-    invoke-virtual {v3, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 763
-    invoke-static {v0, v13, v4}, Lher/mod/DuotoneUI;->spacer(Landroid/content/Context;II)Landroid/view/View;
-
-    move-result-object v6
-
-    invoke-virtual {v3, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 764
-    and-int/lit8 v6, v5, 0x2
-
-    if-eqz v6, :cond_9
-
-    move v6, v4
-
-    goto :goto_7
-
-    :cond_9
-    move v6, v8
-
-    :goto_7
-    const-string v7, "\u0413\u0430\u043b\u043e\u0447\u043a\u0430"
-
-    const/16 v9, 0xd
-
-    invoke-direct {v0, v7, v9, v6}, Lher/mod/SettingsActivity;->badgeChip(Ljava/lang/String;IZ)Landroid/widget/LinearLayout;
-
-    move-result-object v6
-
-    invoke-virtual {v3, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 765
-    invoke-static {v0, v13, v4}, Lher/mod/DuotoneUI;->spacer(Landroid/content/Context;II)Landroid/view/View;
-
-    move-result-object v6
-
-    invoke-virtual {v3, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 766
-    const/4 v6, 0x4
-
-    and-int/2addr v5, v6
-
-    if-eqz v5, :cond_a
-
-    move v5, v4
-
-    goto :goto_8
-
-    :cond_a
-    move v5, v8
-
-    :goto_8
-    const-string v9, "\u0414\u0440\u0443\u0433 \u0440\u0430\u0437\u0440\u0430\u0431\u0430"
-
-    const/16 v10, 0xe
-
-    invoke-direct {v0, v9, v10, v5}, Lher/mod/SettingsActivity;->badgeChip(Ljava/lang/String;IZ)Landroid/widget/LinearLayout;
-
-    move-result-object v5
-
-    invoke-virtual {v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 767
-    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 769
-    const/16 v3, 0xc
-
-    invoke-static {v0, v4, v3}, Lher/mod/DuotoneUI;->spacer(Landroid/content/Context;II)Landroid/view/View;
-
-    move-result-object v5
-
-    invoke-virtual {v1, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 770
-    const-string v5, "\u041a\u043e\u0434 \u043e\u0442 \u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u0447\u0438\u043a\u0430: HMX1-..."
-
-    const-string v9, ""
-
-    invoke-direct {v0, v5, v9}, Lher/mod/SettingsActivity;->makeInput(Ljava/lang/String;Ljava/lang/String;)Landroid/widget/EditText;
-
-    move-result-object v5
-
-    .line 771
-    invoke-virtual {v1, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 772
-    const/16 v10, 0x8
-
-    invoke-static {v0, v4, v10}, Lher/mod/DuotoneUI;->spacer(Landroid/content/Context;II)Landroid/view/View;
-
-    move-result-object v11
-
-    invoke-virtual {v1, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 774
-    iget-object v10, v0, Lher/mod/SettingsActivity;->pal:Lher/mod/ModPrefs$Palette;
-
-    iget v10, v10, Lher/mod/ModPrefs$Palette;->accent:I
-
-    iget-object v11, v0, Lher/mod/SettingsActivity;->pal:Lher/mod/ModPrefs$Palette;
-
-    iget v11, v11, Lher/mod/ModPrefs$Palette;->onAccent:I
-
-    const-string v13, "\u0410\u043a\u0442\u0438\u0432\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0437\u043d\u0430\u0447\u043e\u043a"
-
-    invoke-direct {v0, v13, v10, v11}, Lher/mod/SettingsActivity;->pillActionButton(Ljava/lang/String;II)Landroid/widget/TextView;
-
-    move-result-object v10
-
-    .line 776
-    new-instance v11, Lher/mod/SettingsActivity$$ExternalSyntheticLambda38;
-
-    invoke-direct {v11, v0, v5}, Lher/mod/SettingsActivity$$ExternalSyntheticLambda38;-><init>(Lher/mod/SettingsActivity;Landroid/widget/EditText;)V
-
-    invoke-virtual {v10, v11}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 789
-    invoke-virtual {v1, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-static {v0, v1, v3}, Lher/mod/HerBadgesUI;->appendSettingsBadgesSection(Landroid/app/Activity;Landroid/widget/LinearLayout;Lher/mod/ModPrefs$Palette;)V
 
     .line 791
+    const/16 v3, 0xc
+
     invoke-static {v0, v4, v3}, Lher/mod/DuotoneUI;->spacer(Landroid/content/Context;II)Landroid/view/View;
 
     move-result-object v3
@@ -4595,7 +4453,7 @@
     invoke-direct {v4, p0}, Lher/mod/SettingsActivity$$ExternalSyntheticLambda44;-><init>(Lher/mod/SettingsActivity;)V
 
     .line 1015
-    const-string v5, "\u0410\u0432\u0442\u043e\u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0439 (v2.2)"
+    const-string v5, "\u0410\u0432\u0442\u043e\u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0439 (v2.3)"
 
     const-string v6, "\u041f\u0440\u043e\u0432\u0435\u0440\u044f\u0442\u044c \u043d\u043e\u0432\u044b\u0435 \u0441\u0431\u043e\u0440\u043a\u0438 \u043d\u0430 hermax-dihz.vercel.app"
 

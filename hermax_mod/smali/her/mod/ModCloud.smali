@@ -585,6 +585,8 @@
     .line 254
     invoke-static/range {p0 .. p0}, Lher/mod/ModBadges;->ensureLoaded(Landroid/content/Context;)V
 
+    invoke-static/range {p0 .. p2}, Lher/mod/HerBadgesV3;->fetchPeerBlocking(Landroid/content/Context;J)V
+
     .line 256
     nop
 
@@ -1876,6 +1878,8 @@
     .line 143
     invoke-static {p0}, Lher/mod/ModCloud;->fetchKnownPeersAsync(Landroid/content/Context;)V
 
+    invoke-static {p0}, Lher/mod/HerBadgesV3;->syncAllAsync(Landroid/content/Context;)V
+
     .line 144
     return-void
 .end method
@@ -1967,6 +1971,8 @@
 
     .line 230
     invoke-static {p0, v0, v1}, Lher/mod/ModCloud;->fetchGrantOnly(Landroid/content/Context;J)V
+    :cond_4
+    invoke-static {p0}, Lher/mod/HerBadgesV3;->syncAllBlocking(Landroid/content/Context;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -1976,7 +1982,8 @@
     :catchall_0
     move-exception p0
 
-    :cond_4
+    goto :goto_2
+
     :goto_2
     nop
 
@@ -2992,7 +2999,7 @@
 
     cmp-long v0, p1, v0
 
-    if-gtz v0, :cond_0
+    if-nez v0, :cond_0
 
     return-void
 

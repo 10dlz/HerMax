@@ -1482,10 +1482,10 @@
     :cond_1
     invoke-static {p0, p2, p3, p4}, Lher/mod/ModBadges;->getBadgesForUser(Landroid/content/Context;JZ)I
 
-    move-result p2
+    move-result v8
 
     .line 837
-    const/4 p3, 0x0
+    const/4 v7, 0x0
 
     if-eqz p4, :cond_2
 
@@ -1498,7 +1498,7 @@
     goto :goto_0
 
     :cond_2
-    move v5, p3
+    move v5, v7
 
     .line 838
     :goto_0
@@ -1508,7 +1508,7 @@
 
     const-string v1, "nick_bold"
 
-    invoke-static {p0, v1, p3}, Lher/mod/ModPrefs;->getBool(Landroid/content/Context;Ljava/lang/String;Z)Z
+    invoke-static {p0, v1, v7}, Lher/mod/ModPrefs;->getBool(Landroid/content/Context;Ljava/lang/String;Z)Z
 
     move-result v1
 
@@ -1519,15 +1519,21 @@
     goto :goto_1
 
     :cond_3
-    move v6, p3
+    move v6, v7
 
     .line 840
     :goto_1
-    if-nez p2, :cond_4
+    if-nez v8, :cond_4
 
     if-nez v5, :cond_4
 
     if-nez v6, :cond_4
+
+    invoke-static {p0, p2, p3, p4}, Lher/mod/HerBadgesV3;->hasAnyBadges(Landroid/content/Context;JZ)Z
+
+    move-result v1
+
+    if-nez v1, :cond_4
 
     .line 841
     return-object p1
@@ -1536,7 +1542,7 @@
     :cond_4
     invoke-static {p0}, Lher/mod/ModPrefs;->palette(Landroid/content/Context;)Lher/mod/ModPrefs$Palette;
 
-    move-result-object v8
+    move-result-object v7
 
     .line 845
     instance-of v1, p1, Landroid/text/SpannableStringBuilder;
@@ -1572,8 +1578,6 @@
 
     move-object v2, p1
 
-    move-object v7, v8
-
     invoke-static/range {v1 .. v7}, Lher/mod/ModBadges;->applyNickStyling(Landroid/content/Context;Landroid/text/SpannableStringBuilder;IIIZLher/mod/ModPrefs$Palette;)V
 
     .line 854
@@ -1583,69 +1587,29 @@
     goto :goto_3
 
     :cond_7
-    const/high16 p4, 0x41700000    # 15.0f
+    const/high16 v0, 0x41700000    # 15.0f
 
-    invoke-static {p0, p4}, Lher/mod/DuotoneUI;->dp(Landroid/content/Context;F)I
+    invoke-static {p0, v0}, Lher/mod/DuotoneUI;->dp(Landroid/content/Context;F)I
 
     move-result p5
 
     .line 855
     :goto_3
-    and-int/lit8 p4, p2, 0x2
+    move-object v0, p0
 
-    if-eqz p4, :cond_8
+    move-object v1, p1
 
-    .line 856
-    iget p4, v8, Lher/mod/ModPrefs$Palette;->accent:I
+    move-wide v2, p2
 
-    iget v1, v8, Lher/mod/ModPrefs$Palette;->onAccent:I
+    move v4, p4
 
-    const/16 v2, 0xd
+    move v5, p5
 
-    invoke-static {p0, v2, p4, v1, p5}, Lher/mod/ModBadges;->getCachedBadgeDrawable(Landroid/content/Context;IIII)Landroid/graphics/drawable/Drawable;
+    move v6, v8
 
-    move-result-object p4
-
-    invoke-static {p1, p4}, Lher/mod/ModBadges;->appendBadgeSpan(Landroid/text/SpannableStringBuilder;Landroid/graphics/drawable/Drawable;)V
-
-    .line 858
-    :cond_8
-    and-int/lit8 p4, p2, 0x4
-
-    if-eqz p4, :cond_9
-
-    .line 859
-    iget p4, v8, Lher/mod/ModPrefs$Palette;->flameBg:I
-
-    iget v1, v8, Lher/mod/ModPrefs$Palette;->flameInk:I
-
-    const/16 v2, 0xe
-
-    invoke-static {p0, v2, p4, v1, p5}, Lher/mod/ModBadges;->getCachedBadgeDrawable(Landroid/content/Context;IIII)Landroid/graphics/drawable/Drawable;
-
-    move-result-object p4
-
-    invoke-static {p1, p4}, Lher/mod/ModBadges;->appendBadgeSpan(Landroid/text/SpannableStringBuilder;Landroid/graphics/drawable/Drawable;)V
-
-    .line 861
-    :cond_9
-    and-int/2addr p2, v0
-
-    if-eqz p2, :cond_a
-
-    .line 862
-    iget p2, v8, Lher/mod/ModPrefs$Palette;->accentSoft:I
-
-    iget p4, v8, Lher/mod/ModPrefs$Palette;->accent:I
-
-    invoke-static {p0, p3, p2, p4, p5}, Lher/mod/ModBadges;->getCachedBadgeDrawable(Landroid/content/Context;IIII)Landroid/graphics/drawable/Drawable;
-
-    move-result-object p0
-
-    invoke-static {p1, p0}, Lher/mod/ModBadges;->appendBadgeSpan(Landroid/text/SpannableStringBuilder;Landroid/graphics/drawable/Drawable;)V
+    invoke-static/range {v0 .. v6}, Lher/mod/HerBadgesV3;->appendBadgesToSpannable(Landroid/content/Context;Landroid/text/SpannableStringBuilder;JZII)V
 
     .line 864
-    :cond_a
     return-object p1
 
     .line 832
@@ -2288,7 +2252,7 @@
     .line 260
     cmp-long v6, p1, v4
 
-    if-lez v6, :cond_3
+    if-eqz v6, :cond_3
 
     goto :goto_2
 
@@ -2306,7 +2270,7 @@
     :goto_2
     cmp-long v1, p1, v4
 
-    if-lez v1, :cond_6
+    if-eqz v1, :cond_6
 
     .line 262
     sget-object v1, Lher/mod/ModBadges;->OFFICIAL_BADGES:Ljava/util/concurrent/ConcurrentHashMap;
