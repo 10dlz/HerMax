@@ -2,10 +2,10 @@
   "version": "2.1.0",
   "baseVersion": "47.2.41",
   "publishedAt": "2026-12-01",
-  "sizeMb": "360.5 МБ",
+  "sizeMb": "348.3 МБ",
   "url": "https://github.com/10dlz/HerTok/releases/download/v2.1.0/HerTok.apk",
   "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.1.0/HerTok.apk",
   "repoUrl": "https://github.com/10dlz/HerTok",
-  "sha256": "15d34fadbe689c816dfecf8b1e8ca335de7d58fb5f28085f7849447d691839ef",
-  "notes": "HerTok Studio 2.1.0: 29 чистых модулей, 7 разделов Studio и 5-шаговый гайд, 7 палитр + RGB/HEX и Total Glass / LiveGlass, 32 значка профиля, конструктор дока и редактор UI, жесты яркости/громкости, X-Ray, загрузка MP4/MP3/слайдов, Zen-лента, чистые ссылки и огоньки «Авто 3 дня»."
+  "sha256": "40d3f53550afa1401c60605d8a96daee08f4e336719646a929ea94773747d551",
+  "notes": "HerTok Studio 2.1.0: чистый Material You 3 без эмодзи, 8 палитр (Pixel Lime, Blossom, Ocean, Sage, Lavender, Violet, Amber, Mono), стабильный док, BottomSheet-диалоги, визуальный редактор и опциональные жесты."
 }
