@@ -38,20 +38,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400..800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=21" />
-  <link rel="stylesheet" href="storefront.css?v=21" />
+  <link rel="stylesheet" href="styles.css?v=23" />
+  <link rel="stylesheet" href="storefront.css?v=23" />
   <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ItemList",
-      "name": "HerStore — каталог приложений @HerDlz",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "item": { "@type": "SoftwareApplication", "name": "HerMax", "operatingSystem": "Android 8.0+", "applicationCategory": "CommunicationApplication", "url": "https://herstore.pages.dev/#app=hermax", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" } } },
-        { "@type": "ListItem", "position": 2, "item": { "@type": "SoftwareApplication", "name": "HerGram", "operatingSystem": "Android 6.0+", "applicationCategory": "CommunicationApplication", "url": "https://herstore.pages.dev/#app=hergram", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" } } },
-        { "@type": "ListItem", "position": 3, "item": { "@type": "SoftwareApplication", "name": "HerTok", "operatingSystem": "Android 6.0+", "applicationCategory": "MultimediaApplication", "url": "https://herstore.pages.dev/#app=hertok", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" } } },
-        { "@type": "ListItem", "position": 4, "item": { "@type": "SoftwareApplication", "name": "HerLauncher", "operatingSystem": "Android 8.0+", "applicationCategory": "UtilitiesApplication", "url": "https://herstore.pages.dev/#app=herlauncher", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" } } }
-      ]
-    }
+    {"@context": "https://schema.org", "@type": "ItemList", "name": "HerStore — каталог приложений @HerDlz10", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "SoftwareApplication", "name": "HerMax", "softwareVersion": "2.4.0", "fileSize": "74.7 МБ", "operatingSystem": "Android 8.0+", "applicationCategory": "CommunicationApplication", "description": "Мод MAX 26.34.1: 8 палитр Pixel, 34 значка и коды, музыка в профиле, AyuGram, огоньки и исправленный звук звонков.", "downloadUrl": "https://github.com/10dlz/HerMax/releases/download/v2.4.0/HerMax.apk", "url": "https://herstore.pages.dev/hermax/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "SoftwareApplication", "name": "HerGram", "softwareVersion": "2.1", "fileSize": "37.8 МБ", "operatingSystem": "Android 6.0+ · arm64", "applicationCategory": "CommunicationApplication", "description": "Мод Telegram 13.1.1 в отдельном пакете xyz.dlz10.hergram: 10 тем, 8 форм аватарок, 28 значков с кодами и AyuGram 2.0.", "downloadUrl": "https://github.com/10dlz/HerGram/releases/download/v2.1/HerGram-2.1-arm64.apk", "url": "https://herstore.pages.dev/hergram/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "SoftwareApplication", "name": "HerTok", "softwareVersion": "2.2.0", "fileSize": "360.6 МБ", "operatingSystem": "Android 6.0+ · arm64", "applicationCategory": "MultimediaApplication", "description": "Мод TikTok 47.2.41: System You, редактор UI v2, 32 значка, загрузка видео/аудио без водяного знака, лимитер и статистика.", "downloadUrl": "https://github.com/10dlz/HerTok/releases/download/v2.2.0/HerTok.apk", "url": "https://herstore.pages.dev/hertok/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "SoftwareApplication", "name": "HerLauncher", "softwareVersion": "1.1.0", "fileSize": "1.46 МБ", "operatingSystem": "Android 8.0+", "applicationCategory": "UtilitiesApplication", "description": "Лаунчер в стиле Pixel: цвета OKLCH Monet из обоев, тематические значки и Icon Packs, стеклянный док и виджеты.", "downloadUrl": "https://herstore.pages.dev/download/HerLauncher.apk", "url": "https://herstore.pages.dev/herlauncher/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}}}]}
   </script>
 </head>
 <body>
@@ -187,7 +177,14 @@
         </div>
       </div>
 
-      <div id="appsGrid" class="apps-grid" aria-label="Приложения каталога"></div>
+      <div id="appsGrid" class="apps-grid" aria-label="Приложения каталога">
+        <!-- SSR_GRID_START -->
+        <article class="surface-card app-card is-available"><div class="app-card-content"><div class="app-title-wrap"><h3 class="app-name"><a href="hermax/">HerMax · v2.4.0 · Скачать</a></h3><div class="app-base">MAX 26.34.1 · ru.oneme.app</div></div><p class="app-desc">Мод MAX 26.34.1: 8 палитр Pixel, 34 значка и коды, музыка в профиле, AyuGram, огоньки и исправленный звук звонков.</p><div class="app-meta-row card-tags"><span class="meta-pill">Android 8.0+</span><span class="meta-pill">74.7 МБ</span></div><div class="app-actions"><a class="m3-btn m3-btn-filled grow" href="https://github.com/10dlz/HerMax/releases/download/v2.4.0/HerMax.apk">Скачать APK</a><a class="m3-btn m3-btn-tonal" href="hermax/">Подробнее</a></div></div></article>
+        <article class="surface-card app-card is-available"><div class="app-card-content"><div class="app-title-wrap"><h3 class="app-name"><a href="hergram/">HerGram · v2.1 · Скачать</a></h3><div class="app-base">Telegram Android · xyz.dlz10.hergram</div></div><p class="app-desc">Мод Telegram 13.1.1 в отдельном пакете xyz.dlz10.hergram: 10 тем, 8 форм аватарок, 28 значков с кодами и AyuGram 2.0.</p><div class="app-meta-row card-tags"><span class="meta-pill">Android 6.0+ · arm64</span><span class="meta-pill">37.8 МБ</span></div><div class="app-actions"><a class="m3-btn m3-btn-filled grow" href="https://github.com/10dlz/HerGram/releases/download/v2.1/HerGram-2.1-arm64.apk">Скачать APK</a><a class="m3-btn m3-btn-tonal" href="hergram/">Подробнее</a></div></div></article>
+        <article class="surface-card app-card is-available"><div class="app-card-content"><div class="app-title-wrap"><h3 class="app-name"><a href="hertok/">HerTok · v2.2.0 · Скачать</a></h3><div class="app-base">TikTok 47.2.41 · com.zhiliaoapp.musically</div></div><p class="app-desc">Мод TikTok 47.2.41: System You, редактор UI v2, 32 значка, загрузка видео/аудио без водяного знака, лимитер и статистика.</p><div class="app-meta-row card-tags"><span class="meta-pill">Android 6.0+ · arm64</span><span class="meta-pill">360.6 МБ</span></div><div class="app-actions"><a class="m3-btn m3-btn-filled grow" href="https://github.com/10dlz/HerTok/releases/download/v2.2.0/HerTok.apk">Скачать APK</a><a class="m3-btn m3-btn-tonal" href="hertok/">Подробнее</a></div></div></article>
+        <article class="surface-card app-card is-available"><div class="app-card-content"><div class="app-title-wrap"><h3 class="app-name"><a href="herlauncher/">HerLauncher · v1.1.0 · Скачать</a></h3><div class="app-base">Pixel Style · Android 13 · com.herlauncher.app</div></div><p class="app-desc">Лаунчер в стиле Pixel: цвета OKLCH Monet из обоев, тематические значки и Icon Packs, стеклянный док и виджеты.</p><div class="app-meta-row card-tags"><span class="meta-pill">Android 8.0+</span><span class="meta-pill">1.46 МБ</span></div><div class="app-actions"><a class="m3-btn m3-btn-filled grow" href="https://herstore.pages.dev/download/HerLauncher.apk">Скачать APK</a><a class="m3-btn m3-btn-tonal" href="herlauncher/">Подробнее</a></div></div></article>
+        <!-- SSR_GRID_END -->
+      </div>
       <noscript><p class="surface-card">Для поиска и просмотра карточек включите JavaScript. Скачать приложения можно на <a href="https://github.com/10dlz" target="_blank" rel="noopener noreferrer">GitHub разработчика</a>.</p></noscript>
 
       <div id="emptySearch" class="empty-state hidden">
@@ -269,10 +266,10 @@
         </div>
         <nav class="footer-col" aria-label="Приложения">
           <h3>Приложения</h3>
-          <a href="#app=hermax">HerMax</a>
-          <a href="#app=hergram">HerGram</a>
-          <a href="#app=hertok">HerTok</a>
-          <a href="#app=herlauncher">HerLauncher</a>
+          <a href="hermax/">HerMax</a>
+          <a href="hergram/">HerGram</a>
+          <a href="hertok/">HerTok</a>
+          <a href="herlauncher/">HerLauncher</a>
         </nav>
         <nav class="footer-col" aria-label="HerStore">
           <h3>HerStore</h3>
@@ -338,12 +335,11 @@
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5" /><path d="m6 11 6-6 6 6" /></svg>
   </button>
 
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="ui.js?v=22"></script>
-  <script src="messages.js?v=22"></script>
-  <script src="account-tools.js?v=22"></script>
-  <script src="app.js?v=22"></script>
+  <script src="ui.js?v=23"></script>
+  <script src="messages.js?v=23"></script>
+  <script src="account-tools.js?v=23"></script>
+  <script src="app.js?v=23"></script>
 </body>
 </html>
