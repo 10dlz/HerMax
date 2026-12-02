@@ -1,0 +1,24 @@
+{
+  "modVersionCode": 240,
+  "modVersionName": "2.4.0",
+  "version": "2.4.0",
+  "baseVersion": "26.34.1",
+  "publishedAt": "2026-12-02",
+  "sizeMb": "74.7 МБ",
+  "force": false,
+  "minSupportedCode": 100,
+  "title": "HerMax 2.4.0",
+  "subtitle": "Редизайн Material You 3 + Pixel Settings, фикс звука звонков и обновлённые коды HerStore",
+  "url": "https://github.com/10dlz/HerMax/releases/download/v2.4.0/HerMax.apk",
+  "apkUrl": "https://github.com/10dlz/HerMax/releases/download/v2.4.0/HerMax.apk",
+  "pageUrl": "https://herstore.pages.dev/#app=hermax",
+  "repoUrl": "https://github.com/10dlz/HerMax",
+  "telegramUrl": "https://t.me/HerMaxs",
+  "sha256": "b447b3f581fa08b420b065ea36b0f60ccbbbef2ba1994d639a7f47d02ef71882",
+  "changelog": [
+    "Полный редизайн Material You 3 + Google Pixel Settings: 8 палитр, свой RGB-акцент, 38 векторных иконок без эмодзи, единый Top App Bar и поиск по настройкам",
+    "Восстановлены гудки и звук голоса в звонках: отключено сжатие аудиоресурсов звонков и исправлен сетевой фильтр WebRTC",
+    "Обновлена активация кодов и облачных значков под схему HerStore (профили, группы, каналы и ссылки hermax://redeem)",
+    "BottomSheet-диалоги вместо белых системных окон, M3-переключатели и обновлённый «Архив удалённых и правок»"
+  ]
+}
