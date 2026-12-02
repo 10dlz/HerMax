@@ -6,7 +6,7 @@
   "publishedAt": "2026-12-02",
   "sizeMb": "74.7 МБ",
   "force": false,
-  "minSupportedCode": 100,
+  "minSupportedCode": 240,
   "title": "HerMax 2.4.0",
   "subtitle": "Редизайн Material You 3 + Pixel Settings, фикс звука звонков и обновлённые коды HerStore",
   "url": "https://github.com/10dlz/HerMax/releases/download/v2.4.0/HerMax.apk",
