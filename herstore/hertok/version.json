@@ -1,11 +1,11 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "baseVersion": "47.2.41",
-  "publishedAt": "2026-12-01",
-  "sizeMb": "348.3 МБ",
-  "url": "https://github.com/10dlz/HerTok/releases/download/v2.1.0/HerTok.apk",
-  "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.1.0/HerTok.apk",
+  "publishedAt": "2026-12-02",
+  "sizeMb": "360.6 МБ",
+  "url": "https://github.com/10dlz/HerTok/releases/download/v2.2.0/HerTok.apk",
+  "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.2.0/HerTok.apk",
   "repoUrl": "https://github.com/10dlz/HerTok",
-  "sha256": "126f93c470b1daa8a7781cdf2fb7187a90c0900b181790902101ba423d3509a1",
-  "notes": "HerTok Studio 2.1.0: чистый Material You 3 без эмодзи, 8 палитр (Pixel Lime, Blossom, Ocean, Sage, Lavender, Violet, Amber, Mono), стабильный док, BottomSheet-диалоги, визуальный редактор и опциональные жесты."
+  "sha256": "667eb9bb57b7741c1e0bc1a047d356e7bf78a753516e1ab6c19c22be9a37f215",
+  "notes": "HerTok Studio 2.2.0: 32 перерисованных значка Material You 3, темы System You и тональный контраст, быстрые профили и deep-link, визуальный редактор v2, защита краёв и ночной лимитер, цифровое благополучие и OTA."
 }
