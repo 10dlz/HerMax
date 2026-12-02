@@ -172,12 +172,12 @@
       telegramUrl: "https://t.me/HerMaxs",
       telegramLabel: "@HerMaxs",
       sha256: "b447b3f581fa08b420b065ea36b0f60ccbbbef2ba1994d639a7f47d02ef71882",
-      shortDesc: "Мод клиента MAX в стиле Pixel & Material You 3: 8 палитр, 34 облачных значка и коды HerStore, музыка в профиле, AyuGram, огоньки и исправленный звук звонков.",
+      shortDesc: "Мод MAX 26.34.1: 8 палитр Pixel, 34 значка и коды, музыка в профиле, AyuGram, огоньки и исправленный звук звонков.",
       tags: ["MAX 26.34.1", "74.7 МБ", "ru.oneme.app"],
       features: [
-        { title: "Редизайн Pixel Settings и Material You 3", text: "8 палитр (Pixel Lime, Blossom, Ocean, Sage, Lavender, Violet, Gold, Mono), свой RGB/HEX-акцент, UI Zoom 85%–130%, 38 векторных иконок без эмодзи, BottomSheet-диалоги и свои .ttf/.otf шрифты." },
-        { title: "34 значка для профилей, групп и каналов + коды", text: "Все 34 векторных бейджа Material You 3 (Саппортер, VIP, Спонсор, Меценат, Котик и др.), поддержка групп и каналов, обновлённая активация кодов HerStore и ссылок hermax://redeem." },
-        { title: "Звонки, AyuGram и огоньки 1-на-1", text: "Восстановлены гудки и голос в звонках (res/raw и WebRTC), анти-удаление и архив правок, скрытие прослушивания ГС, нечиталка, огоньки с заморозкой 24ч и подтверждение звонка." }
+        { title: "Темы и оформление", text: "8 палитр (Pixel Lime, Blossom, Ocean, Sage, Lavender, Violet, Gold, Mono), свой RGB/HEX-цвет, UI Zoom 85%–130%, свои .ttf/.otf шрифты и тёмная / светлая / AMOLED темы." },
+        { title: "34 значка и коды", text: "Векторные значки для профилей, групп и каналов, активация кодов HerStore и ссылок hermax://redeem внутри приложения." },
+        { title: "Звонки, AyuGram и огоньки", text: "Восстановлены гудки и голос в звонках (res/raw и WebRTC), анти-удаление, архив правок, скрытие ГС, нечиталка, огоньки 1-на-1 с заморозкой 24ч и подтверждение звонка." }
       ],
       screens: [
         { src: "assets/screens/mockup_settings_studio_1080x1920.png", title: "HerMax Studio" },
@@ -272,12 +272,12 @@
       telegramUrl: "https://t.me/HerGramMod",
       telegramLabel: "@HerGramMod",
       sha256: "0858b29759ea8ab20a74b7cf5164d755c7e38f2404d0d00c1512da76caf682eb",
-      shortDesc: "Чистый клиент Telegram на базе открытых модулей xyz.dlz10.hergram: Material You 3 (10 тем + 8 форм аватарок), 28 облачных значков с кодами и Саппортером, AyuGram 2.0 и котики HerMax.",
+      shortDesc: "Мод Telegram 13.1.1 в отдельном пакете xyz.dlz10.hergram: 10 тем, 8 форм аватарок, 28 значков с кодами и AyuGram 2.0.",
       tags: ["Telegram", "37.8 МБ", "xyz.dlz10.hergram"],
       features: [
-        { title: "Кастомизация Material You 3", text: "10 палитр + свой HEX-цвет, Android 12+ Monet, насыщенность и скругление пузырей (4–22 dp), размер текста (13–20 sp), 8 форм аватарок и 6 иконок лаунчера." },
-        { title: "28 облачных значков, коды и Саппортер", text: "Значки для профилей, групп и каналов, активация сложных кодов и ссылок с ECDSA-проверкой и лимитом N активаций, значок Саппортера за донат." },
-        { title: "AyuGram 2.0, защита и котики", text: "Удалённые сообщения в мягком сером стиле с меткой «удалено», плавные правки 420 мс с diff-историей, подтверждение звонка, ID в профиле, CleanLink и котики HerKittyVault." }
+        { title: "Темы и форма интерфейса", text: "10 палитр + свой HEX-цвет, Android 12+ Monet, скругление пузырей (4–22 dp), размер текста (13–20 sp), 8 форм аватарок и 6 иконок лаунчера." },
+        { title: "28 значков и коды", text: "Значки для профилей, групп и каналов, активация кодов и ссылок с ECDSA-проверкой и лимитом активаций, включая значок Саппортера." },
+        { title: "AyuGram 2.0 и защита", text: "Серые удалённые сообщения с меткой «удалено», плавные правки (420 мс) с diff-историей, подтверждение звонка, ID в профиле и CleanLink." }
       ],
       screens: [],
       changelog: [
@@ -328,12 +328,12 @@
       telegramUrl: "https://t.me/HerT0k",
       telegramLabel: "@HerT0k",
       sha256: "667eb9bb57b7741c1e0bc1a047d356e7bf78a753516e1ab6c19c22be9a37f215",
-      shortDesc: "Открытый мод TikTok 47.2.41 в стиле Material You 3: System You и контраст, 32 новых значка, редактор UI v2, защита краёв, ночной лимитер, цифровое благополучие и OTA.",
+      shortDesc: "Мод TikTok 47.2.41: System You, редактор UI v2, 32 значка, загрузка видео/аудио без водяного знака, лимитер и статистика.",
       tags: ["TikTok 47.2.41", "360.6 МБ", "com.zhiliaoapp.musically"],
       features: [
-        { title: "System You, Total Glass и редактор UI v2", text: "Динамический цвет из обоев Android 12+, режимы контраста (Мягкий / Стандарт / Контраст), живое мини-превью, быстрые профили и deep-link hertok://preset, хлебные крошки и подсветка скрытых элементов пунктиром." },
-        { title: "Умный плеер, защита краёв и загрузки", text: "Защита от случайных свайпов у верхнего (18%) и нижнего (15%) краёв, двойной тап перемотки, ночной лимитер звука с плавным fade-in, Pocket Lock, X-Ray и сохранение MP4/MP3/слайдов в подпапки Video/Audio/Slides." },
-        { title: "HerTok Studio, 32 значка и цифровое благополучие", text: "32 перерисованных значка Material You 3, 7-дневный график просмотров и таймер перерывов, встроенное OTA-обновление с SHA-256, 60+ регионов (MCC/MNC), огоньки «Авто 3 дня» и режим Призрака." }
+        { title: "Темы и редактор UI v2", text: "Цвета System You из обоев Android 12+, режимы контраста, живое мини-превью, быстрые профили, ссылки hertok://preset и настройка скрытия кнопок." },
+        { title: "Плеер и загрузки", text: "Защита от случайных свайпов у верхнего (18%) и нижнего (15%) краёв, двойной тап перемотки, ночной лимитер громкости, Pocket Lock, X-Ray и сохранение в Video/Audio/Slides." },
+        { title: "Значки и статистика", text: "32 векторных значка, 7-дневный график просмотров и таймер перерывов, OTA-обновления с SHA-256, 60+ регионов, огоньки 3 дня и режим Призрака." }
       ],
       screens: [
         { src: "assets/screens/hertok_studio.png?v=2", title: "HerTok Studio и Hero-карточка" },
@@ -404,12 +404,12 @@
       telegramUrl: "https://t.me/HerDlz10",
       telegramLabel: "@HerDlz10",
       sha256: "7ddc5264609ce29fdb939e13febfea2938e86b68a3ab3e1d8f1af1895a82d146",
-      shortDesc: "Лаунчер в стиле Google Pixel (Android 13) и Material You 3: динамические цвета OKLCH Monet, тематические значки для всех приложений, стеклянный док и настройки в стиле Pixel.",
+      shortDesc: "Лаунчер в стиле Pixel: цвета OKLCH Monet из обоев, тематические значки и Icon Packs, стеклянный док и виджеты.",
       tags: ["Android 13", "1.46 МБ", "com.herlauncher.app"],
       features: [
-        { title: "Живое перетаскивание 120 Гц и Pixel-папки", text: "Плавный Drag-and-Drop по сетке, в стеклянный док и между страницами с автоперелистыванием, создание и пополнение папок наложением иконок, вынос приложений из папок и меню." },
-        { title: "Material You 3 и движок OKLCH Monet", text: "Автоматическая палитра из системных обоев или выбранной картинки, 8 готовых пресетов и 5 стилей контрастности (Pixel Стандарт, Насыщенный, Пастельный, Выразительный, Монохром), светлая и тёмная темы с плавными переходами." },
-        { title: "Тематические значки Android 13 и Icon Packs", text: "Поддержка нативных монохромных значков Android 13+, умная авто-стилизация абсолютно всех остальных иконок, сторонние Icon Packs (appfilter.xml), 5 форм маски, смена названий и загрузка своих картинок." }
+        { title: "Рабочий стол и папки 120 Гц", text: "Drag-and-Drop по сетке, в док и между экранами с автоперелистыванием, папки наложением иконок, вынос приложений из папок и меню." },
+        { title: "Палитры OKLCH Monet", text: "Палитра из системных обоев или выбранной картинки, 8 пресетов, 5 стилей контрастности, светлая и тёмная темы." },
+        { title: "Значки и Icon Packs", text: "Монохромные значки Android 13+, авто-стилизация остальных иконок, сторонние Icon Packs (appfilter.xml), 5 форм маски и свои картинки." }
       ],
       screens: [],
       changelog: [
@@ -573,10 +573,10 @@
   let lastCatalogIds = "";
   let lastCatalogSig = "";
   const APP_PRESENTATION = {
-    hermax: { category: 'Общение', caption: 'Привычный MAX. Твой характер.', motif: 'spark' },
-    hergram: { category: 'Общение', caption: 'Telegram с твоими правилами.', motif: 'send' },
-    hertok: { category: 'Видео и медиа', caption: 'Твоя лента. Твой ритм.', motif: 'play' },
-    herlauncher: { category: 'Лаунчер', caption: 'Твой Pixel. Твой Material You.', motif: 'home' }
+    hermax: { category: 'Мессенджер', caption: 'MAX 26.34.1 · Темы, значки и AyuGram', motif: 'spark' },
+    hergram: { category: 'Мессенджер', caption: 'Telegram 13.1.1 · Отдельный пакет', motif: 'send' },
+    hertok: { category: 'Видео', caption: 'TikTok 47.2.41 · Редактор и загрузки', motif: 'play' },
+    herlauncher: { category: 'Система', caption: 'Лаунчер Pixel · Monet и Icon Packs', motif: 'home' }
   };
 
   function renderCatalog() {
@@ -956,7 +956,7 @@
       : items === null
       ? [0, 1, 2].map((i) => `<div class="review-item" style="--i:${i}" aria-hidden="true"><span class="skeleton skeleton-line w-40"></span><span class="skeleton skeleton-line w-90"></span><span class="skeleton skeleton-line w-70"></span></div>`).join("")
       : items.length === 0
-        ? `<p class="info-text">Пока нет отзывов — станьте первым!</p>`
+        ? `<p class="info-text">Отзывов пока нет.</p>`
         : items.map((r, i) => `
           <div class="review-item" style="--i:${Math.min(i, 8)}">
             <div class="review-head">
@@ -1238,35 +1238,35 @@
         <div class="settings-stack">
           <a class="settings-card settings-link-row" style="--i:${n()}" href="download/HerStore.apk" download>
             <div>
-              <div class="settings-label" style="margin-bottom:2px">Скачать приложение HerStore (Android APK)</div>
-              <div class="settings-sub">Версия 2.0.1 · нативное приложение · Android 7.0+</div>
+              <div class="settings-label" style="margin-bottom:2px">HerStore APK (Android)</div>
+              <div class="settings-sub">v2.0.1 · Android 7.0+</div>
             </div>
             <span class="settings-chev">›</span>
           </a>
           <a class="settings-card settings-link-row" style="--i:${n()}" href="https://github.com/10dlz/HerStore/releases/download/v2.0.1/HerStore.ipa">
             <div>
-              <div class="settings-label" style="margin-bottom:2px">Скачать HerStore для iPhone (.ipa)</div>
-              <div class="settings-sub">Версия 2.0.1 · iOS 15.0+ · нужна подпись через AltStore / SideStore</div>
+              <div class="settings-label" style="margin-bottom:2px">HerStore IPA (iPhone)</div>
+              <div class="settings-sub">v2.0.1 · iOS 15.0+ · AltStore / SideStore</div>
             </div>
             <span class="settings-chev">›</span>
           </a>
           <a class="settings-card settings-link-row" style="--i:${n()}" href="https://t.me/HerDlz10" target="_blank" rel="noopener noreferrer">
             <div>
-              <div class="settings-label" style="margin-bottom:2px">Telegram-канал @HerDlz10</div>
-              <div class="settings-sub">Новости обновлений HerMax, HerGram и HerTok</div>
+              <div class="settings-label" style="margin-bottom:2px">Канал @HerDlz10</div>
+              <div class="settings-sub">Релизы и списки изменений</div>
             </div>
             <span class="settings-chev">›</span>
           </a>
           <a class="settings-card settings-link-row" style="--i:${n()}" href="https://t.me/HerDlz" target="_blank" rel="noopener noreferrer">
             <div>
-              <div class="settings-label" style="margin-bottom:2px">Разработчик @HerDlz</div>
-              <div class="settings-sub">Обратная связь и вопросы по модам</div>
+              <div class="settings-label" style="margin-bottom:2px">Автор @HerDlz</div>
+              <div class="settings-sub">Вопросы, баги и значки</div>
             </div>
             <span class="settings-chev">›</span>
           </a>
           <div class="settings-card" style="--i:${n()}">
-            <div class="settings-label" style="margin-bottom:2px">Открытый код и лицензия</div>
-            <div class="settings-sub">HerStore · @dlz10.xyz · Открытый исходный код модулей на GitHub.</div>
+            <div class="settings-label" style="margin-bottom:2px">Исходный код</div>
+            <div class="settings-sub">github.com/10dlz · Открытые модули HerStore.</div>
           </div>
         </div>
       </div>
