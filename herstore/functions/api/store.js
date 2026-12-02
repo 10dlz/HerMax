@@ -38,7 +38,7 @@ export async function onRequest({request,env}) {
       let body;try{body=JSON.parse(raw);}catch(_){fail(400,'JSON','Некорректный JSON.');}
       if(!body||typeof body!=='object'||Array.isArray(body))fail(400,'JSON','Некорректный запрос.');
       if(body.messagePolicy!==undefined&&!['everyone','initiated','none'].includes(body.messagePolicy))fail(400,'PRIVACY','Некорректная настройка.');
-      if(body.subscriptions!==undefined&&(!Array.isArray(body.subscriptions)||body.subscriptions.length>3||body.subscriptions.some(id=>!catalog.apps.some(app=>app.id===id))))fail(400,'SUBSCRIPTIONS','Некорректная подписка.');
+      if(body.subscriptions!==undefined&&(!Array.isArray(body.subscriptions)||body.subscriptions.length>4||body.subscriptions.some(id=>!catalog.apps.some(app=>app.id===id))))fail(400,'SUBSCRIPTIONS','Некорректная подписка.');
       preferences={messagePolicy:body.messagePolicy??preferences.messagePolicy??'everyone',subscriptions:[...new Set(body.subscriptions??preferences.subscriptions??[])]};
       await write(env,path,preferences);
     }
