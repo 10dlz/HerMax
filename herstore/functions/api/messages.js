@@ -247,18 +247,27 @@ async function indexes(env,id,me,peer,both) {
   if(both) await write(env,`herstorePrivate/inboxes/${peer.id}/${id}`,{peer:me.handle,updatedAt:timestamp});
 }
 async function inbox(env,me) {
-  const refs = await read(env,`herstorePrivate/inboxes/${me.id}`,{orderBy:'"updatedAt"',limitToLast:'60'});
-  const entries = Object.entries(refs||{});
+  const refs = await read(env,`herstorePrivate/inboxes/${me.id}`);
+  const entries = Object.entries(refs||{})
+    .filter(([,ref])=>ref && typeof ref==='object')
+    .sort((a,b)=>(Number(b[1].updatedAt)||0)-(Number(a[1].updatedAt)||0))
+    .slice(0,60);
   const results=[];
   // Bound concurrency; inbox reads only metadata, never entire histories.
   for(let i=0;i<entries.length;i+=8) {
     results.push(...await Promise.all(entries.slice(i,i+8).map(async ([id,ref])=>{
-      const meta = await read(env,`herstorePrivate/threads/${id}/meta`);
-      if(!meta || !meta.members.includes(me.id)) return null;
-      const other=meta.members.find(member=>member!==me.id);
-      const peer=await person(env,meta.handles[other] || ref.peer);
-      if(peer.id!==other) return null;
-      return {id,peer:publicUser(peer),last:meta.last?{text:meta.last.text,ts:meta.last.ts,mine:meta.last.sender===me.id}:null,unread:meta.last && meta.last.sender!==me.id && (meta.read?.[me.id]||0)<meta.sequence,blockedByMe:Boolean(meta.blocked?.[me.id]),blockedByPeer:Boolean(meta.blocked?.[other]),updatedAt:meta.updatedAt};
+      try {
+        const meta = await read(env,`herstorePrivate/threads/${id}/meta`);
+        if(!meta || !Array.isArray(meta.members) || !meta.members.includes(me.id)) return null;
+        const other=meta.members.find(member=>member!==me.id);
+        const peerHandle=(other && meta.handles?.[other]) || ref.peer;
+        if(!other || !peerHandle) return null;
+        const peer=await person(env,String(peerHandle).trim().replace(/^@+/,'').toLowerCase());
+        if(peer.id!==other) return null;
+        return {id,peer:publicUser(peer),last:meta.last?{text:meta.last.text,ts:meta.last.ts,mine:meta.last.sender===me.id}:null,unread:meta.last && meta.last.sender!==me.id && (meta.read?.[me.id]||0)<meta.sequence,blockedByMe:Boolean(meta.blocked?.[me.id]),blockedByPeer:Boolean(meta.blocked?.[other]),updatedAt:meta.updatedAt||ref.updatedAt||0};
+      } catch (_) {
+        return null;
+      }
     })));
   }
   return results.filter(Boolean).sort((a,b)=>b.updatedAt-a.updatedAt);
@@ -297,7 +306,7 @@ export async function onRequest(context) {
       if(request.method==='POST') fail(400,'ACTION','Не указан собеседник.');
       return json({ok:true,user:publicUser(me),conversations:await inbox(env,me)});
     }
-    const peer=await person(env,cleanHandle(String(peerHandle).toLowerCase()));
+    const peer=await person(env,cleanHandle(String(peerHandle).trim().replace(/^@+/,'').toLowerCase()));
     const preferences=await read(env,`herstorePrivate/preferences/${peer.id}`);
     peer.messagePolicy=preferences?.messagePolicy||'everyone';
     if(me.id===peer.id) fail(400,'SELF','Нельзя написать самому себе.');
