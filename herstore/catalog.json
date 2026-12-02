@@ -201,43 +201,76 @@
       "name": "HerTok",
       "base": "TikTok 47.2.41",
       "baseVersion": "47.2.41",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "packageName": "com.zhiliaoapp.musically",
       "minAndroid": "Android 6.0+ · arm64",
-      "sizeMb": "348.3 МБ",
-      "publishedAt": "2026-12-01",
+      "sizeMb": "360.6 МБ",
+      "publishedAt": "2026-12-02",
       "available": true,
       "statusType": "available",
-      "statusLabel": "v2.1.0 · Скачать",
+      "statusLabel": "v2.2.0 · Скачать",
       "icon": "assets/icons/icon_hertok.svg",
-      "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.1.0/HerTok.apk",
+      "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.2.0/HerTok.apk",
       "mirrorUrl": "",
       "repoUrl": "https://github.com/10dlz/HerTok",
       "telegramUrl": "https://t.me/HerT0k",
       "telegramLabel": "@HerT0k",
-      "sha256": "126f93c470b1daa8a7781cdf2fb7187a90c0900b181790902101ba423d3509a1",
-      "shortDesc": "Открытый мод TikTok 47.2.41 в стиле Material You 3: Total Glass с GPU-блюром, 7 разделов Studio, 32 значка, жесты, X-Ray, скачивание MP4/MP3/слайдов и огоньки «Авто 3 дня».",
+      "sha256": "667eb9bb57b7741c1e0bc1a047d356e7bf78a753516e1ab6c19c22be9a37f215",
+      "shortDesc": "Открытый мод TikTok 47.2.41 в стиле Material You 3: System You и контраст, 32 новых значка, редактор UI v2, защита краёв, ночной лимитер, цифровое благополучие и OTA.",
       "tags": [
         "TikTok 47.2.41",
-        "348.3 МБ",
+        "360.6 МБ",
         "com.zhiliaoapp.musically"
       ],
       "features": [
         {
-          "title": "Material You 3, Total Glass и редактор UI",
-          "text": "8 палитр, свой RGB/HEX-цвет акцента и фона, AMOLED, плавающий док LiveGlass с GPU-блюром и Ambilight, конструктор вкладок и визуальное скрытие лишних кнопок."
+          "title": "System You, Total Glass и редактор UI v2",
+          "text": "Динамический цвет из обоев Android 12+, режимы контраста (Мягкий / Стандарт / Контраст), живое мини-превью, быстрые профили и deep-link hertok://preset, хлебные крошки и подсветка скрытых элементов пунктиром."
         },
         {
-          "title": "Плеер, жесты, X-Ray и загрузки",
-          "text": "Опциональные свайпы яркости и громкости по краю экрана, пропуск сегментов HerSegmentSkip, фигурный скраббер HerSeekBar, 0.75x–4x, X-Ray статистика, история до 180 видео и сохранение MP4/MP3/слайдов без водяного знака."
+          "title": "Умный плеер, защита краёв и загрузки",
+          "text": "Защита от случайных свайпов у верхнего (18%) и нижнего (15%) краёв, двойной тап перемотки, ночной лимитер звука с плавным fade-in, Pocket Lock, X-Ray и сохранение MP4/MP3/слайдов в подпапки Video/Audio/Slides."
         },
         {
-          "title": "HerTok Studio, 32 значка и приватность",
-          "text": "7 разделов с поиском и 5-шаговым гайдом, 32 облачных значка профиля, 60+ регионов (MCC/MNC), огоньки «Авто 3 дня», режим Призрака с архивом удалённых ЛС, экономия батареи и чистые ссылки."
+          "title": "HerTok Studio, 32 значка и цифровое благополучие",
+          "text": "32 перерисованных значка Material You 3, 7-дневный график просмотров и таймер перерывов, встроенное OTA-обновление с SHA-256, 60+ регионов (MCC/MNC), огоньки «Авто 3 дня» и режим Призрака."
         }
       ],
-      "screens": [],
+      "screens": [
+        {
+          "src": "assets/screens/hertok_studio.png",
+          "title": "HerTok Studio и Hero-карточка"
+        },
+        {
+          "src": "assets/screens/hertok_themes.png",
+          "title": "Темы System You и контраст"
+        },
+        {
+          "src": "assets/screens/hertok_wellbeing.png",
+          "title": "Цифровое благополучие (7 дней)"
+        },
+        {
+          "src": "assets/screens/hertok_editor.png",
+          "title": "Визуальный редактор UI v2"
+        },
+        {
+          "src": "assets/screens/hertok_profiles.png",
+          "title": "Профиль, шрифты и значки"
+        }
+      ],
       "changelog": [
+        {
+          "tag": "v2.2.0",
+          "date": "2026-12-02",
+          "items": [
+            "32 перерисованных векторных значка Material You 3 и актуальный контакт Telegram @HerDlz",
+            "Темы System You из обоев Android 12+ (API 31+), режимы тонального контраста (Мягкий / Стандарт / Контраст) и живое мини-превью",
+            "Быстрые профили настроек в 3 слота и обмен конфигурацией через deep-link hertok://preset?data=...",
+            "Визуальный редактор UI v2: хлебные крошки контейнеров, подсветка скрытых элементов пунктиром и быстрые пресеты чистоты",
+            "Умный плеер: защита от случайных свайпов (18% верх / 15% низ), двойной тап перемотки, ночной лимитер громкости + fade-in и Pocket Lock",
+            "Цифровое благополучие с 7-дневным графиком и таймером перерывов, умные загрузки Video/Audio/Slides и встроенный OTA с SHA-256"
+          ]
+        },
         {
           "tag": "v2.1.0",
           "date": "2026-12-01",
@@ -262,7 +295,7 @@
       ],
       "installSteps": [
         "У HerTok сохранён пакет com.zhiliaoapp.musically (arm64, без root). Перед установкой полностью удалите официальный TikTok.",
-        "Скачайте HerTok.apk (v2.1.0) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт в Studio включён браузерный OAuth-обход.",
+        "Скачайте HerTok.apk (v2.2.0) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт в Studio включён браузерный OAuth-обход.",
         "Откройте HerTok Studio через строку в настройках TikTok или долгим нажатием на вкладку «Профиль»."
       ]
     }
