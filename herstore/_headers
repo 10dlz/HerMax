@@ -10,6 +10,25 @@
 /index.html
   Cache-Control: no-cache, must-revalidate
 
+/hermax/
+  Cache-Control: no-cache, must-revalidate
+
+/hergram/
+  Cache-Control: no-cache, must-revalidate
+
+/hertok/
+  Cache-Control: no-cache, must-revalidate
+
+/herlauncher/
+  Cache-Control: no-cache, must-revalidate
+
+/sitemap.xml
+  Cache-Control: no-cache, must-revalidate
+  Content-Type: application/xml; charset=utf-8
+
+/robots.txt
+  Cache-Control: no-cache, must-revalidate
+
 /catalog.json
   Cache-Control: no-cache, no-store, must-revalidate
 
@@ -17,6 +36,9 @@
   Cache-Control: no-cache, no-store, must-revalidate
 
 /hertok/version.json
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/herlauncher/version.json
   Cache-Control: no-cache, no-store, must-revalidate
 
 /assets/*
