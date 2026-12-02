@@ -264,7 +264,7 @@ async function inbox(env,me) {
         if(!other || !peerHandle) return null;
         const peer=await person(env,String(peerHandle).trim().replace(/^@+/,'').toLowerCase());
         if(peer.id!==other) return null;
-        return {id,peer:publicUser(peer),last:meta.last?{text:meta.last.text,ts:meta.last.ts,mine:meta.last.sender===me.id}:null,unread:meta.last && meta.last.sender!==me.id && (meta.read?.[me.id]||0)<meta.sequence,blockedByMe:Boolean(meta.blocked?.[me.id]),blockedByPeer:Boolean(meta.blocked?.[other]),updatedAt:meta.updatedAt||ref.updatedAt||0};
+        return {id,peer:publicUser(peer),last:meta.last?{text:meta.last.text,ts:meta.last.ts,mine:meta.last.sender===me.id}:null,unread:meta.last && meta.last.sender!==me.id && (meta.read?.[me.id]||0)<meta.sequence,unreadCount:(meta.last && meta.last.sender!==me.id && (meta.read?.[me.id]||0)<meta.sequence)?Math.max(1,(meta.sequence||0)-(meta.read?.[me.id]||0)):0,blockedByMe:Boolean(meta.blocked?.[me.id]),blockedByPeer:Boolean(meta.blocked?.[other]),updatedAt:meta.updatedAt||ref.updatedAt||0};
       } catch (_) {
         return null;
       }
