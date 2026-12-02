@@ -336,11 +336,11 @@
         { title: "HerTok Studio, 32 значка и цифровое благополучие", text: "32 перерисованных значка Material You 3, 7-дневный график просмотров и таймер перерывов, встроенное OTA-обновление с SHA-256, 60+ регионов (MCC/MNC), огоньки «Авто 3 дня» и режим Призрака." }
       ],
       screens: [
-        { src: "assets/screens/hertok_studio.png", title: "HerTok Studio и Hero-карточка" },
-        { src: "assets/screens/hertok_themes.png", title: "Темы System You и контраст" },
-        { src: "assets/screens/hertok_wellbeing.png", title: "Цифровое благополучие (7 дней)" },
-        { src: "assets/screens/hertok_editor.png", title: "Визуальный редактор UI v2" },
-        { src: "assets/screens/hertok_profiles.png", title: "Профиль, шрифты и значки" }
+        { src: "assets/screens/hertok_studio.png?v=2", title: "HerTok Studio и Hero-карточка" },
+        { src: "assets/screens/hertok_themes.png?v=2", title: "Темы System You и контраст" },
+        { src: "assets/screens/hertok_wellbeing.png?v=2", title: "Цифровое благополучие (7 дней)" },
+        { src: "assets/screens/hertok_editor.png?v=2", title: "Визуальный редактор UI v2" },
+        { src: "assets/screens/hertok_profiles.png?v=2", title: "Профиль, шрифты и значки" }
       ],
       changelog: [
         {
