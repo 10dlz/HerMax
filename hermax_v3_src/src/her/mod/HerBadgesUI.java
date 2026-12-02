@@ -1,18 +1,17 @@
 package her.mod;
 
 import android.app.Activity;
-import android.app.AlertDialog;
+import android.app.Dialog;
 import android.content.Context;
-import android.content.ContextWrapper;
-import android.content.DialogInterface;
+import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.text.InputType;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -20,692 +19,760 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
+/**
+ * Pure Material You 3 Badge Catalog, Redeem Code Sheet, Profile Badge Strip,
+ * and Creator Panel for HerMax (zero AlertDialogs, zero emojis/PUA).
+ */
 public final class HerBadgesUI {
 
     private HerBadgesUI() {}
 
-    public static View buildProfileBadgesStrip(final Context ctx, long peerId, boolean isSelf) {
-        if (ctx == null || (peerId == 0L && !isSelf)) return null;
-        final List<String> ids = HerBadgesV3.getOrderedBadgeIds(ctx, peerId, isSelf, 0);
-        if (ids.isEmpty()) return null;
+    /** Builds the compact badge + copy ID pill strip attached to MAX native profiles/chats/channels. */
+    public static View buildProfileBadgesStrip(final Context ctx, final long entityId, final boolean isSelf) {
+        if (ctx == null || (entityId == 0L && !isSelf)) return null;
+        final HerTheme theme = HerTheme.resolve(ctx);
+        final long resolvedId = (entityId == 0L && isSelf) ? ModBadges.getSelfUserId(ctx) : entityId;
+        if (resolvedId == 0L) return null;
 
-        final ModPrefs.Palette pal = ModPrefs.palette(ctx);
-        HorizontalScrollView hsv = new HorizontalScrollView(ctx);
-        hsv.setHorizontalScrollBarEnabled(false);
+        List<String> ids = HerBadgesV3.getOrderedBadgeIds(ctx, resolvedId, isSelf, 0);
+        boolean showIds = HerBadgesV3.isShowBadgesEnabled(ctx);
+        boolean isGroup = resolvedId < 0L;
 
-        LinearLayout row = new LinearLayout(ctx);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout card = new LinearLayout(ctx);
+        card.setOrientation(LinearLayout.VERTICAL);
+        int padH = HerShapes.dp(ctx, 14);
+        int padV = HerShapes.dp(ctx, 11);
+        card.setPadding(padH, padV, padH, padV);
+        card.setBackground(HerShapes.squircleCard(theme.surfaceCard, theme.strokeSubtle, HerShapes.dpf(ctx, 20)));
 
-        for (int i = 0; i < ids.size(); i++) {
-            final HerBadgesCatalog.BadgeDef def = HerBadgesCatalog.get(ids.get(i));
-            if (def == null) continue;
-            if (row.getChildCount() > 0) {
-                row.addView(DuotoneUI.spacer(ctx, 6, 1));
-            }
-            LinearLayout chip = makeBadgeChipPill(ctx, pal, def, false);
-            chip.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    showBadgeDetailDialog(ctx, def);
-                }
-            });
-            row.addView(chip);
-        }
+        LinearLayout topRow = new LinearLayout(ctx);
+        topRow.setOrientation(LinearLayout.HORIZONTAL);
+        topRow.setGravity(Gravity.CENTER_VERTICAL);
 
-        if (row.getChildCount() == 0) return null;
-        hsv.addView(row);
-        return hsv;
-    }
-
-    private static LinearLayout makeBadgeChipPill(Context ctx, ModPrefs.Palette pal,
-                                                HerBadgesCatalog.BadgeDef def, boolean compact) {
-        LinearLayout chip = new LinearLayout(ctx);
-        chip.setOrientation(LinearLayout.HORIZONTAL);
-        chip.setGravity(Gravity.CENTER_VERTICAL);
-        int bgColor = ModPrefs.applyAlpha(pal.surfaceAlt, Math.max(185, ModPrefs.getCardAlpha(ctx)));
-        chip.setBackground(DuotoneUI.pill(ctx, bgColor));
-        int hPad = DuotoneUI.dp(ctx, compact ? 9f : 11f);
-        int vPad = DuotoneUI.dp(ctx, compact ? 5f : 6f);
-        chip.setPadding(hPad, vPad, DuotoneUI.dp(ctx, 11f), vPad);
-        DuotoneUI.attachPressSpring(chip);
-
-        ImageView iv = new ImageView(ctx);
-        int iconSz = DuotoneUI.dp(ctx, compact ? 16f : 18f);
-        Drawable d = HerBadgesV3.getBadgeDrawable(ctx, def.id, iconSz);
-        iv.setImageDrawable(d);
-        chip.addView(iv, new LinearLayout.LayoutParams(iconSz, iconSz));
-        chip.addView(DuotoneUI.spacer(ctx, 6, 1));
-
-        TextView tv = new TextView(ctx);
-        tv.setText(def.nameRu);
-        tv.setTextColor(pal.ink);
-        tv.setTextSize(compact ? 11.5f : 12.5f);
-        tv.setTypeface(Typeface.DEFAULT_BOLD);
-        tv.setSingleLine(true);
-        chip.addView(tv);
-        return chip;
-    }
-
-    private static Activity findActivity(Context ctx) {
-        while (ctx instanceof ContextWrapper) {
-            if (ctx instanceof Activity) return (Activity) ctx;
-            ctx = ((ContextWrapper) ctx).getBaseContext();
-        }
-        return null;
-    }
-
-    public static void showBadgeDetailDialog(Context ctx, HerBadgesCatalog.BadgeDef def) {
-        if (ctx == null || def == null) return;
-        Activity act = findActivity(ctx);
-        if (act == null || act.isFinishing()) {
-            Toast.makeText(ctx, def.nameRu + " — " + def.descRu, Toast.LENGTH_LONG).show();
-            return;
-        }
-        ctx = act;
-        ModPrefs.Palette pal = ModPrefs.palette(ctx);
-
-        LinearLayout box = new LinearLayout(ctx);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setBackground(DuotoneUI.flatRect(ctx, pal.surface, 22f));
-        int p = DuotoneUI.dp(ctx, 20f);
-        box.setPadding(p, p, p, p);
-
-        LinearLayout hdr = new LinearLayout(ctx);
-        hdr.setOrientation(LinearLayout.HORIZONTAL);
-        hdr.setGravity(Gravity.CENTER_VERTICAL);
-
-        int iconSz = DuotoneUI.dp(ctx, 42f);
-        ImageView iv = new ImageView(ctx);
-        iv.setImageDrawable(HerBadgesV3.getBadgeDrawable(ctx, def.id, iconSz));
-        hdr.addView(iv, new LinearLayout.LayoutParams(iconSz, iconSz));
-        hdr.addView(DuotoneUI.spacer(ctx, 14, 1));
-
-        LinearLayout col = new LinearLayout(ctx);
-        col.setOrientation(LinearLayout.VERTICAL);
-
-        TextView title = new TextView(ctx);
-        title.setText(def.nameRu);
-        title.setTextColor(pal.ink);
-        title.setTextSize(18f);
-        title.setTypeface(Typeface.DEFAULT_BOLD);
-        col.addView(title);
-
-        TextView cat = new TextView(ctx);
-        cat.setText(def.category + "  •  #" + def.id);
-        cat.setTextColor(pal.accent);
-        cat.setTextSize(12f);
-        cat.setTypeface(Typeface.DEFAULT_BOLD);
-        col.addView(cat);
-
-        hdr.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        box.addView(hdr);
-        box.addView(DuotoneUI.spacer(ctx, 1, 14));
-
-        TextView desc = new TextView(ctx);
-        desc.setText(def.descRu);
-        desc.setTextColor(pal.inkMuted);
-        desc.setTextSize(13.5f);
-        desc.setLineSpacing(DuotoneUI.dpf(ctx, 2f), 1.0f);
-        box.addView(desc);
-        box.addView(DuotoneUI.spacer(ctx, 1, 18));
-
-        final AlertDialog dlg = new AlertDialog.Builder(ctx).setView(box).create();
-        TextView closeBtn = makePillButton(ctx, "Понятно", pal.accent, pal.onAccent);
-        closeBtn.setOnClickListener(new View.OnClickListener() {
+        TextView idChip = new TextView(ctx);
+        idChip.setText((isGroup ? "ID чата: " : "MAX ID: ") + resolvedId);
+        idChip.setTextColor(theme.primaryAccent);
+        idChip.setTextSize(12.5f);
+        idChip.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        idChip.setPadding(HerShapes.dp(ctx, 10), HerShapes.dp(ctx, 5), HerShapes.dp(ctx, 10), HerShapes.dp(ctx, 5));
+        idChip.setBackground(HerShapes.rippleSquircle(theme.primaryContainer, theme.primaryAccent, 0, HerShapes.dpf(ctx, 12)));
+        HerMotion.touch(idChip);
+        idChip.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                dlg.dismiss();
+                HerMotion.hapticTick(v);
+                ModCore.copyToClipboard(ctx, "MAX ID", String.valueOf(resolvedId), "MAX ID скопирован");
             }
         });
-        box.addView(closeBtn);
-        dlg.show();
-        if (dlg.getWindow() != null) {
-            dlg.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        topRow.addView(idChip);
+
+        View flex = new View(ctx);
+        topRow.addView(flex, new LinearLayout.LayoutParams(0, 1, 1f));
+
+        final Activity hostAct = HerDialogs.findActivity(ctx);
+        if (hostAct != null) {
+            TextView actBtn = new TextView(ctx);
+            actBtn.setText(isGroup ? "Выдать кодом" : (ids.isEmpty() ? "Значки" : ("Всего: " + ids.size())));
+            actBtn.setTextColor(theme.textSecondary);
+            actBtn.setTextSize(12f);
+            actBtn.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+            actBtn.setPadding(HerShapes.dp(ctx, 8), HerShapes.dp(ctx, 5), HerShapes.dp(ctx, 8), HerShapes.dp(ctx, 5));
+            actBtn.setBackground(HerShapes.rippleSquircle(theme.surfaceElevated, theme.primaryContainer, 0, HerShapes.dpf(ctx, 12)));
+            HerMotion.touch(actBtn);
+            actBtn.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    HerMotion.hapticTick(v);
+                    if (isGroup || ids.isEmpty()) {
+                        showRedeemModal(hostAct, "", resolvedId, null);
+                    } else {
+                        showHolderSheet(hostAct, resolvedId, isGroup ? ("Чат " + resolvedId) : ("Профиль " + resolvedId), ids.get(0));
+                    }
+                }
+            });
+            topRow.addView(actBtn);
         }
+        card.addView(topRow);
+
+        if (showIds && !ids.isEmpty()) {
+            HorizontalScrollView hsv = new HorizontalScrollView(ctx);
+            hsv.setHorizontalScrollBarEnabled(false);
+            LinearLayout strip = new LinearLayout(ctx);
+            strip.setOrientation(LinearLayout.HORIZONTAL);
+            strip.setGravity(Gravity.CENTER_VERTICAL);
+            strip.setPadding(0, HerShapes.dp(ctx, 9), 0, 0);
+
+            int count = Math.min(ids.size(), 10);
+            for (int i = 0; i < count; i++) {
+                final String bId = ids.get(i);
+                HerBadgesCatalog.BadgeDef def = HerBadgesCatalog.get(bId);
+                if (def == null) continue;
+
+                LinearLayout pill = new LinearLayout(ctx);
+                pill.setOrientation(LinearLayout.HORIZONTAL);
+                pill.setGravity(Gravity.CENTER_VERTICAL);
+                pill.setPadding(HerShapes.dp(ctx, 8), HerShapes.dp(ctx, 5), HerShapes.dp(ctx, 10), HerShapes.dp(ctx, 5));
+                pill.setBackground(HerShapes.rippleSquircle(theme.surfaceElevated, theme.primaryContainer, 0, HerShapes.dpf(ctx, 14)));
+
+                ImageView iv = new ImageView(ctx);
+                int bSz = HerShapes.dp(ctx, 18);
+                iv.setImageDrawable(HerBadgesV3.createBadgeDrawable(bId, bSz));
+                pill.addView(iv, new LinearLayout.LayoutParams(bSz, bSz));
+
+                TextView nm = new TextView(ctx);
+                nm.setText(def.nameRu);
+                nm.setTextColor(theme.textPrimary);
+                nm.setTextSize(12f);
+                nm.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+                nm.setPadding(HerShapes.dp(ctx, 6), 0, 0, 0);
+                pill.addView(nm);
+
+                LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                plp.rightMargin = HerShapes.dp(ctx, 6);
+                if (hostAct != null) {
+                    HerMotion.touch(pill);
+                    pill.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            HerMotion.hapticTick(v);
+                            showHolderSheet(hostAct, resolvedId, isGroup ? ("Чат " + resolvedId) : ("MAX " + resolvedId), bId);
+                        }
+                    });
+                }
+                strip.addView(pill, plp);
+            }
+            hsv.addView(strip);
+            card.addView(hsv);
+        }
+        return card;
     }
 
-    public static void appendSettingsBadgesSection(final Activity act, LinearLayout card, final ModPrefs.Palette pal) {
-        if (act == null || card == null || pal == null) return;
+    /** Legacy settings bridge preserved for any external callers. */
+    public static void appendSettingsBadgesSection(final Activity act, final LinearLayout parent, ModPrefs.Palette unused) {
+        if (act == null || parent == null) return;
+        HerTheme theme = HerTheme.resolve(act);
+        TextView hint = new TextView(act);
+        hint.setText("Облачные значки HerMax 2.4 управляются в разделе «Профиль и значки».");
+        hint.setTextColor(theme.textSecondary);
+        hint.setTextSize(13f);
+        parent.addView(hint);
+    }
+
+    /** Shows Material You 3 Holder Details sheet for a user, group, or channel badge set. */
+    public static void showHolderSheet(final Activity act, final long peerId, final String title, final String focusBadgeId) {
+        if (act == null || act.isFinishing()) return;
+        final HerTheme theme = HerTheme.resolve(act);
+        float d = act.getResources().getDisplayMetrics().density;
+
+        HerBadgesCatalog.BadgeDef focus = HerBadgesCatalog.get(focusBadgeId);
+        List<String> owned = HerBadgesV3.getOrderedBadgeIds(act, peerId, peerId == ModBadges.getSelfUserId(act), 0);
+
+        LinearLayout body = new LinearLayout(act);
+        body.setOrientation(LinearLayout.VERTICAL);
+
+        if (focus != null) {
+            LinearLayout hero = new LinearLayout(act);
+            hero.setOrientation(LinearLayout.HORIZONTAL);
+            hero.setGravity(Gravity.CENTER_VERTICAL);
+            hero.setPadding(Math.round(14 * d), Math.round(12 * d), Math.round(14 * d), Math.round(12 * d));
+            hero.setBackground(HerShapes.squircleCard(theme.surfaceElevated, 0, 20 * d));
+
+            ImageView iv = new ImageView(act);
+            int sz = Math.round(44 * d);
+            iv.setImageDrawable(HerBadgesV3.createBadgeDrawable(focus.id, sz));
+            hero.addView(iv, new LinearLayout.LayoutParams(sz, sz));
+
+            LinearLayout col = new LinearLayout(act);
+            col.setOrientation(LinearLayout.VERTICAL);
+            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            clp.leftMargin = Math.round(12 * d);
+
+            TextView t = new TextView(act);
+            t.setText(focus.nameRu);
+            t.setTextColor(theme.textPrimary);
+            t.setTextSize(16f);
+            t.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+            col.addView(t);
+
+            TextView cat = new TextView(act);
+            cat.setText(focus.category + " · " + focus.descRu);
+            cat.setTextColor(theme.textSecondary);
+            cat.setTextSize(12.5f);
+            cat.setPadding(0, Math.round(2 * d), 0, 0);
+            col.addView(cat);
+
+            hero.addView(col, clp);
+            LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            hlp.bottomMargin = Math.round(10 * d);
+            body.addView(hero, hlp);
+        }
+
+        if (owned != null && !owned.isEmpty()) {
+            TextView lbl = new TextView(act);
+            lbl.setText("Все значки профиля (" + owned.size() + ")");
+            lbl.setTextColor(theme.primaryAccent);
+            lbl.setTextSize(12.5f);
+            lbl.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+            lbl.setPadding(0, Math.round(2 * d), 0, Math.round(6 * d));
+            body.addView(lbl);
+
+            HorizontalScrollView hsv = new HorizontalScrollView(act);
+            hsv.setHorizontalScrollBarEnabled(false);
+            LinearLayout row = new LinearLayout(act);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            for (String bid : owned) {
+                HerBadgesCatalog.BadgeDef def = HerBadgesCatalog.get(bid);
+                if (def == null) continue;
+                LinearLayout chip = new LinearLayout(act);
+                chip.setOrientation(LinearLayout.HORIZONTAL);
+                chip.setGravity(Gravity.CENTER_VERTICAL);
+                chip.setPadding(Math.round(9 * d), Math.round(6 * d), Math.round(10 * d), Math.round(6 * d));
+                chip.setBackground(HerShapes.squircleCard(theme.surfaceElevated, 0, 14 * d));
+                ImageView biv = new ImageView(act);
+                int bsz = Math.round(18 * d);
+                biv.setImageDrawable(HerBadgesV3.createBadgeDrawable(bid, bsz));
+                chip.addView(biv, new LinearLayout.LayoutParams(bsz, bsz));
+                TextView bn = new TextView(act);
+                bn.setText(def.nameRu);
+                bn.setTextColor(theme.textPrimary);
+                bn.setTextSize(12f);
+                bn.setPadding(Math.round(6 * d), 0, 0, 0);
+                chip.addView(bn);
+                LinearLayout.LayoutParams chlp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                chlp.rightMargin = Math.round(6 * d);
+                row.addView(chip, chlp);
+            }
+            hsv.addView(row);
+            body.addView(hsv);
+        }
+
+        String head = (title != null && !title.isEmpty()) ? title : ("MAX ID " + peerId);
+        HerSheet.showBottomSheet(
+                act, theme, head, "ID: " + peerId, body,
+                "Активировать код", new View.OnClickListener() {
+                    @Override public void onClick(View v) { showRedeemModal(act, "", peerId, null); }
+                },
+                "Копировать ID", new View.OnClickListener() {
+                    @Override public void onClick(View v) { ModCore.copyToClipboard(act, "MAX ID", String.valueOf(peerId), "MAX ID скопирован"); }
+                });
+    }
+
+    /** Clean Material You 3 Redeem Code Sheet compatible with new HerStore /api/redeem + RTDB badges[]. */
+    public static void showRedeemModal(final Activity act, String prefillCode, final long initialPeerId, final Runnable onDismiss) {
+        if (act == null || act.isFinishing()) return;
+        final HerTheme theme = HerTheme.resolve(act);
+        final float d = act.getResources().getDisplayMetrics().density;
+
+        final Dialog dlg = HerSheet.createDialog(act, true);
+        if (onDismiss != null) {
+            dlg.setOnDismissListener(new android.content.DialogInterface.OnDismissListener() {
+                @Override
+                public void onDismiss(android.content.DialogInterface dialog) {
+                    onDismiss.run();
+                }
+            });
+        }
+
+        LinearLayout sheet = HerSheet.makeSheetSurface(act, theme, true);
+        HerSheet.addHeader(sheet, theme, "Активация кода",
+                "Введите код от @HerDlz или ссылку из HerStore (поддерживаются профили, группы и каналы)");
+
+        String cleanPrefill = prefillCode == null ? "" : HerBadgesV3.extractCodeFromInput(prefillCode);
+        if (prefillCode != null && prefillCode.trim().toUpperCase(Locale.ROOT).startsWith("HMX1-")) {
+            cleanPrefill = prefillCode.trim().toUpperCase(Locale.ROOT);
+        }
+        final EditText codeInput = HerSheet.makeMaterialInput(act, theme, "Код (например HER_VIP2026) или ссылка", cleanPrefill);
+        LinearLayout.LayoutParams cilp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        cilp.bottomMargin = Math.round(10 * d);
+        sheet.addView(codeInput, cilp);
+
+        // Target selector: Own Profile vs Last Viewed Chat/Channel/Group vs Manual ID
         final long selfId = ModBadges.getSelfUserId(act);
-        final List<String> myBadges = HerBadgesV3.getOrderedBadgeIds(act, selfId, true, 0);
-
-        card.addView(DuotoneUI.spacer(act, 1, 12));
-
-        TextView myTitle = new TextView(act);
-        myTitle.setText("Активные значки (" + myBadges.size() + " из " + HerBadgesCatalog.BADGES.size() + ")");
-        myTitle.setTextColor(pal.ink);
-        myTitle.setTextSize(13.5f);
-        myTitle.setTypeface(Typeface.DEFAULT_BOLD);
-        card.addView(myTitle);
-        card.addView(DuotoneUI.spacer(act, 1, 8));
-
-        HorizontalScrollView myHsv = new HorizontalScrollView(act);
-        myHsv.setHorizontalScrollBarEnabled(false);
-        LinearLayout myRow = new LinearLayout(act);
-        myRow.setOrientation(LinearLayout.HORIZONTAL);
-        for (String id : myBadges) {
-            final HerBadgesCatalog.BadgeDef def = HerBadgesCatalog.get(id);
-            if (def == null) continue;
-            if (myRow.getChildCount() > 0) myRow.addView(DuotoneUI.spacer(act, 6, 1));
-            LinearLayout chip = makeBadgeChipPill(act, pal, def, false);
-            chip.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    showBadgeDetailDialog(act, def);
-                }
-            });
-            myRow.addView(chip);
-        }
-        myHsv.addView(myRow);
-        card.addView(myHsv);
-
-        card.addView(DuotoneUI.spacer(act, 1, 14));
-
-        // Code / Link activation block (supports personal + groups/channels + legacy HMX1-)
-        LinearLayout codeBox = new LinearLayout(act);
-        codeBox.setOrientation(LinearLayout.VERTICAL);
-        codeBox.setBackground(DuotoneUI.flatRect(act, pal.surfaceAlt, 18f));
-        int cp = DuotoneUI.dp(act, 12f);
-        codeBox.setPadding(cp, cp, cp, cp);
-
-        TextView codeHdr = new TextView(act);
-        codeHdr.setText("Активация кода или ссылки (профиль, группа, канал)");
-        codeHdr.setTextColor(pal.ink);
-        codeHdr.setTextSize(13.5f);
-        codeHdr.setTypeface(Typeface.DEFAULT_BOLD);
-        codeBox.addView(codeHdr);
-
-        TextView codeSub = new TextView(act);
-        codeSub.setText("Вставьте код формата ABCD_123FHG456, ссылку herstore.pages.dev/#hermax-code=... или старый HMX1-токен.");
-        codeSub.setTextColor(pal.inkMuted);
-        codeSub.setTextSize(11.8f);
-        codeBox.addView(codeSub);
-        codeBox.addView(DuotoneUI.spacer(act, 1, 8));
-
-        final EditText codeInput = makeInput(act, pal, "Код: ABCD_123FHG456", "");
-        codeBox.addView(codeInput);
-        codeBox.addView(DuotoneUI.spacer(act, 1, 8));
-
-        final boolean[] targetChat = new boolean[]{false};
-        final EditText chatIdInput = makeInput(act, pal, "ID группы/канала (напр. -70123456789)", "");
-        chatIdInput.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_SIGNED);
         final long lastChatId = HerBadgesV3.getLastViewedChatId(act);
-        if (lastChatId != 0L) {
-            chatIdInput.setText(String.valueOf(lastChatId));
-        }
+        final long[] targetIdHolder = new long[]{initialPeerId != 0L ? initialPeerId : selfId};
 
-        final LinearLayout chatRow = new LinearLayout(act);
-        chatRow.setOrientation(LinearLayout.VERTICAL);
-        chatRow.setVisibility(View.GONE);
-        chatRow.addView(chatIdInput);
-        if (lastChatId != 0L) {
-            chatRow.addView(DuotoneUI.spacer(act, 1, 6));
-            TextView fillLast = makePillButton(act, "Подставить открытый чат (" + lastChatId + ")", pal.surface, pal.accent);
-            fillLast.setTextSize(12f);
-            fillLast.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    chatIdInput.setText(String.valueOf(lastChatId));
-                }
-            });
-            chatRow.addView(fillLast);
-        }
+        final LinearLayout targetRow = new LinearLayout(act);
+        targetRow.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams trlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        trlp.bottomMargin = Math.round(10 * d);
 
-        LinearLayout toggleRow = new LinearLayout(act);
-        toggleRow.setOrientation(LinearLayout.HORIZONTAL);
-        final TextView btnSelf = makePillButton(act, "Мой профиль", pal.accent, pal.onAccent);
-        final TextView btnChat = makePillButton(act, "Группа / Канал", pal.surface, pal.ink);
-        btnSelf.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        btnChat.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        final TextView targetChipSelf = new TextView(act);
+        final TextView targetChipChat = new TextView(act);
+        final EditText peerIdInput = HerSheet.makeMaterialInput(act, theme, "ID получателя (профиль или -ID чата)",
+                targetIdHolder[0] != 0L ? String.valueOf(targetIdHolder[0]) : "");
 
-        View.OnClickListener updateTargetMode = new View.OnClickListener() {
+        final Runnable refreshTargetChips = new Runnable() {
             @Override
-            public void onClick(View v) {
-                targetChat[0] = (v == btnChat);
-                stylePill(act, btnSelf, targetChat[0] ? pal.surface : pal.accent, targetChat[0] ? pal.ink : pal.onAccent);
-                stylePill(act, btnChat, targetChat[0] ? pal.accent : pal.surface, targetChat[0] ? pal.onAccent : pal.ink);
-                chatRow.setVisibility(targetChat[0] ? View.VISIBLE : View.GONE);
+            public void run() {
+                boolean isChatTarget = targetIdHolder[0] != 0L && targetIdHolder[0] == lastChatId && lastChatId != selfId;
+                targetChipSelf.setText(selfId != 0L ? ("Мой профиль (" + selfId + ")") : "Мой профиль");
+                targetChipSelf.setTextColor(!isChatTarget ? theme.onPrimaryAccent : theme.textSecondary);
+                targetChipSelf.setBackground(HerShapes.rippleSquircle(
+                        !isChatTarget ? theme.primaryAccent : theme.surfaceElevated, theme.primaryContainer, 0, 14 * d));
+                if (lastChatId != 0L && lastChatId != selfId) {
+                    targetChipChat.setVisibility(View.VISIBLE);
+                    targetChipChat.setText("Чат (" + lastChatId + ")");
+                    targetChipChat.setTextColor(isChatTarget ? theme.onPrimaryAccent : theme.textSecondary);
+                    targetChipChat.setBackground(HerShapes.rippleSquircle(
+                            isChatTarget ? theme.primaryAccent : theme.surfaceElevated, theme.primaryContainer, 0, 14 * d));
+                } else {
+                    targetChipChat.setVisibility(View.GONE);
+                }
             }
         };
-        btnSelf.setOnClickListener(updateTargetMode);
-        btnChat.setOnClickListener(updateTargetMode);
 
-        toggleRow.addView(btnSelf);
-        toggleRow.addView(DuotoneUI.spacer(act, 8, 1));
-        toggleRow.addView(btnChat);
-        codeBox.addView(toggleRow);
-        codeBox.addView(DuotoneUI.spacer(act, 1, 6));
-        codeBox.addView(chatRow);
-        codeBox.addView(DuotoneUI.spacer(act, 1, 8));
-
-        final TextView statusLabel = new TextView(act);
-        statusLabel.setTextColor(pal.inkMuted);
-        statusLabel.setTextSize(12f);
-        statusLabel.setVisibility(View.GONE);
-        codeBox.addView(statusLabel);
-
-        final TextView activateBtn = makePillButton(act, "Активировать значок", pal.accent, pal.onAccent);
-        activateBtn.setOnClickListener(new View.OnClickListener() {
+        targetChipSelf.setTextSize(12.5f);
+        targetChipSelf.setGravity(Gravity.CENTER);
+        targetChipSelf.setSingleLine(true);
+        targetChipSelf.setEllipsize(TextUtils.TruncateAt.END);
+        targetChipSelf.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        targetChipSelf.setPadding(Math.round(12 * d), Math.round(9 * d), Math.round(12 * d), Math.round(9 * d));
+        HerMotion.touch(targetChipSelf);
+        targetChipSelf.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String raw = codeInput.getText() != null ? codeInput.getText().toString().trim() : "";
-                if (raw.isEmpty()) {
-                    Toast.makeText(act, "Введите код или ссылку значка", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                long peer = selfId;
-                if (targetChat[0]) {
-                    String pidStr = chatIdInput.getText() != null ? chatIdInput.getText().toString().trim() : "";
-                    try {
-                        peer = Long.parseLong(pidStr);
-                    } catch (Throwable ignored) {
-                        peer = 0L;
+                HerMotion.hapticTick(v);
+                targetIdHolder[0] = selfId;
+                if (selfId != 0L) peerIdInput.setText(String.valueOf(selfId));
+                refreshTargetChips.run();
+            }
+        });
+        LinearLayout.LayoutParams sclp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        targetRow.addView(targetChipSelf, sclp);
+
+        targetChipChat.setTextSize(12.5f);
+        targetChipChat.setGravity(Gravity.CENTER);
+        targetChipChat.setSingleLine(true);
+        targetChipChat.setEllipsize(TextUtils.TruncateAt.END);
+        targetChipChat.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        targetChipChat.setPadding(Math.round(12 * d), Math.round(9 * d), Math.round(12 * d), Math.round(9 * d));
+        HerMotion.touch(targetChipChat);
+        targetChipChat.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                HerMotion.hapticTick(v);
+                targetIdHolder[0] = lastChatId;
+                peerIdInput.setText(String.valueOf(lastChatId));
+                refreshTargetChips.run();
+            }
+        });
+        LinearLayout.LayoutParams cclp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        cclp.leftMargin = Math.round(8 * d);
+        targetRow.addView(targetChipChat, cclp);
+
+        refreshTargetChips.run();
+        sheet.addView(targetRow, trlp);
+
+        LinearLayout.LayoutParams pilp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        pilp.bottomMargin = Math.round(10 * d);
+        sheet.addView(peerIdInput, pilp);
+
+        // Live preview card container
+        final LinearLayout previewBox = new LinearLayout(act);
+        previewBox.setOrientation(LinearLayout.VERTICAL);
+        previewBox.setPadding(Math.round(14 * d), Math.round(12 * d), Math.round(14 * d), Math.round(12 * d));
+        previewBox.setBackground(HerShapes.squircleCard(theme.surfaceElevated, 0, 18 * d));
+        previewBox.setVisibility(View.GONE);
+        LinearLayout.LayoutParams pblp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        pblp.bottomMargin = Math.round(12 * d);
+        sheet.addView(previewBox, pblp);
+
+        // Action row: Check & Activate
+        LinearLayout btnRow = new LinearLayout(act);
+        btnRow.setOrientation(LinearLayout.HORIZONTAL);
+
+        final TextView checkBtn = HerSheet.makePillBtn(act, theme, "Проверить", 0, null);
+        final TextView redeemBtn = HerSheet.makePillBtn(act, theme, "Активировать", 1, null);
+
+        checkBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                HerMotion.hapticTick(v);
+                String raw = codeInput.getText() == null ? "" : codeInput.getText().toString().trim();
+                previewBox.setVisibility(View.VISIBLE);
+                renderInspectLoading(act, previewBox, theme, "Проверяем код в HerStore...");
+                HerBadgesV3.inspectCodeAsync(raw, null, new HerBadgesV3.InspectCallback() {
+                    @Override
+                    public void onResult(HerBadgesV3.CodeInfo info) {
+                        renderCodePreview(act, previewBox, theme, info);
                     }
-                    if (peer == 0L) {
-                        Toast.makeText(act, "Укажите числовой ID группы или канала (напр. -70...)", Toast.LENGTH_LONG).show();
-                        return;
-                    }
-                }
-                activateBtn.setEnabled(false);
-                activateBtn.setText("Активация...");
-                statusLabel.setVisibility(View.GONE);
-                HerBadgesV3.redeemCodeAsync(act, raw, peer, new HerBadgesV3.RedeemCallback() {
+                });
+            }
+        });
+
+        redeemBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                HerMotion.hapticTick(v);
+                String raw = codeInput.getText() == null ? "" : codeInput.getText().toString().trim();
+                long pid = targetIdHolder[0];
+                try {
+                    String pidTxt = peerIdInput.getText() == null ? "" : peerIdInput.getText().toString().trim();
+                    if (!pidTxt.isEmpty()) pid = Long.parseLong(pidTxt);
+                } catch (Throwable ignored) {}
+                String kind = pid < 0L ? "chat" : "user";
+
+                previewBox.setVisibility(View.VISIBLE);
+                renderInspectLoading(act, previewBox, theme, "Активируем код...");
+                redeemBtn.setEnabled(false);
+                HerBadgesV3.redeemCodeAsync(act, raw, pid, kind, new HerBadgesV3.RedeemCallback() {
                     @Override
                     public void onResult(HerBadgesV3.RedeemResult res) {
-                        activateBtn.setEnabled(true);
-                        activateBtn.setText("Активировать значок");
+                        redeemBtn.setEnabled(true);
                         if (res.ok) {
-                            codeInput.setText("");
-                            String msg = res.already
-                                    ? "Значки уже были активированы на этом ID (" + res.peerId + ")"
-                                    : "Значки активированы! Выдано: " + res.presets.size();
-                            statusLabel.setText(msg);
-                            statusLabel.setTextColor(pal.accent);
-                            statusLabel.setVisibility(View.VISIBLE);
-                            Toast.makeText(act, msg, Toast.LENGTH_LONG).show();
-                            rebuildSettingsIfPossible(act);
+                            Toast.makeText(act, res.already ? "Код уже активирован" : "Значок активирован!", Toast.LENGTH_SHORT).show();
+                            dlg.dismiss();
                         } else {
-                            String err = !res.message.isEmpty() ? res.message : "Ошибка активации";
-                            statusLabel.setText(err);
-                            statusLabel.setTextColor(0xFFFF6B6B);
-                            statusLabel.setVisibility(View.VISIBLE);
-                            Toast.makeText(act, err, Toast.LENGTH_LONG).show();
+                            renderInspectError(act, previewBox, theme, res.message);
                         }
                     }
                 });
             }
         });
-        codeBox.addView(activateBtn);
-        card.addView(codeBox);
 
-        card.addView(DuotoneUI.spacer(act, 1, 10));
+        LinearLayout.LayoutParams blp1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        blp1.rightMargin = Math.round(8 * d);
+        btnRow.addView(checkBtn, blp1);
+        btnRow.addView(redeemBtn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.25f));
+        sheet.addView(btnRow);
 
-        LinearLayout bottomRow = new LinearLayout(act);
-        bottomRow.setOrientation(LinearLayout.HORIZONTAL);
-        final TextView allBtn = makePillButton(act, "Все 34 значка", pal.accentSoft, pal.accent);
-        allBtn.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        allBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showAllBadgesDialog(act);
-            }
-        });
+        if (!cleanPrefill.isEmpty()) {
+            checkBtn.performClick();
+        }
 
-        final TextView syncBtn = makePillButton(
-                act,
-                "Облако (" + HerBadgesV3.getLoadedCloudPeerCount(act) + ")",
-                pal.surfaceAlt,
-                pal.ink
-        );
-        syncBtn.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        syncBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                syncBtn.setEnabled(false);
-                syncBtn.setText("Синхр...");
-                ModCloud.fetchKnownPeersAsync(act);
-                HerBadgesV3.syncAllAsync(act, true, new Runnable() {
-                    @Override
-                    public void run() {
-                        syncBtn.setEnabled(true);
-                        syncBtn.setText("Облако (" + HerBadgesV3.getLoadedCloudPeerCount(act) + ")");
-                        Toast.makeText(act, "Облачные значки обновлены", Toast.LENGTH_SHORT).show();
-                        rebuildSettingsIfPossible(act);
-                    }
-                });
-            }
-        });
-
-        bottomRow.addView(allBtn);
-        bottomRow.addView(DuotoneUI.spacer(act, 8, 1));
-        bottomRow.addView(syncBtn);
-        card.addView(bottomRow);
+        HerMotion.rise(sheet);
+        HerSheet.present(dlg, sheet, true);
     }
 
-    public static void showAllBadgesDialog(Context ctx) {
-        if (ctx == null) return;
-        Activity act = findActivity(ctx);
+    private static void renderInspectLoading(Context ctx, LinearLayout box, HerTheme theme, String text) {
+        box.removeAllViews();
+        TextView tv = new TextView(ctx);
+        tv.setText(text);
+        tv.setTextColor(theme.textSecondary);
+        tv.setTextSize(13f);
+        box.addView(tv);
+    }
+
+    private static void renderInspectError(Context ctx, LinearLayout box, HerTheme theme, String msg) {
+        box.removeAllViews();
+        TextView tv = new TextView(ctx);
+        tv.setText(msg != null && !msg.isEmpty() ? msg : "Не удалось проверить код");
+        tv.setTextColor(theme.isDark ? 0xFFFF8A80 : 0xFFC62828);
+        tv.setTextSize(13f);
+        tv.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        box.addView(tv);
+    }
+
+    private static void renderCodePreview(Context ctx, LinearLayout box, HerTheme theme, HerBadgesV3.CodeInfo info) {
+        box.removeAllViews();
+        if (info == null || !info.ok) {
+            renderInspectError(ctx, box, theme, info == null ? "Код не найден" : info.message);
+            return;
+        }
+        float d = ctx.getResources().getDisplayMetrics().density;
+
+        LinearLayout iconsRow = new LinearLayout(ctx);
+        iconsRow.setOrientation(LinearLayout.HORIZONTAL);
+        iconsRow.setGravity(Gravity.CENTER_VERTICAL);
+        if (info.presets != null) {
+            for (String preset : info.presets) {
+                HerBadgesCatalog.BadgeDef def = HerBadgesCatalog.get(preset);
+                if (def == null) continue;
+                LinearLayout pill = new LinearLayout(ctx);
+                pill.setOrientation(LinearLayout.HORIZONTAL);
+                pill.setGravity(Gravity.CENTER_VERTICAL);
+                pill.setPadding(Math.round(8 * d), Math.round(5 * d), Math.round(10 * d), Math.round(5 * d));
+                pill.setBackground(HerShapes.squircleCard(theme.primaryContainer, 0, 14 * d));
+                ImageView iv = new ImageView(ctx);
+                int sz = Math.round(20 * d);
+                iv.setImageDrawable(HerBadgesV3.createBadgeDrawable(def.id, sz));
+                pill.addView(iv, new LinearLayout.LayoutParams(sz, sz));
+                TextView nm = new TextView(ctx);
+                nm.setText(def.nameRu);
+                nm.setTextColor(theme.textPrimary);
+                nm.setTextSize(12.5f);
+                nm.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+                nm.setPadding(Math.round(6 * d), 0, 0, 0);
+                pill.addView(nm);
+                LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                plp.rightMargin = Math.round(6 * d);
+                iconsRow.addView(pill, plp);
+            }
+        }
+        box.addView(iconsRow);
+
+        String titleText = (info.titleRu != null && !info.titleRu.isEmpty()) ? info.titleRu : ("Код " + info.code);
+        TextView tTv = new TextView(ctx);
+        tTv.setText(titleText);
+        tTv.setTextColor(theme.textPrimary);
+        tTv.setTextSize(14.5f);
+        tTv.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        tTv.setPadding(0, Math.round(8 * d), 0, 0);
+        box.addView(tTv);
+
+        TextView meta = new TextView(ctx);
+        String scope = info.allowChats ? "Профили, группы и каналы" : "Только личные профили";
+        String rem = info.max > 0 ? ("Осталось " + info.remaining + " из " + info.max) : "Активен";
+        meta.setText(scope + " · " + rem);
+        meta.setTextColor(theme.textSecondary);
+        meta.setTextSize(12f);
+        meta.setPadding(0, Math.round(3 * d), 0, 0);
+        box.addView(meta);
+    }
+
+    /** Full scrollable 34-badge Material You 3 catalog sheet. */
+    public static void showCatalogSheet(final Activity act) {
         if (act == null || act.isFinishing()) return;
-        ctx = act;
-        final Context fCtx = ctx;
-        ModPrefs.Palette pal = ModPrefs.palette(ctx);
+        final HerTheme theme = HerTheme.resolve(act);
+        final float d = act.getResources().getDisplayMetrics().density;
 
-        LinearLayout root = new LinearLayout(ctx);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackground(DuotoneUI.flatRect(ctx, pal.surface, 22f));
-        int pad = DuotoneUI.dp(ctx, 18f);
-        root.setPadding(pad, pad, pad, pad);
+        final Dialog dlg = HerSheet.createDialog(act, true);
+        LinearLayout sheet = HerSheet.makeSheetSurface(act, theme, true);
+        HerSheet.addHeader(sheet, theme, "Каталог значков",
+                "34 векторных бейджа Material You 3 для профилей, групп и каналов");
 
-        TextView title = new TextView(ctx);
-        title.setText("Каталог значков HerMax (" + HerBadgesCatalog.BADGES.size() + ")");
-        title.setTextColor(pal.ink);
-        title.setTextSize(17.5f);
-        title.setTypeface(Typeface.DEFAULT_BOLD);
-        root.addView(title);
+        final String[] cats = new String[]{"Все", "Официальные", "Поддержка", "Экосистема", "Комьюнити", "Редкие", "Стиль"};
+        final String[] activeCat = new String[]{"Все"};
 
-        TextView sub = new TextView(ctx);
-        sub.setText("Стиль Material You 3 Duotone • Нажмите на значок для описания");
-        sub.setTextColor(pal.inkMuted);
-        sub.setTextSize(12f);
-        root.addView(sub);
-        root.addView(DuotoneUI.spacer(ctx, 1, 10));
+        HorizontalScrollView catScroll = new HorizontalScrollView(act);
+        catScroll.setHorizontalScrollBarEnabled(false);
+        final LinearLayout catRow = new LinearLayout(act);
+        catRow.setOrientation(LinearLayout.HORIZONTAL);
 
-        ScrollView sv = new ScrollView(ctx);
+        final ScrollView sv = new ScrollView(act);
         sv.setVerticalScrollBarEnabled(false);
-        LinearLayout list = new LinearLayout(ctx);
+        final LinearLayout list = new LinearLayout(act);
         list.setOrientation(LinearLayout.VERTICAL);
-
-        for (final HerBadgesCatalog.BadgeDef def : HerBadgesCatalog.BADGES.values()) {
-            LinearLayout row = new LinearLayout(ctx);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setBackground(DuotoneUI.flatRect(ctx, pal.surfaceAlt, 14f));
-            int rp = DuotoneUI.dp(ctx, 10f);
-            row.setPadding(rp, rp, rp, rp);
-            DuotoneUI.attachPressSpring(row);
-
-            int iconSz = DuotoneUI.dp(ctx, 28f);
-            ImageView iv = new ImageView(ctx);
-            iv.setImageDrawable(HerBadgesV3.getBadgeDrawable(ctx, def.id, iconSz));
-            row.addView(iv, new LinearLayout.LayoutParams(iconSz, iconSz));
-            row.addView(DuotoneUI.spacer(ctx, 10, 1));
-
-            LinearLayout col = new LinearLayout(ctx);
-            col.setOrientation(LinearLayout.VERTICAL);
-            TextView t = new TextView(ctx);
-            t.setText(def.nameRu + "  (" + def.category + ")");
-            t.setTextColor(pal.ink);
-            t.setTextSize(13.5f);
-            t.setTypeface(Typeface.DEFAULT_BOLD);
-            col.addView(t);
-
-            TextView d = new TextView(ctx);
-            d.setText(def.descRu);
-            d.setTextColor(pal.inkMuted);
-            d.setTextSize(11.8f);
-            col.addView(d);
-
-            row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            row.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    showBadgeDetailDialog(fCtx, def);
-                }
-            });
-            list.addView(row);
-            list.addView(DuotoneUI.spacer(ctx, 1, 6));
-        }
-
         sv.addView(list);
-        LinearLayout.LayoutParams svLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                DuotoneUI.dp(ctx, 360f));
-        root.addView(sv, svLp);
-        root.addView(DuotoneUI.spacer(ctx, 1, 12));
 
-        final AlertDialog dlg = new AlertDialog.Builder(ctx).setView(root).create();
-        TextView close = makePillButton(ctx, "Закрыть", pal.accent, pal.onAccent);
-        close.setOnClickListener(new View.OnClickListener() {
+        final Runnable rebuildList = new Runnable() {
             @Override
-            public void onClick(View v) {
-                dlg.dismiss();
-            }
-        });
-        root.addView(close);
-        dlg.show();
-        if (dlg.getWindow() != null) {
-            dlg.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-        }
-    }
+            public void run() {
+                catRow.removeAllViews();
+                for (final String c : cats) {
+                    boolean sel = c.equals(activeCat[0]);
+                    TextView pill = new TextView(act);
+                    pill.setText(c);
+                    pill.setTextSize(12.5f);
+                    pill.setSingleLine(true);
+                    pill.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+                    pill.setTextColor(sel ? theme.onPrimaryAccent : theme.textSecondary);
+                    pill.setPadding(Math.round(13 * d), Math.round(7 * d), Math.round(13 * d), Math.round(7 * d));
+                    pill.setBackground(HerShapes.rippleSquircle(
+                            sel ? theme.primaryAccent : theme.surfaceElevated, theme.primaryContainer, 0, 16 * d));
+                    HerMotion.touch(pill);
+                    final Runnable self = this;
+                    pill.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            HerMotion.hapticTick(v);
+                            activeCat[0] = c;
+                            self.run();
+                        }
+                    });
+                    LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(
+                            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                    plp.rightMargin = Math.round(7 * d);
+                    catRow.addView(pill, plp);
+                }
 
-    public static void showRedeemModal(final Activity act, final String prefillCode,
-                                       final long prefillPeerId, final Runnable onDismissed) {
-        if (act == null || act.isFinishing()) return;
-        final ModPrefs.Palette pal = ModPrefs.palette(act);
-        final long selfId = ModBadges.getSelfUserId(act);
+                list.removeAllViews();
+                for (Map.Entry<String, HerBadgesCatalog.BadgeDef> e : HerBadgesCatalog.BADGES.entrySet()) {
+                    final HerBadgesCatalog.BadgeDef def = e.getValue();
+                    if (!"Все".equals(activeCat[0]) && !activeCat[0].equals(def.category)) continue;
 
-        LinearLayout box = new LinearLayout(act);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setBackground(DuotoneUI.flatRect(act, pal.surface, 22f));
-        int p = DuotoneUI.dp(act, 18f);
-        box.setPadding(p, p, p, p);
+                    LinearLayout row = new LinearLayout(act);
+                    row.setOrientation(LinearLayout.HORIZONTAL);
+                    row.setGravity(Gravity.CENTER_VERTICAL);
+                    row.setPadding(Math.round(12 * d), Math.round(10 * d), Math.round(12 * d), Math.round(10 * d));
+                    row.setBackground(HerShapes.rippleSquircle(theme.surfaceElevated, theme.primaryContainer, 0, 18 * d));
 
-        LinearLayout hdr = new LinearLayout(act);
-        hdr.setOrientation(LinearLayout.HORIZONTAL);
-        hdr.setGravity(Gravity.CENTER_VERTICAL);
+                    ImageView iv = new ImageView(act);
+                    int bSz = Math.round(36 * d);
+                    iv.setImageDrawable(HerBadgesV3.createBadgeDrawable(def.id, bSz));
+                    row.addView(iv, new LinearLayout.LayoutParams(bSz, bSz));
 
-        final ImageView previewIcon = new ImageView(act);
-        int heroSz = DuotoneUI.dp(act, 40f);
-        previewIcon.setImageDrawable(HerBadgesV3.getBadgeDrawable(act, "supporter", heroSz));
-        hdr.addView(previewIcon, new LinearLayout.LayoutParams(heroSz, heroSz));
-        hdr.addView(DuotoneUI.spacer(act, 12, 1));
+                    LinearLayout col = new LinearLayout(act);
+                    col.setOrientation(LinearLayout.VERTICAL);
+                    LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                    clp.leftMargin = Math.round(12 * d);
 
-        LinearLayout titleCol = new LinearLayout(act);
-        titleCol.setOrientation(LinearLayout.VERTICAL);
-        final TextView titleTv = new TextView(act);
-        titleTv.setText("Активация кода HerMax");
-        titleTv.setTextColor(pal.ink);
-        titleTv.setTextSize(17f);
-        titleTv.setTypeface(Typeface.DEFAULT_BOLD);
-        titleCol.addView(titleTv);
+                    TextView nm = new TextView(act);
+                    nm.setText(def.nameRu + " (" + def.id + ")");
+                    nm.setTextColor(theme.textPrimary);
+                    nm.setTextSize(14f);
+                    nm.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+                    col.addView(nm);
 
-        final TextView infoTv = new TextView(act);
-        infoTv.setText("Проверяем код...");
-        infoTv.setTextColor(pal.inkMuted);
-        infoTv.setTextSize(12.2f);
-        titleCol.addView(infoTv);
-        hdr.addView(titleCol, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        box.addView(hdr);
+                    TextView ds = new TextView(act);
+                    ds.setText(def.category + " · " + def.descRu);
+                    ds.setTextColor(theme.textSecondary);
+                    ds.setTextSize(12f);
+                    col.addView(ds);
 
-        final LinearLayout previewBadgesRow = new LinearLayout(act);
-        previewBadgesRow.setOrientation(LinearLayout.HORIZONTAL);
-        previewBadgesRow.setVisibility(View.GONE);
-        box.addView(DuotoneUI.spacer(act, 1, 10));
-        box.addView(previewBadgesRow);
+                    row.addView(col, clp);
 
-        box.addView(DuotoneUI.spacer(act, 1, 10));
-        final EditText codeEt = makeInput(act, pal, "ABCD_123FHG456", prefillCode != null ? prefillCode : "");
-        box.addView(codeEt);
-        box.addView(DuotoneUI.spacer(act, 1, 8));
-
-        final boolean initialChat = prefillPeerId < 0L;
-        final boolean[] targetChat = new boolean[]{initialChat};
-        long suggestChat = prefillPeerId < 0L ? prefillPeerId : HerBadgesV3.getLastViewedChatId(act);
-        final EditText chatEt = makeInput(act, pal, "ID группы/канала (напр. -70...)", suggestChat != 0L ? String.valueOf(suggestChat) : "");
-        chatEt.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_SIGNED);
-        chatEt.setVisibility(initialChat ? View.VISIBLE : View.GONE);
-
-        LinearLayout modeRow = new LinearLayout(act);
-        modeRow.setOrientation(LinearLayout.HORIZONTAL);
-        final TextView mSelf = makePillButton(act, "Мой профиль", initialChat ? pal.surfaceAlt : pal.accent, initialChat ? pal.ink : pal.onAccent);
-        final TextView mChat = makePillButton(act, "Группа / Канал", initialChat ? pal.accent : pal.surfaceAlt, initialChat ? pal.onAccent : pal.ink);
-        mSelf.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        mChat.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        View.OnClickListener modeClick = new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                targetChat[0] = (v == mChat);
-                stylePill(act, mSelf, targetChat[0] ? pal.surfaceAlt : pal.accent, targetChat[0] ? pal.ink : pal.onAccent);
-                stylePill(act, mChat, targetChat[0] ? pal.accent : pal.surfaceAlt, targetChat[0] ? pal.onAccent : pal.ink);
-                chatEt.setVisibility(targetChat[0] ? View.VISIBLE : View.GONE);
+                    LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                    rlp.bottomMargin = Math.round(7 * d);
+                    HerMotion.touch(row);
+                    row.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            HerMotion.hapticTick(v);
+                            dlg.dismiss();
+                            showRedeemModal(act, "", 0L, null);
+                        }
+                    });
+                    list.addView(row, rlp);
+                }
             }
         };
-        mSelf.setOnClickListener(modeClick);
-        mChat.setOnClickListener(modeClick);
-        modeRow.addView(mSelf);
-        modeRow.addView(DuotoneUI.spacer(act, 8, 1));
-        modeRow.addView(mChat);
-        box.addView(modeRow);
-        box.addView(DuotoneUI.spacer(act, 1, 8));
-        box.addView(chatEt);
-        box.addView(DuotoneUI.spacer(act, 1, 12));
 
-        final AlertDialog dlg = new AlertDialog.Builder(act).setView(box).create();
-        if (onDismissed != null) {
-            dlg.setOnDismissListener(new DialogInterface.OnDismissListener() {
-                @Override
-                public void onDismiss(DialogInterface dialog) {
-                    onDismissed.run();
-                }
-            });
-        }
+        catScroll.addView(catRow);
+        LinearLayout.LayoutParams cslp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        cslp.bottomMargin = Math.round(10 * d);
+        sheet.addView(catScroll, cslp);
+
+        rebuildList.run();
+
+        LinearLayout.LayoutParams svlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, Math.round(act.getResources().getDisplayMetrics().heightPixels * 0.50f));
+        svlp.bottomMargin = Math.round(12 * d);
+        sheet.addView(sv, svlp);
 
         LinearLayout actions = new LinearLayout(act);
         actions.setOrientation(LinearLayout.HORIZONTAL);
-        final TextView activateBtn = makePillButton(act, "Активировать", pal.accent, pal.onAccent);
-        final TextView cancelBtn = makePillButton(act, "Закрыть", pal.surfaceAlt, pal.ink);
-        activateBtn.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.4f));
-        cancelBtn.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView closeBtn = HerSheet.makePillBtn(act, theme, "Закрыть", 0, new View.OnClickListener() {
+            @Override public void onClick(View v) { dlg.dismiss(); }
+        });
+        LinearLayout.LayoutParams ab1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        ab1.rightMargin = Math.round(8 * d);
+        actions.addView(closeBtn, ab1);
 
-        cancelBtn.setOnClickListener(new View.OnClickListener() {
+        TextView codeBtn = HerSheet.makePillBtn(act, theme, "Ввести код", 1, new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 dlg.dismiss();
+                showRedeemModal(act, "", 0L, null);
             }
         });
+        actions.addView(codeBtn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.2f));
+        sheet.addView(actions);
 
-        activateBtn.setOnClickListener(new View.OnClickListener() {
+        HerMotion.rise(sheet);
+        HerSheet.present(dlg, sheet, true);
+    }
+
+    /** Creator panel (unlocked only when self MAX ID == 130431202). */
+    public static void showCreatorGrantSheet(final Activity act, final Runnable onDone) {
+        if (act == null || act.isFinishing()) return;
+        final HerTheme theme = HerTheme.resolve(act);
+        final float d = act.getResources().getDisplayMetrics().density;
+
+        final Dialog dlg = HerSheet.createDialog(act, true);
+        LinearLayout sheet = HerSheet.makeSheetSurface(act, theme, true);
+        HerSheet.addHeader(sheet, theme, "Панель создателя",
+                "Быстрая выдача облачного статуса пользователю или чату по MAX ID");
+
+        final EditText idInput = HerSheet.makeMaterialInput(act, theme, "MAX ID (или -ID чата)",
+                String.valueOf(ModBadges.getSelfUserId(act)));
+        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        ilp.bottomMargin = Math.round(10 * d);
+        sheet.addView(idInput, ilp);
+
+        final int[] masks = new int[]{2, 4, 1, 7, 0};
+        final String[] titles = new String[]{"Галочка", "Друг", "HerMax", "Все", "Снять"};
+        final int[] selIdx = new int[]{0};
+
+        HorizontalScrollView hsv = new HorizontalScrollView(act);
+        hsv.setHorizontalScrollBarEnabled(false);
+        final LinearLayout chipsRow = new LinearLayout(act);
+        chipsRow.setOrientation(LinearLayout.HORIZONTAL);
+        final Runnable renderChips = new Runnable() {
+            @Override
+            public void run() {
+                chipsRow.removeAllViews();
+                for (int i = 0; i < titles.length; i++) {
+                    final int idx = i;
+                    boolean sel = idx == selIdx[0];
+                    TextView pill = new TextView(act);
+                    pill.setText(titles[i]);
+                    pill.setTextSize(12.5f);
+                    pill.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+                    pill.setTextColor(sel ? theme.onPrimaryAccent : theme.textPrimary);
+                    pill.setPadding(Math.round(13 * d), Math.round(8 * d), Math.round(13 * d), Math.round(8 * d));
+                    pill.setBackground(HerShapes.rippleSquircle(
+                            sel ? theme.primaryAccent : theme.surfaceElevated, theme.primaryContainer, 0, 14 * d));
+                    final Runnable self = this;
+                    pill.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            HerMotion.hapticTick(v);
+                            selIdx[0] = idx;
+                            self.run();
+                        }
+                    });
+                    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                    lp.rightMargin = Math.round(6 * d);
+                    chipsRow.addView(pill, lp);
+                }
+            }
+        };
+        renderChips.run();
+        hsv.addView(chipsRow);
+        LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        hlp.bottomMargin = Math.round(14 * d);
+        sheet.addView(hsv, hlp);
+
+        LinearLayout row = new LinearLayout(act);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        TextView closeBtn = HerSheet.makePillBtn(act, theme, "Закрыть", 0, new View.OnClickListener() {
+            @Override public void onClick(View v) { dlg.dismiss(); }
+        });
+        LinearLayout.LayoutParams b1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        b1.rightMargin = Math.round(8 * d);
+        row.addView(closeBtn, b1);
+
+        TextView sendBtn = HerSheet.makePillBtn(act, theme, "Применить", 1, new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String c = codeEt.getText() != null ? codeEt.getText().toString().trim() : "";
-                if (c.isEmpty()) {
-                    Toast.makeText(act, "Введите код", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                long peer = prefillPeerId != 0L && !targetChat[0] ? prefillPeerId : selfId;
-                if (targetChat[0]) {
-                    try {
-                        peer = Long.parseLong(chatEt.getText().toString().trim());
-                    } catch (Throwable ignored) {
-                        peer = 0L;
-                    }
-                    if (peer == 0L) {
-                        Toast.makeText(act, "Укажите ID группы или канала", Toast.LENGTH_SHORT).show();
-                        return;
-                    }
-                }
-                activateBtn.setEnabled(false);
-                activateBtn.setText("Активация...");
-                HerBadgesV3.redeemCodeAsync(act, c, peer, new HerBadgesV3.RedeemCallback() {
-                    @Override
-                    public void onResult(HerBadgesV3.RedeemResult res) {
-                        activateBtn.setEnabled(true);
-                        activateBtn.setText("Активировать");
-                        if (res.ok) {
-                            Toast.makeText(act, "Значки активированы для ID " + res.peerId + "!", Toast.LENGTH_LONG).show();
-                            dlg.dismiss();
-                        } else {
-                            infoTv.setText(!res.message.isEmpty() ? res.message : "Ошибка активации");
-                            infoTv.setTextColor(0xFFFF6B6B);
+                try {
+                    long target = Long.parseLong(idInput.getText().toString().trim());
+                    ModCloud.pushOwnerGrantAsync(act, target, masks[selIdx[0]], new Runnable() {
+                        @Override
+                        public void run() {
+                            HerBadgesV3.syncAllAsync(act, true, onDone);
                         }
-                    }
-                });
+                    });
+                    dlg.dismiss();
+                } catch (Throwable t) {
+                    Toast.makeText(act, "Введите корректный MAX ID", Toast.LENGTH_SHORT).show();
+                }
             }
         });
+        row.addView(sendBtn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.2f));
+        sheet.addView(row);
 
-        actions.addView(cancelBtn);
-        actions.addView(DuotoneUI.spacer(act, 8, 1));
-        actions.addView(activateBtn);
-        box.addView(actions);
-
-        dlg.show();
-        if (dlg.getWindow() != null) {
-            dlg.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-        }
-
-        String cInit = prefillCode != null ? prefillCode.trim() : "";
-        if (!cInit.isEmpty() && !cInit.toUpperCase().startsWith("HMX1-")) {
-            HerBadgesV3.inspectCodeAsync(cInit, null, new HerBadgesV3.InspectCallback() {
-                @Override
-                public void onResult(HerBadgesV3.CodeInfo info) {
-                    if (info.ok) {
-                        if (!info.titleRu.isEmpty()) titleTv.setText(info.titleRu);
-                        String meta = "Осталось активаций: " + info.remaining + " из " + info.max
-                                + (info.allowChats ? " • Можно для групп/каналов" : " • Только профиль");
-                        infoTv.setText(meta);
-                        previewBadgesRow.removeAllViews();
-                        for (int i = 0; i < info.presets.size(); i++) {
-                            HerBadgesCatalog.BadgeDef def = HerBadgesCatalog.get(info.presets.get(i));
-                            if (def == null) continue;
-                            if (i == 0) previewIcon.setImageDrawable(HerBadgesV3.getBadgeDrawable(act, def.id, DuotoneUI.dp(act, 40f)));
-                            if (previewBadgesRow.getChildCount() > 0) previewBadgesRow.addView(DuotoneUI.spacer(act, 6, 1));
-                            previewBadgesRow.addView(makeBadgeChipPill(act, pal, def, true));
-                        }
-                        if (previewBadgesRow.getChildCount() > 0) previewBadgesRow.setVisibility(View.VISIBLE);
-                    } else {
-                        infoTv.setText(!info.message.isEmpty() ? info.message : "Проверьте код перед активацией");
-                    }
-                }
-            });
-        } else {
-            infoTv.setText("Введите или вставьте код активации");
-        }
-    }
-
-    private static EditText makeInput(Context ctx, ModPrefs.Palette pal, String hint, String value) {
-        EditText et = new EditText(ctx);
-        et.setHint(hint);
-        et.setHintTextColor(pal.inkMuted);
-        et.setTextColor(pal.ink);
-        et.setTextSize(13.5f);
-        et.setSingleLine(true);
-        et.setText(value);
-        et.setBackground(DuotoneUI.flatRect(ctx, pal.surface, 14f));
-        int hp = DuotoneUI.dp(ctx, 12f);
-        int vp = DuotoneUI.dp(ctx, 10f);
-        et.setPadding(hp, vp, hp, vp);
-        return et;
-    }
-
-    private static TextView makePillButton(Context ctx, String text, int bg, int fg) {
-        TextView tv = new TextView(ctx);
-        tv.setText(text);
-        tv.setGravity(Gravity.CENTER);
-        tv.setTextSize(13.5f);
-        tv.setTypeface(Typeface.DEFAULT_BOLD);
-        stylePill(ctx, tv, bg, fg);
-        int hp = DuotoneUI.dp(ctx, 14f);
-        int vp = DuotoneUI.dp(ctx, 10f);
-        tv.setPadding(hp, vp, hp, vp);
-        DuotoneUI.attachPressSpring(tv);
-        return tv;
-    }
-
-    private static void stylePill(Context ctx, TextView tv, int bg, int fg) {
-        tv.setTextColor(fg);
-        tv.setBackground(DuotoneUI.pill(ctx, bg));
-    }
-
-    private static void rebuildSettingsIfPossible(Activity act) {
-        try {
-            if (act != null && act.getClass().getName().equals("her.mod.SettingsActivity")) {
-                java.lang.reflect.Method m = act.getClass().getDeclaredMethod("buildScreen");
-                m.setAccessible(true);
-                m.invoke(act);
-            }
-        } catch (Throwable ignored) {}
+        HerMotion.rise(sheet);
+        HerSheet.present(dlg, sheet, true);
     }
 }

@@ -7,39 +7,39 @@
       "name": "HerMax",
       "base": "MAX 26.34.1",
       "baseVersion": "26.34.1",
-      "version": "2.3.1",
+      "version": "2.4.0",
       "packageName": "ru.oneme.app",
       "minAndroid": "Android 8.0+",
-      "sizeMb": "74.6 МБ",
-      "publishedAt": "2026-12-01",
+      "sizeMb": "74.7 МБ",
+      "publishedAt": "2026-12-02",
       "available": true,
       "statusType": "available",
-      "statusLabel": "v2.3.1 · Скачать",
+      "statusLabel": "v2.4.0 · Скачать",
       "icon": "assets/icons/icon_hermax.svg",
-      "apkUrl": "https://github.com/10dlz/HerMax/releases/download/v2.3.1/HerMax.apk",
+      "apkUrl": "https://github.com/10dlz/HerMax/releases/download/v2.4.0/HerMax.apk",
       "mirrorUrl": "https://hermax-app.web.app/download/HerMax.apk",
       "repoUrl": "https://github.com/10dlz/HerMax",
       "telegramUrl": "https://t.me/HerMaxs",
       "telegramLabel": "@HerMaxs",
-      "sha256": "77b9e8271848810f8b186ae80d782539bcf5c9bd888de700dd7b9400a628000a",
-      "shortDesc": "Мод клиента MAX: настройки Material You, 34 облачных значка для профилей, групп и каналов, рамки аватаров, музыка и огоньки.",
+      "sha256": "b447b3f581fa08b420b065ea36b0f60ccbbbef2ba1994d639a7f47d02ef71882",
+      "shortDesc": "Мод клиента MAX в стиле Pixel & Material You 3: 8 палитр, 34 облачных значка и коды HerStore, музыка в профиле, AyuGram, огоньки и исправленный звук звонков.",
       "tags": [
         "MAX 26.34.1",
-        "74.6 МБ",
+        "74.7 МБ",
         "ru.oneme.app"
       ],
       "features": [
         {
-          "title": "Оформление Material You и Liquid Glass",
-          "text": "Темы (Фиолет, Океан, Лаванда, Моно), выбор акцента Monet, UI Zoom 85%–130%, стеклянная нижняя панель и свои .ttf/.otf шрифты."
+          "title": "Редизайн Pixel Settings и Material You 3",
+          "text": "8 палитр (Pixel Lime, Blossom, Ocean, Sage, Lavender, Violet, Gold, Mono), свой RGB/HEX-акцент, UI Zoom 85%–130%, 38 векторных иконок без эмодзи, BottomSheet-диалоги и свои .ttf/.otf шрифты."
         },
         {
           "title": "34 значка для профилей, групп и каналов + коды",
-          "text": "Все 34 векторных бейджа Material You 3 (Саппортер, VIP, Спонсор, Меценат, Котик и др.), поддержка групп и каналов, активация сложных кодов и ссылок hermax://redeem внутри приложения."
+          "text": "Все 34 векторных бейджа Material You 3 (Саппортер, VIP, Спонсор, Меценат, Котик и др.), поддержка групп и каналов, обновлённая активация кодов HerStore и ссылок hermax://redeem."
         },
         {
-          "title": "AyuGram, огоньки и VPN",
-          "text": "Анти-удаление и журнал правок с архивом, скрытие прослушивания ГС, нечиталка и оффлайн-режим, огоньки 1-на-1 с заморозкой на 24ч, обход детекта VPN и подтверждение звонка."
+          "title": "Звонки, AyuGram и огоньки 1-на-1",
+          "text": "Восстановлены гудки и голос в звонках (res/raw и WebRTC), анти-удаление и архив правок, скрытие прослушивания ГС, нечиталка, огоньки с заморозкой 24ч и подтверждение звонка."
         }
       ],
       "screens": [
@@ -61,6 +61,16 @@
         }
       ],
       "changelog": [
+        {
+          "tag": "v2.4.0",
+          "date": "2026-12-02",
+          "items": [
+            "Полный редизайн Material You 3 + Google Pixel Settings: 8 палитр (Pixel Lime, Blossom, Ocean, Sage, Lavender, Violet, Gold, Mono), свой RGB-акцент, 38 векторных иконок без эмодзи, единый Top App Bar и поиск по настройкам",
+            "Восстановлены гудки и звук голоса в звонках: отключено сжатие аудиоресурсов звонков и исправлено определение сети в WebRTC",
+            "Обновлена активация кодов и облачных значков под актуальную схему HerStore (профили, группы, каналы и ссылки hermax://redeem)",
+            "BottomSheet-диалоги вместо белых системных окон, M3-переключатели и обновлённый «Архив удалённых и правок»"
+          ]
+        },
         {
           "tag": "v2.3.1",
           "date": "2026-12-01",

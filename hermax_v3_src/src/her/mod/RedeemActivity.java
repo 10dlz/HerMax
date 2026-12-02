@@ -2,15 +2,34 @@ package her.mod;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
-import android.widget.Toast;
+import android.view.View;
+import android.view.Window;
 
 public class RedeemActivity extends Activity {
+    private boolean launchedModal = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        try { requestWindowFeature(Window.FEATURE_NO_TITLE); } catch (Throwable ignored) {}
         super.onCreate(savedInstanceState);
+        try {
+            if (getActionBar() != null) getActionBar().hide();
+        } catch (Throwable ignored) {}
+        try {
+            Window w = getWindow();
+            if (w != null) {
+                w.setBackgroundDrawable(new ColorDrawable(0x880B0C0E));
+                w.setStatusBarColor(Color.TRANSPARENT);
+                w.setNavigationBarColor(Color.TRANSPARENT);
+            }
+        } catch (Throwable ignored) {}
+        View bg = new View(this);
+        bg.setBackgroundColor(Color.TRANSPARENT);
+        setContentView(bg);
         handleIntent(getIntent());
     }
 
@@ -18,41 +37,33 @@ public class RedeemActivity extends Activity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
+        launchedModal = false;
         handleIntent(intent);
     }
 
     private void handleIntent(Intent intent) {
-        ModBadges.ensureLoaded(this);
-        HerBadgesV3.ensureLoaded(this);
-
-        Uri data = intent != null ? intent.getData() : null;
-        String code = "";
-        long peer = 0L;
-        if (data != null) {
-            String q = data.getQueryParameter("code");
-            if (q != null) code = q.trim();
-            String p = data.getQueryParameter("peer");
-            if (p != null && !p.trim().isEmpty()) {
-                try {
-                    peer = Long.parseLong(p.trim());
-                } catch (Throwable ignored) {}
-            }
+        if (launchedModal) return;
+        launchedModal = true;
+        String rawCode = "";
+        long targetPeer = 0L;
+        if (intent != null && intent.getData() != null) {
+            Uri uri = intent.getData();
+            rawCode = HerBadgesV3.extractCodeFromInput(uri.toString());
+            try {
+                String p = uri.getQueryParameter("peer");
+                if (p != null && !p.trim().isEmpty()) {
+                    targetPeer = Long.parseLong(p.trim());
+                }
+            } catch (Throwable ignored) {}
         }
-        if (code.isEmpty() && intent != null) {
-            String ex = intent.getStringExtra("code");
-            if (ex != null) code = ex.trim();
+        if (rawCode.isEmpty() && intent != null) {
+            String extra = intent.getStringExtra("code");
+            if (extra != null) rawCode = HerBadgesV3.extractCodeFromInput(extra);
         }
-        if (code.isEmpty()) {
-            Toast.makeText(this, "Не найден код активации в ссылке", Toast.LENGTH_SHORT).show();
-            finish();
-            return;
-        }
-        HerBadgesUI.showRedeemModal(this, code, peer, new Runnable() {
+        HerBadgesUI.showRedeemModal(this, rawCode, targetPeer, new Runnable() {
             @Override
             public void run() {
-                if (!isFinishing()) {
-                    finish();
-                }
+                if (!isFinishing()) finish();
             }
         });
     }

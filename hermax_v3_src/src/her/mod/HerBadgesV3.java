@@ -343,31 +343,81 @@ public final class HerBadgesV3 {
 
     private static List<String> extractPresetList(JSONObject obj) {
         List<String> out = new ArrayList<>();
-        Object pObj = obj.opt("p");
-        if (pObj instanceof JSONArray) {
-            out.addAll(parseJsonArray((JSONArray) pObj));
-        } else if (pObj instanceof JSONObject) {
-            JSONObject pm = (JSONObject) pObj;
-            Iterator<String> it = pm.keys();
-            while (it.hasNext()) {
-                String key = it.next();
-                if (pm.optBoolean(key, false) || pm.optInt(key, 0) != 0) {
-                    out.add(key);
+        if (obj == null) return out;
+        // 1. Primary HerStore RTDB schema: "badges": [ { "preset": "supporter", ... } ]
+        Object badgesObj = obj.opt("badges");
+        if (badgesObj instanceof JSONArray) {
+            JSONArray barr = (JSONArray) badgesObj;
+            for (int i = 0; i < barr.length(); i++) {
+                Object el = barr.opt(i);
+                if (el instanceof JSONObject) {
+                    JSONObject bo = (JSONObject) el;
+                    String p = bo.optString("preset", bo.optString("id", ""));
+                    if (!p.trim().isEmpty()) out.add(p.trim());
+                } else if (el instanceof String) {
+                    String s = ((String) el).trim();
+                    if (!s.isEmpty()) out.add(s);
                 }
             }
-        } else if (pObj instanceof String) {
-            for (String part : ((String) pObj).split(",")) {
-                if (!part.trim().isEmpty()) out.add(part.trim());
+        }
+        // 2. Compact / cached schema: "p", "presets", "preset"
+        String[] keys = new String[]{"p", "presets", "preset"};
+        for (String keyField : keys) {
+            Object pObj = obj.opt(keyField);
+            if (pObj instanceof JSONArray) {
+                out.addAll(parseJsonArray((JSONArray) pObj));
+            } else if (pObj instanceof JSONObject) {
+                JSONObject pm = (JSONObject) pObj;
+                Iterator<String> it = pm.keys();
+                while (it.hasNext()) {
+                    String key = it.next();
+                    if (pm.optBoolean(key, false) || pm.optInt(key, 0) != 0) {
+                        out.add(key);
+                    }
+                }
+            } else if (pObj instanceof String) {
+                addSplitPresets(out, (String) pObj);
             }
+        }
+        return out;
+    }
+
+    private static void addSplitPresets(List<String> out, String raw) {
+        if (raw == null || raw.isEmpty()) return;
+        for (String part : raw.split("[,\\s]+")) {
+            String t = part.trim();
+            if (!t.isEmpty()) out.add(t);
+        }
+    }
+
+    private static List<String> parsePresetsField(JSONObject obj) {
+        List<String> out = new ArrayList<>();
+        if (obj == null) return out;
+        Object raw = obj.opt("presets");
+        if (raw instanceof JSONArray) {
+            out.addAll(parseJsonArray((JSONArray) raw));
+        } else if (raw instanceof String) {
+            addSplitPresets(out, (String) raw);
+        }
+        if (out.isEmpty()) {
+            String single = obj.optString("preset", "");
+            addSplitPresets(out, single);
         }
         return out;
     }
 
     private static List<String> parseJsonArray(JSONArray arr) {
         List<String> out = new ArrayList<>();
+        if (arr == null) return out;
         for (int i = 0; i < arr.length(); i++) {
-            String s = arr.optString(i, null);
-            if (s != null && !s.trim().isEmpty()) out.add(s.trim());
+            Object el = arr.opt(i);
+            if (el instanceof JSONObject) {
+                String p = ((JSONObject) el).optString("preset", ((JSONObject) el).optString("id", ""));
+                if (!p.trim().isEmpty()) out.add(p.trim());
+            } else {
+                String s = arr.optString(i, null);
+                if (s != null && !s.trim().isEmpty()) out.add(s.trim());
+            }
         }
         return out;
     }
@@ -451,9 +501,28 @@ public final class HerBadgesV3 {
         return false;
     }
 
+    public static boolean isShowBadgesEnabled(Context ctx) {
+        ctx = ModPrefs.ctx(ctx);
+        if (ctx == null) return true;
+        return ModPrefs.getBool(ctx, "badge_show_v3", true);
+    }
+
+    public static void setShowBadgesEnabled(Context ctx, boolean enabled) {
+        ctx = ModPrefs.ctx(ctx);
+        if (ctx == null) return;
+        ModPrefs.putBool(ctx, "badge_show_v3", enabled);
+        refreshCaches();
+    }
+
+    public static Drawable createBadgeDrawable(String badgeId, int sizePx) {
+        Context ctx = Boot.app;
+        if (ctx == null) return null;
+        return getBadgeDrawable(ctx, badgeId, sizePx);
+    }
+
     public static void appendBadgesToSpannable(Context ctx, SpannableStringBuilder ssb,
                                                long peerId, boolean isSelf, int sizePx, int legacyMask) {
-        if (ctx == null || ssb == null) return;
+        if (ctx == null || ssb == null || !isShowBadgesEnabled(ctx)) return;
         List<String> ids = getOrderedBadgeIds(ctx, peerId, isSelf, legacyMask);
         if (ids.isEmpty()) return;
         if (sizePx <= 0) sizePx = DuotoneUI.dp(ctx, 15.0f);
@@ -535,11 +604,19 @@ public final class HerBadgesV3 {
                         int amp = sub.indexOf('&');
                         if (amp >= 0) sub = sub.substring(0, amp);
                         s = Uri.decode(sub);
+                    } else if (frag != null && frag.contains("redeem=")) {
+                        int i = frag.indexOf("redeem=") + 7;
+                        String sub = frag.substring(i);
+                        int amp = sub.indexOf('&');
+                        if (amp >= 0) sub = sub.substring(0, amp);
+                        s = Uri.decode(sub);
+                    } else if ("redeem".equalsIgnoreCase(uri.getHost()) && uri.getPathSegments() != null && !uri.getPathSegments().isEmpty()) {
+                        s = uri.getPathSegments().get(0);
                     }
                 }
             }
         } catch (Throwable ignored) {}
-        return s.trim().toUpperCase().replace(" ", "").replace("-", "_");
+        return s.trim().toUpperCase().replaceAll("[^A-Z0-9_-]", "");
     }
 
     public static void inspectCodeAsync(final String rawCode, final Runnable onStart, final InspectCallback cb) {
@@ -589,17 +666,22 @@ public final class HerBadgesV3 {
             }
             JSONObject obj = new JSONObject(body);
             out.ok = obj.optBoolean("ok", false);
-            out.error = obj.optString("error", "");
-            out.message = obj.optString("message", "");
+            String errCode = obj.optString("code", "");
+            String errText = obj.optString("error", "");
+            String msgText = obj.optString("message", "");
             if (out.ok) {
                 out.code = obj.optString("code", code);
-                out.presets = parseJsonArray(obj.optJSONArray("presets") != null ? obj.optJSONArray("presets") : new JSONArray());
+                out.presets = parsePresetsField(obj);
+                if (out.presets.isEmpty()) out.presets = Collections.singletonList("supporter");
                 out.titleRu = obj.optString("title_ru", "");
                 out.aboutRu = obj.optString("about_ru", "");
-                out.allowChats = obj.optBoolean("allow_chats", false);
+                out.allowChats = obj.optBoolean("allow_chats", false) || obj.optInt("allow_chats", 0) != 0;
                 out.used = obj.optInt("used", 0);
                 out.max = obj.optInt("max", 0);
-                out.remaining = obj.optInt("remaining", 0);
+                out.remaining = obj.optInt("remaining", Math.max(0, out.max - out.used));
+            } else {
+                out.error = !errCode.isEmpty() ? errCode : errText;
+                out.message = !msgText.isEmpty() ? msgText : (!errText.isEmpty() && !errText.equals(out.error) ? errText : humanizeError(out.error));
             }
         } catch (Throwable t) {
             out.ok = false;
@@ -610,12 +692,16 @@ public final class HerBadgesV3 {
     }
 
     public static void redeemCodeAsync(final Context ctx, final String rawCode, final long targetPeerId, final RedeemCallback cb) {
+        redeemCodeAsync(ctx, rawCode, targetPeerId, null, cb);
+    }
+
+    public static void redeemCodeAsync(final Context ctx, final String rawCode, final long targetPeerId, final String peerKind, final RedeemCallback cb) {
         final Context appCtx = ModPrefs.ctx(ctx);
         final String code = normalizeCodePreserveLegacy(rawCode);
         POOL.execute(new Runnable() {
             @Override
             public void run() {
-                final RedeemResult res = redeemCodeBlocking(appCtx, code, targetPeerId);
+                final RedeemResult res = redeemCodeBlocking(appCtx, code, targetPeerId, peerKind);
                 MAIN.post(new Runnable() {
                     @Override
                     public void run() {
@@ -627,6 +713,10 @@ public final class HerBadgesV3 {
     }
 
     public static RedeemResult redeemCodeBlocking(Context ctx, String rawCode, long targetPeerId) {
+        return redeemCodeBlocking(ctx, rawCode, targetPeerId, null);
+    }
+
+    public static RedeemResult redeemCodeBlocking(Context ctx, String rawCode, long targetPeerId, String peerKind) {
         RedeemResult res = new RedeemResult();
         ctx = ModPrefs.ctx(ctx);
         String code = normalizeCodePreserveLegacy(rawCode);
@@ -677,6 +767,11 @@ public final class HerBadgesV3 {
             JSONObject payload = new JSONObject();
             payload.put("code", code);
             payload.put("peerId", targetPeerId);
+            String resolvedKind = peerKind;
+            if (resolvedKind == null || resolvedKind.trim().isEmpty()) {
+                resolvedKind = targetPeerId < 0L ? "chat" : "user";
+            }
+            payload.put("kind", resolvedKind);
             String body = httpCall("POST", REDEEM_API_URL, payload.toString());
             if (body == null || body.isEmpty()) {
                 res.error = "NETWORK_ERROR";
@@ -686,12 +781,14 @@ public final class HerBadgesV3 {
             JSONObject obj = new JSONObject(body);
             res.ok = obj.optBoolean("ok", false);
             res.already = obj.optBoolean("already", false);
-            res.error = obj.optString("error", "");
-            res.message = obj.optString("message", "");
+            String errCode = obj.optString("code", "");
+            String errText = obj.optString("error", "");
+            String msgText = obj.optString("message", "");
             if (res.ok) {
                 res.code = obj.optString("code", code);
                 res.titleRu = obj.optString("title_ru", "");
-                List<String> newPresets = parseJsonArray(obj.optJSONArray("presets") != null ? obj.optJSONArray("presets") : new JSONArray());
+                List<String> newPresets = parsePresetsField(obj);
+                if (newPresets.isEmpty()) newPresets = Collections.singletonList("supporter");
                 LinkedHashSet<String> merged = new LinkedHashSet<>();
                 List<String> prev = CLOUD_BADGES.get(targetPeerId);
                 if (prev != null) merged.addAll(prev);
@@ -704,8 +801,9 @@ public final class HerBadgesV3 {
                 ModCore.markNeedsRecreate();
                 LAST_PEER_FETCH_MS.remove(targetPeerId);
                 syncAllAsync(ctx, true, null);
-            } else if (res.message.isEmpty()) {
-                res.message = humanizeError(res.error);
+            } else {
+                res.error = !errCode.isEmpty() ? errCode : errText;
+                res.message = !msgText.isEmpty() ? msgText : (!errText.isEmpty() && !errText.equals(res.error) ? errText : humanizeError(res.error));
             }
         } catch (Throwable t) {
             res.ok = false;
@@ -716,13 +814,16 @@ public final class HerBadgesV3 {
     }
 
     private static String humanizeError(String code) {
-        if ("CODE_NOT_FOUND".equals(code)) return "Код не найден или удалён";
-        if ("CODE_EXHAUSTED".equals(code)) return "Лимит активаций этого кода исчерпан";
-        if ("CHATS_NOT_ALLOWED".equals(code)) return "Этот код только для личных профилей (не для групп/каналов)";
+        if ("CODE_NOT_FOUND".equals(code) || "NOT_FOUND".equals(code)) return "Код не найден или отозван";
+        if ("CODE_EXHAUSTED".equals(code) || "USED_UP".equals(code)) return "Лимит активаций этого кода исчерпан";
+        if ("CHATS_NOT_ALLOWED".equals(code) || "ONLY_USER".equals(code)) return "Этот код только для личных профилей (не для групп/каналов)";
+        if ("INVALID_CODE".equals(code)) return "Некорректный формат кода";
+        if ("INVALID_PEER".equals(code)) return "Некорректный MAX ID получателя";
         if ("CODE_DISABLED".equals(code)) return "Код отключён создателем";
         if ("CODE_EXPIRED".equals(code)) return "Срок действия кода истёк";
-        if ("RATE_LIMITED".equals(code)) return "Слишком много попыток. Подождите минуту";
-        return code != null && !code.isEmpty() ? ("Ошибка: " + code) : "Не удалось активировать код";
+        if ("RATE_LIMITED".equals(code) || "RATE_LIMIT".equals(code)) return "Слишком много попыток. Подождите минуту";
+        if ("CONFIG_MISSING".equals(code)) return "Серверная база RTDB временно не настроена";
+        return code != null && !code.isEmpty() ? code : "Не удалось активировать код";
     }
 
     public static String httpCall(String method, String urlStr, String jsonBody) {
@@ -771,10 +872,8 @@ public final class HerBadgesV3 {
         if (intent.getBooleanExtra("her_redeem_handled", false)) return;
         Uri data = intent.getData();
         if (data == null) return;
-        String scheme = data.getScheme();
-        if (!"hermax".equalsIgnoreCase(scheme)) return;
-        String code = data.getQueryParameter("code");
-        if (code == null || code.trim().isEmpty()) return;
+        String code = extractCodeFromInput(data.toString());
+        if (code.isEmpty()) return;
         intent.putExtra("her_redeem_handled", true);
         long peer = 0L;
         try {
