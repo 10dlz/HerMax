@@ -333,23 +333,23 @@
       name: "HerTok",
       base: "TikTok 47.2.41",
       baseVersion: "47.2.41",
-      version: "2.2.0",
+      version: "2.2.1",
       packageName: "com.zhiliaoapp.musically",
       minAndroid: "Android 6.0+ · arm64",
-      sizeMb: "360.6 МБ",
+      sizeMb: "348.4 МБ",
       publishedAt: "2026-12-02",
       available: true,
       statusType: "available",
-      statusLabel: "v2.2.0 · Скачать",
+      statusLabel: "v2.2.1 · Скачать",
       icon: "assets/icons/icon_hertok.svg",
-      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v2.2.0/HerTok.apk",
+      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v2.2.1/HerTok.apk",
       mirrorUrl: "",
       repoUrl: "https://github.com/10dlz/HerTok",
       telegramUrl: "https://t.me/HerT0k",
       telegramLabel: "@HerT0k",
-      sha256: "667eb9bb57b7741c1e0bc1a047d356e7bf78a753516e1ab6c19c22be9a37f215",
+      sha256: "8d35e4f36c4a4d16daca071611b178cde597cfec5c8e1bf567e60e86e8d32a70",
       shortDesc: "Мод TikTok 47.2.41: System You, редактор UI v2, 32 значка, загрузка видео/аудио без водяного знака, лимитер и статистика.",
-      tags: ["TikTok 47.2.41", "360.6 МБ", "com.zhiliaoapp.musically"],
+      tags: ["TikTok 47.2.41", "348.4 МБ", "com.zhiliaoapp.musically"],
       features: [
         { title: "Темы и редактор UI v2", text: "Цвета System You из обоев Android 12+, режимы контраста, живое мини-превью, быстрые профили, ссылки hertok://preset и настройка скрытия кнопок." },
         { title: "Плеер и загрузки", text: "Защита от случайных свайпов у верхнего (18%) и нижнего (15%) краёв, двойной тап перемотки, ночной лимитер громкости, Pocket Lock, X-Ray и сохранение в Video/Audio/Slides." },
@@ -357,12 +357,21 @@
       ],
       screens: [
         { src: "assets/screens/hertok_studio.png?v=2", title: "HerTok Studio и Hero-карточка" },
-        { src: "assets/screens/hertok_themes.png?v=2", title: "Темы System You и контраст" },
+        { src": "assets/screens/hertok_themes.png?v=2", title: "Темы System You и контраст" },
         { src: "assets/screens/hertok_wellbeing.png?v=2", title: "Цифровое благополучие (7 дней)" },
         { src: "assets/screens/hertok_editor.png?v=2", title: "Визуальный редактор UI v2" },
         { src: "assets/screens/hertok_profiles.png?v=2", title: "Профиль, шрифты и значки" }
       ],
       changelog: [
+        {
+          tag: "v2.2.1",
+          date: "2026-12-02",
+          items: [
+            "Устранены лаги при просмотре прямых эфиров и выходе из стрима обратно в ленту",
+            "Сохранение статистики и истории переведено в фоновый поток с RAM-буфером (убрана блокировка главного потока QueuedWork в onPause/onStop)",
+            "Для экранов Live сохранён аппаратный SurfaceView, отключены getBitmap()-readback и лишние обходы View-иерархии, оптимизирована отрисовка дока"
+          ]
+        },
         {
           tag: "v2.2.0",
           date: "2026-12-02",
@@ -399,7 +408,7 @@
       ],
       installSteps: [
         "У HerTok сохранён пакет com.zhiliaoapp.musically (arm64, без root). Перед установкой полностью удалите официальный TikTok.",
-        "Скачайте HerTok.apk (v2.2.0) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт в Studio включён браузерный OAuth-обход.",
+        "Скачайте HerTok.apk (v2.2.1) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт в Studio включён браузерный OAuth-обход.",
         "Откройте HerTok Studio через строку в настройках TikTok или долгим нажатием на вкладку «Профиль»."
       ]
     },
