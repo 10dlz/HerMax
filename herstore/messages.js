@@ -7,6 +7,20 @@
   const icon='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 10h8M8 14h5"/></svg>';
   const clock=ts=>new Intl.DateTimeFormat('ru',{hour:'2-digit',minute:'2-digit'}).format(ts);
   const alive=state=>active===state&&state.id===epoch;
+  const makeId=()=>{if(typeof crypto!=='undefined'&&typeof crypto.randomUUID==='function')return crypto.randomUUID();const bytes=crypto.getRandomValues(new Uint8Array(16));return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');};
+  function timedSignal(parent,ms) {
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(new DOMException('TimeoutError','TimeoutError')),ms);
+    let onParentAbort=null;
+    if(parent) {
+      if(parent.aborted) controller.abort(parent.reason);
+      else { onParentAbort=()=>controller.abort(parent.reason); parent.addEventListener('abort',onParentAbort,{once:true}); }
+    }
+    return {
+      signal:controller.signal,
+      cleanup(){clearTimeout(timer);if(parent&&onParentAbort)parent.removeEventListener('abort',onParentAbort);}
+    };
+  }
   const avatar=peer=>`<span class="message-avatar" aria-hidden="true">${esc((peer.name||peer.handle).charAt(0).toUpperCase())}</span>`;
   function stop() {
     epoch++;
@@ -19,13 +33,15 @@
     const headers=token?{Authorization:'Bearer '+token}:{};
     if(body) headers['Content-Type']='application/json';
     let response,data;
+    const reqSig=timedSignal(signal,15000);
     try {
-      const timeout=AbortSignal.timeout(15000);
-      response=await fetch('/api/'+endpoint+query,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined,credentials:'same-origin',cache:'no-store',signal:signal?AbortSignal.any([signal,timeout]):timeout});
+      response=await fetch('/api/'+endpoint+query,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined,credentials:'same-origin',cache:'no-store',signal:reqSig.signal});
       data=await response.json();
     } catch(error) {
       if(error.name==='AbortError'&&signal?.aborted) throw error;
       throw new Error(endpoint==='messages'?'Нет связи с сервером. Текст сохранён — можно повторить отправку.':'Нет связи с сервером. Попробуйте ещё раз.');
+    } finally {
+      reqSig.cleanup();
     }
     if(!response.ok||!data.ok) { const error=new Error(data.error||'Не удалось выполнить запрос.'); error.code=data.code; throw error; }
     return data;
@@ -73,7 +89,8 @@
     state.input.value=drafts.get(state.key)?.text||'';
     const adjust=()=>{
       const text=state.input.value, old=drafts.get(state.key);
-      drafts.set(state.key,{...old,text,id:old?.text===text?old.id:crypto.randomUUID()});
+      drafts.set(state.key,{...old,text,id:old?.text===text?old.id:makeId()});
+      state.errorUntil=0;
       state.input.style.height='auto'; state.input.style.height=Math.min(140,state.input.scrollHeight+2)+'px';
       state.root.querySelector('[data-chat-length]').textContent=text.length+' / 2000';
       state.form.querySelector('[type=submit]').disabled=state.sending||state.input.disabled||(!text.trim()&&!drafts.get(state.key)?.image);
@@ -98,13 +115,13 @@
         if(data.length>180000)throw new Error('Фото не удалось сжать. Попробуй изображение поменьше.');
         if(!alive(state))return;
         const previous=drafts.get(state.key)||{text:state.input.value};
-        drafts.set(state.key,{...previous,id:crypto.randomUUID(),image:{data,width:canvas.width,height:canvas.height}});
+        drafts.set(state.key,{...previous,id:makeId(),image:{data,width:canvas.width,height:canvas.height}});
         paintDraft(state);adjust();
       }catch(error){showError(state,error);}
     });
     state.root.querySelector('[data-chat-log]').addEventListener('click',event=>{
       const reply=event.target.closest('[data-reply]');
-      if(reply){const message=state.messages.get(reply.dataset.reply);if(!message)return;const draft=drafts.get(state.key)||{text:state.input.value};drafts.set(state.key,{...draft,id:crypto.randomUUID(),replyTo:message.id,replyText:message.text||'Фотография'});paintDraft(state);state.input.focus();}
+      if(reply){const message=state.messages.get(reply.dataset.reply);if(!message)return;const draft=drafts.get(state.key)||{text:state.input.value};drafts.set(state.key,{...draft,id:makeId(),replyTo:message.id,replyText:message.text||'Фотография'});paintDraft(state);state.input.focus();}
       const reference=event.target.closest('[data-jump]');
       if(reference){const target=[...state.root.querySelectorAll('[data-message-id]')].find(node=>node.dataset.messageId===reference.dataset.jump);if(target)target.scrollIntoView({block:'nearest',behavior:'smooth'});else context.notify('Сообщение находится выше. Загрузите предыдущие сообщения.');}
       const photo=event.target.closest('[data-chat-image]');
@@ -129,7 +146,7 @@
     const draft=drafts.get(state.key)||{},box=state.root.querySelector('[data-chat-attachment]');
     box.hidden=!draft.image&&!draft.replyTo;
     box.innerHTML=`${draft.image?`<img src="${esc(draft.image.data)}" alt="Фото к отправке">`:''}<span>${draft.replyTo?`<strong>Ответ на сообщение</strong><small>${esc(draft.replyText)}</small>`:draft.image?'Фотография готова к отправке':''}</span><button type="button" class="icon-btn" aria-label="Убрать вложение и ответ">×</button>`;
-    box.querySelector('button').onclick=()=>{drafts.set(state.key,{text:state.input.value,id:crypto.randomUUID()});paintDraft(state);state.adjust();};
+    box.querySelector('button').onclick=()=>{drafts.set(state.key,{text:state.input.value,id:makeId()});paintDraft(state);state.adjust();};
   }
   function bubble(message) {
     return `<article class="chat-bubble${message.mine?' is-mine':''}" data-message-id="${esc(message.id)}" data-message-sequence="${message.sequence}">${message.reply?`<button type="button" class="chat-quote" data-jump="${esc(message.reply.id)}"><strong>${message.reply.mine?'Вы':'Собеседник'}</strong><span>${esc(message.reply.text||'Фотография')}</span></button>`:''}${message.image?`<img class="chat-image" data-chat-image="${esc(message.id)}" alt="Фотография из переписки" width="${message.image.width}" height="${message.image.height}" loading="lazy">`:''}<span>${esc(message.text)}</span><footer><button class="chat-reply-btn" type="button" data-reply="${esc(message.id)}" aria-label="Ответить на сообщение"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5-6 6 6 6M3 11h11a6 6 0 0 1 6 6v2"/></svg></button><time datetime="${new Date(message.ts).toISOString()}">${clock(message.ts)}</time>${message.mine?'<span class="chat-delivery" data-delivery aria-label="Отправлено"></span>':''}</footer></article>`;
@@ -171,9 +188,12 @@
     const older=state.root.querySelector('[data-chat-older]');
     if(state.oldest===undefined) { state.oldest=data.messages[0]?.sequence; state.hasOlder=data.hasOlder; }
     older.hidden=!state.hasOlder;
-    const status=state.root.querySelector('[data-chat-status]'); status.classList.remove('is-error');
+    const status=state.root.querySelector('[data-chat-status]');
     const locked=data.blockedByMe||data.blockedByPeer||data.privacyLocked||(!data.unlimited&&data.remaining===0);
-    status.textContent=data.blockedByMe?'Вы заблокировали собеседника. Разблокируйте его, чтобы продолжить.':data.blockedByPeer||data.privacyLocked?'Собеседник ограничил переписку. Отправка недоступна.':data.remaining===0?'Отправлены 3 сообщения. Дождитесь первого ответа.':data.unlimited?'Собеседник ответил — теперь можно общаться без лимита.':data.remaining===null?'Ответьте, чтобы начать общение без лимита.':`До первого ответа можно отправить ещё ${data.remaining} из 3 сообщений.`;
+    if(Date.now()>=(state.errorUntil||0)) {
+      status.classList.remove('is-error');
+      status.textContent=data.blockedByMe?'Вы заблокировали собеседника. Разблокируйте его, чтобы продолжить.':data.blockedByPeer||data.privacyLocked?'Собеседник ограничил переписку. Отправка недоступна.':data.remaining===0?'Отправлены 3 сообщения. Дождитесь первого ответа.':data.unlimited?'Собеседник ответил — теперь можно общаться без лимита.':data.remaining===null?'Ответьте, чтобы начать общение без лимита.':`До первого ответа можно отправить ещё ${data.remaining} из 3 сообщений.`;
+    }
     state.input.disabled=Boolean(locked);
     state.root.querySelector('[data-chat-photo]').disabled=Boolean(locked);
     state.form.querySelector('[type=submit]').disabled=locked||state.sending||(!state.input.value.trim()&&!drafts.get(state.key)?.image);
@@ -185,8 +205,8 @@
   }
   async function send(state) {
     if(!alive(state)||state.sending||state.input.disabled||(!state.input.value.trim()&&!drafts.get(state.key)?.image)) return;
-    const draft=drafts.get(state.key)||{text:state.input.value,id:crypto.randomUUID()};
-    state.sending=true; state.form.querySelector('[type=submit]').disabled=true;
+    const draft=drafts.get(state.key)||{text:state.input.value,id:makeId()};
+    state.sending=true; state.form.querySelector('[type=submit]').disabled=true; state.errorUntil=0;
     try {
       const data=await request({action:'send',peer:state.peer,text:draft.text,id:draft.id,...(draft.image?{image:draft.image}:{}),...(draft.replyTo?{replyTo:draft.replyTo}:{})});
       if(drafts.get(state.key)?.id===draft.id) drafts.delete(state.key);
@@ -195,7 +215,7 @@
       updateChat(state,data);
       paintDraft(state);
       state.root.querySelector('.chat-history').scrollTop=state.root.querySelector('.chat-history').scrollHeight;
-    } catch(error) { showError(state,error); if(['WAIT_REPLY','BLOCKED'].includes(error.code)) state.refreshAfterSend=true; }
+    } catch(error) { state.errorUntil=Date.now()+4500; showError(state,error); context.notify?.(error.message); if(['WAIT_REPLY','BLOCKED'].includes(error.code)) state.refreshAfterSend=true; }
     finally { state.sending=false; if(alive(state)) { state.form.querySelector('[type=submit]').disabled=state.input.disabled||(!state.input.value.trim()&&!drafts.get(state.key)?.image); if(state.refreshAfterSend) { state.refreshAfterSend=false;refresh(state); } } }
   }
   async function older(state) {
@@ -221,15 +241,17 @@
     } catch(error) { showError(state,error); }
     finally { state.loading=false; }
   }
-  function mount(root,peer) {
+  async function mount(root,peer) {
     stop();
     document.documentElement.classList.add('messages-open');
     const state=active={root,peer,id:epoch,controller:new AbortController()};
     root.innerHTML=`<div class="settings-page messages-page"><div class="settings-head"><a class="m3-btn m3-btn-tonal" href="#account">← Аккаунт</a><h1>${peer?'Переписка':'Сообщения'}</h1></div><div data-message-content><div class="surface-card message-empty" aria-busy="true">Загружаем сообщения…</div></div></div>`;
     root.addEventListener('click',event=>{if(alive(state)&&event.target.closest('[data-message-retry]')) refresh(state);},{signal:state.controller.signal});
+    if(context.waitAuth) await context.waitAuth();
+    if(!alive(state)) return;
     if(!context.getUser()) { const error=new Error('Войдите или создайте профиль HerStore, чтобы написать.');error.code='LOGIN';showError(state,error);return; }
     refresh(state).finally(()=>schedule(state));
   }
   document.addEventListener('visibilitychange',()=>{if(active&&!document.hidden) refresh(active);});
-  window.HSMessages={configure(value){context=value;},mount,stop,request,clear(){stop();drafts.clear();}};
+  window.HSMessages={configure(value){context=value;},mount,stop,request,isOpen(){return Boolean(active);},refreshActive(){if(active)refresh(active);},clear(){stop();drafts.clear();}};
 })();

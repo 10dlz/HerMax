@@ -10,6 +10,11 @@
   const reviewDrafts = {};
   let fbAuth = null;
   let fbUser = null;
+  let resolveAuthReady = null;
+  const authReady = new Promise((resolve) => {
+    resolveAuthReady = resolve;
+    setTimeout(resolve, 2500);
+  });
   if (typeof firebase !== "undefined") {
     try {
       if (!firebase.apps.length) {
@@ -23,6 +28,8 @@
       }
       fbAuth = firebase.auth();
       fbAuth.onAuthStateChanged(async (u) => {
+        const prevUid = fbUser ? fbUser.uid : null;
+        const hadUser = Boolean(getUser());
         fbUser = u || null;
         if (fbUser) {
           try {
@@ -44,16 +51,29 @@
           const curLocal = getUser();
           if (!curLocal || !curLocal.tgId) localStorage.removeItem("herstore_user");
         }
-        if (fbUser || getUser()) {
-          if (window.location.hash === "#account" || window.location.hash.startsWith("#app=") || window.location.hash === "#messages" || window.location.hash.startsWith("#chat=")) {
+        if (resolveAuthReady) { resolveAuthReady(); resolveAuthReady = null; }
+        const h = window.location.hash || "";
+        const inMessages = h === "#messages" || h.startsWith("#chat=");
+        const curUser = getUser();
+        if (fbUser || curUser) {
+          if (inMessages) {
+            if (!hadUser || !window.HSMessages?.isOpen() || (fbUser ? fbUser.uid : null) !== prevUid) {
+              handleRoute();
+            }
+          } else if (h === "#account" || h.startsWith("#app=")) {
             handleRoute();
           }
-        } else if(window.location.hash==="#messages" || window.location.hash.startsWith("#chat=")) {
-          if(window.HSMessages) window.HSMessages.clear();
+        } else if (inMessages) {
+          if (window.HSMessages) window.HSMessages.clear();
           handleRoute();
         }
       });
-    } catch (_) {}
+    } catch (_) {
+      if (resolveAuthReady) { resolveAuthReady(); resolveAuthReady = null; }
+    }
+  } else if (resolveAuthReady) {
+    resolveAuthReady();
+    resolveAuthReady = null;
   }
   const VERIFIED_BADGE = `<span class="verified-badge" title="Подтверждённый разработчик"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 14.9 4.2l3.6-.3 1.1 3.4 3 2-1.1 3.4 1.1 3.4-3 2-1.1 3.4-3.6-.3L12 22l-2.9-2.2-3.6.3-1.1-3.4-3-2 1.1-3.4-1.1-3.4 3-2 1.1-3.4 3.6.3L12 2zm-1.2 13.3 5.5-5.5-1.4-1.4-4.1 4.1-1.9-1.9-1.4 1.4 3.3 3.3z"/></svg></span>`;
   function avatarInnerHtml(avatar, label) {
@@ -2593,7 +2613,7 @@
     tryRender();
   }
 
-  if(window.HSMessages) window.HSMessages.configure({getUser,getToken:async()=>fbUser?fbUser.getIdToken():null,notify:showSnackbar});
+  if(window.HSMessages) window.HSMessages.configure({getUser,waitAuth:()=>authReady,getToken:async()=>{await authReady;return fbUser?fbUser.getIdToken():null;},notify:showSnackbar});
   if(window.HSAccount) window.HSAccount.configure({getUser,notify:showSnackbar});
   initTheme();
   initBotGate();
