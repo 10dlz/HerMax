@@ -238,23 +238,23 @@
       ],
       "screens": [
         {
-          "src": "assets/screens/hertok_studio.png",
+          "src": "assets/screens/hertok_studio.png?v=2",
           "title": "HerTok Studio и Hero-карточка"
         },
         {
-          "src": "assets/screens/hertok_themes.png",
+          "src": "assets/screens/hertok_themes.png?v=2",
           "title": "Темы System You и контраст"
         },
         {
-          "src": "assets/screens/hertok_wellbeing.png",
+          "src": "assets/screens/hertok_wellbeing.png?v=2",
           "title": "Цифровое благополучие (7 дней)"
         },
         {
-          "src": "assets/screens/hertok_editor.png",
+          "src": "assets/screens/hertok_editor.png?v=2",
           "title": "Визуальный редактор UI v2"
         },
         {
-          "src": "assets/screens/hertok_profiles.png",
+          "src": "assets/screens/hertok_profiles.png?v=2",
           "title": "Профиль, шрифты и значки"
         }
       ],
