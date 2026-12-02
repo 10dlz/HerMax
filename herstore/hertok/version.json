@@ -1,11 +1,11 @@
 {
-  "version": "2.2.0",
+  "version": "2.2.1",
   "baseVersion": "47.2.41",
   "publishedAt": "2026-12-02",
-  "sizeMb": "360.6 МБ",
-  "url": "https://github.com/10dlz/HerTok/releases/download/v2.2.0/HerTok.apk",
-  "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.2.0/HerTok.apk",
+  "sizeMb": "348.4 МБ",
+  "url": "https://github.com/10dlz/HerTok/releases/download/v2.2.1/HerTok.apk",
+  "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.2.1/HerTok.apk",
   "repoUrl": "https://github.com/10dlz/HerTok",
-  "sha256": "667eb9bb57b7741c1e0bc1a047d356e7bf78a753516e1ab6c19c22be9a37f215",
-  "notes": "HerTok Studio 2.2.0: 32 перерисованных значка Material You 3, темы System You и тональный контраст, быстрые профили и deep-link, визуальный редактор v2, защита краёв и ночной лимитер, цифровое благополучие и OTA."
+  "sha256": "8d35e4f36c4a4d16daca071611b178cde597cfec5c8e1bf567e60e86e8d32a70",
+  "notes": "HerTok Studio 2.2.1: устранены жуткие фризы при просмотре прямых эфиров и выходе из стрима (фоновый I/O вместо QueuedWork.apply(), сохранение SurfaceView в Live, debounce скрытия элементов, zero-alloc отрисовка дока), плюс все новинки 2.2.0."
 }
