@@ -52,8 +52,10 @@
 .app-card { --app-tone:var(--md-primary); --app-wash:var(--md-primary-container); padding:0; gap:0; border-radius:28px; overflow:hidden; background:var(--md-surface); border-color:var(--md-outline-soft); box-shadow:0 4px 10px -8px color-mix(in srgb,var(--md-ink) 15%,transparent); }
 [data-app-card="hergram"],.detail-hero-card[data-app-theme="hergram"] { --app-tone:#256b8c; --app-wash:#dbeef5; }
 [data-app-card="hertok"],.detail-hero-card[data-app-theme="hertok"] { --app-tone:#955476; --app-wash:#f8e2ec; }
+[data-app-card="herlauncher"],.detail-hero-card[data-app-theme="herlauncher"] { --app-tone:#5d469c; --app-wash:#ece6fb; }
 html[data-mode="dark"] [data-app-card="hergram"],html[data-mode="dark"] [data-app-theme="hergram"] { --app-tone:#98d3ec; --app-wash:#203f4e; }
 html[data-mode="dark"] [data-app-card="hertok"],html[data-mode="dark"] [data-app-theme="hertok"] { --app-tone:#f3b1ce; --app-wash:#492d40; }
+html[data-mode="dark"] [data-app-card="herlauncher"],html[data-mode="dark"] [data-app-theme="herlauncher"] { --app-tone:#cbc0ff; --app-wash:#2e2650; }
 html[data-seed="mono"] [data-app-card],html[data-seed="mono"] [data-app-theme] { --app-tone:var(--md-primary); --app-wash:var(--md-primary-container); }
 .app-card-top { min-height:164px; margin:0; padding:22px; border-radius:0; background:linear-gradient(120deg,color-mix(in srgb,var(--app-wash) 52%,var(--md-surface)),var(--app-wash)); }
 .app-cover-category { position:absolute; left:22px; top:19px; z-index:2; color:var(--app-tone); font-size:9px; font-weight:750; letter-spacing:.1em; text-transform:uppercase; }

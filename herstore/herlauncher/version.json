@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "baseVersion": "Android 13",
+  "publishedAt": "2026-12-02",
+  "sizeMb": "1.43 МБ",
+  "url": "https://herstore.pages.dev/download/HerLauncher.apk",
+  "apkUrl": "https://herstore.pages.dev/download/HerLauncher.apk",
+  "repoUrl": "https://herstore.pages.dev/herlauncher/source.html",
+  "sha256": "90e0e476e4da9d79deaaab9f4fb0ca52e0062762e02899efeae9c170a880e97f",
+  "notes": "HerLauncher 1.0.0: Material You 3 (OKLCH Monet), тематические значки Android 13 и авто-перекраска всех иконок, стеклянный нижний док с размытием, Pixel-настройки, виджеты и быстрый поиск."
+}

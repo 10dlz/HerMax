@@ -3512,6 +3512,8 @@ html.reduce-motion {
 [data-app-card="hergram"] .card-art > span { border-radius: 50%; }
 [data-app-card="hertok"] .card-art { rotate: 12deg; }
 [data-app-card="hertok"] .card-art > span { border-radius: 0; rotate: 45deg; }
+[data-app-card="herlauncher"] .card-art { rotate: 8deg; }
+[data-app-card="herlauncher"] .card-art > span { border-radius: 26%; }
 .app-name { font-size: 26px; letter-spacing: -.04em; }
 .app-actions { margin-top: 2px; }
 body.compact-cards .app-card-top { min-height: 80px; }

@@ -382,6 +382,53 @@
         "Скачайте HerTok.apk (v2.2.0) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт в Studio включён браузерный OAuth-обход.",
         "Откройте HerTok Studio через строку в настройках TikTok или долгим нажатием на вкладку «Профиль»."
       ]
+    },
+    herlauncher: {
+      id: "herlauncher",
+      category: "system",
+      name: "HerLauncher",
+      base: "Pixel Style · Android 13",
+      baseVersion: "Android 13",
+      version: "1.0.0",
+      packageName: "com.herlauncher.app",
+      minAndroid: "Android 8.0+",
+      sizeMb: "1.43 МБ",
+      publishedAt: "2026-12-02",
+      available: true,
+      statusType: "available",
+      statusLabel: "v1.0.0 · Скачать",
+      icon: "assets/icons/icon_herlauncher.svg",
+      apkUrl: "https://herstore.pages.dev/download/HerLauncher.apk",
+      mirrorUrl: "",
+      repoUrl: "https://herstore.pages.dev/herlauncher/source.html",
+      telegramUrl: "https://t.me/HerDlz10",
+      telegramLabel: "@HerDlz10",
+      sha256: "90e0e476e4da9d79deaaab9f4fb0ca52e0062762e02899efeae9c170a880e97f",
+      shortDesc: "Лаунчер в стиле Google Pixel (Android 13) и Material You 3: динамические цвета OKLCH Monet, тематические значки для всех приложений, стеклянный док и настройки в стиле Pixel.",
+      tags: ["Android 13", "1.43 МБ", "com.herlauncher.app"],
+      features: [
+        { title: "Material You 3 и движок OKLCH Monet", text: "Автоматическая палитра из системных обоев или выбранной картинки, 8 готовых пресетов и 5 стилей контрастности (Pixel Стандарт, Насыщенный, Пастельный, Выразительный, Монохром), светлая и тёмная темы с плавными переходами." },
+        { title: "Тематические значки Android 13 и Icon Packs", text: "Поддержка нативных монохромных значков Android 13+, умная авто-стилизация абсолютно всех остальных иконок, сторонние Icon Packs (appfilter.xml), 5 форм маски, смена названий и загрузка своих картинок." },
+        { title: "Стеклянный док, виджеты и быстрый поиск", text: "Настраиваемый Frosted Glass Dock с заранее размытым фоном обоев и свечением рамки, «Самое главное» (At a Glance), встроенные виджеты Material You, поиск с транслитом и калькулятором, настройки в стиле Pixel." }
+      ],
+      screens: [],
+      changelog: [
+        {
+          tag: "v1.0.0",
+          date: "2026-12-02",
+          items: [
+            "Первый релиз HerLauncher: рабочий стол, док, меню приложений и экран настроек в стиле Pixel Android 13",
+            "Нативные тематические значки Android 13 + принудительная перекраска всех иконок в Material You + поддержка Icon Packs",
+            "Настраиваемая стеклянная нижняя панель (плотность, размытие, скругление, оттенок, блик контура) с кэшированным фоновым размытием",
+            "Встроенные виджеты Material You (цифровые и волнистые часы, календарь, батарея, заметка), папки и экспорт/импорт раскладки в JSON"
+          ]
+        }
+      ],
+      installSteps: [
+        "Скачайте HerLauncher.apk (1.43 МБ) с HerStore и разрешите установку из этого источника.",
+        "Откройте HerLauncher и в настройках лаунчера нажмите на верхний баннер «Завершите настройку», чтобы выбрать HerLauncher главным экраном по умолчанию.",
+        "Откройте раздел «Обои и стиль» для настройки стеклянного дока, формы иконок и палитры Material You."
+      ]
     }
   };
 
@@ -518,7 +565,8 @@
   const APP_PRESENTATION = {
     hermax: { category: 'Общение', caption: 'Привычный MAX. Твой характер.', motif: 'spark' },
     hergram: { category: 'Общение', caption: 'Telegram с твоими правилами.', motif: 'send' },
-    hertok: { category: 'Видео и медиа', caption: 'Твоя лента. Твой ритм.', motif: 'play' }
+    hertok: { category: 'Видео и медиа', caption: 'Твоя лента. Твой ритм.', motif: 'play' },
+    herlauncher: { category: 'Лаунчер', caption: 'Твой Pixel. Твой Material You.', motif: 'home' }
   };
 
   function renderCatalog() {
@@ -634,6 +682,7 @@
     spark: '<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/>',
     send: '<path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/>',
     play: '<rect x="3" y="3" width="18" height="18" rx="6"/><path d="m10 8 6 4-6 4V8Z"/>',
+    home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z"/>',
     share: '<path d="M12 16V3m-4 4 4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>'
   };
 
@@ -1923,7 +1972,7 @@
           ` : `
             <p class="info-text" style="margin-top:0;"><strong>Условия использования HerStore и сборок @HerDlz:</strong></p>
             <ul class="plain-list">
-              <li>Исходный код фирменных модулей <strong>HerMax</strong>, <strong>HerGram</strong> и <strong>HerTok</strong> открыт в репозиториях <a href="https://github.com/10dlz" target="_blank" rel="noopener noreferrer">github.com/10dlz</a> и доступен через кнопку «Открытый код».</li>
+              <li>Исходный код фирменных модулей <strong>HerMax</strong>, <strong>HerGram</strong>, <strong>HerTok</strong> и <strong>HerLauncher</strong> открыт для просмотра и аудита безопасности в репозиториях <a href="https://github.com/10dlz" target="_blank" rel="noopener noreferrer">github.com/10dlz</a> и на странице «Открытый код» (All Rights Reserved — View &amp; Audit Only).</li>
               <li>При использовании или публикации сборок на основе открытого кода сохраняйте ссылку на первоисточник <code>@HerDlz</code> и оригинальный репозиторий.</li>
               <li>Отзывы должны быть корректными; спам и автоматическая накрутка блокируются.</li>
             </ul>
@@ -1945,7 +1994,7 @@
     let hash = window.location.hash || "";
     const isFirstRoute = lastRoutedHash === null;
     if (!hash && isFirstRoute) {
-      const pathMatch = window.location.pathname.match(/^\/(hermax|hergram|hertok)\/?$/i);
+      const pathMatch = window.location.pathname.match(/^\/(hermax|hergram|hertok|herlauncher)\/?$/i);
       const codeParam = new URLSearchParams(window.location.search).get("code");
       if (pathMatch) {
         const appId = pathMatch[1].toLowerCase();
@@ -2111,7 +2160,7 @@
       scrollTopOnRoute();
       return;
     }
-    const match = hash.match(/^#app=(hermax|hergram|hertok)$/i);
+    const match = hash.match(/^#app=(hermax|hergram|hertok|herlauncher)$/i);
     if (match) {
       const appId = match[1].toLowerCase();
       if (detailView.getAttribute("data-rendered") !== appId) currentDetailTab = "overview";
@@ -2300,6 +2349,28 @@
     } catch (_) {}
   }
 
+  async function syncHerLauncherManifest() {
+    try {
+      const res = await fetchWithTimeout("/herlauncher/version.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || !data.version) return;
+
+      const hl = APPS.herlauncher;
+      hl.version = data.version;
+      if (data.sizeMb) hl.sizeMb = data.sizeMb;
+      if (data.publishedAt) hl.publishedAt = data.publishedAt;
+      if (data.sha256) hl.sha256 = data.sha256;
+      const liveApk = data.apkUrl || data.url || "";
+      if (typeof liveApk === "string" && /^https?:\/\//i.test(liveApk)) hl.apkUrl = liveApk;
+      if (typeof data.repoUrl === "string" && /^https?:\/\//i.test(data.repoUrl)) hl.repoUrl = data.repoUrl;
+      hl.statusType = "available";
+      hl.statusLabel = `v${hl.version} · Скачать`;
+      hl.tags = [hl.baseVersion, hl.sizeMb, hl.packageName];
+      refreshAppData("herlauncher");
+    } catch (_) {}
+  }
+
   function initKittyEasterEggs() {
     const peek = document.createElement("button");
     peek.className = "kitty-peek";
@@ -2476,4 +2547,5 @@
   syncHerMaxManifest();
   syncHerGramManifest();
   syncHerTokManifest();
+  syncHerLauncherManifest();
 })();
