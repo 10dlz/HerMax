@@ -269,8 +269,8 @@
       apkUrl: "https://github.com/10dlz/HerGram/releases/download/v2.1/HerGram-2.1-arm64.apk",
       mirrorUrl: "",
       repoUrl: "https://github.com/10dlz/HerGram",
-      telegramUrl: "https://t.me/HerDlz10",
-      telegramLabel: "@HerDlz10",
+      telegramUrl: "https://t.me/HerGramMod",
+      telegramLabel: "@HerGramMod",
       sha256: "0858b29759ea8ab20a74b7cf5164d755c7e38f2404d0d00c1512da76caf682eb",
       shortDesc: "Чистый клиент Telegram на базе открытых модулей xyz.dlz10.hergram: Material You 3 (10 тем + 8 форм аватарок), 28 облачных значков с кодами и Саппортером, AyuGram 2.0 и котики HerMax.",
       tags: ["Telegram", "37.8 МБ", "xyz.dlz10.hergram"],
@@ -286,7 +286,7 @@
           date: "2026-12-01",
           items: [
             "28 векторных облачных значков (4 формы герба, градиенты, до 3 значков рядом), включая Саппортер / Патрон / Донат-Котик",
-            "Активация сложных кодов (ABCD_123FHG456) и ссылок прямо в приложении и на сайте, полная поддержка групп, супергрупп и каналов",
+            "Активация сложных кодов (ABCD_123FHG456) и ссылок в приложении и на сайте + прокси /api/hergram-badges без VPN и полная поддержка групп и каналов",
             "AyuGram 2.0: удалённые сообщения становятся приглушённо-серыми с пометкой «удалено», плавные изменения (420 мс) + анимированный diff правок",
             "10 палитр + свой HEX-цвет, скругление пузырей (4–22 dp), размер шрифта, 8 форм аватарок, подтверждение звонка и копирование Telegram ID в профиле"
           ]
@@ -2311,15 +2311,30 @@
   }
 
   async function syncHerGramManifest() {
+    let data = null;
     try {
-      const res = await fetchWithTimeout("https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/hergram/version.json", { cache: "no-store" });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (!data) return;
+      const pRes = await fetchWithTimeout("/api/hergram-badges?action=version", { cache: "no-store" });
+      if (pRes.ok) {
+        const wrap = await pRes.json();
+        if (wrap && wrap.ok && wrap.version) data = wrap.version;
+      }
+    } catch (_) {}
+    if (!data) {
+      try {
+        const res = await fetchWithTimeout("https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/hergram/version.json", { cache: "no-store" });
+        if (res.ok) data = await res.json();
+      } catch (_) {}
+    }
 
-      const hg = APPS.hergram;
-      if (data.version) hg.version = data.version;
-      if (data.about_ru) hg.shortDesc = data.about_ru;
+    const hg = APPS.hergram;
+    if (data && typeof data === "object") {
+      if (data.version) hg.version = String(data.version);
+      if (data.about_ru) hg.shortDesc = String(data.about_ru);
+      if (data.sizeMb) hg.sizeMb = String(data.sizeMb);
+      if (data.sha256) hg.sha256 = String(data.sha256);
+      if (data.publishedAt) hg.publishedAt = String(data.publishedAt);
+      if (data.telegramUrl) hg.telegramUrl = String(data.telegramUrl);
+      if (data.telegramLabel) hg.telegramLabel = String(data.telegramLabel);
       const liveApk = data.apk || data.url || data.apkUrl || "";
       if (liveApk || hg.apkUrl) {
         if (typeof liveApk === "string" && /^https?:\/\//i.test(liveApk)) hg.apkUrl = liveApk;
@@ -2329,6 +2344,37 @@
       } else {
         hg.statusLabel = `v${hg.version} · Собран`;
       }
+      hg.tags = [hg.base, hg.sizeMb, hg.packageName];
+      if (Array.isArray(data.changelog) && data.changelog.length > 0) {
+        hg.changelog[0] = {
+          tag: `v${hg.version}`,
+          date: hg.publishedAt || "",
+          items: data.changelog
+        };
+      }
+      refreshAppData("hergram");
+      return;
+    }
+
+    try {
+      const ghRes = await fetchWithTimeout("https://api.github.com/repos/10dlz/HerGram/releases/latest", { cache: "no-store" });
+      if (!ghRes.ok) return;
+      const rel = await ghRes.json();
+      const tag = String(rel.tag_name || "").replace(/^v/i, "");
+      if (!tag) return;
+      hg.version = tag;
+      const apkAsset = (rel.assets || []).find((a) => String(a.name || "").toLowerCase().endsWith(".apk"));
+      if (apkAsset) {
+        hg.apkUrl = apkAsset.browser_download_url || hg.apkUrl;
+        if (apkAsset.size) hg.sizeMb = `${(apkAsset.size / (1024 * 1024)).toFixed(1)} МБ`;
+        if (typeof apkAsset.digest === "string" && apkAsset.digest.startsWith("sha256:")) {
+          hg.sha256 = apkAsset.digest.split(":", 2)[1];
+        }
+      }
+      if (rel.published_at) hg.publishedAt = String(rel.published_at).slice(0, 10);
+      hg.statusType = "available";
+      hg.statusLabel = `v${hg.version} · Скачать`;
+      hg.tags = [hg.base, hg.sizeMb, hg.packageName];
       refreshAppData("hergram");
     } catch (_) {}
   }
