@@ -1268,14 +1268,14 @@
           <a class="settings-card settings-link-row" style="--i:${n()}" href="download/HerStore.apk" download>
             <div>
               <div class="settings-label" style="margin-bottom:2px">HerStore APK (Android)</div>
-              <div class="settings-sub">v2.1.0 · Android 7.0+</div>
+              <div class="settings-sub">v2.1.1 · Android 7.0+</div>
             </div>
             <span class="settings-chev">›</span>
           </a>
-          <a class="settings-card settings-link-row" style="--i:${n()}" href="https://github.com/10dlz/HerStore/releases/download/v2.1.0/HerStore.ipa">
+          <a class="settings-card settings-link-row" style="--i:${n()}" href="https://github.com/10dlz/HerStore/releases/download/v2.1.1/HerStore.ipa">
             <div>
               <div class="settings-label" style="margin-bottom:2px">HerStore IPA (iPhone)</div>
-              <div class="settings-sub">v2.1.0 · iOS 15.0+ · AltStore / SideStore</div>
+              <div class="settings-sub">v2.1.1 · iOS 15.0+ · AltStore / SideStore</div>
             </div>
             <span class="settings-chev">›</span>
           </a>
@@ -2093,14 +2093,14 @@
                 </div>
               </div>
               <div class="app-promo-actions">
-                <a class="m3-btn m3-btn-filled" href="download/HerStore.apk" download>Android · 2.1.0 · APK</a>
-                <a class="m3-btn m3-btn-outlined" href="https://github.com/10dlz/HerStore/releases/download/v2.1.0/HerStore.ipa">iPhone · 2.1.0 · IPA</a>
+                <a class="m3-btn m3-btn-filled" href="download/HerStore.apk" download>Android · 2.1.1 · APK</a>
+                <a class="m3-btn m3-btn-outlined" href="https://github.com/10dlz/HerStore/releases/download/v2.1.1/HerStore.ipa">iPhone · 2.1.1 · IPA</a>
               </div>
             </div>
             <div class="surface-card" style="margin-bottom:12px;">
               <h3 style="margin-top:0;">Как поставить на Android</h3>
               <ol class="plain-list">
-                <li>Скачайте <code>HerStore.apk</code> (v2.1.0) и откройте файл.</li>
+                <li>Скачайте <code>HerStore.apk</code> (v2.1.1) и откройте файл.</li>
                 <li>Если система спросит, разрешите установку из этого источника.</li>
                 <li>Каталог, коды значков, отзывы и темы Material You работают сразу после запуска.</li>
                 <li>Для личных сообщений и отзывов нажмите «Войти» — браузер безопасно вернёт вас в приложение.</li>
@@ -2109,7 +2109,7 @@
             <div class="surface-card">
               <h3 style="margin-top:0;">Как поставить на iPhone</h3>
               <ol class="plain-list">
-                <li>Скачайте <code>HerStore.ipa</code> (v2.1.0).</li>
+                <li>Скачайте <code>HerStore.ipa</code> (v2.1.1).</li>
                 <li>Подпишите и установите IPA через AltStore или SideStore с вашей учётной записью Apple. Сборка не распространяется через App Store и требует собственной подписи.</li>
                 <li>Откройте приложение: каталог, темы и проверка кодов работают сразу, а для сообщений и профиля войдите через браузер.</li>
                 <li>Если приложение устанавливать не хотите, можно <a href="#ios-install" style="color:var(--md-primary);">добавить сайт на экран «Домой»</a>. Это ярлык сайта, не нативная IPA.</li>

@@ -341,20 +341,134 @@
     });
   }
 
-  /* ---------- Thumb navigation & mobile keyboard ---------- */
+  /* ---------- Thumb navigation & Liquid Glass Dock ---------- */
   function initMobileNavigation() {
-    const items = document.querySelectorAll("[data-nav]");
+    const mobileNav = document.querySelector(".mobile-nav");
+    const items = Array.from(document.querySelectorAll(".mobile-nav [data-nav]"));
+    let lens = mobileNav ? mobileNav.querySelector(".liquid-glass-lens") : null;
+    if (mobileNav && !lens) {
+      lens = document.createElement("div");
+      lens.className = "liquid-glass-lens";
+      lens.setAttribute("aria-hidden", "true");
+      mobileNav.prepend(lens);
+    }
+
+    const lg = { pos: 0, targetPos: 0, vel: 0, lift: 0, targetLift: 0, liftVel: 0, raf: 0, lastTs: 0, dragging: false, moved: false, downX: 0, preview: -1, inited: false };
+
+    const clampIdx = (i) => Math.max(0, Math.min(items.length - 1, i));
+    const applyVisuals = () => {
+      if (!mobileNav || !items.length) return;
+      const cs = getComputedStyle(mobileNav);
+      const padL = parseFloat(cs.paddingLeft) || 6;
+      const padR = parseFloat(cs.paddingRight) || 6;
+      const innerW = Math.max(1, mobileNav.clientWidth - padL - padR);
+      const slotW = innerW / items.length;
+      const stretch = Math.min(0.28, Math.abs(lg.vel) * 0.028);
+      const w = (slotW - 4) * (1 + 0.07 * lg.lift + stretch);
+      const cx = padL + (lg.pos + 0.5) * slotW;
+      const x = cx - w * 0.5;
+      mobileNav.style.setProperty("--lg-x", `${x.toFixed(2)}px`);
+      mobileNav.style.setProperty("--lg-w", `${w.toFixed(2)}px`);
+      mobileNav.style.setProperty("--lg-lift", lg.lift.toFixed(3));
+      items.forEach((el, idx) => {
+        const active = idx === lg.preview;
+        el.classList.toggle("is-lens-focus", active && lg.lift > 0.08);
+      });
+    };
+
+    const tick = (ts) => {
+      lg.raf = 0;
+      const dt = Math.min(0.032, Math.max(0.004, (ts - (lg.lastTs || ts)) / 1000));
+      lg.lastTs = ts;
+      if (!lg.dragging || !lg.moved) {
+        const f = (lg.targetPos - lg.pos) * 320 - lg.vel * 24;
+        lg.vel += f * dt;
+        lg.pos += lg.vel * dt;
+      }
+      if (!lg.dragging && Math.abs(lg.targetPos - lg.pos) < 0.045 && Math.abs(lg.vel) < 0.25) lg.targetLift = 0;
+      const lf = (lg.targetLift - lg.lift) * 260 - lg.liftVel * 22;
+      lg.liftVel += lf * dt;
+      lg.lift = Math.max(0, Math.min(1.16, lg.lift + lg.liftVel * dt));
+      applyVisuals();
+      const settled = !lg.dragging && Math.abs(lg.targetPos - lg.pos) < 0.003 && Math.abs(lg.vel) < 0.01 && Math.abs(lg.targetLift - lg.lift) < 0.004 && Math.abs(lg.liftVel) < 0.01;
+      if (!settled) lg.raf = requestAnimationFrame(tick);
+      else { lg.pos = lg.targetPos; lg.lift = lg.targetLift; lg.vel = 0; lg.liftVel = 0; applyVisuals(); }
+    };
+
+    const kick = (liftUp) => {
+      if (isReduced()) { lg.pos = lg.targetPos; lg.lift = 0; lg.vel = 0; lg.liftVel = 0; applyVisuals(); return; }
+      if (liftUp) lg.targetLift = 1;
+      if (!lg.raf) { lg.lastTs = performance.now(); lg.raf = requestAnimationFrame(tick); }
+    };
+
+    if (mobileNav && items.length) {
+      mobileNav.addEventListener("pointerdown", (ev) => {
+        if (ev.button > 0 || isReduced()) return;
+        lg.dragging = true;
+        lg.moved = false;
+        lg.downX = ev.clientX;
+        const rect = mobileNav.getBoundingClientRect();
+        const slotW = Math.max(1, rect.width / items.length);
+        lg.preview = clampIdx(Math.floor((ev.clientX - rect.left) / slotW));
+        kick(true);
+      }, { passive: true });
+
+      window.addEventListener("pointermove", (ev) => {
+        if (!lg.dragging) return;
+        if (Math.abs(ev.clientX - lg.downX) > 6) lg.moved = true;
+        const rect = mobileNav.getBoundingClientRect();
+        const slotW = Math.max(1, rect.width / items.length);
+        const raw = ((ev.clientX - rect.left) / slotW) - 0.5;
+        lg.targetPos = Math.max(-0.16, Math.min(items.length - 1 + 0.16, raw));
+        if (lg.moved) {
+          lg.pos = lg.pos + (lg.targetPos - lg.pos) * 0.42;
+          lg.preview = clampIdx(Math.round(lg.pos));
+          applyVisuals();
+        }
+        kick(true);
+      }, { passive: true });
+
+      const endDrag = (cancel) => {
+        if (!lg.dragging) return;
+        const wasMoved = lg.moved;
+        lg.dragging = false;
+        lg.moved = false;
+        const chosen = clampIdx(Math.round(lg.pos));
+        lg.targetPos = chosen;
+        lg.preview = chosen;
+        kick(true);
+        if (!cancel && wasMoved && items[chosen]) {
+          mobileNav.dataset.skipClickUntil = String(Date.now() + 260);
+          const href = items[chosen].getAttribute("href");
+          if (href) location.hash = href;
+        }
+      };
+      window.addEventListener("pointerup", () => endDrag(false), { passive: true });
+      window.addEventListener("pointercancel", () => endDrag(true), { passive: true });
+      mobileNav.addEventListener("click", (ev) => {
+        if (Number(mobileNav.dataset.skipClickUntil || 0) > Date.now()) { ev.preventDefault(); }
+      });
+      window.addEventListener("resize", () => applyVisuals(), { passive: true });
+    }
+
     const sync = () => {
       const hash = location.hash;
       const section = /^#(?:download|ios-install)/.test(hash) ? "download"
         : /^#(?:account|u=|messages|chat=)/.test(hash) ? "account"
         : /^#(?:settings|kitties|privacy|terms)/.test(hash) ? "settings" : "catalog";
-      items.forEach((item) => {
+      let activeIdx = 0;
+      items.forEach((item, idx) => {
         const active = item.dataset.nav === section;
+        if (active) activeIdx = idx;
         item.classList.toggle("active", active);
         if (active) item.setAttribute("aria-current", "page");
         else item.removeAttribute("aria-current");
       });
+      lg.targetPos = activeIdx;
+      lg.preview = activeIdx;
+      if (!lg.inited) { lg.inited = true; lg.pos = activeIdx; applyVisuals(); }
+      else kick(true);
+
       document.querySelectorAll('[data-store-nav]').forEach(item=>{
         const active=item.dataset.storeNav==='messages'?/^#(?:messages|chat=)/.test(hash):(!hash||/^#(?:\/|app=|$)/.test(hash));
         if(active)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current');
@@ -373,6 +487,7 @@
     document.addEventListener("focusout", () => requestAnimationFrame(keyboard));
     if (window.visualViewport) window.visualViewport.addEventListener("resize", keyboard, { passive: true });
     sync();
+    requestAnimationFrame(applyVisuals);
   }
 
   /* ---------- Pointer-only depth: at most one measurement per frame ---------- */

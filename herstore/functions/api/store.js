@@ -144,12 +144,12 @@ export async function onRequest({ request, env }) {
         apps: await releases(env),
         generatedAt: Date.now(),
         native: {
-          version: '2.1.0',
+          version: '2.1.1',
           android: '/download/HerStore.apk',
-          sha256: 'a7a9a354bbadd6c3f7b1ce60c990a7910e847b714c5c338d039ac3c846b74433',
+          sha256: '250c4a21f8ad712b04a936f1d5fa982546fae7e14abb91d2cd5ae6bc42c8ea8f',
           iosReady: true,
-          ios: 'https://github.com/10dlz/HerStore/releases/download/v2.1.0/HerStore.ipa',
-          iosSha256: 'd4e1d66db3114d42741157e245c847c0088732973c5a15682336e6d19d1f3ea3'
+          ios: 'https://github.com/10dlz/HerStore/releases/download/v2.1.1/HerStore.ipa',
+          iosSha256: '38ce4a7131e19b6db4206c6eb6b8f45925034f82f4e3f9e0cba4a8fc6ecef069'
         }
       });
     }
