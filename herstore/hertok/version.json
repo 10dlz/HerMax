@@ -1,11 +1,17 @@
 {
-  "version": "2.2.2",
-  "baseVersion": "47.2.41",
+  "version": "2.2.3",
+  "baseVersion": "48.0.3",
   "publishedAt": "2026-12-03",
-  "sizeMb": "360.6 МБ",
-  "url": "https://github.com/10dlz/HerTok/releases/download/v2.2.2/HerTok.apk",
-  "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.2.2/HerTok.apk",
+  "sizeMb": "484.2 МБ",
+  "url": "https://github.com/10dlz/HerTok/releases/download/v2.2.3/HerTok.apk",
+  "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.2.3/HerTok.apk",
   "repoUrl": "https://github.com/10dlz/HerTok",
-  "sha256": "1a4c2d8863904ffb08688c839aac1de5e7b877769afacd8ee1fb780afd021e0c",
-  "notes": "HerTok Studio 2.2.2: оптический Liquid Glass в нижней панели (iOS 26 морфинг-капсула с живым 1.24x преломлением, хроматической кромкой и скраббингом пальцем по вкладкам) + все фиксы стримов и 24 значка Material You 3."
+  "sha256": "1a5aad6ecbd2503a5041c55e17f53b0d63de59137385b139274db27cfd6358a7",
+  "notes": "HerTok 2.2.3 (TikTok 48.0.3): исправлено скачивание без водяного знака, добавлено окно выбора качества (1080p/720p/540p/HEVC), только звук MP3, фото-слайдшоу и чистый кадр PNG; исправлена ошибка «Пакет повреждён» при OTA через PackageInstaller.Session; редизайн Studio и модалок в стиле сайта HerStore.",
+  "items": [
+    "Исправлено скачивание без водяного знака на базе TikTok 48.0.3: вырезан клиентский водяной знак и подключён выбор чистых потоков по getRawBitRate()",
+    "Интерактивное окно скачивания: выбор качества видео (1080p Full HD, 720p HD, 540p, HEVC), Только звук (MP3), Слайдшоу фото, Чистый кадр (PNG) и штатное сохранение без знака",
+    "Устранена ошибка «Пакет повреждён» при OTA-обновлениях: системная установка через PackageInstaller.Session, проверка ZIP-заголовка и полноты потока",
+    "Редизайн HerTok Studio и диалогов в стиле сайта HerStore: фирменная палитра Rose-Plum & Violet, outline-карточки, Hero-карточка со статистикой и моно-тегами"
+  ]
 }
