@@ -201,25 +201,25 @@
       "name": "HerTok",
       "base": "TikTok 47.2.41",
       "baseVersion": "47.2.41",
-      "version": "2.2.1",
+      "version": "2.2.2",
       "packageName": "com.zhiliaoapp.musically",
       "minAndroid": "Android 6.0+ · arm64",
-      "sizeMb": "348.4 МБ",
-      "publishedAt": "2026-12-02",
+      "sizeMb": "360.6 МБ",
+      "publishedAt": "2026-12-03",
       "available": true,
       "statusType": "available",
-      "statusLabel": "v2.2.1 · Скачать",
+      "statusLabel": "v2.2.2 · Скачать",
       "icon": "assets/icons/icon_hertok.svg",
-      "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.2.1/HerTok.apk",
+      "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.2.2/HerTok.apk",
       "mirrorUrl": "",
       "repoUrl": "https://github.com/10dlz/HerTok",
       "telegramUrl": "https://t.me/HerT0k",
       "telegramLabel": "@HerT0k",
-      "sha256": "39841667fe10ed0e791df7c3a3397e15502abeed49872fa9bf727ec4466b9662",
-      "shortDesc": "Мод TikTok 47.2.41: System You, редактор UI v2, 24 значка Material You 3, загрузка видео/аудио без водяного знака, лимитер и статистика.",
+      "sha256": "1a4c2d8863904ffb08688c839aac1de5e7b877769afacd8ee1fb780afd021e0c",
+      "shortDesc": "Мод TikTok 47.2.41: Liquid Glass док с преломлением, System You, редактор UI v2, 24 значка Material You 3, загрузка без водяного знака и лимитер.",
       "tags": [
         "TikTok 47.2.41",
-        "348.4 МБ",
+        "360.6 МБ",
         "com.zhiliaoapp.musically"
       ],
       "features": [
@@ -259,6 +259,15 @@
         }
       ],
       "changelog": [
+        {
+          "tag": "v2.2.2",
+          "date": "2026-12-03",
+          "items": [
+            "Нижняя панель в стиле iOS 26 Liquid Glass: морфинг-капсула надувается и выплывает за пределы дока при тапе/удержании, а в покое аккуратно усаживается",
+            "Интерактивный скраббинг пальцем по вкладкам дока с мягким откликом, оптическим увеличением 1.24x и мениск-преломлением (drawBitmapMesh)",
+            "Хроматическая дисперсионная кромка (Cyan / Amber) и блик Френеля при движении, плюс встроенный фикс выхода из Live-стримов и 24 значка Material You 3"
+          ]
+        },
         {
           "tag": "v2.2.1",
           "date": "2026-12-02",
@@ -304,7 +313,7 @@
       ],
       "installSteps": [
         "У HerTok сохранён пакет com.zhiliaoapp.musically (arm64, без root). Перед установкой полностью удалите официальный TikTok.",
-        "Скачайте HerTok.apk (v2.2.1) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт в Studio включён браузерный OAuth-обход.",
+        "Скачайте HerTok.apk (v2.2.2) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт в Studio включён браузерный OAuth-обход.",
         "Откройте HerTok Studio через строку в настройках TikTok или долгим нажатием на вкладку «Профиль»."
       ]
     },
