@@ -132,43 +132,71 @@
       "name": "HerGram",
       "base": "Telegram Android",
       "baseVersion": "13.1.1",
-      "version": "2.1",
+      "version": "2.2",
       "packageName": "xyz.dlz10.hergram",
       "minAndroid": "Android 6.0+ · arm64",
-      "sizeMb": "37.8 МБ",
-      "publishedAt": "2026-12-01",
+      "sizeMb": "37.9 МБ",
+      "publishedAt": "2026-12-03",
       "available": true,
       "statusType": "available",
-      "statusLabel": "v2.1 · Скачать",
+      "statusLabel": "v2.2 · Скачать",
       "icon": "assets/icons/icon_hergram.svg",
-      "apkUrl": "https://github.com/10dlz/HerGram/releases/download/v2.1/HerGram-2.1-arm64.apk",
+      "apkUrl": "https://github.com/10dlz/HerGram/releases/download/v2.2/HerGram-2.2-arm64.apk",
       "mirrorUrl": "",
       "repoUrl": "https://github.com/10dlz/HerGram",
       "telegramUrl": "https://t.me/HerGramMod",
       "telegramLabel": "@HerGramMod",
-      "sha256": "0858b29759ea8ab20a74b7cf5164d755c7e38f2404d0d00c1512da76caf682eb",
-      "shortDesc": "Мод Telegram 13.1.1 в отдельном пакете xyz.dlz10.hergram: 10 тем, 8 форм аватарок, 28 значков с кодами и AyuGram 2.0.",
+      "sha256": "1c59e825c519ad988136bb7ed231583cfe8b3ea1f6e5736eab63647a9a7f7977",
+      "shortDesc": "Мод Telegram 13.1.1 в пакете xyz.dlz10.hergram: Liquid Glass вкладки iOS 26, Невидимка, Архив удалённых, 10 тем с превью и 28 значков.",
       "tags": [
         "Telegram",
-        "37.8 МБ",
+        "37.9 МБ",
         "xyz.dlz10.hergram"
       ],
       "features": [
         {
-          "title": "Темы и форма интерфейса",
-          "text": "10 палитр + свой HEX-цвет, Android 12+ Monet, скругление пузырей (4–22 dp), размер текста (13–20 sp), 8 форм аватарок и 6 иконок лаунчера."
+          "title": "Liquid Glass и живое превью",
+          "text": "Плавающая выпуклая капсула на вкладках iOS 26 с радужным преломлением (SweepGradient), 10 палитр + HEX, Monet, 8 форм аватарок и интерактивное превью в настройках."
         },
         {
-          "title": "28 значков и коды",
-          "text": "Значки для профилей, групп и каналов, активация кодов и ссылок с ECDSA-проверкой и лимитом активаций, включая значок Саппортера."
+          "title": "Невидимка и AyuGram 2.1",
+          "text": "Нечиталка (без статуса прочтения), скрытие «печатает…» и прослушивания ГС, подтверждение стикеров, Архив удалённых (до 500 сообщений) с копированием и Word-Diff правок."
         },
         {
-          "title": "AyuGram 2.0 и защита",
-          "text": "Серые удалённые сообщения с меткой «удалено», плавные правки (420 мс) с diff-историей, подтверждение звонка, ID в профиле и CleanLink."
+          "title": "28 значков, коды и автодроп",
+          "text": "Векторные значки (Саппортер, Патрон, Донат-Котик) для профилей, групп и каналов по ECDSA P-256 кодам, автопостинг из ПК-админки в @HerGramMod и обновлённый HerUpdater."
         }
       ],
-      "screens": [],
+      "screens": [
+        {
+          "src": "assets/screens/hergram_glass_tabs.png",
+          "title": "Liquid Glass вкладки и чаты"
+        },
+        {
+          "src": "assets/screens/hergram_badges_codes.png",
+          "title": "28 значков и коды @HerGramMod"
+        },
+        {
+          "src": "assets/screens/hergram_ayugram.png",
+          "title": "Невидимка и Архив удалённых"
+        },
+        {
+          "src": "assets/screens/hergram_themes_shapes.png",
+          "title": "Живое превью, темы и 8 форм"
+        }
+      ],
       "changelog": [
+        {
+          "tag": "v2.2",
+          "date": "2026-12-03",
+          "items": [
+            "iOS 26 Liquid Glass вкладки (HerGlassLens): плавающая матовая капсула с пружинной физикой, выпуклым расширением капли при скролле/перетаскивании (160 мс), зумом 1.075× и призматической рамкой (3 уровня)",
+            "Живая интерактивная превью-карточка в «Оформлении и иконках» (формы аватарок, пузыри, цвет темы и тест-док Liquid Glass) + диалог обновлений HerUpdater с changelog",
+            "Невидимка и Нечиталка: отключение отправки статуса прочтения (readHistory), скрытие «печатает…» (setTyping) и прослушивания ГС/кружков, подтверждение отправки стикеров + быстрый тумблер в меню чатов",
+            "AyuGram 2.1: полноценный «Архив удалённых (N)» до 500 сообщений с отправителем, временем и копированием, серые пузыри и счётчик правок в меню «История изменений (N)»",
+            "ПК-админка badge_admin.py --post и пункт меню [8] для моментальной публикации дроп-кодов значков прямо в @HerGramMod"
+          ]
+        },
         {
           "tag": "v2.1",
           "date": "2026-12-01",
@@ -191,7 +219,7 @@
       ],
       "installSteps": [
         "У HerGram отдельный пакет xyz.dlz10.hergram — удалять официальный Telegram не нужно, клиенты работают параллельно (arm64).",
-        "Скачайте HerGram-2.1-arm64.apk напрямую с GitHub Releases и разрешите установку из этого источника.",
+        "Скачайте HerGram-2.2-arm64.apk напрямую с GitHub Releases и разрешите установку из этого источника.",
         "Для активации кода значка откройте ссылку или введите код в Настройки → HerGram Studio → Облачные значки."
       ]
     },
