@@ -1,11 +1,11 @@
 {
-  "version": "2.2.1",
+  "version": "2.2.2",
   "baseVersion": "47.2.41",
-  "publishedAt": "2026-12-02",
-  "sizeMb": "348.4 МБ",
-  "url": "https://github.com/10dlz/HerTok/releases/download/v2.2.1/HerTok.apk",
-  "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.2.1/HerTok.apk",
+  "publishedAt": "2026-12-03",
+  "sizeMb": "360.6 МБ",
+  "url": "https://github.com/10dlz/HerTok/releases/download/v2.2.2/HerTok.apk",
+  "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.2.2/HerTok.apk",
   "repoUrl": "https://github.com/10dlz/HerTok",
-  "sha256": "39841667fe10ed0e791df7c3a3397e15502abeed49872fa9bf727ec4466b9662",
-  "notes": "HerTok Studio 2.2.1: убраны лаги при просмотре стримов и выходе в ленту (фоновый I/O и SurfaceView в Live), а также переделаны 24 значка в чистый стиль Material You 3 + добавлены Какашка, Клоун, Череп, Токсик, Бот и Бомба."
+  "sha256": "1a4c2d8863904ffb08688c839aac1de5e7b877769afacd8ee1fb780afd021e0c",
+  "notes": "HerTok Studio 2.2.2: оптический Liquid Glass в нижней панели (iOS 26 морфинг-капсула с живым 1.24x преломлением, хроматической кромкой и скраббингом пальцем по вкладкам) + все фиксы стримов и 24 значка Material You 3."
 }
