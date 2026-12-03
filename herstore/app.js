@@ -300,10 +300,10 @@
         { title: "28 значков, коды и автодроп", text: "Векторные значки (Саппортер, Патрон, Донат-Котик) для профилей, групп и каналов по ECDSA P-256 кодам, автопостинг из ПК-админки в @HerGramMod и обновлённый HerUpdater." }
       ],
       screens: [
-        { src: "assets/screens/hergram_glass_tabs.png", title: "Liquid Glass вкладки и чаты" },
-        { src: "assets/screens/hergram_badges_codes.png", title: "28 значков и коды @HerGramMod" },
-        { src: "assets/screens/hergram_ayugram.png", title: "Невидимка и Архив удалённых" },
-        { src: "assets/screens/hergram_themes_shapes.png", title: "Живое превью, темы и 8 форм" }
+        { src: "assets/screens/hergram_glass_tabs.png?v=2", title: "Liquid Glass вкладки и чаты" },
+        { src: "assets/screens/hergram_badges_codes.png?v=2", title: "28 значков и коды @HerGramMod" },
+        { src: "assets/screens/hergram_ayugram.png?v=2", title: "Невидимка и Архив удалённых" },
+        { src: "assets/screens/hergram_themes_shapes.png?v=2", title: "Живое превью, темы и 8 форм" }
       ],
       changelog: [
         {

@@ -12,7 +12,7 @@ INDEX_PATH = HERSTORE / "index.html"
 SITEMAP_PATH = HERSTORE / "sitemap.xml"
 BASE_URL = "https://herstore.pages.dev"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "25"
+ASSET_VER = "26"
 
 SEO_META = {
     "hermax": {
