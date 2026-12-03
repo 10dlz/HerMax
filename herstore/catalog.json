@@ -227,41 +227,41 @@
       "id": "hertok",
       "category": "media",
       "name": "HerTok",
-      "base": "TikTok 47.2.41",
-      "baseVersion": "47.2.41",
-      "version": "2.2.2",
+      "base": "TikTok 48.0.3",
+      "baseVersion": "48.0.3",
+      "version": "2.2.3",
       "packageName": "com.zhiliaoapp.musically",
       "minAndroid": "Android 6.0+ · arm64",
-      "sizeMb": "360.6 МБ",
+      "sizeMb": "484.2 МБ",
       "publishedAt": "2026-12-03",
       "available": true,
       "statusType": "available",
-      "statusLabel": "v2.2.2 · Скачать",
+      "statusLabel": "v2.2.3 · Скачать",
       "icon": "assets/icons/icon_hertok.svg",
-      "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.2.2/HerTok.apk",
+      "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.2.3/HerTok.apk",
       "mirrorUrl": "",
       "repoUrl": "https://github.com/10dlz/HerTok",
       "telegramUrl": "https://t.me/HerT0k",
       "telegramLabel": "@HerT0k",
-      "sha256": "1a4c2d8863904ffb08688c839aac1de5e7b877769afacd8ee1fb780afd021e0c",
-      "shortDesc": "Мод TikTok 47.2.41: Liquid Glass док с преломлением, System You, редактор UI v2, 24 значка Material You 3, загрузка без водяного знака и лимитер.",
+      "sha256": "1a5aad6ecbd2503a5041c55e17f53b0d63de59137385b139274db27cfd6358a7",
+      "shortDesc": "Мод TikTok 48.0.3: выбор качества 1080p/720p и звука MP3 без водяного знака, OTA через PackageInstaller, интерфейс в стиле HerStore и 24 значка Material You 3.",
       "tags": [
-        "TikTok 47.2.41",
-        "360.6 МБ",
+        "TikTok 48.0.3",
+        "484.2 МБ",
         "com.zhiliaoapp.musically"
       ],
       "features": [
         {
-          "title": "Темы и редактор UI v2",
-          "text": "Цвета System You из обоев Android 12+, режимы контраста, живое мини-превью, быстрые профили, ссылки hertok://preset и настройка скрытия кнопок."
+          "title": "Интерфейс в стиле HerStore и темы",
+          "text": "Фирменная палитра HerStore (Rose-Plum & Violet), outline-карточки, Hero-блок со статистикой, System You из обоев Android 12+, режимы контраста и визуальный редактор UI v2."
         },
         {
-          "title": "Плеер и загрузки",
-          "text": "Защита от случайных свайпов у верхнего (18%) и нижнего (15%) краёв, двойной тап перемотки, ночной лимитер громкости, Pocket Lock, X-Ray и сохранение в Video/Audio/Slides."
+          "title": "Выбор качества, MP3 и без знака",
+          "text": "При сохранении открывается окно выбора качества (1080p Full HD, 720p, 540p, HEVC), Только звук MP3, Слайдшоу фото и Чистый кадр PNG — с вырезанным водяным знаком."
         },
         {
-          "title": "Значки и статистика",
-          "text": "24 перерисованных значка Material You 3 (включая фановые Какашка, Клоун, Череп, Токсик, Бот, Бомба), 7-дневный график просмотров, OTA с SHA-256 и 60+ регионов."
+          "title": "Значки, благополучие и надёжный OTA",
+          "text": "24 перерисованных значка Material You 3 (Какашка, Клоун, Череп, Токсик, Бот, Бомба), 7-дневная статистика, OTA-установка через PackageInstaller.Session с проверкой SHA-256 и 60+ регионов."
         }
       ],
       "screens": [
@@ -287,6 +287,16 @@
         }
       ],
       "changelog": [
+        {
+          "tag": "v2.2.3",
+          "date": "2026-12-03",
+          "items": [
+            "Обновление базы на TikTok 48.0.3 и полная починка скачивания без водяного знака: вырезан клиентский водяной знак (AwemeVideoDownloadConfiguration.LJFF) и подключены чистые потоки getRawBitRate()",
+            "Новое модальное окно скачивания: выбор разрешения видео (1080p Full HD, 720p HD, 540p, HEVC), Только звук (MP3), Слайдшоу фото, Чистый кадр (PNG) и штатный экспорт без знака",
+            "Исправлена ошибка «Пакет повреждён» при OTA-обновлениях: системная установка через PackageInstaller.Session, проверка ZIP-сигнатуры, полноты потока и максимальное сжатие APK",
+            "Редизайн HerTok Studio, Hero-карточки (с 4-колоночной статистикой и радиальным свечением) и модальных окон в фирменном стиле сайта HerStore"
+          ]
+        },
         {
           "tag": "v2.2.2",
           "date": "2026-12-03",
@@ -341,7 +351,7 @@
       ],
       "installSteps": [
         "У HerTok сохранён пакет com.zhiliaoapp.musically (arm64, без root). Перед установкой полностью удалите официальный TikTok.",
-        "Скачайте HerTok.apk (v2.2.2) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт в Studio включён браузерный OAuth-обход.",
+        "Скачайте HerTok.apk (v2.2.3) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт в Studio включён браузерный OAuth-обход.",
         "Откройте HerTok Studio через строку в настройках TikTok или долгим нажатием на вкладку «Профиль»."
       ]
     },
