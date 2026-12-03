@@ -12,7 +12,7 @@ INDEX_PATH = HERSTORE / "index.html"
 SITEMAP_PATH = HERSTORE / "sitemap.xml"
 BASE_URL = "https://herstore.pages.dev"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "23"
+ASSET_VER = "25"
 
 SEO_META = {
     "hermax": {
@@ -29,12 +29,12 @@ SEO_META = {
         ],
     },
     "hergram": {
-        "title": "Скачать HerGram 2.1 APK — мод Telegram для Android | HerStore",
-        "h1": "HerGram 2.1 — скачать APK",
-        "meta_desc": "Скачать HerGram 2.1 APK (xyz.dlz10.hergram) для Android arm64. 10 палитр Material You 3, 28 значков с кодами, AyuGram 2.0, работает рядом с официальным Telegram.",
-        "keywords": "HerGram, скачать HerGram, HerGram APK, мод Telegram, xyz.dlz10.hergram, AyuGram, Telegram Material You, dlz10",
+        "title": "Скачать HerGram 2.2 APK — мод Telegram Liquid Glass для Android | HerStore",
+        "h1": "HerGram 2.2 — скачать APK",
+        "meta_desc": "Скачать HerGram 2.2 APK (xyz.dlz10.hergram) для Android arm64: iOS 26 Liquid Glass вкладки, Невидимка, Архив удалённых, 10 палитр с превью и 28 значков.",
+        "keywords": "HerGram, скачать HerGram, HerGram 2.2 APK, мод Telegram Liquid Glass, xyz.dlz10.hergram, Невидимка, AyuGram, Telegram Material You, dlz10",
         "category_schema": "CommunicationApplication",
-        "lead": "Мод Telegram Android в отдельном пакете xyz.dlz10.hergram: ставится параллельно с официальным клиентом, поддерживает 10 палитр, 28 значков и AyuGram 2.0.",
+        "lead": "Мод Telegram Android в отдельном пакете xyz.dlz10.hergram: ставится рядом с официальным клиентом, поддерживает вкладки iOS 26 Liquid Glass, Невидимку, Архив удалённых и 28 значков.",
         "faq": [
             ("Нужно ли удалять официальный Telegram?", "Нет. У HerGram отдельный идентификатор пакета xyz.dlz10.hergram — оба клиента работают одновременно."),
             ("Где активировать код значка HerGram?", "Перейдите в Настройки → HerGram Studio → Облачные значки или откройте страницу активации в HerStore."),
@@ -42,9 +42,9 @@ SEO_META = {
         ],
     },
     "hertok": {
-        "title": "Скачать HerTok 2.2.0 APK — мод TikTok 47.2.41 без водяного знака | HerStore",
-        "h1": "HerTok 2.2.0 — скачать APK",
-        "meta_desc": "Скачать HerTok 2.2.0 APK на базе TikTok 47.2.41. Темы System You, редактор интерфейса, скачивание видео и аудио без водяного знака, 32 значка и 60+ регионов.",
+        "title": "Скачать HerTok 2.2.1 APK — мод TikTok 47.2.41 без водяного знака | HerStore",
+        "h1": "HerTok 2.2.1 — скачать APK",
+        "meta_desc": "Скачать HerTok 2.2.1 APK на базе TikTok 47.2.41. Темы System You, редактор UI v2, 24 значка Material You 3, скачивание видео и аудио без водяного знака.",
         "keywords": "HerTok, скачать HerTok, HerTok APK, мод TikTok, TikTok без водяного знака, TikTok Material You, com.zhiliaoapp.musically, dlz10",
         "category_schema": "MultimediaApplication",
         "lead": "Мод TikTok 47.2.41 для Android arm64: динамические цвета System You, визуальный редактор UI v2, загрузка видео/аудио/слайдов без водяного знака и смена региона.",
