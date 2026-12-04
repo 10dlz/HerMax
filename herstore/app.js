@@ -360,27 +360,27 @@
       name: "HerTok",
       base: "TikTok 48.0.3",
       baseVersion: "48.0.3",
-      version: "2.3.3",
+      version: "2.4.0",
       packageName: "com.zhiliaoapp.musically",
       minAndroid: "Android 6.0+ · arm64",
       sizeMb: "486.9 МБ",
       publishedAt: "2026-12-04",
       available: true,
       statusType: "available",
-      statusLabel: "v2.3.3 · Скачать",
+      statusLabel: "v2.4.0 · Скачать",
       icon: "assets/icons/icon_hertok.svg",
-      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v2.3.3/HerTok.apk",
+      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v2.4.0/HerTok.apk",
       mirrorUrl: "",
       repoUrl: "https://github.com/10dlz/HerTok",
       telegramUrl: "https://t.me/HerT0k",
       telegramLabel: "@HerT0k",
-      sha256: "2682ad55f9340441f5262361eb17b18413353a4c93d871fb2915be0641e81146",
-      shortDesc: "Мод TikTok 48.0.3: настоящий Material You 3 со всеми цветами и формами аватарок, нижняя панель iPhone Liquid Glass, вкладка в Настройках TikTok, Авто-огоньки со своими стикерами и скачивание без знака.",
+      sha256: "bced8aa9f9bd5aa8a8c41df9dd3db70ee008b4445ba0e19d92e66418ced0dda4",
+      shortDesc: "Мод TikTok 48.0.3: флагманский Material You 3 Expressive (Bento 2×2, слайдеры Android 16, все цвета и 10 форм аватарок), панель iPhone Liquid Glass и Авто-огоньки по точному расписанию HH:MM со стикерами.",
       tags: ["TikTok 48.0.3", "486.9 МБ", "com.zhiliaoapp.musically"],
       features: [
-        { title: "Material You 3 Expressive и 10 форм аватарок", text: "Настоящий Android 16 Pixel Settings без лишних рамок, 14 палитр + любой цвет спектра + AMOLED, встроенная вкладка «Настройки HerTok» в Настройках TikTok и 10 форм аватарок (Волны, Клевер, Цветок, Сквиркл)." },
-        { title: "Нижняя панель iPhone Liquid Glass", text: "Чистая стеклянная капсула как на iPhone iOS 26 (+ Split-режим с отдельной круглой «+», Material You 3 и Компакт), пружинный скраббинг без багов переключения и живое превью прямо в настройках." },
-        { title: "Авто-огоньки со стикерами и без знака", text: "Починенная реальная доставка твоих стикеров через IMStickerApi 48.0.3 с превью чата dlz10.xyz («АГАНЕК!!»), выбор качества 1080p/MP3 без водяного знака, Ghost-невидимка и редактор экрана v3." }
+        { title: "Material You 3 Expressive, Bento и 10 форм", text: "Hero-карточка с радиальным свечением и статус-плитками, Bento-сетка 2×2, Android 16 ExpressiveSlider, 14 палитр + спектр + быстрая смена Светлая/Тёмная/AMOLED в шапке и 10 форм аватарок." },
+        { title: "Авто-огоньки по расписанию HH:MM", text: "Точный выбор времени через плавное 24ч колесо и пресеты, выбор дней недели Пн–Вс, режимы По времени / До сгорания / Оба, фоновый AlarmManager, фильтры твоих стикеров и превью чата dlz10.xyz («АГАНЕК!!»)." },
+        { title: "Панель iPhone Liquid Glass и без знака", text: "Стеклянная капсула iOS 26 (+ Split, Material 3 и Компакт) с живым превью, скачивание 1080p/MP3 без водяного знака, Ghost-невидимка и редактор экрана v3." }
       ],
       screens: [
         { src: "assets/screens/hertok_studio.png?v=2", title: "HerTok Studio и Hero-карточка" },
@@ -390,6 +390,15 @@
         { src: "assets/screens/hertok_profiles.png?v=2", title: "Профиль, шрифты и значки" }
       ],
       changelog: [
+        {
+          tag: "v2.4.0",
+          date: "2026-12-04",
+          items: [
+            "Точное расписание отправки Авто-огоньков: плавное 24-часовое колесо выбора HH:MM + пресеты (09:00, 13:00, 19:00, 21:00, 23:30), выбор дней недели Пн–Вс, 3 режима (По времени / До сгорания / Оба), порог 2–12 ч., естественная задержка (+1–3 мин) и тихие уведомления",
+            "Фоновый движок AlarmManager (HerStreakAlarmReceiver + автовосстановление после перезагрузки), живой обратный отсчёт до запуска, режим «Каждый день» / «Старт 3 дня» для каждого друга и кнопка мгновенной отправки в 1 тап",
+            "Флагманский редизайн Material You 3 Expressive: быстрая смена Светлая/Тёмная/AMOLED в шапке, Hero-карточка с радиальным свечением и 3 статус-плитками, Bento-сетка 2×2, слайдеры Android 16 ExpressiveSlider и фильтры стикеров по источникам"
+          ]
+        },
         {
           tag: "v2.3.3",
           date: "2026-12-04",
@@ -493,7 +502,7 @@
       ],
       installSteps: [
         "У HerTok сохранён пакет com.zhiliaoapp.musically (arm64, без root). Перед установкой полностью удалите официальный TikTok.",
-        "Скачайте HerTok.apk (v2.3.3) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт включён браузерный OAuth-обход.",
+        "Скачайте HerTok.apk (v2.4.0) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт включён браузерный OAuth-обход.",
         "Откройте настройки TikTok и переключитесь на встроенную вкладку «Настройки HerTok»."
       ]
     },
