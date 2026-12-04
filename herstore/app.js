@@ -453,30 +453,41 @@
       name: "HerLauncher",
       base: "Pixel Style · Android 13",
       baseVersion: "Android 13",
-      version: "1.1.0",
+      version: "1.2.0",
       packageName: "com.herlauncher.app",
       minAndroid: "Android 8.0+",
-      sizeMb: "1.46 МБ",
-      publishedAt: "2026-12-02",
+      sizeMb: "1.53 МБ",
+      publishedAt: "2026-12-04",
       available: true,
       statusType: "available",
-      statusLabel: "v1.1.0 · Скачать",
+      statusLabel: "v1.2.0 · Скачать",
       icon: "assets/icons/icon_herlauncher.svg",
       apkUrl: "https://herstore.pages.dev/download/HerLauncher.apk",
       mirrorUrl: "",
       repoUrl: "https://github.com/10dlz/HerLauncher",
       telegramUrl: "https://t.me/HerDlz10",
       telegramLabel: "@HerDlz10",
-      sha256: "7ddc5264609ce29fdb939e13febfea2938e86b68a3ab3e1d8f1af1895a82d146",
-      shortDesc: "Лаунчер в стиле Pixel: цвета OKLCH Monet из обоев, тематические значки и Icon Packs, стеклянный док и виджеты.",
-      tags: ["Android 13", "1.46 МБ", "com.herlauncher.app"],
+      sha256: "33132cf8b4b820d360c1eea9ea9777241571fbafd9cde6ebb52b83f2674859d3",
+      shortDesc: "Лаунчер в стиле Pixel: жидкое стекло Liquid Glass (AGSL), прерываемые анимации 120 Гц, системные виджеты и точки уведомлений.",
+      tags: ["Android 13", "1.53 МБ", "com.herlauncher.app"],
       features: [
-        { title: "Рабочий стол и папки 120 Гц", text: "Drag-and-Drop по сетке, в док и между экранами с автоперелистыванием, папки наложением иконок, вынос приложений из папок и меню." },
-        { title: "Палитры OKLCH Monet", text: "Палитра из системных обоев или выбранной картинки, 8 пресетов, 5 стилей контрастности, светлая и тёмная темы." },
-        { title: "Значки и Icon Packs", text: "Монохромные значки Android 13+, авто-стилизация остальных иконок, сторонние Icon Packs (appfilter.xml), 5 форм маски и свои картинки." }
+        { title: "Liquid Glass (AGSL) и анимации 120 Гц", text: "Режим «Жидкое стекло» с преломлением и призматической кромкой в доке и капсулах, плюс прерываемые GPU-анимации открытия и возврата приложений." },
+        { title: "Системные виджеты, уведомления и папки", text: "Виджеты установленных приложений (AppWidgetHost) с изменением размера, точки уведомлений с превью, папки в доке и стиль «Обложка»." },
+        { title: "Material You 3, пресеты и жесты", text: "Палитры OKLCH Monet, пресеты в 1 нажатие (Pixel 13, Liquid Glass, Минимализм, Her Violet), блокировка двойным касанием и обновления HerStore." }
       ],
       screens: [],
       changelog: [
+        {
+          tag: "v1.2.0",
+          date: "2026-12-04",
+          items: [
+            "Liquid Glass на AGSL-шейдере Android 13: оптическая линза с преломлением и хроматической кромкой в доке и плавающих капсулах",
+            "Плавные прерываемые 120 Гц GPU-анимации открытия и возврата приложений с настройкой стиля, скорости и зума обоев",
+            "Системные виджеты Android (AppWidgetHost) с изменением размера (Ш×В) на рабочем столе",
+            "Точки уведомлений на значках и папках + превью последнего уведомления при удержании",
+            "Папки в нижнем доке, изменение порядка внутри папок, стиль «Обложка», блокировка двойным касанием, пресеты и проверка обновлений HerStore"
+          ]
+        },
         {
           tag: "v1.1.0",
           date: "2026-12-02",
@@ -499,7 +510,7 @@
         }
       ],
       installSteps: [
-        "Скачайте HerLauncher.apk (1.46 МБ) с HerStore и разрешите установку из этого источника.",
+        "Скачайте HerLauncher.apk (1.53 МБ) с HerStore и разрешите установку из этого источника.",
         "Откройте HerLauncher и в настройках лаунчера нажмите на верхний баннер «Завершите настройку», чтобы выбрать HerLauncher главным экраном по умолчанию.",
         "Откройте раздел «Обои и стиль» для настройки стеклянного дока, формы иконок и палитры Material You."
       ]
