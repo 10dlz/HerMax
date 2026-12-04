@@ -1,16 +1,16 @@
 {
-  "version": "2.3.2",
+  "version": "2.3.3",
   "baseVersion": "48.0.3",
   "publishedAt": "2026-12-04",
   "sizeMb": "486.9 МБ",
-  "url": "https://github.com/10dlz/HerTok/releases/download/v2.3.2/HerTok.apk",
-  "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.3.2/HerTok.apk",
+  "url": "https://github.com/10dlz/HerTok/releases/download/v2.3.3/HerTok.apk",
+  "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.3.3/HerTok.apk",
   "repoUrl": "https://github.com/10dlz/HerTok",
-  "sha256": "6b4277496069d524873b4e69ba0948a3e280502fcce2a52917e673568915222b",
-  "notes": "HerTok 2.3.2 (TikTok 48.0.3): починена автоматическая загрузка твоих стикеров из IMStickerApi (избранные + наборы), починена реальная отправка Авто-огоньков стикером и текстом (+ групповые чаты) и устранён дубль профиля в нижней панели iPhone Liquid Glass.",
+  "sha256": "2682ad55f9340441f5262361eb17b18413353a4c93d871fb2915be0641e81146",
+  "notes": "HerTok 2.3.3 (TikTok 48.0.3): полностью починена загрузка, превью и отправка твоих стикеров для Авто-огоньков (единый репозиторий X.0Ais.LLLLZIL + X.18X8, декодер WebP/HEIC через ImageDecoder, резервный отправщик X.18Y6 без заглушек) и полировка интерфейса настроек.",
   "items": [
-    "Починена загрузка твоих стикеров для Авто-огонька: правильное чтение избранных (LJIIJ) и наборов (StateFlow в LJIIL) + автоматический вызов refreshFavouriteStickers и refreshAddedStickerSets",
-    "Починена отправка Авто-огоньков стикером (передаются непустые Map-параметры в LX/18Y6.LJIJ/LJIIJ) и текстом (исправлен X.0NYQ.LIZ(X.0NYQ)) + добавлены групповые чаты с огоньками",
-    "Устранён дубль профиля в нижней панели iPhone Liquid Glass: починена вкладка «Друзья» и добавлена жёсткая дедупликация слотов панели"
+    "Починена загрузка твоих стикеров на TikTok 48.0.3: подключён единый репозиторий X.0Ais.LLLLZIL() (X.0Hff/X.0Hfe) + X.0Hfd.LJI() + встроенный BasicStickerRepository (X.18X8) + недавние X.0fvg",
+    "Починены превью и отправка стикеров: выбор всех URL с приоритетом WebP/PNG и декодированием HEIC/анимированного WebP через ImageDecoder, фильтрация пустой заглушки X.18Xi и резервная отправка через X.18Y6 с честной проверкой доставки",
+    "Полировка UI: живая синхронизация цветов верхней вкладки «TikTok | Настройки HerTok» и статус-бара при смене темы, подгрузка реального аватара в шапке и карточках форм, исправлена кнопка сброса цвета"
   ]
 }
