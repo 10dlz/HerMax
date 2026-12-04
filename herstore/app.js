@@ -360,27 +360,27 @@
       name: "HerTok",
       base: "TikTok 48.0.3",
       baseVersion: "48.0.3",
-      version: "2.2.3",
+      version: "2.3.0",
       packageName: "com.zhiliaoapp.musically",
       minAndroid: "Android 6.0+ · arm64",
-      sizeMb: "484.2 МБ",
-      publishedAt: "2026-12-03",
+      sizeMb: "486.9 МБ",
+      publishedAt: "2026-12-04",
       available: true,
       statusType: "available",
-      statusLabel: "v2.2.3 · Скачать",
+      statusLabel: "v2.3.0 · Скачать",
       icon: "assets/icons/icon_hertok.svg",
-      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v2.2.3/HerTok.apk",
+      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v2.3.0/HerTok.apk",
       mirrorUrl: "",
       repoUrl: "https://github.com/10dlz/HerTok",
       telegramUrl: "https://t.me/HerT0k",
       telegramLabel: "@HerT0k",
-      sha256: "1a5aad6ecbd2503a5041c55e17f53b0d63de59137385b139274db27cfd6358a7",
-      shortDesc: "Мод TikTok 48.0.3: выбор качества 1080p/720p и звука MP3 без водяного знака, OTA через PackageInstaller, интерфейс в стиле HerStore и 24 значка Material You 3.",
-      tags: ["TikTok 48.0.3", "484.2 МБ", "com.zhiliaoapp.musically"],
+      sha256: "ee3b3ce5248599204ad7db3560aa72ba962dcbe3a1fce4ef7280fd89fd632f10",
+      shortDesc: "Мод TikTok 48.0.3: настоящий Material You 3 со всеми цветами и формами аватарок, нижняя панель iPhone Liquid Glass, вкладка в Настройках TikTok, Авто-огоньки со своими стикерами и скачивание без знака.",
+      tags: ["TikTok 48.0.3", "486.9 МБ", "com.zhiliaoapp.musically"],
       features: [
-        { title: "Интерфейс в стиле HerStore и темы", text: "Фирменная палитра HerStore (Rose-Plum & Violet), outline-карточки, Hero-блок со статистикой, System You из обоев Android 12+, режимы контраста и визуальный редактор UI v2." },
-        { title: "Выбор качества, MP3 и без знака", text: "При сохранении открывается окно выбора качества (1080p Full HD, 720p, 540p, HEVC), Только звук MP3, Слайдшоу фото и Чистый кадр PNG — с вырезанным водяным знаком." },
-        { title: "Значки, благополучие и надёжный OTA", text: "24 перерисованных значка Material You 3 (Какашка, Клоун, Череп, Токсик, Бот, Бомба), 7-дневная статистика, OTA-установка через PackageInstaller.Session с проверкой SHA-256 и 60+ регионов." }
+        { title: "Material You 3 Expressive и 10 форм аватарок", text: "Настоящий Android 16 Pixel Settings без лишних рамок, 14 палитр + любой цвет спектра + AMOLED, встроенная вкладка «Настройки HerTok» в Настройках TikTok и 10 форм аватарок (Волны, Клевер, Цветок, Сквиркл)." },
+        { title: "Нижняя панель iPhone Liquid Glass", text: "Чистая стеклянная капсула как на iPhone iOS 26 (+ Split-режим с отдельной круглой «+», Material You 3 и Компакт), пружинный скраббинг без багов переключения и живое превью прямо в настройках." },
+        { title: "Авто-огоньки со стикерами и без знака", text: "Починенная реальная доставка твоих стикеров через IMStickerApi 48.0.3 с превью чата dlz10.xyz («АГАНЕК!!»), выбор качества 1080p/MP3 без водяного знака, Ghost-невидимка и редактор экрана v3." }
       ],
       screens: [
         { src: "assets/screens/hertok_studio.png?v=2", title: "HerTok Studio и Hero-карточка" },
@@ -390,6 +390,17 @@
         { src: "assets/screens/hertok_profiles.png?v=2", title: "Профиль, шрифты и значки" }
       ],
       changelog: [
+        {
+          tag: "v2.3.0",
+          date: "2026-12-04",
+          items: [
+            "Настоящий Google Material You 3 Expressive: сегментированные карточки Android 16 Pixel без лишних рамок, 14 палитр + System You + интерактивный выбор любого цвета спектра (Светлая / Тёмная / AMOLED / Авто), плавные пружинные анимации и живое превью",
+            "Новая нижняя панель iPhone iOS 26 Liquid Glass (+ iPhone Split с отдельной круглой кнопкой «+», Material You 3 и Компакт): чистый стеклянный блик, скраббинг пальцем, исправлены все баги и отскоки переключения вкладок, гибкая настройка и живое превью",
+            "Отдельная встроенная вкладка «Настройки HerTok» прямо в Настройках TikTok — нижняя плавающая плашка полностью убрана",
+            "Починена доставка Авто-огоньков: реальная отправка твоих стикеров через IMStickerApi и MessageSender TikTok 48.0.3 с проверкой доставки, выбор из своих стикеров и живое превью чата dlz10.xyz («АГАНЕК!!»)",
+            "10 форм аватарок Material You Expressive (Волны 8/12, Клевер, Цветок, Вспышка, Сквиркл, Арка, Гексагон, Звезда), редактор экрана v3 (прозрачность, масштаб, сдвиг X/Y, Undo) и починка всех хуков TikTok 48.0.3"
+          ]
+        },
         {
           tag: "v2.2.3",
           date: "2026-12-03",
@@ -454,8 +465,8 @@
       ],
       installSteps: [
         "У HerTok сохранён пакет com.zhiliaoapp.musically (arm64, без root). Перед установкой полностью удалите официальный TikTok.",
-        "Скачайте HerTok.apk (v2.2.3) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт в Studio включён браузерный OAuth-обход.",
-        "Откройте HerTok Studio через строку в настройках TikTok или долгим нажатием на вкладку «Профиль»."
+        "Скачайте HerTok.apk (v2.3.0) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт включён браузерный OAuth-обход.",
+        "Откройте настройки TikTok и переключитесь на встроенную вкладку «Настройки HerTok»."
       ]
     },
     herlauncher: {
