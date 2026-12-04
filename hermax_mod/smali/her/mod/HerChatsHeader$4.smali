@@ -32,7 +32,7 @@
 
 
 # direct methods
-.method constructor <init>([[Ljava/lang/String;[Landroid/widget/TextView;Landroid/view/View;Landroid/view/ViewGroup;Landroid/widget/LinearLayout;F)V
+.method constructor <init>(Landroid/widget/LinearLayout;[[Ljava/lang/String;[Landroid/widget/TextView;Landroid/view/View;Landroid/view/ViewGroup;F)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -40,15 +40,15 @@
         }
     .end annotation
 
-    iput-object p1, p0, Lher/mod/HerChatsHeader$4;->val$defs:[[Ljava/lang/String;
+    iput-object p1, p0, Lher/mod/HerChatsHeader$4;->val$outer:Landroid/widget/LinearLayout;
 
-    iput-object p2, p0, Lher/mod/HerChatsHeader$4;->val$chipViews:[Landroid/widget/TextView;
+    iput-object p2, p0, Lher/mod/HerChatsHeader$4;->val$defs:[[Ljava/lang/String;
 
-    iput-object p3, p0, Lher/mod/HerChatsHeader$4;->val$indicatorPill:Landroid/view/View;
+    iput-object p3, p0, Lher/mod/HerChatsHeader$4;->val$chipViews:[Landroid/widget/TextView;
 
-    iput-object p4, p0, Lher/mod/HerChatsHeader$4;->val$rootView:Landroid/view/ViewGroup;
+    iput-object p4, p0, Lher/mod/HerChatsHeader$4;->val$indicatorPill:Landroid/view/View;
 
-    iput-object p5, p0, Lher/mod/HerChatsHeader$4;->val$outer:Landroid/widget/LinearLayout;
+    iput-object p5, p0, Lher/mod/HerChatsHeader$4;->val$rootView:Landroid/view/ViewGroup;
 
     iput p6, p0, Lher/mod/HerChatsHeader$4;->val$d:F
 
@@ -62,6 +62,17 @@
 .method public run()V
     .locals 6
 
+    iget-object v0, p0, Lher/mod/HerChatsHeader$4;->val$outer:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->isAttachedToWindow()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    return-void
+
+    :cond_0
     const/4 v0, 0x0
 
     move v1, v0
@@ -71,7 +82,7 @@
 
     array-length v2, v2
 
-    if-ge v1, v2, :cond_1
+    if-ge v1, v2, :cond_2
 
     iget-object v2, p0, Lher/mod/HerChatsHeader$4;->val$defs:[[Ljava/lang/String;
 
@@ -87,7 +98,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_0
+    if-eqz v2, :cond_1
 
     iget-object v2, p0, Lher/mod/HerChatsHeader$4;->val$chipViews:[Landroid/widget/TextView;
 
@@ -97,7 +108,7 @@
 
     move-result v2
 
-    if-lez v2, :cond_0
+    if-lez v2, :cond_1
 
     iget-object v2, p0, Lher/mod/HerChatsHeader$4;->val$indicatorPill:Landroid/view/View;
 
@@ -123,12 +134,12 @@
 
     goto :goto_1
 
-    :cond_0
+    :cond_1
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    :cond_1
+    :cond_2
     :goto_1
     iget-object v1, p0, Lher/mod/HerChatsHeader$4;->val$rootView:Landroid/view/ViewGroup;
 
@@ -136,7 +147,7 @@
 
     move-result-object v1
 
-    if-eqz v1, :cond_4
+    if-eqz v1, :cond_7
 
     iget-object v2, p0, Lher/mod/HerChatsHeader$4;->val$outer:Landroid/widget/LinearLayout;
 
@@ -144,6 +155,19 @@
 
     move-result v2
 
+    if-gtz v2, :cond_3
+
+    const/high16 v2, 0x42400000    # 48.0f
+
+    iget v3, p0, Lher/mod/HerChatsHeader$4;->val$d:F
+
+    mul-float/2addr v3, v2
+
+    invoke-static {v3}, Ljava/lang/Math;->round(F)I
+
+    move-result v2
+
+    :cond_3
     iget-object v3, p0, Lher/mod/HerChatsHeader$4;->val$rootView:Landroid/view/ViewGroup;
 
     const v4, 0x7f610035
@@ -152,13 +176,13 @@
 
     move-result-object v3
 
-    if-eqz v3, :cond_3
+    if-eqz v3, :cond_6
 
     invoke-virtual {v3}, Landroid/view/View;->getVisibility()I
 
     move-result v4
 
-    if-nez v4, :cond_3
+    if-nez v4, :cond_6
 
     invoke-virtual {v3}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
@@ -166,22 +190,37 @@
 
     instance-of v5, v4, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    if-eqz v5, :cond_2
+    if-eqz v5, :cond_4
 
-    move-object v5, v4
+    check-cast v4, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    check-cast v5, Landroid/view/ViewGroup$MarginLayoutParams;
+    iget v5, v4, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
-    iput v2, v5, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
+    if-eq v5, v2, :cond_4
+
+    iput v2, v4, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    :cond_2
+    :cond_4
     invoke-virtual {v3}, Landroid/view/View;->getHeight()I
 
     move-result v3
 
-    const/high16 v4, 0x40c00000    # 6.0f
+    if-gtz v3, :cond_5
+
+    const/high16 v3, 0x42580000    # 54.0f
+
+    iget v4, p0, Lher/mod/HerChatsHeader$4;->val$d:F
+
+    mul-float/2addr v4, v3
+
+    invoke-static {v4}, Ljava/lang/Math;->round(F)I
+
+    move-result v3
+
+    :cond_5
+    const/high16 v4, 0x41000000    # 8.0f
 
     iget v5, p0, Lher/mod/HerChatsHeader$4;->val$d:F
 
@@ -195,12 +234,12 @@
 
     add-int/2addr v2, v3
 
-    :cond_3
+    :cond_6
     invoke-virtual {v1}, Landroid/view/View;->getPaddingTop()I
 
     move-result v3
 
-    if-ge v3, v2, :cond_4
+    if-eq v3, v2, :cond_7
 
     invoke-virtual {v1}, Landroid/view/View;->getPaddingLeft()I
 
@@ -218,12 +257,12 @@
 
     instance-of v2, v1, Landroid/view/ViewGroup;
 
-    if-eqz v2, :cond_4
+    if-eqz v2, :cond_7
 
     check-cast v1, Landroid/view/ViewGroup;
 
     invoke-virtual {v1, v0}, Landroid/view/ViewGroup;->setClipToPadding(Z)V
 
-    :cond_4
+    :cond_7
     return-void
 .end method

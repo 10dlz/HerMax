@@ -149,23 +149,39 @@ public final class HerProfileController {
             return;
         }
         if (!ModPrefs.getBool(ctx, "music_enabled", true)) return;
-        // Check if ModCore already added ModMusic's card at child 0; replace with Expressive Glass Now Playing pill
         if (modHost.getChildCount() > 0) {
             View first = modHost.getChildAt(0);
-            if (first != null && !(first.getTag() instanceof String && "her_np_v25".equals(first.getTag()))) {
-                // Only replace if child 0 is NOT the badges strip (check if hasPeerMusic was added at index 0)
-                if (modHost.getChildCount() >= 2) {
-                    modHost.removeViewAt(0);
-                    View glassPill = buildNowPlayingGlassPill(ctx, peerId, meta);
-                    glassPill.setTag("her_np_v25");
-                    modHost.addView(glassPill, 0);
-                }
+            if (first != null && "her_np_v25".equals(first.getTag())) {
+                return;
             }
-        } else {
-            View glassPill = buildNowPlayingGlassPill(ctx, peerId, meta);
-            glassPill.setTag("her_np_v25");
-            modHost.addView(glassPill, 0);
+            if (first != null && !isBadgesStripView(first)) {
+                modHost.removeViewAt(0);
+            }
         }
+        View glassPill = buildNowPlayingGlassPill(ctx, peerId, meta);
+        glassPill.setTag("her_np_v25");
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.bottomMargin = Math.round(8f * ctx.getResources().getDisplayMetrics().density);
+        modHost.addView(glassPill, 0, lp);
+    }
+
+    private static boolean isBadgesStripView(View v) {
+        if (v instanceof TextView) {
+            CharSequence cs = ((TextView) v).getText();
+            if (cs != null) {
+                String s = cs.toString();
+                if (s.startsWith("MAX ID:") || s.startsWith("ID чата:")) return true;
+            }
+            return false;
+        }
+        if (v instanceof ViewGroup) {
+            ViewGroup vg = (ViewGroup) v;
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                if (isBadgesStripView(vg.getChildAt(i))) return true;
+            }
+        }
+        return false;
     }
 
     public static View buildNowPlayingGlassPill(final Context ctx, final long peerId, final ModBadges.PeerMeta meta) {
@@ -400,9 +416,7 @@ public final class HerProfileController {
             @Override
             public void run() {
                 final View circleAvatar = rootView.findViewById(ID_MAX_AVATAR_VIEW);
-                View gestureTarget = (circleAvatar != null && circleAvatar.getParent() instanceof View)
-                        ? (View) circleAvatar.getParent() : appBar;
-                gestureTarget.setOnTouchListener(new View.OnTouchListener() {
+                final View.OnTouchListener headerTouch = new View.OnTouchListener() {
                     float startY, startX;
                     boolean activePull;
 
@@ -418,18 +432,16 @@ public final class HerProfileController {
                         } else if (a == MotionEvent.ACTION_MOVE) {
                             float dy = ev.getRawY() - startY;
                             float dx = ev.getRawX() - startX;
-                            // Expand on EITHER pull-down OR upward lift gesture on avatar header!
-                            if (!activePull && Math.abs(dy) > touchSlop * 1.2f && Math.abs(dy) > Math.abs(dx) * 1.3f) {
-                                // Trigger expand when pulling down (dy > 0) or swiping up right over the avatar!
-                                boolean overAvatar = false;
-                                if (circleAvatar != null) {
+                            if (!activePull && Math.abs(dy) > touchSlop * 1.15f && Math.abs(dy) > Math.abs(dx) * 1.25f) {
+                                boolean overAvatar = (v == circleAvatar);
+                                if (!overAvatar && circleAvatar != null) {
                                     int[] loc = new int[2];
                                     circleAvatar.getLocationOnScreen(loc);
                                     float rx = ev.getRawX(), ry = startY;
-                                    overAvatar = rx >= loc[0] - 40 && rx <= loc[0] + circleAvatar.getWidth() + 40
-                                            && ry >= loc[1] - 40 && ry <= loc[1] + circleAvatar.getHeight() + 60;
+                                    overAvatar = rx >= loc[0] - 48 && rx <= loc[0] + circleAvatar.getWidth() + 48
+                                            && ry >= loc[1] - 48 && ry <= loc[1] + circleAvatar.getHeight() + 64;
                                 }
-                                if (dy > touchSlop * 1.2f || (overAvatar && dy < -touchSlop * 1.2f)) {
+                                if (dy > touchSlop * 1.15f || (overAvatar && dy < -touchSlop * 1.15f)) {
                                     activePull = true;
                                     HerMotion.hapticTick(v);
                                     if (v.getParent() != null) {
@@ -439,14 +451,14 @@ public final class HerProfileController {
                             }
                             if (activePull) {
                                 float dist = Math.abs(dy);
-                                float frac = Math.max(0.05f, Math.min(1f, dist / (h.maxHeightPx * 0.55f)));
+                                float frac = Math.max(0.06f, Math.min(1f, dist / (h.maxHeightPx * 0.50f)));
                                 h.expandSpring.snapTo(frac);
                                 return true;
                             }
                         } else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) {
                             if (activePull) {
                                 activePull = false;
-                                if (h.expandSpring.getValue() > 0.24f) {
+                                if (h.expandSpring.getValue() > 0.22f) {
                                     h.expanded = true;
                                     h.expandSpring.configure(390f, 0.70f).animateTo(1f);
                                 } else {
@@ -458,9 +470,86 @@ public final class HerProfileController {
                         }
                         return false;
                     }
-                });
+                };
+
+                if (circleAvatar != null) {
+                    circleAvatar.setOnTouchListener(headerTouch);
+                }
+                View gestureTarget = (circleAvatar != null && circleAvatar.getParent() instanceof View)
+                        ? (View) circleAvatar.getParent() : appBar;
+                if (gestureTarget != circleAvatar) {
+                    gestureTarget.setOnTouchListener(headerTouch);
+                }
+
+                // Also allow classic Telegram pull-down at top of profile list & scroll-up to collapse
+                final View listRv = findFirstRecyclerView(rootView);
+                if (listRv != null) {
+                    listRv.setOnTouchListener(new View.OnTouchListener() {
+                        float startY, startX;
+                        boolean pullingFromTop;
+
+                        @Override
+                        public boolean onTouch(View v, MotionEvent ev) {
+                            int a = ev.getActionMasked();
+                            if (a == MotionEvent.ACTION_DOWN) {
+                                startY = ev.getRawY();
+                                startX = ev.getRawX();
+                                pullingFromTop = false;
+                                return false;
+                            } else if (a == MotionEvent.ACTION_MOVE) {
+                                float dy = ev.getRawY() - startY;
+                                float dx = ev.getRawX() - startX;
+                                if (h.expanded && dy < -touchSlop * 1.4f && Math.abs(dy) > Math.abs(dx) * 1.3f) {
+                                    h.expanded = false;
+                                    h.expandSpring.configure(430f, 0.76f).animateTo(0f);
+                                    return false;
+                                }
+                                if (!h.expanded && !v.canScrollVertically(-1) && dy > touchSlop * 1.3f && dy > Math.abs(dx) * 1.3f) {
+                                    if (!pullingFromTop) {
+                                        pullingFromTop = true;
+                                        HerMotion.hapticTick(v);
+                                    }
+                                    float frac = Math.max(0.05f, Math.min(1f, (dy - touchSlop) / (h.maxHeightPx * 0.55f)));
+                                    h.expandSpring.snapTo(frac);
+                                    return true;
+                                }
+                            } else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) {
+                                if (pullingFromTop) {
+                                    pullingFromTop = false;
+                                    if (h.expandSpring.getValue() > 0.24f) {
+                                        h.expanded = true;
+                                        h.expandSpring.configure(390f, 0.70f).animateTo(1f);
+                                    } else {
+                                        h.expanded = false;
+                                        h.expandSpring.configure(440f, 0.76f).animateTo(0f);
+                                    }
+                                    return true;
+                                }
+                            }
+                            return false;
+                        }
+                    });
+                }
             }
         });
+    }
+
+    private static View findFirstRecyclerView(ViewGroup root) {
+        if (root == null) return null;
+        for (int i = 0, n = root.getChildCount(); i < n; i++) {
+            View c = root.getChildAt(i);
+            if (c == null) continue;
+            Class<?> cl = c.getClass();
+            while (cl != null && cl != Object.class) {
+                if (cl.getName().endsWith("RecyclerView")) return c;
+                cl = cl.getSuperclass();
+            }
+            if (c instanceof ViewGroup) {
+                View hit = findFirstRecyclerView((ViewGroup) c);
+                if (hit != null) return hit;
+            }
+        }
+        return null;
     }
 
     private static void updateHeroTitleAndPhoto(Object profileScreen, ViewGroup rootView, CharSequence optTitle) {

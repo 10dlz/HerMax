@@ -113,7 +113,17 @@
     return-void
 .end method
 
-.method static synthetic access$300(Ljava/lang/String;)Landroid/graphics/Bitmap;
+.method static synthetic access$300(Landroid/view/ViewGroup;)Landroid/view/View;
+    .locals 0
+
+    invoke-static {p0}, Lher/mod/HerProfileController;->findFirstRecyclerView(Landroid/view/ViewGroup;)Landroid/view/View;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static synthetic access$400(Ljava/lang/String;)Landroid/graphics/Bitmap;
     .locals 0
 
     invoke-static {p0}, Lher/mod/HerProfileController;->downloadAvatarBitmap(Ljava/lang/String;)Landroid/graphics/Bitmap;
@@ -123,7 +133,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$400()Ljava/util/concurrent/ConcurrentHashMap;
+.method static synthetic access$500()Ljava/util/concurrent/ConcurrentHashMap;
     .locals 1
 
     sget-object v0, Lher/mod/HerProfileController;->AVATAR_BMP_CACHE:Ljava/util/concurrent/ConcurrentHashMap;
@@ -131,7 +141,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$500()Landroid/os/Handler;
+.method static synthetic access$600()Landroid/os/Handler;
     .locals 1
 
     sget-object v0, Lher/mod/HerProfileController;->MAIN:Landroid/os/Handler;
@@ -495,7 +505,7 @@
 
     new-instance v0, Lher/mod/HerProfileController$5;
 
-    invoke-direct {v0, p0, p1, p2, p3}, Lher/mod/HerProfileController$5;-><init>(Landroid/view/ViewGroup;Landroid/view/ViewGroup;Lher/mod/HerProfileController$HeroStageHolder;I)V
+    invoke-direct {v0, p0, p2, p3, p1}, Lher/mod/HerProfileController$5;-><init>(Landroid/view/ViewGroup;Lher/mod/HerProfileController$HeroStageHolder;ILandroid/view/ViewGroup;)V
 
     invoke-virtual {p1, v0}, Landroid/view/ViewGroup;->post(Ljava/lang/Runnable;)Z
 
@@ -1094,6 +1104,91 @@
     return-object v0
 .end method
 
+.method private static findFirstRecyclerView(Landroid/view/ViewGroup;)Landroid/view/View;
+    .locals 7
+
+    const/4 v0, 0x0
+
+    if-nez p0, :cond_0
+
+    return-object v0
+
+    :cond_0
+    invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    :goto_0
+    if-ge v2, v1, :cond_5
+
+    invoke-virtual {p0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    if-nez v3, :cond_1
+
+    goto :goto_2
+
+    :cond_1
+    invoke-virtual {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v4
+
+    :goto_1
+    if-eqz v4, :cond_3
+
+    const-class v5, Ljava/lang/Object;
+
+    if-eq v4, v5, :cond_3
+
+    invoke-virtual {v4}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object v5
+
+    const-string v6, "RecyclerView"
+
+    invoke-virtual {v5, v6}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_2
+
+    return-object v3
+
+    :cond_2
+    invoke-virtual {v4}, Ljava/lang/Class;->getSuperclass()Ljava/lang/Class;
+
+    move-result-object v4
+
+    goto :goto_1
+
+    :cond_3
+    instance-of v4, v3, Landroid/view/ViewGroup;
+
+    if-eqz v4, :cond_4
+
+    check-cast v3, Landroid/view/ViewGroup;
+
+    invoke-static {v3}, Lher/mod/HerProfileController;->findFirstRecyclerView(Landroid/view/ViewGroup;)Landroid/view/View;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_4
+
+    return-object v3
+
+    :cond_4
+    :goto_2
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_0
+
+    :cond_5
+    return-object v0
+.end method
+
 .method private static findScreenRoot(Landroid/view/View;)Landroid/view/View;
     .locals 1
 
@@ -1149,6 +1244,88 @@
     const/4 p0, 0x0
 
     return-object p0
+.end method
+
+.method private static isBadgesStripView(Landroid/view/View;)Z
+    .locals 4
+
+    instance-of v0, p0, Landroid/widget/TextView;
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x0
+
+    if-eqz v0, :cond_2
+
+    check-cast p0, Landroid/widget/TextView;
+
+    invoke-virtual {p0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_1
+
+    invoke-interface {p0}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string v0, "MAX ID:"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    const-string v0, "ID \u0447\u0430\u0442\u0430:"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_1
+
+    :cond_0
+    return v1
+
+    :cond_1
+    return v2
+
+    :cond_2
+    instance-of v0, p0, Landroid/view/ViewGroup;
+
+    if-eqz v0, :cond_4
+
+    check-cast p0, Landroid/view/ViewGroup;
+
+    move v0, v2
+
+    :goto_0
+    invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v3
+
+    if-ge v0, v3, :cond_4
+
+    invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    invoke-static {v3}, Lher/mod/HerProfileController;->isBadgesStripView(Landroid/view/View;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_3
+
+    return v1
+
+    :cond_3
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_0
+
+    :cond_4
+    return v2
 .end method
 
 .method public static onProfileAttached(Ljava/lang/Object;Landroid/view/View;)V
@@ -1723,13 +1900,13 @@
 .method private static upgradePeerMusicPillIfPresent(Landroid/content/Context;Landroid/widget/LinearLayout;JLher/mod/ModBadges$PeerMeta;Z)V
     .locals 3
 
-    if-nez p5, :cond_5
+    if-nez p5, :cond_4
 
-    if-eqz p4, :cond_5
+    if-eqz p4, :cond_4
 
     iget-object p5, p4, Lher/mod/ModBadges$PeerMeta;->musicTitle:Ljava/lang/String;
 
-    if-eqz p5, :cond_5
+    if-eqz p5, :cond_4
 
     iget-object p5, p4, Lher/mod/ModBadges$PeerMeta;->musicTitle:Ljava/lang/String;
 
@@ -1737,7 +1914,7 @@
 
     move-result p5
 
-    if-nez p5, :cond_5
+    if-nez p5, :cond_4
 
     iget p5, p4, Lher/mod/ModBadges$PeerMeta;->musicIcon:I
 
@@ -1745,7 +1922,7 @@
 
     if-ne p5, v0, :cond_0
 
-    goto :goto_1
+    goto :goto_0
 
     :cond_0
     const-string p5, "music_enabled"
@@ -1769,67 +1946,77 @@
 
     const/4 v1, 0x0
 
-    if-lez p5, :cond_4
+    if-lez p5, :cond_3
 
     invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
     move-result-object p5
 
-    if-eqz p5, :cond_3
+    if-eqz p5, :cond_2
 
     invoke-virtual {p5}, Landroid/view/View;->getTag()Ljava/lang/Object;
 
     move-result-object v2
 
-    instance-of v2, v2, Ljava/lang/String;
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
 
     if-eqz v2, :cond_2
 
-    invoke-virtual {p5}, Landroid/view/View;->getTag()Ljava/lang/Object;
+    return-void
 
-    move-result-object p5
+    :cond_2
+    if-eqz p5, :cond_3
 
-    invoke-virtual {v0, p5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-static {p5}, Lher/mod/HerProfileController;->isBadgesStripView(Landroid/view/View;)Z
 
     move-result p5
 
     if-nez p5, :cond_3
 
-    :cond_2
-    invoke-virtual {p1}, Landroid/widget/LinearLayout;->getChildCount()I
-
-    move-result p5
-
-    const/4 v2, 0x2
-
-    if-lt p5, v2, :cond_3
-
     invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->removeViewAt(I)V
 
-    invoke-static {p0, p2, p3, p4}, Lher/mod/HerProfileController;->buildNowPlayingGlassPill(Landroid/content/Context;JLher/mod/ModBadges$PeerMeta;)Landroid/view/View;
-
-    move-result-object p0
-
-    invoke-virtual {p0, v0}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
-
-    invoke-virtual {p1, p0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;I)V
-
     :cond_3
-    goto :goto_0
-
-    :cond_4
     invoke-static {p0, p2, p3, p4}, Lher/mod/HerProfileController;->buildNowPlayingGlassPill(Landroid/content/Context;JLher/mod/ModBadges$PeerMeta;)Landroid/view/View;
+
+    move-result-object p2
+
+    invoke-virtual {p2, v0}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
+
+    new-instance p3, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 p4, -0x1
+
+    const/4 p5, -0x2
+
+    invoke-direct {p3, p4, p5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
 
-    invoke-virtual {p0, v0}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
+    invoke-virtual {p0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
 
-    invoke-virtual {p1, p0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;I)V
+    move-result-object p0
 
-    :goto_0
+    iget p0, p0, Landroid/util/DisplayMetrics;->density:F
+
+    const/high16 p4, 0x41000000    # 8.0f
+
+    mul-float/2addr p0, p4
+
+    invoke-static {p0}, Ljava/lang/Math;->round(F)I
+
+    move-result p0
+
+    iput p0, p3, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    invoke-virtual {p1, p2, v1, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+
     return-void
 
-    :cond_5
-    :goto_1
+    :cond_4
+    :goto_0
     return-void
 .end method

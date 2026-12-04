@@ -188,7 +188,7 @@ public final class HerAyuPro {
     // 1. INLINE GHOST-DELETED BUBBLES & DECORATION
     // =========================================================================
 
-    /** Replaces ModAyu's "[Удалено] " prefix with invisible marker + clean inline label. */
+    /** Replaces ModAyu's "[Удалено] " prefix with invisible marker so postDrawChatCell renders ghost alpha + crisp "удалено" pill. */
     public static String formatDecoratedMessage(Object k5b, String baseDecorated) {
         if (baseDecorated == null) return null;
         try {
@@ -198,7 +198,7 @@ public final class HerAyuPro {
                 if (out.startsWith("[Удалено] ")) out = out.substring("[Удалено] ".length());
                 else if (out.startsWith("[Удалено]")) out = out.substring("[Удалено]".length());
                 if (!out.contains(MARK_DELETED)) {
-                    out = out + MARK_DELETED + "  · удалено";
+                    out = out + MARK_DELETED;
                 }
             }
             if (out.contains("\nБыло: ")) {
@@ -248,9 +248,7 @@ public final class HerAyuPro {
 
             if (state.deleted) {
                 applyBubbleAlpha(cellView, 0.54f);
-                if (state.newlyLiveDeleted) {
-                    drawGhostDeletedPill(ctx, cellView, canvas, state);
-                }
+                drawGhostDeletedPill(ctx, cellView, canvas, state);
             } else {
                 resetBubbleAlphaIfNeeded(cellView);
             }
@@ -295,21 +293,21 @@ public final class HerAyuPro {
         float d = ctx.getResources().getDisplayMetrics().density;
         HerTheme theme = HerTheme.resolve(ctx);
         String label = "удалено";
-        state.pillText.setTextSize(10.5f * d);
-        state.pillText.setColor(theme.isDark ? 0xFFEADFF8 : 0xFF33264F);
+        state.pillText.setTextSize(9.5f * d);
+        state.pillText.setColor(theme.isDark ? 0xFFF0E6FF : 0xFF33264F);
         float tw = state.pillText.measureText(label);
-        float padH = 7f * d;
-        float ph = 18f * d;
+        float padH = 6f * d;
+        float ph = 15.5f * d;
         float pw = tw + padH * 2f;
-        float right = cellView.getWidth() - 4f * d;
-        float top = 2f * d;
-        if (right <= pw) return;
+        float right = cellView.getWidth() - 3f * d;
+        float top = Math.max(1.5f * d, cellView.getHeight() >= Math.round(28f * d) ? 2f * d : (cellView.getHeight() - ph) * 0.5f);
+        if (right <= pw + 4f * d) return;
         state.pillRect.set(right - pw, top, right, top + ph);
 
-        state.pillFill.setColor(theme.isDark ? 0xCC2A2139 : 0xDCE9DDFF);
+        state.pillFill.setColor(theme.isDark ? 0xD8261E34 : 0xE6E9DDFF);
         canvas.drawRoundRect(state.pillRect, ph * 0.5f, ph * 0.5f, state.pillFill);
 
-        state.pillStroke.setStrokeWidth(Math.max(1.2f, 0.9f * d));
+        state.pillStroke.setStrokeWidth(Math.max(1.1f, 0.85f * d));
         state.pillStroke.setColor(theme.strokeSubtle);
         canvas.drawRoundRect(state.pillRect, ph * 0.5f, ph * 0.5f, state.pillStroke);
 

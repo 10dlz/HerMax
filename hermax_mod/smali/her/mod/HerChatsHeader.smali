@@ -1161,29 +1161,37 @@
 
     invoke-direct {v0, v1, v5, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
-    move-object/from16 v5, p1
+    move-object/from16 v6, p1
 
-    invoke-virtual {v5, v8, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v6, v8, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     new-instance v0, Lher/mod/HerChatsHeader$4;
 
     move-object v1, v0
 
-    move-object v2, v4
+    move-object v2, v8
 
-    move-object/from16 v3, v20
+    move-object v3, v4
 
-    move-object/from16 v4, v19
+    move-object/from16 v4, v20
 
-    move-object/from16 v5, p1
+    move-object/from16 v5, v19
 
-    move-object v6, v8
+    move-object/from16 v6, p1
 
     move/from16 v7, v25
 
-    invoke-direct/range {v1 .. v7}, Lher/mod/HerChatsHeader$4;-><init>([[Ljava/lang/String;[Landroid/widget/TextView;Landroid/view/View;Landroid/view/ViewGroup;Landroid/widget/LinearLayout;F)V
+    invoke-direct/range {v1 .. v7}, Lher/mod/HerChatsHeader$4;-><init>(Landroid/widget/LinearLayout;[[Ljava/lang/String;[Landroid/widget/TextView;Landroid/view/View;Landroid/view/ViewGroup;F)V
 
     invoke-virtual {v8, v0}, Landroid/widget/LinearLayout;->post(Ljava/lang/Runnable;)Z
+
+    const-wide/16 v1, 0xb4
+
+    invoke-virtual {v8, v0, v1, v2}, Landroid/widget/LinearLayout;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    const-wide/16 v1, 0x226
+
+    invoke-virtual {v8, v0, v1, v2}, Landroid/widget/LinearLayout;->postDelayed(Ljava/lang/Runnable;J)Z
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 

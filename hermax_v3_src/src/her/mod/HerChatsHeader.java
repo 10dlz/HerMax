@@ -177,10 +177,11 @@ public final class HerChatsHeader {
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP);
             rootView.addView(outer, hostLp);
 
-            // Position indicator & offset RecyclerView top padding cleanly
-            outer.post(new Runnable() {
+            // Position indicator & offset RecyclerView top padding cleanly (also re-sync after ModStreaksV2 mounts!)
+            final Runnable syncTopOffsets = new Runnable() {
                 @Override
                 public void run() {
+                    if (!outer.isAttachedToWindow()) return;
                     for (int j = 0; j < defs.length; j++) {
                         if (defs[j][0].equals(activeFilter) && chipViews[j].getWidth() > 0) {
                             HerMotion.animateIndicatorPill(indicatorPill,
@@ -191,16 +192,22 @@ public final class HerChatsHeader {
                     View recycler = findRecyclerView(rootView);
                     if (recycler != null) {
                         int barH = outer.getHeight();
+                        if (barH <= 0) barH = Math.round(48 * d);
                         View streakBanner = rootView.findViewById(0x7f610035);
                         if (streakBanner != null && streakBanner.getVisibility() == View.VISIBLE) {
                             ViewGroup.LayoutParams sblp = streakBanner.getLayoutParams();
                             if (sblp instanceof ViewGroup.MarginLayoutParams) {
-                                ((ViewGroup.MarginLayoutParams) sblp).topMargin = barH;
-                                streakBanner.setLayoutParams(sblp);
+                                ViewGroup.MarginLayoutParams sm = (ViewGroup.MarginLayoutParams) sblp;
+                                if (sm.topMargin != barH) {
+                                    sm.topMargin = barH;
+                                    streakBanner.setLayoutParams(sm);
+                                }
                             }
-                            barH += streakBanner.getHeight() + Math.round(6 * d);
+                            int sH = streakBanner.getHeight();
+                            if (sH <= 0) sH = Math.round(54 * d);
+                            barH += sH + Math.round(8 * d);
                         }
-                        if (recycler.getPaddingTop() < barH) {
+                        if (recycler.getPaddingTop() != barH) {
                             recycler.setPadding(recycler.getPaddingLeft(), barH,
                                     recycler.getPaddingRight(), recycler.getPaddingBottom());
                             if (recycler instanceof ViewGroup) {
@@ -209,7 +216,10 @@ public final class HerChatsHeader {
                         }
                     }
                 }
-            });
+            };
+            outer.post(syncTopOffsets);
+            outer.postDelayed(syncTopOffsets, 180L);
+            outer.postDelayed(syncTopOffsets, 550L);
         } catch (Throwable ignored) {}
     }
 
