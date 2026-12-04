@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-04",
+  "addons": [
+    {
+      "id": "theme_obsidian_iris",
+      "kind": "theme",
+      "title": "Obsidian Iris · Liquid Glass",
+      "subtitle": "Глубокий AMOLED с ирисовым акцентом, стеклянными пузырями и парящим доком",
+      "tag": "Тема",
+      "color": "#D0BCFF",
+      "payload": "{\"tm\":\"violet\",\"dk\":true,\"am\":true,\"hx\":\"#B69DF8\",\"bs\":2,\"fs\":3,\"br\":22,\"by\":3,\"bt\":false,\"li\":true}"
+    },
+    {
+      "id": "theme_nordic_glacier",
+      "kind": "theme",
+      "title": "Nordic Glacier · Aurora",
+      "subtitle": "Холодный океанический тон, переливающиеся Aurora-пузыри без хвостиков",
+      "tag": "Тема",
+      "color": "#8CCBFF",
+      "payload": "{\"tm\":\"ocean\",\"dk\":true,\"am\":false,\"hx\":\"#6BB8FF\",\"bs\":2,\"fs\":5,\"br\":20,\"by\":2,\"bt\":false,\"li\":true}"
+    },
+    {
+      "id": "theme_matcha_paper",
+      "kind": "theme",
+      "title": "Matcha Paper · Светлая",
+      "subtitle": "Мягкая бумажная светлая палитра Sage с тональными скруглёнными сообщениями",
+      "tag": "Тема",
+      "color": "#2E6B4E",
+      "payload": "{\"tm\":\"emerald\",\"dk\":false,\"am\":false,\"hx\":\"#2E6B4E\",\"bs\":2,\"fs\":2,\"br\":21,\"by\":1,\"bt\":true,\"li\":true}"
+    },
+    {
+      "id": "theme_rose_quartz",
+      "kind": "theme",
+      "title": "Rose Quartz · Expressive",
+      "subtitle": "Тёплый кварцевый градиент для чатов, волнистая рамка профиля и мягкое стекло",
+      "tag": "Тема",
+      "color": "#FFB1C8",
+      "payload": "{\"tm\":\"blossom\",\"dk\":true,\"am\":false,\"hx\":\"#FF8EB2\",\"bs\":2,\"fs\":4,\"br\":23,\"by\":2,\"bt\":true,\"li\":true}"
+    },
+    {
+      "id": "theme_pixel_lime_amoled",
+      "kind": "theme",
+      "title": "Pixel Lime · Pitch Black",
+      "subtitle": "Фирменный лаймовый акцент Android 16 на чистом AMOLED с капсулой ввода Liquid Glass",
+      "tag": "Тема",
+      "color": "#B8E872",
+      "payload": "{\"tm\":\"lime\",\"dk\":true,\"am\":true,\"hx\":\"#B8E872\",\"bs\":2,\"fs\":2,\"br\":22,\"by\":3,\"bt\":false,\"li\":true}"
+    },
+    {
+      "id": "font_manrope",
+      "kind": "font",
+      "title": "Manrope Medium",
+      "subtitle": "Современный геометрический гротеск с высокой читаемостью в переписке",
+      "tag": "Шрифт .TTF",
+      "color": "#9CB9FF",
+      "payload": "https://raw.githubusercontent.com/google/fonts/main/ofl/manrope/Manrope%5Bwght%5D.ttf"
+    },
+    {
+      "id": "font_jetbrains_mono",
+      "kind": "font",
+      "title": "JetBrains Mono",
+      "subtitle": "Фирменный инженерный моноширинный шрифт с чёткими цифрами и кириллицей",
+      "tag": "Шрифт .TTF",
+      "color": "#B8E872",
+      "payload": "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf"
+    },
+    {
+      "id": "font_rubik",
+      "kind": "font",
+      "title": "Rubik Rounded",
+      "subtitle": "Дружелюбный шрифт со слегка скруглёнными углами штрихов под M3 Expressive",
+      "tag": "Шрифт .TTF",
+      "color": "#FFD580",
+      "payload": "https://raw.githubusercontent.com/google/fonts/main/ofl/rubik/Rubik%5Bwght%5D.ttf"
+    },
+    {
+      "id": "font_comfortaa",
+      "kind": "font",
+      "title": "Comfortaa Geometric",
+      "subtitle": "Мягкий округлый акцентный шрифт для нестандартного вида чатов и заголовков",
+      "tag": "Шрифт .TTF",
+      "color": "#E5B8FF",
+      "payload": "https://raw.githubusercontent.com/google/fonts/main/ofl/comfortaa/Comfortaa%5Bwght%5D.ttf"
+    },
+    {
+      "id": "pack_scallop_halo",
+      "kind": "frame",
+      "title": "Scallop Halo · 12 лепестков",
+      "subtitle": "Фигурный контур аватара в стиле Android 16 + стеклянные пузыри 24dp",
+      "tag": "Рамка + Чат",
+      "color": "#D0BCFF",
+      "payload": "3:24:3"
+    },
+    {
+      "id": "pack_hex_aurora",
+      "kind": "frame",
+      "title": "Hexagon + Aurora 20dp",
+      "subtitle": "Шестигранная рамка профиля в паре с градиентными пузырями Aurora",
+      "tag": "Рамка + Чат",
+      "color": "#8CCBFF",
+      "payload": "5:20:2"
+    }
+  ]
+}

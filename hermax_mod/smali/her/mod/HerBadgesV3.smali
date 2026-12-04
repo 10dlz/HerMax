@@ -165,12 +165,82 @@
     return-object v0
 .end method
 
+.method private static addSplitPresets(Ljava/util/List;Ljava/lang/String;)V
+    .locals 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;",
+            "Ljava/lang/String;",
+            ")V"
+        }
+    .end annotation
+
+    if-eqz p1, :cond_3
+
+    invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    goto :goto_1
+
+    :cond_0
+    const-string v0, "[,\\s]+"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object p1
+
+    array-length v0, p1
+
+    const/4 v1, 0x0
+
+    :goto_0
+    if-ge v1, v0, :cond_2
+
+    aget-object v2, p1, v1
+
+    invoke-virtual {v2}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v3
+
+    if-nez v3, :cond_1
+
+    invoke-interface {p0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    :cond_1
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    :cond_2
+    return-void
+
+    :cond_3
+    :goto_1
+    return-void
+.end method
+
 .method public static appendBadgesToSpannable(Landroid/content/Context;Landroid/text/SpannableStringBuilder;JZII)V
     .locals 3
 
     if-eqz p0, :cond_5
 
-    if-nez p1, :cond_0
+    if-eqz p1, :cond_5
+
+    invoke-static {p0}, Lher/mod/HerBadgesV3;->isShowBadgesEnabled(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
 
     goto :goto_2
 
@@ -263,9 +333,9 @@
 .end method
 
 .method public static checkActivityIntent(Landroid/app/Activity;)V
-    .locals 6
+    .locals 7
 
-    if-eqz p0, :cond_9
+    if-eqz p0, :cond_a
 
     invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
 
@@ -273,7 +343,7 @@
 
     if-eqz v0, :cond_0
 
-    goto :goto_2
+    goto/16 :goto_3
 
     :cond_0
     instance-of v0, p0, Lher/mod/RedeemActivity;
@@ -314,49 +384,71 @@
     return-void
 
     :cond_4
-    invoke-virtual {v1}, Landroid/net/Uri;->getScheme()Ljava/lang/String;
+    invoke-virtual {v1}, Landroid/net/Uri;->getHost()Ljava/lang/String;
 
     move-result-object v3
 
-    const-string v4, "hermax"
+    if-nez v3, :cond_5
 
-    invoke-virtual {v4, v3}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+    const-string v3, ""
+
+    goto :goto_0
+
+    :cond_5
+    invoke-virtual {v1}, Landroid/net/Uri;->getHost()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
+
+    move-result-object v3
+
+    :goto_0
+    const-string v4, "theme"
+
+    invoke-virtual {v4, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
-    if-nez v3, :cond_5
+    const/4 v4, 0x0
 
-    return-void
+    const/4 v5, 0x1
 
-    :cond_5
-    const-string v3, "code"
+    if-nez v3, :cond_9
+
+    const-string v3, "d"
 
     invoke-virtual {v1, v3}, Landroid/net/Uri;->getQueryParameter(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    if-eqz v3, :cond_8
+    if-eqz v3, :cond_6
 
-    invoke-virtual {v3}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v4
-
-    if-eqz v4, :cond_6
-
-    goto :goto_1
+    goto :goto_2
 
     :cond_6
-    const/4 v4, 0x1
+    invoke-virtual {v1}, Landroid/net/Uri;->toString()Ljava/lang/String;
 
-    invoke-virtual {v0, v2, v4}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
+    move-result-object v3
+
+    invoke-static {v3}, Lher/mod/HerBadgesV3;->extractCodeFromInput(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v6
+
+    if-eqz v6, :cond_7
+
+    return-void
+
+    :cond_7
+    invoke-virtual {v0, v2, v5}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
     nop
 
-    const-wide/16 v4, 0x0
+    const-wide/16 v5, 0x0
 
     :try_start_0
     const-string v0, "peer"
@@ -365,7 +457,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_7
+    if-eqz v0, :cond_8
 
     invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -375,7 +467,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_7
+    if-nez v1, :cond_8
 
     invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -387,30 +479,55 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    move-wide v4, v0
+    move-wide v5, v0
 
-    goto :goto_0
+    goto :goto_1
 
     :catchall_0
     move-exception v0
 
-    :cond_7
-    :goto_0
-    nop
-
-    const/4 v0, 0x0
-
-    invoke-static {p0, v3, v4, v5, v0}, Lher/mod/HerBadgesUI;->showRedeemModal(Landroid/app/Activity;Ljava/lang/String;JLjava/lang/Runnable;)V
-
-    return-void
-
     :cond_8
     :goto_1
+    nop
+
+    invoke-static {p0, v3, v5, v6, v4}, Lher/mod/HerBadgesUI;->showRedeemModal(Landroid/app/Activity;Ljava/lang/String;JLjava/lang/Runnable;)V
+
     return-void
 
     :cond_9
     :goto_2
+    invoke-virtual {v0, v2, v5}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
+
+    invoke-virtual {v1}, Landroid/net/Uri;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0, v4}, Lher/mod/HerThemeShare;->showImportThemeSheet(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/Runnable;)V
+
     return-void
+
+    :cond_a
+    :goto_3
+    return-void
+.end method
+
+.method public static createBadgeDrawable(Ljava/lang/String;I)Landroid/graphics/drawable/Drawable;
+    .locals 1
+
+    sget-object v0, Lher/mod/Boot;->app:Landroid/app/Application;
+
+    if-nez v0, :cond_0
+
+    const/4 p0, 0x0
+
+    return-object p0
+
+    :cond_0
+    invoke-static {v0, p0, p1}, Lher/mod/HerBadgesV3;->getBadgeDrawable(Landroid/content/Context;Ljava/lang/String;I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object p0
+
+    return-object p0
 .end method
 
 .method public static ensureLoaded(Landroid/content/Context;)V
@@ -519,13 +636,13 @@
 .end method
 
 .method public static extractCodeFromInput(Ljava/lang/String;)Ljava/lang/String;
-    .locals 7
+    .locals 8
 
     const-string v0, "code="
 
-    const-string v1, "redeem="
+    const-string v1, "hermax-code="
 
-    const-string v2, "hermax-code="
+    const-string v2, "redeem="
 
     const-string v3, ""
 
@@ -548,53 +665,15 @@
 
     :cond_1
     :try_start_0
-    invoke-virtual {p0, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v4
 
-    const/4 v5, 0x0
+    const/16 v5, 0x26
 
-    const/16 v6, 0x26
+    const/4 v6, 0x0
 
     if-eqz v4, :cond_3
-
-    invoke-virtual {p0, v2}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
-
-    move-result v0
-
-    invoke-virtual {v2}, Ljava/lang/String;->length()I
-
-    move-result v1
-
-    add-int/2addr v0, v1
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v6}, Ljava/lang/String;->indexOf(I)I
-
-    move-result v1
-
-    if-ltz v1, :cond_2
-
-    invoke-virtual {v0, v5, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
-
-    move-result-object v0
-
-    :cond_2
-    invoke-static {v0}, Landroid/net/Uri;->decode(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    goto/16 :goto_0
-
-    :cond_3
-    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_6
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
@@ -610,13 +689,51 @@
 
     move-result-object v0
 
-    invoke-virtual {v0, v6}, Ljava/lang/String;->indexOf(I)I
+    invoke-virtual {v0, v5}, Ljava/lang/String;->indexOf(I)I
+
+    move-result v1
+
+    if-ltz v1, :cond_2
+
+    invoke-virtual {v0, v6, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    :cond_2
+    invoke-static {v0}, Landroid/net/Uri;->decode(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    goto/16 :goto_0
+
+    :cond_3
+    invoke-virtual {p0, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_6
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
+
+    move-result v0
+
+    invoke-virtual {v2}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    add-int/2addr v0, v1
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v5}, Ljava/lang/String;->indexOf(I)I
 
     move-result v1
 
     if-ltz v1, :cond_4
 
-    invoke-virtual {v0, v5, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+    invoke-virtual {v0, v6, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
     move-result-object v0
 
@@ -626,7 +743,7 @@
     move-result-object p0
 
     :cond_5
-    goto :goto_0
+    goto/16 :goto_0
 
     :cond_6
     const-string v1, "hermax://"
@@ -658,58 +775,58 @@
 
     move-result-object v1
 
-    const-string v2, "code"
+    const-string v4, "code"
 
-    invoke-virtual {v1, v2}, Landroid/net/Uri;->getQueryParameter(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    if-eqz v2, :cond_8
-
-    invoke-virtual {v2}, Ljava/lang/String;->trim()Ljava/lang/String;
+    invoke-virtual {v1, v4}, Landroid/net/Uri;->getQueryParameter(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
-    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
+    if-eqz v4, :cond_8
 
-    move-result v4
+    invoke-virtual {v4}, Ljava/lang/String;->trim()Ljava/lang/String;
 
-    if-nez v4, :cond_8
+    move-result-object v7
 
-    move-object p0, v2
+    invoke-virtual {v7}, Ljava/lang/String;->isEmpty()Z
 
-    goto :goto_0
+    move-result v7
+
+    if-nez v7, :cond_8
+
+    move-object p0, v4
+
+    goto/16 :goto_0
 
     :cond_8
     invoke-virtual {v1}, Landroid/net/Uri;->getFragment()Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v4
 
-    if-eqz v1, :cond_a
+    if-eqz v4, :cond_a
 
-    invoke-virtual {v1, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    invoke-virtual {v4, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
-    move-result v2
+    move-result v7
 
-    if-eqz v2, :cond_a
+    if-eqz v7, :cond_a
 
-    invoke-virtual {v1, v0}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
+    invoke-virtual {v4, v0}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
     move-result v0
 
     add-int/lit8 v0, v0, 0x5
 
-    invoke-virtual {v1, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+    invoke-virtual {v4, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
     move-result-object v0
 
-    invoke-virtual {v0, v6}, Ljava/lang/String;->indexOf(I)I
+    invoke-virtual {v0, v5}, Ljava/lang/String;->indexOf(I)I
 
     move-result v1
 
     if-ltz v1, :cond_9
 
-    invoke-virtual {v0, v5, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+    invoke-virtual {v0, v6, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
     move-result-object v0
 
@@ -717,15 +834,94 @@
     invoke-static {v0}, Landroid/net/Uri;->decode(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
+
+    goto :goto_0
+
+    :cond_a
+    if-eqz v4, :cond_d
+
+    invoke-virtual {v4, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_d
+
+    invoke-virtual {v4, v2}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
+
+    move-result v0
+
+    add-int/lit8 v0, v0, 0x7
+
+    invoke-virtual {v4, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v5}, Ljava/lang/String;->indexOf(I)I
+
+    move-result v1
+
+    if-ltz v1, :cond_b
+
+    invoke-virtual {v0, v6, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    :cond_b
+    invoke-static {v0}, Landroid/net/Uri;->decode(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    :cond_c
+    goto :goto_0
+
+    :cond_d
+    const-string v0, "redeem"
+
+    invoke-virtual {v1}, Landroid/net/Uri;->getHost()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_c
+
+    invoke-virtual {v1}, Landroid/net/Uri;->getPathSegments()Ljava/util/List;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_c
+
+    invoke-virtual {v1}, Landroid/net/Uri;->getPathSegments()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_c
+
+    invoke-virtual {v1}, Landroid/net/Uri;->getPathSegments()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/String;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    move-object p0, v0
 
     goto :goto_0
 
     :catchall_0
     move-exception v0
 
-    :cond_a
     :goto_0
     nop
 
@@ -737,17 +933,9 @@
 
     move-result-object p0
 
-    const-string v0, " "
+    const-string v0, "[^A-Z0-9_-]"
 
-    invoke-virtual {p0, v0, v3}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
-
-    move-result-object p0
-
-    const-string v0, "-"
-
-    const-string v1, "_"
-
-    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+    invoke-virtual {p0, v0, v3}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
@@ -755,7 +943,7 @@
 .end method
 
 .method private static extractPresetList(Lorg/json/JSONObject;)Ljava/util/List;
-    .locals 5
+    .locals 8
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -771,116 +959,205 @@
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    const-string v1, "p"
+    if-nez p0, :cond_0
+
+    return-object v0
+
+    :cond_0
+    const-string v1, "badges"
 
     invoke-virtual {p0, v1}, Lorg/json/JSONObject;->opt(Ljava/lang/String;)Ljava/lang/Object;
 
-    move-result-object p0
-
-    instance-of v1, p0, Lorg/json/JSONArray;
-
-    if-eqz v1, :cond_0
-
-    check-cast p0, Lorg/json/JSONArray;
-
-    invoke-static {p0}, Lher/mod/HerBadgesV3;->parseJsonArray(Lorg/json/JSONArray;)Ljava/util/List;
-
-    move-result-object p0
-
-    invoke-interface {v0, p0}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
-
-    goto :goto_2
-
-    :cond_0
-    instance-of v1, p0, Lorg/json/JSONObject;
-
-    const/4 v2, 0x0
-
-    if-eqz v1, :cond_3
-
-    check-cast p0, Lorg/json/JSONObject;
-
-    invoke-virtual {p0}, Lorg/json/JSONObject;->keys()Ljava/util/Iterator;
-
     move-result-object v1
 
+    instance-of v2, v1, Lorg/json/JSONArray;
+
+    const-string v3, "preset"
+
+    const/4 v4, 0x0
+
+    if-eqz v2, :cond_4
+
+    check-cast v1, Lorg/json/JSONArray;
+
+    move v2, v4
+
     :goto_0
-    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+    invoke-virtual {v1}, Lorg/json/JSONArray;->length()I
 
-    move-result v3
+    move-result v5
 
-    if-eqz v3, :cond_5
+    if-ge v2, v5, :cond_4
 
-    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    invoke-virtual {v1, v2}, Lorg/json/JSONArray;->opt(I)Ljava/lang/Object;
 
-    move-result-object v3
+    move-result-object v5
 
-    check-cast v3, Ljava/lang/String;
+    instance-of v6, v5, Lorg/json/JSONObject;
 
-    invoke-virtual {p0, v3, v2}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+    if-eqz v6, :cond_1
 
-    move-result v4
+    check-cast v5, Lorg/json/JSONObject;
 
-    if-nez v4, :cond_1
+    const-string v6, "id"
 
-    invoke-virtual {p0, v3, v2}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
+    const-string v7, ""
 
-    move-result v4
+    invoke-virtual {v5, v6, v7}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    if-eqz v4, :cond_2
+    move-result-object v6
 
-    :cond_1
-    invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v5, v3, v6}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    :cond_2
-    goto :goto_0
+    move-result-object v5
 
-    :cond_3
-    instance-of v1, p0, Ljava/lang/String;
+    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
 
-    if-eqz v1, :cond_5
+    move-result-object v6
 
-    check-cast p0, Ljava/lang/String;
+    invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
 
-    const-string v1, ","
+    move-result v6
 
-    invoke-virtual {p0, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+    if-nez v6, :cond_2
 
-    move-result-object p0
+    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
 
-    array-length v1, p0
+    move-result-object v5
 
-    :goto_1
-    if-ge v2, v1, :cond_6
-
-    aget-object v3, p0, v2
-
-    invoke-virtual {v3}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v4
-
-    if-nez v4, :cond_4
-
-    invoke-virtual {v3}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    :cond_4
-    add-int/lit8 v2, v2, 0x1
+    invoke-interface {v0, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto :goto_1
 
-    :cond_5
+    :cond_1
+    instance-of v6, v5, Ljava/lang/String;
+
+    if-eqz v6, :cond_2
+
+    check-cast v5, Ljava/lang/String;
+
+    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v6
+
+    if-nez v6, :cond_3
+
+    invoke-interface {v0, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    goto :goto_2
+
+    :cond_2
+    :goto_1
     nop
 
-    :cond_6
+    :cond_3
     :goto_2
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_0
+
+    :cond_4
+    const-string v1, "p"
+
+    const-string v2, "presets"
+
+    filled-new-array {v1, v2, v3}, [Ljava/lang/String;
+
+    move-result-object v1
+
+    move v2, v4
+
+    :goto_3
+    const/4 v3, 0x3
+
+    if-ge v2, v3, :cond_a
+
+    aget-object v3, v1, v2
+
+    invoke-virtual {p0, v3}, Lorg/json/JSONObject;->opt(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v3
+
+    instance-of v5, v3, Lorg/json/JSONArray;
+
+    if-eqz v5, :cond_5
+
+    check-cast v3, Lorg/json/JSONArray;
+
+    invoke-static {v3}, Lher/mod/HerBadgesV3;->parseJsonArray(Lorg/json/JSONArray;)Ljava/util/List;
+
+    move-result-object v3
+
+    invoke-interface {v0, v3}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
+
+    goto :goto_5
+
+    :cond_5
+    instance-of v5, v3, Lorg/json/JSONObject;
+
+    if-eqz v5, :cond_8
+
+    check-cast v3, Lorg/json/JSONObject;
+
+    invoke-virtual {v3}, Lorg/json/JSONObject;->keys()Ljava/util/Iterator;
+
+    move-result-object v5
+
+    :goto_4
+    invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v6
+
+    if-eqz v6, :cond_9
+
+    invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v6
+
+    check-cast v6, Ljava/lang/String;
+
+    invoke-virtual {v3, v6, v4}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+
+    move-result v7
+
+    if-nez v7, :cond_6
+
+    invoke-virtual {v3, v6, v4}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
+
+    move-result v7
+
+    if-eqz v7, :cond_7
+
+    :cond_6
+    invoke-interface {v0, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    :cond_7
+    goto :goto_4
+
+    :cond_8
+    instance-of v5, v3, Ljava/lang/String;
+
+    if-eqz v5, :cond_9
+
+    check-cast v3, Ljava/lang/String;
+
+    invoke-static {v0, v3}, Lher/mod/HerBadgesV3;->addSplitPresets(Ljava/util/List;Ljava/lang/String;)V
+
+    goto :goto_5
+
+    :cond_9
+    nop
+
+    :goto_5
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_3
+
+    :cond_a
     return-object v0
 .end method
 
@@ -1068,153 +1345,338 @@
 .end method
 
 .method public static getBadgeDrawable(Landroid/content/Context;Ljava/lang/String;I)Landroid/graphics/drawable/Drawable;
-    .locals 7
+    .locals 20
 
-    invoke-static {p1}, Lher/mod/HerBadgesCatalog;->get(Ljava/lang/String;)Lher/mod/HerBadgesCatalog$BadgeDef;
+    invoke-static/range {p1 .. p1}, Lher/mod/HerBadgesCatalog;->get(Ljava/lang/String;)Lher/mod/HerBadgesCatalog$BadgeDef;
 
-    move-result-object p1
+    move-result-object v0
 
-    if-nez p1, :cond_0
+    if-nez v0, :cond_0
 
-    const/4 p0, 0x0
+    const/4 v0, 0x0
 
-    return-object p0
+    return-object v0
 
     :cond_0
     if-gtz p2, :cond_1
 
-    const/high16 p2, 0x41800000    # 16.0f
+    const/high16 v1, 0x41800000    # 16.0f
 
-    invoke-static {p0, p2}, Lher/mod/DuotoneUI;->dp(Landroid/content/Context;F)I
+    move-object/from16 v2, p0
 
-    move-result p2
-
-    :cond_1
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    iget-object v1, p1, Lher/mod/HerBadgesCatalog$BadgeDef;->id:Ljava/lang/String;
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v1, ":"
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    sget-object v1, Lher/mod/HerBadgesV3;->ICON_CACHE:Ljava/util/concurrent/ConcurrentHashMap;
-
-    invoke-virtual {v1, v0}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Landroid/graphics/drawable/Drawable;
-
-    if-eqz v1, :cond_2
-
-    return-object v1
-
-    :cond_2
-    sget-object v1, Lher/mod/HerBadgesV3;->ICON_CACHE:Ljava/util/concurrent/ConcurrentHashMap;
-
-    invoke-virtual {v1}, Ljava/util/concurrent/ConcurrentHashMap;->size()I
+    invoke-static {v2, v1}, Lher/mod/DuotoneUI;->dp(Landroid/content/Context;F)I
 
     move-result v1
 
-    const/16 v2, 0xf0
+    goto :goto_0
 
-    if-le v1, v2, :cond_3
+    :cond_1
+    move-object/from16 v2, p0
+
+    move/from16 v1, p2
+
+    :goto_0
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget-object v4, v0, Lher/mod/HerBadgesCatalog$BadgeDef;->id:Ljava/lang/String;
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const-string v4, ":"
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    sget-object v4, Lher/mod/HerBadgesV3;->ICON_CACHE:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v4, v3}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Landroid/graphics/drawable/Drawable;
+
+    if-eqz v4, :cond_2
+
+    return-object v4
+
+    :cond_2
+    sget-object v4, Lher/mod/HerBadgesV3;->ICON_CACHE:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v4}, Ljava/util/concurrent/ConcurrentHashMap;->size()I
+
+    move-result v4
+
+    const/16 v5, 0xf0
+
+    if-le v4, v5, :cond_3
+
+    sget-object v4, Lher/mod/HerBadgesV3;->ICON_CACHE:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v4}, Ljava/util/concurrent/ConcurrentHashMap;->clear()V
+
+    :cond_3
+    sget-object v4, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
+
+    invoke-static {v1, v1, v4}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
+
+    move-result-object v4
+
+    new-instance v5, Landroid/graphics/Canvas;
+
+    invoke-direct {v5, v4}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
+
+    invoke-static {v1}, Lher/mod/HerBadgesV3;->getScallopPath(I)Landroid/graphics/Path;
+
+    move-result-object v6
+
+    new-instance v7, Landroid/graphics/Paint;
+
+    const/4 v8, 0x1
+
+    invoke-direct {v7, v8}, Landroid/graphics/Paint;-><init>(I)V
+
+    sget-object v9, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
+
+    invoke-virtual {v7, v9}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+
+    new-instance v9, Landroid/graphics/LinearGradient;
+
+    int-to-float v15, v1
+
+    iget v14, v0, Lher/mod/HerBadgesCatalog$BadgeDef;->bg:I
+
+    iget v13, v0, Lher/mod/HerBadgesCatalog$BadgeDef;->bgEnd:I
+
+    sget-object v17, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+
+    const/4 v11, 0x0
+
+    const/4 v12, 0x0
+
+    move-object v10, v9
+
+    move/from16 v16, v13
+
+    move v13, v15
+
+    move/from16 v18, v14
+
+    move v14, v15
+
+    move/from16 v19, v15
+
+    move/from16 v15, v18
+
+    invoke-direct/range {v10 .. v17}, Landroid/graphics/LinearGradient;-><init>(FFFFIILandroid/graphics/Shader$TileMode;)V
+
+    invoke-virtual {v7, v9}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    invoke-virtual {v5, v6, v7}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+
+    invoke-virtual {v5}, Landroid/graphics/Canvas;->save()I
+
+    move-result v7
+
+    invoke-virtual {v5, v6}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
+
+    new-instance v9, Landroid/graphics/Paint;
+
+    invoke-direct {v9, v8}, Landroid/graphics/Paint;-><init>(I)V
+
+    sget-object v10, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
+
+    invoke-virtual {v9, v10}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+
+    new-instance v10, Landroid/graphics/RadialGradient;
+
+    const v11, 0x3e8f5c29    # 0.28f
+
+    move/from16 v15, v19
+
+    mul-float v14, v15, v11
+
+    const v11, 0x3e3851ec    # 0.18f
+
+    mul-float v13, v15, v11
+
+    const v11, 0x3f1eb852    # 0.62f
+
+    mul-float v12, v15, v11
+
+    const v16, 0xffffff
+
+    sget-object v17, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+
+    const v18, 0x36ffffff
+
+    move-object v11, v10
+
+    move/from16 p1, v12
+
+    move v12, v14
+
+    move/from16 p2, v13
+
+    move v8, v14
+
+    move/from16 v14, p1
+
+    move v2, v15
+
+    move/from16 v15, v18
+
+    invoke-direct/range {v11 .. v17}, Landroid/graphics/RadialGradient;-><init>(FFFIILandroid/graphics/Shader$TileMode;)V
+
+    invoke-virtual {v9, v10}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    move/from16 v10, p1
+
+    move/from16 v15, p2
+
+    invoke-virtual {v5, v8, v15, v10, v9}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    invoke-virtual {v5, v7}, Landroid/graphics/Canvas;->restoreToCount(I)V
+
+    const/16 v7, 0x14
+
+    if-lt v1, v7, :cond_5
+
+    new-instance v7, Landroid/graphics/Paint;
+
+    const/4 v8, 0x1
+
+    invoke-direct {v7, v8}, Landroid/graphics/Paint;-><init>(I)V
+
+    sget-object v8, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
+
+    invoke-virtual {v7, v8}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+
+    const v8, 0x3d1374bc    # 0.036f
+
+    mul-float v15, v2, v8
+
+    const v8, 0x3f8ccccd    # 1.1f
+
+    invoke-static {v8, v15}, Ljava/lang/Math;->max(FF)F
+
+    move-result v8
+
+    invoke-virtual {v7, v8}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+
+    iget v8, v0, Lher/mod/HerBadgesCatalog$BadgeDef;->tier:I
+
+    const/4 v9, 0x3
+
+    if-lt v8, v9, :cond_4
+
+    const v8, 0x58ffffff
+
+    goto :goto_1
+
+    :cond_4
+    const v8, 0x34ffffff
+
+    :goto_1
+    invoke-virtual {v7, v8}, Landroid/graphics/Paint;->setColor(I)V
+
+    invoke-virtual {v5, v6, v7}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+
+    :cond_5
+    iget-object v6, v0, Lher/mod/HerBadgesCatalog$BadgeDef;->fgSpec:Ljava/lang/String;
+
+    iget v7, v0, Lher/mod/HerBadgesCatalog$BadgeDef;->trans512:F
+
+    iget v8, v0, Lher/mod/HerBadgesCatalog$BadgeDef;->scale512:F
+
+    invoke-static {v6, v2, v2, v7, v8}, Lher/mod/HerSvgPath;->buildPath(Ljava/lang/String;FFFF)Landroid/graphics/Path;
+
+    move-result-object v6
+
+    const/16 v7, 0x18
+
+    if-lt v1, v7, :cond_6
+
+    new-instance v7, Landroid/graphics/Paint;
+
+    const/4 v8, 0x1
+
+    invoke-direct {v7, v8}, Landroid/graphics/Paint;-><init>(I)V
+
+    sget-object v8, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
+
+    invoke-virtual {v7, v8}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+
+    const/high16 v8, 0x28000000
+
+    invoke-virtual {v7, v8}, Landroid/graphics/Paint;->setColor(I)V
+
+    invoke-virtual {v5}, Landroid/graphics/Canvas;->save()I
+
+    const v8, 0x3ccccccd    # 0.025f
+
+    mul-float v15, v2, v8
+
+    const v2, 0x3f4ccccd    # 0.8f
+
+    invoke-static {v2, v15}, Ljava/lang/Math;->max(FF)F
+
+    move-result v2
+
+    const/4 v8, 0x0
+
+    invoke-virtual {v5, v8, v2}, Landroid/graphics/Canvas;->translate(FF)V
+
+    invoke-virtual {v5, v6, v7}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+
+    invoke-virtual {v5}, Landroid/graphics/Canvas;->restore()V
+
+    :cond_6
+    new-instance v2, Landroid/graphics/Paint;
+
+    const/4 v7, 0x1
+
+    invoke-direct {v2, v7}, Landroid/graphics/Paint;-><init>(I)V
+
+    sget-object v7, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
+
+    invoke-virtual {v2, v7}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+
+    iget v0, v0, Lher/mod/HerBadgesCatalog$BadgeDef;->fg:I
+
+    invoke-virtual {v2, v0}, Landroid/graphics/Paint;->setColor(I)V
+
+    invoke-virtual {v5, v6, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+
+    new-instance v0, Landroid/graphics/drawable/BitmapDrawable;
+
+    invoke-virtual/range {p0 .. p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    invoke-direct {v0, v2, v4}, Landroid/graphics/drawable/BitmapDrawable;-><init>(Landroid/content/res/Resources;Landroid/graphics/Bitmap;)V
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v2, v2, v1, v1}, Landroid/graphics/drawable/BitmapDrawable;->setBounds(IIII)V
 
     sget-object v1, Lher/mod/HerBadgesV3;->ICON_CACHE:Ljava/util/concurrent/ConcurrentHashMap;
 
-    invoke-virtual {v1}, Ljava/util/concurrent/ConcurrentHashMap;->clear()V
+    invoke-virtual {v1, v3, v0}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    :cond_3
-    sget-object v1, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
-
-    invoke-static {p2, p2, v1}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
-
-    move-result-object v1
-
-    new-instance v2, Landroid/graphics/Canvas;
-
-    invoke-direct {v2, v1}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
-
-    new-instance v3, Landroid/graphics/Paint;
-
-    const/4 v4, 0x1
-
-    invoke-direct {v3, v4}, Landroid/graphics/Paint;-><init>(I)V
-
-    sget-object v5, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
-
-    invoke-virtual {v3, v5}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
-
-    iget v5, p1, Lher/mod/HerBadgesCatalog$BadgeDef;->bg:I
-
-    invoke-virtual {v3, v5}, Landroid/graphics/Paint;->setColor(I)V
-
-    invoke-static {p2}, Lher/mod/HerBadgesV3;->getScallopPath(I)Landroid/graphics/Path;
-
-    move-result-object v5
-
-    invoke-virtual {v2, v5, v3}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
-
-    new-instance v3, Landroid/graphics/Paint;
-
-    invoke-direct {v3, v4}, Landroid/graphics/Paint;-><init>(I)V
-
-    sget-object v4, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
-
-    invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
-
-    iget v4, p1, Lher/mod/HerBadgesCatalog$BadgeDef;->fg:I
-
-    invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setColor(I)V
-
-    iget-object v4, p1, Lher/mod/HerBadgesCatalog$BadgeDef;->fgSpec:Ljava/lang/String;
-
-    int-to-float v5, p2
-
-    iget v6, p1, Lher/mod/HerBadgesCatalog$BadgeDef;->trans512:F
-
-    iget p1, p1, Lher/mod/HerBadgesCatalog$BadgeDef;->scale512:F
-
-    invoke-static {v4, v5, v5, v6, p1}, Lher/mod/HerSvgPath;->buildPath(Ljava/lang/String;FFFF)Landroid/graphics/Path;
-
-    move-result-object p1
-
-    invoke-virtual {v2, p1, v3}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
-
-    new-instance p1, Landroid/graphics/drawable/BitmapDrawable;
-
-    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-
-    move-result-object p0
-
-    invoke-direct {p1, p0, v1}, Landroid/graphics/drawable/BitmapDrawable;-><init>(Landroid/content/res/Resources;Landroid/graphics/Bitmap;)V
-
-    const/4 p0, 0x0
-
-    invoke-virtual {p1, p0, p0, p2, p2}, Landroid/graphics/drawable/BitmapDrawable;->setBounds(IIII)V
-
-    sget-object p0, Lher/mod/HerBadgesV3;->ICON_CACHE:Ljava/util/concurrent/ConcurrentHashMap;
-
-    invoke-virtual {p0, v0, p1}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    return-object p1
+    return-object v0
 .end method
 
 .method public static getLastViewedChatId(Landroid/content/Context;)J
@@ -1764,7 +2226,7 @@
 .end method
 
 .method private static humanizeError(Ljava/lang/String;)Ljava/lang/String;
-    .locals 2
+    .locals 1
 
     const-string v0, "CODE_NOT_FOUND"
 
@@ -1772,11 +2234,17 @@
 
     move-result v0
 
+    if-nez v0, :cond_d
+
+    const-string v0, "NOT_FOUND"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
     if-eqz v0, :cond_0
 
-    const-string p0, "\u041a\u043e\u0434 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d \u0438\u043b\u0438 \u0443\u0434\u0430\u043b\u0451\u043d"
-
-    return-object p0
+    goto/16 :goto_4
 
     :cond_0
     const-string v0, "CODE_EXHAUSTED"
@@ -1785,11 +2253,17 @@
 
     move-result v0
 
+    if-nez v0, :cond_c
+
+    const-string v0, "USED_UP"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
     if-eqz v0, :cond_1
 
-    const-string p0, "\u041b\u0438\u043c\u0438\u0442 \u0430\u043a\u0442\u0438\u0432\u0430\u0446\u0438\u0439 \u044d\u0442\u043e\u0433\u043e \u043a\u043e\u0434\u0430 \u0438\u0441\u0447\u0435\u0440\u043f\u0430\u043d"
-
-    return-object p0
+    goto :goto_3
 
     :cond_1
     const-string v0, "CHATS_NOT_ALLOWED"
@@ -1798,14 +2272,20 @@
 
     move-result v0
 
+    if-nez v0, :cond_b
+
+    const-string v0, "ONLY_USER"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
     if-eqz v0, :cond_2
 
-    const-string p0, "\u042d\u0442\u043e\u0442 \u043a\u043e\u0434 \u0442\u043e\u043b\u044c\u043a\u043e \u0434\u043b\u044f \u043b\u0438\u0447\u043d\u044b\u0445 \u043f\u0440\u043e\u0444\u0438\u043b\u0435\u0439 (\u043d\u0435 \u0434\u043b\u044f \u0433\u0440\u0443\u043f\u043f/\u043a\u0430\u043d\u0430\u043b\u043e\u0432)"
-
-    return-object p0
+    goto :goto_2
 
     :cond_2
-    const-string v0, "CODE_DISABLED"
+    const-string v0, "INVALID_CODE"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1813,12 +2293,12 @@
 
     if-eqz v0, :cond_3
 
-    const-string p0, "\u041a\u043e\u0434 \u043e\u0442\u043a\u043b\u044e\u0447\u0451\u043d \u0441\u043e\u0437\u0434\u0430\u0442\u0435\u043b\u0435\u043c"
+    const-string p0, "\u041d\u0435\u043a\u043e\u0440\u0440\u0435\u043a\u0442\u043d\u044b\u0439 \u0444\u043e\u0440\u043c\u0430\u0442 \u043a\u043e\u0434\u0430"
 
     return-object p0
 
     :cond_3
-    const-string v0, "CODE_EXPIRED"
+    const-string v0, "INVALID_PEER"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1826,12 +2306,12 @@
 
     if-eqz v0, :cond_4
 
-    const-string p0, "\u0421\u0440\u043e\u043a \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044f \u043a\u043e\u0434\u0430 \u0438\u0441\u0442\u0451\u043a"
+    const-string p0, "\u041d\u0435\u043a\u043e\u0440\u0440\u0435\u043a\u0442\u043d\u044b\u0439 MAX ID \u043f\u043e\u043b\u0443\u0447\u0430\u0442\u0435\u043b\u044f"
 
     return-object p0
 
     :cond_4
-    const-string v0, "RATE_LIMITED"
+    const-string v0, "CODE_DISABLED"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1839,43 +2319,94 @@
 
     if-eqz v0, :cond_5
 
-    const-string p0, "\u0421\u043b\u0438\u0448\u043a\u043e\u043c \u043c\u043d\u043e\u0433\u043e \u043f\u043e\u043f\u044b\u0442\u043e\u043a. \u041f\u043e\u0434\u043e\u0436\u0434\u0438\u0442\u0435 \u043c\u0438\u043d\u0443\u0442\u0443"
+    const-string p0, "\u041a\u043e\u0434 \u043e\u0442\u043a\u043b\u044e\u0447\u0451\u043d \u0441\u043e\u0437\u0434\u0430\u0442\u0435\u043b\u0435\u043c"
 
     return-object p0
 
     :cond_5
-    if-eqz p0, :cond_6
+    const-string v0, "CODE_EXPIRED"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_6
+
+    const-string p0, "\u0421\u0440\u043e\u043a \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044f \u043a\u043e\u0434\u0430 \u0438\u0441\u0442\u0451\u043a"
+
+    return-object p0
+
+    :cond_6
+    const-string v0, "RATE_LIMITED"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_a
+
+    const-string v0, "RATE_LIMIT"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_7
+
+    goto :goto_1
+
+    :cond_7
+    const-string v0, "CONFIG_MISSING"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_8
+
+    const-string p0, "\u0421\u0435\u0440\u0432\u0435\u0440\u043d\u0430\u044f \u0431\u0430\u0437\u0430 RTDB \u0432\u0440\u0435\u043c\u0435\u043d\u043d\u043e \u043d\u0435 \u043d\u0430\u0441\u0442\u0440\u043e\u0435\u043d\u0430"
+
+    return-object p0
+
+    :cond_8
+    if-eqz p0, :cond_9
 
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
-    if-nez v0, :cond_6
-
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v1, "\u041e\u0448\u0438\u0431\u043a\u0430: "
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
+    if-nez v0, :cond_9
 
     goto :goto_0
 
-    :cond_6
+    :cond_9
     const-string p0, "\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0430\u043a\u0442\u0438\u0432\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u043a\u043e\u0434"
 
     :goto_0
+    return-object p0
+
+    :cond_a
+    :goto_1
+    const-string p0, "\u0421\u043b\u0438\u0448\u043a\u043e\u043c \u043c\u043d\u043e\u0433\u043e \u043f\u043e\u043f\u044b\u0442\u043e\u043a. \u041f\u043e\u0434\u043e\u0436\u0434\u0438\u0442\u0435 \u043c\u0438\u043d\u0443\u0442\u0443"
+
+    return-object p0
+
+    :cond_b
+    :goto_2
+    const-string p0, "\u042d\u0442\u043e\u0442 \u043a\u043e\u0434 \u0442\u043e\u043b\u044c\u043a\u043e \u0434\u043b\u044f \u043b\u0438\u0447\u043d\u044b\u0445 \u043f\u0440\u043e\u0444\u0438\u043b\u0435\u0439 (\u043d\u0435 \u0434\u043b\u044f \u0433\u0440\u0443\u043f\u043f/\u043a\u0430\u043d\u0430\u043b\u043e\u0432)"
+
+    return-object p0
+
+    :cond_c
+    :goto_3
+    const-string p0, "\u041b\u0438\u043c\u0438\u0442 \u0430\u043a\u0442\u0438\u0432\u0430\u0446\u0438\u0439 \u044d\u0442\u043e\u0433\u043e \u043a\u043e\u0434\u0430 \u0438\u0441\u0447\u0435\u0440\u043f\u0430\u043d"
+
+    return-object p0
+
+    :cond_d
+    :goto_4
+    const-string p0, "\u041a\u043e\u0434 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d \u0438\u043b\u0438 \u043e\u0442\u043e\u0437\u0432\u0430\u043d"
+
     return-object p0
 .end method
 
@@ -1903,227 +2434,308 @@
 .end method
 
 .method public static inspectCodeBlocking(Ljava/lang/String;)Lher/mod/HerBadgesV3$CodeInfo;
-    .locals 8
+    .locals 11
 
-    const-string v0, "presets"
+    const-string v0, "allow_chats"
 
-    const-string v1, "NETWORK_ERROR"
+    const-string v1, "code"
 
-    const-string v2, ""
+    const-string v2, "NETWORK_ERROR"
 
-    new-instance v3, Lher/mod/HerBadgesV3$CodeInfo;
+    const-string v3, ""
 
-    invoke-direct {v3}, Lher/mod/HerBadgesV3$CodeInfo;-><init>()V
+    new-instance v4, Lher/mod/HerBadgesV3$CodeInfo;
+
+    invoke-direct {v4}, Lher/mod/HerBadgesV3$CodeInfo;-><init>()V
 
     invoke-static {p0}, Lher/mod/HerBadgesV3;->normalizeCodePreserveLegacy(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    iput-object p0, v3, Lher/mod/HerBadgesV3$CodeInfo;->code:Ljava/lang/String;
+    iput-object p0, v4, Lher/mod/HerBadgesV3$CodeInfo;->code:Ljava/lang/String;
 
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
-    move-result v4
+    move-result v5
 
-    if-eqz v4, :cond_0
+    if-eqz v5, :cond_0
 
     const-string p0, "EMPTY_CODE"
 
-    iput-object p0, v3, Lher/mod/HerBadgesV3$CodeInfo;->error:Ljava/lang/String;
+    iput-object p0, v4, Lher/mod/HerBadgesV3$CodeInfo;->error:Ljava/lang/String;
 
     const-string p0, "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043a\u043e\u0434 \u0430\u043a\u0442\u0438\u0432\u0430\u0446\u0438\u0438"
 
-    iput-object p0, v3, Lher/mod/HerBadgesV3$CodeInfo;->message:Ljava/lang/String;
+    iput-object p0, v4, Lher/mod/HerBadgesV3$CodeInfo;->message:Ljava/lang/String;
 
-    return-object v3
+    return-object v4
 
     :cond_0
-    const/4 v4, 0x0
+    const/4 v5, 0x0
 
     :try_start_0
-    new-instance v5, Ljava/lang/StringBuilder;
+    new-instance v6, Ljava/lang/StringBuilder;
 
-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "https://herstore.pages.dev/api/redeem?code="
+    const-string v7, "https://herstore.pages.dev/api/redeem?code="
 
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    const-string v6, "UTF-8"
-
-    invoke-static {p0, v6}, Ljava/net/URLEncoder;->encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v6
 
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v7, "UTF-8"
 
-    move-result-object v5
+    invoke-static {p0, v7}, Ljava/net/URLEncoder;->encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v7
 
-    move-result-object v5
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v6, "GET"
+    move-result-object v6
 
-    const/4 v7, 0x0
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-static {v6, v5, v7}, Lher/mod/HerBadgesV3;->httpCall(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v6
 
-    move-result-object v5
+    const-string v7, "GET"
 
-    if-eqz v5, :cond_4
+    const/4 v8, 0x0
 
-    invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
+    invoke-static {v7, v6, v8}, Lher/mod/HerBadgesV3;->httpCall(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
+
+    if-eqz v6, :cond_9
+
+    invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v7
+
+    if-eqz v7, :cond_1
+
+    goto/16 :goto_5
+
+    :cond_1
+    new-instance v7, Lorg/json/JSONObject;
+
+    invoke-direct {v7, v6}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+
+    const-string v6, "ok"
+
+    invoke-virtual {v7, v6, v5}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
 
     move-result v6
 
-    if-eqz v6, :cond_1
+    iput-boolean v6, v4, Lher/mod/HerBadgesV3$CodeInfo;->ok:Z
 
-    goto :goto_1
+    invoke-virtual {v7, v1, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    :cond_1
-    new-instance v6, Lorg/json/JSONObject;
+    move-result-object v6
 
-    invoke-direct {v6, v5}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+    const-string v8, "error"
 
-    const-string v5, "ok"
+    invoke-virtual {v7, v8, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-virtual {v6, v5, v4}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+    move-result-object v8
 
-    move-result v5
+    const-string v9, "message"
 
-    iput-boolean v5, v3, Lher/mod/HerBadgesV3$CodeInfo;->ok:Z
+    invoke-virtual {v7, v9, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    const-string v5, "error"
+    move-result-object v9
 
-    invoke-virtual {v6, v5, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    iget-boolean v10, v4, Lher/mod/HerBadgesV3$CodeInfo;->ok:Z
 
-    move-result-object v5
+    if-eqz v10, :cond_5
 
-    iput-object v5, v3, Lher/mod/HerBadgesV3$CodeInfo;->error:Ljava/lang/String;
-
-    const-string v5, "message"
-
-    invoke-virtual {v6, v5, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v5
-
-    iput-object v5, v3, Lher/mod/HerBadgesV3$CodeInfo;->message:Ljava/lang/String;
-
-    iget-boolean v5, v3, Lher/mod/HerBadgesV3$CodeInfo;->ok:Z
-
-    if-eqz v5, :cond_3
-
-    const-string v5, "code"
-
-    invoke-virtual {v6, v5, p0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v7, v1, p0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    iput-object p0, v3, Lher/mod/HerBadgesV3$CodeInfo;->code:Ljava/lang/String;
+    iput-object p0, v4, Lher/mod/HerBadgesV3$CodeInfo;->code:Ljava/lang/String;
 
-    invoke-virtual {v6, v0}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+    invoke-static {v7}, Lher/mod/HerBadgesV3;->parsePresetsField(Lorg/json/JSONObject;)Ljava/util/List;
 
     move-result-object p0
+
+    iput-object p0, v4, Lher/mod/HerBadgesV3$CodeInfo;->presets:Ljava/util/List;
+
+    iget-object p0, v4, Lher/mod/HerBadgesV3$CodeInfo;->presets:Ljava/util/List;
+
+    invoke-interface {p0}, Ljava/util/List;->isEmpty()Z
+
+    move-result p0
 
     if-eqz p0, :cond_2
 
-    invoke-virtual {v6, v0}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+    const-string p0, "supporter"
+
+    invoke-static {p0}, Ljava/util/Collections;->singletonList(Ljava/lang/Object;)Ljava/util/List;
 
     move-result-object p0
 
-    goto :goto_0
+    iput-object p0, v4, Lher/mod/HerBadgesV3$CodeInfo;->presets:Ljava/util/List;
 
     :cond_2
-    new-instance p0, Lorg/json/JSONArray;
-
-    invoke-direct {p0}, Lorg/json/JSONArray;-><init>()V
-
-    :goto_0
-    invoke-static {p0}, Lher/mod/HerBadgesV3;->parseJsonArray(Lorg/json/JSONArray;)Ljava/util/List;
-
-    move-result-object p0
-
-    iput-object p0, v3, Lher/mod/HerBadgesV3$CodeInfo;->presets:Ljava/util/List;
-
     const-string p0, "title_ru"
 
-    invoke-virtual {v6, p0, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v7, p0, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    iput-object p0, v3, Lher/mod/HerBadgesV3$CodeInfo;->titleRu:Ljava/lang/String;
+    iput-object p0, v4, Lher/mod/HerBadgesV3$CodeInfo;->titleRu:Ljava/lang/String;
 
     const-string p0, "about_ru"
 
-    invoke-virtual {v6, p0, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v7, p0, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    iput-object p0, v3, Lher/mod/HerBadgesV3$CodeInfo;->aboutRu:Ljava/lang/String;
+    iput-object p0, v4, Lher/mod/HerBadgesV3$CodeInfo;->aboutRu:Ljava/lang/String;
 
-    const-string p0, "allow_chats"
-
-    invoke-virtual {v6, p0, v4}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+    invoke-virtual {v7, v0, v5}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
 
     move-result p0
 
-    iput-boolean p0, v3, Lher/mod/HerBadgesV3$CodeInfo;->allowChats:Z
+    if-nez p0, :cond_4
+
+    invoke-virtual {v7, v0, v5}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
+
+    move-result p0
+
+    if-eqz p0, :cond_3
+
+    goto :goto_0
+
+    :cond_3
+    move p0, v5
+
+    goto :goto_1
+
+    :cond_4
+    :goto_0
+    const/4 p0, 0x1
+
+    :goto_1
+    iput-boolean p0, v4, Lher/mod/HerBadgesV3$CodeInfo;->allowChats:Z
 
     const-string p0, "used"
 
-    invoke-virtual {v6, p0, v4}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
+    invoke-virtual {v7, p0, v5}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
 
     move-result p0
 
-    iput p0, v3, Lher/mod/HerBadgesV3$CodeInfo;->used:I
+    iput p0, v4, Lher/mod/HerBadgesV3$CodeInfo;->used:I
 
     const-string p0, "max"
 
-    invoke-virtual {v6, p0, v4}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
+    invoke-virtual {v7, p0, v5}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
 
     move-result p0
 
-    iput p0, v3, Lher/mod/HerBadgesV3$CodeInfo;->max:I
+    iput p0, v4, Lher/mod/HerBadgesV3$CodeInfo;->max:I
 
     const-string p0, "remaining"
 
-    invoke-virtual {v6, p0, v4}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
+    iget v0, v4, Lher/mod/HerBadgesV3$CodeInfo;->max:I
+
+    iget v1, v4, Lher/mod/HerBadgesV3$CodeInfo;->used:I
+
+    sub-int/2addr v0, v1
+
+    invoke-static {v5, v0}, Ljava/lang/Math;->max(II)I
+
+    move-result v0
+
+    invoke-virtual {v7, p0, v0}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
 
     move-result p0
 
-    iput p0, v3, Lher/mod/HerBadgesV3$CodeInfo;->remaining:I
+    iput p0, v4, Lher/mod/HerBadgesV3$CodeInfo;->remaining:I
 
-    :cond_3
+    goto :goto_4
+
+    :cond_5
+    invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p0
+
+    if-nez p0, :cond_6
+
     goto :goto_2
 
-    :cond_4
-    :goto_1
-    iput-object v1, v3, Lher/mod/HerBadgesV3$CodeInfo;->error:Ljava/lang/String;
+    :cond_6
+    move-object v6, v8
+
+    :goto_2
+    iput-object v6, v4, Lher/mod/HerBadgesV3$CodeInfo;->error:Ljava/lang/String;
+
+    invoke-virtual {v9}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p0
+
+    if-nez p0, :cond_7
+
+    move-object v8, v9
+
+    goto :goto_3
+
+    :cond_7
+    invoke-virtual {v8}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p0
+
+    if-nez p0, :cond_8
+
+    iget-object p0, v4, Lher/mod/HerBadgesV3$CodeInfo;->error:Ljava/lang/String;
+
+    invoke-virtual {v8, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_8
+
+    goto :goto_3
+
+    :cond_8
+    iget-object p0, v4, Lher/mod/HerBadgesV3$CodeInfo;->error:Ljava/lang/String;
+
+    invoke-static {p0}, Lher/mod/HerBadgesV3;->humanizeError(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v8
+
+    :goto_3
+    iput-object v8, v4, Lher/mod/HerBadgesV3$CodeInfo;->message:Ljava/lang/String;
+
+    :goto_4
+    goto :goto_6
+
+    :cond_9
+    :goto_5
+    iput-object v2, v4, Lher/mod/HerBadgesV3$CodeInfo;->error:Ljava/lang/String;
 
     const-string p0, "\u041d\u0435\u0442 \u043e\u0442\u0432\u0435\u0442\u0430 \u043e\u0442 \u0441\u0435\u0440\u0432\u0435\u0440\u0430 HerStore"
 
-    iput-object p0, v3, Lher/mod/HerBadgesV3$CodeInfo;->message:Ljava/lang/String;
+    iput-object p0, v4, Lher/mod/HerBadgesV3$CodeInfo;->message:Ljava/lang/String;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    return-object v3
+    return-object v4
 
     :catchall_0
     move-exception p0
 
-    iput-boolean v4, v3, Lher/mod/HerBadgesV3$CodeInfo;->ok:Z
+    iput-boolean v5, v4, Lher/mod/HerBadgesV3$CodeInfo;->ok:Z
 
-    iput-object v1, v3, Lher/mod/HerBadgesV3$CodeInfo;->error:Ljava/lang/String;
+    iput-object v2, v4, Lher/mod/HerBadgesV3$CodeInfo;->error:Ljava/lang/String;
 
     const-string p0, "\u041e\u0448\u0438\u0431\u043a\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438 \u043a\u043e\u0434\u0430"
 
-    iput-object p0, v3, Lher/mod/HerBadgesV3$CodeInfo;->message:Ljava/lang/String;
+    iput-object p0, v4, Lher/mod/HerBadgesV3$CodeInfo;->message:Ljava/lang/String;
 
-    :goto_2
-    return-object v3
+    :goto_6
+    return-object v4
 .end method
 
 .method public static invalidateDrawableCache()V
@@ -2138,6 +2750,29 @@
     invoke-virtual {v0}, Ljava/util/concurrent/ConcurrentHashMap;->clear()V
 
     return-void
+.end method
+
+.method public static isShowBadgesEnabled(Landroid/content/Context;)Z
+    .locals 2
+
+    invoke-static {p0}, Lher/mod/ModPrefs;->ctx(Landroid/content/Context;)Landroid/content/Context;
+
+    move-result-object p0
+
+    const/4 v0, 0x1
+
+    if-nez p0, :cond_0
+
+    return v0
+
+    :cond_0
+    const-string v1, "badge_show_v3"
+
+    invoke-static {p0, v1, v0}, Lher/mod/ModPrefs;->getBool(Landroid/content/Context;Ljava/lang/String;Z)Z
+
+    move-result p0
+
+    return p0
 .end method
 
 .method private static normalizeCodePreserveLegacy(Ljava/lang/String;)Ljava/lang/String;
@@ -2476,7 +3111,7 @@
 .end method
 
 .method private static parseJsonArray(Lorg/json/JSONArray;)Ljava/util/List;
-    .locals 4
+    .locals 5
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -2492,6 +3127,11 @@
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
+    if-nez p0, :cond_0
+
+    return-object v0
+
+    :cond_0
     const/4 v1, 0x0
 
     :goto_0
@@ -2499,15 +3139,31 @@
 
     move-result v2
 
-    if-ge v1, v2, :cond_1
+    if-ge v1, v2, :cond_4
 
-    const/4 v2, 0x0
-
-    invoke-virtual {p0, v1, v2}, Lorg/json/JSONArray;->optString(ILjava/lang/String;)Ljava/lang/String;
+    invoke-virtual {p0, v1}, Lorg/json/JSONArray;->opt(I)Ljava/lang/Object;
 
     move-result-object v2
 
-    if-eqz v2, :cond_0
+    instance-of v3, v2, Lorg/json/JSONObject;
+
+    if-eqz v3, :cond_2
+
+    check-cast v2, Lorg/json/JSONObject;
+
+    const-string v3, "id"
+
+    const-string v4, ""
+
+    invoke-virtual {v2, v3, v4}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    const-string v4, "preset"
+
+    invoke-virtual {v2, v4, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
 
     invoke-virtual {v2}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -2517,7 +3173,7 @@
 
     move-result v3
 
-    if-nez v3, :cond_0
+    if-nez v3, :cond_1
 
     invoke-virtual {v2}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -2525,12 +3181,114 @@
 
     invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    :cond_0
+    :cond_1
+    goto :goto_1
+
+    :cond_2
+    const/4 v2, 0x0
+
+    invoke-virtual {p0, v1, v2}, Lorg/json/JSONArray;->optString(ILjava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_3
+
+    invoke-virtual {v2}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v3
+
+    if-nez v3, :cond_3
+
+    invoke-virtual {v2}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    :cond_3
+    :goto_1
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
+    :cond_4
+    return-object v0
+.end method
+
+.method private static parsePresetsField(Lorg/json/JSONObject;)Ljava/util/List;
+    .locals 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lorg/json/JSONObject;",
+            ")",
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    if-nez p0, :cond_0
+
+    return-object v0
+
+    :cond_0
+    const-string v1, "presets"
+
+    invoke-virtual {p0, v1}, Lorg/json/JSONObject;->opt(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    instance-of v2, v1, Lorg/json/JSONArray;
+
+    if-eqz v2, :cond_1
+
+    check-cast v1, Lorg/json/JSONArray;
+
+    invoke-static {v1}, Lher/mod/HerBadgesV3;->parseJsonArray(Lorg/json/JSONArray;)Ljava/util/List;
+
+    move-result-object v1
+
+    invoke-interface {v0, v1}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
+
+    goto :goto_0
+
     :cond_1
+    instance-of v2, v1, Ljava/lang/String;
+
+    if-eqz v2, :cond_2
+
+    check-cast v1, Ljava/lang/String;
+
+    invoke-static {v0, v1}, Lher/mod/HerBadgesV3;->addSplitPresets(Ljava/util/List;Ljava/lang/String;)V
+
+    :cond_2
+    :goto_0
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_3
+
+    const-string v1, "preset"
+
+    const-string v2, ""
+
+    invoke-virtual {p0, v1, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {v0, p0}, Lher/mod/HerBadgesV3;->addSplitPresets(Ljava/util/List;Ljava/lang/String;)V
+
+    :cond_3
     return-object v0
 .end method
 
@@ -2642,6 +3400,24 @@
 .method public static redeemCodeAsync(Landroid/content/Context;Ljava/lang/String;JLher/mod/HerBadgesV3$RedeemCallback;)V
     .locals 6
 
+    const/4 v4, 0x0
+
+    move-object v0, p0
+
+    move-object v1, p1
+
+    move-wide v2, p2
+
+    move-object v5, p4
+
+    invoke-static/range {v0 .. v5}, Lher/mod/HerBadgesV3;->redeemCodeAsync(Landroid/content/Context;Ljava/lang/String;JLjava/lang/String;Lher/mod/HerBadgesV3$RedeemCallback;)V
+
+    return-void
+.end method
+
+.method public static redeemCodeAsync(Landroid/content/Context;Ljava/lang/String;JLjava/lang/String;Lher/mod/HerBadgesV3$RedeemCallback;)V
+    .locals 7
+
     invoke-static {p0}, Lher/mod/ModPrefs;->ctx(Landroid/content/Context;)Landroid/content/Context;
 
     move-result-object v1
@@ -2660,7 +3436,9 @@
 
     move-object v5, p4
 
-    invoke-direct/range {v0 .. v5}, Lher/mod/HerBadgesV3$3;-><init>(Landroid/content/Context;Ljava/lang/String;JLher/mod/HerBadgesV3$RedeemCallback;)V
+    move-object v6, p5
+
+    invoke-direct/range {v0 .. v6}, Lher/mod/HerBadgesV3$3;-><init>(Landroid/content/Context;Ljava/lang/String;JLjava/lang/String;Lher/mod/HerBadgesV3$RedeemCallback;)V
 
     invoke-interface {p0, p1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
@@ -2668,19 +3446,29 @@
 .end method
 
 .method public static redeemCodeBlocking(Landroid/content/Context;Ljava/lang/String;J)Lher/mod/HerBadgesV3$RedeemResult;
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-static {p0, p1, p2, p3, v0}, Lher/mod/HerBadgesV3;->redeemCodeBlocking(Landroid/content/Context;Ljava/lang/String;JLjava/lang/String;)Lher/mod/HerBadgesV3$RedeemResult;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static redeemCodeBlocking(Landroid/content/Context;Ljava/lang/String;JLjava/lang/String;)Lher/mod/HerBadgesV3$RedeemResult;
     .locals 10
 
-    const-string v0, "presets"
+    const-string v0, "NETWORK_ERROR"
 
     const-string v1, "code"
 
-    const-string v2, "NETWORK_ERROR"
+    const-string v2, ""
 
-    const-string v3, ""
+    new-instance v3, Lher/mod/HerBadgesV3$RedeemResult;
 
-    new-instance v4, Lher/mod/HerBadgesV3$RedeemResult;
-
-    invoke-direct {v4}, Lher/mod/HerBadgesV3$RedeemResult;-><init>()V
+    invoke-direct {v3}, Lher/mod/HerBadgesV3$RedeemResult;-><init>()V
 
     invoke-static {p0}, Lher/mod/ModPrefs;->ctx(Landroid/content/Context;)Landroid/content/Context;
 
@@ -2690,49 +3478,49 @@
 
     move-result-object p1
 
-    iput-object p1, v4, Lher/mod/HerBadgesV3$RedeemResult;->code:Ljava/lang/String;
+    iput-object p1, v3, Lher/mod/HerBadgesV3$RedeemResult;->code:Ljava/lang/String;
 
-    iput-wide p2, v4, Lher/mod/HerBadgesV3$RedeemResult;->peerId:J
+    iput-wide p2, v3, Lher/mod/HerBadgesV3$RedeemResult;->peerId:J
 
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
-    move-result v5
+    move-result v4
 
-    if-eqz v5, :cond_0
+    if-eqz v4, :cond_0
 
     const-string p0, "EMPTY_CODE"
 
-    iput-object p0, v4, Lher/mod/HerBadgesV3$RedeemResult;->error:Ljava/lang/String;
+    iput-object p0, v3, Lher/mod/HerBadgesV3$RedeemResult;->error:Ljava/lang/String;
 
     const-string p0, "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043a\u043e\u0434 \u0437\u043d\u0430\u0447\u043a\u0430"
 
-    iput-object p0, v4, Lher/mod/HerBadgesV3$RedeemResult;->message:Ljava/lang/String;
+    iput-object p0, v3, Lher/mod/HerBadgesV3$RedeemResult;->message:Ljava/lang/String;
 
-    return-object v4
+    return-object v3
 
     :cond_0
     if-nez p0, :cond_1
 
     const-string p0, "NO_CONTEXT"
 
-    iput-object p0, v4, Lher/mod/HerBadgesV3$RedeemResult;->error:Ljava/lang/String;
+    iput-object p0, v3, Lher/mod/HerBadgesV3$RedeemResult;->error:Ljava/lang/String;
 
     const-string p0, "\u041d\u0435\u0442 \u043a\u043e\u043d\u0442\u0435\u043a\u0441\u0442\u0430 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f"
 
-    iput-object p0, v4, Lher/mod/HerBadgesV3$RedeemResult;->message:Ljava/lang/String;
+    iput-object p0, v3, Lher/mod/HerBadgesV3$RedeemResult;->message:Ljava/lang/String;
 
-    return-object v4
+    return-object v3
 
     :cond_1
-    const-string v5, "HMX1-"
+    const-string v4, "HMX1-"
 
-    invoke-virtual {p1, v5}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    invoke-virtual {p1, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
-    move-result v5
+    move-result v4
 
-    const/4 v6, 0x1
+    const/4 v5, 0x1
 
-    if-eqz v5, :cond_4
+    if-eqz v4, :cond_4
 
     invoke-static {p0, p1}, Lher/mod/ModBadges;->redeemToken(Landroid/content/Context;Ljava/lang/String;)I
 
@@ -2740,7 +3528,7 @@
 
     if-lez p0, :cond_2
 
-    iput-boolean v6, v4, Lher/mod/HerBadgesV3$RedeemResult;->ok:Z
+    iput-boolean v5, v3, Lher/mod/HerBadgesV3$RedeemResult;->ok:Z
 
     invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;
 
@@ -2750,11 +3538,11 @@
 
     move-result-object p0
 
-    iput-object p0, v4, Lher/mod/HerBadgesV3$RedeemResult;->presets:Ljava/util/List;
+    iput-object p0, v3, Lher/mod/HerBadgesV3$RedeemResult;->presets:Ljava/util/List;
 
     const-string p0, "\u041a\u043e\u0434 \u0430\u043a\u0442\u0438\u0432\u0438\u0440\u043e\u0432\u0430\u043d"
 
-    iput-object p0, v4, Lher/mod/HerBadgesV3$RedeemResult;->titleRu:Ljava/lang/String;
+    iput-object p0, v3, Lher/mod/HerBadgesV3$RedeemResult;->titleRu:Ljava/lang/String;
 
     invoke-static {}, Lher/mod/ModCore;->markNeedsRecreate()V
 
@@ -2767,203 +3555,230 @@
 
     const-string p0, "WRONG_UID"
 
-    iput-object p0, v4, Lher/mod/HerBadgesV3$RedeemResult;->error:Ljava/lang/String;
+    iput-object p0, v3, Lher/mod/HerBadgesV3$RedeemResult;->error:Ljava/lang/String;
 
     const-string p0, "\u041a\u043e\u0434 \u043f\u0440\u0438\u0432\u044f\u0437\u0430\u043d \u043a \u0434\u0440\u0443\u0433\u043e\u043c\u0443 MAX ID"
 
-    iput-object p0, v4, Lher/mod/HerBadgesV3$RedeemResult;->message:Ljava/lang/String;
+    iput-object p0, v3, Lher/mod/HerBadgesV3$RedeemResult;->message:Ljava/lang/String;
 
     goto :goto_0
 
     :cond_3
     const-string p0, "BAD_SIG"
 
-    iput-object p0, v4, Lher/mod/HerBadgesV3$RedeemResult;->error:Ljava/lang/String;
+    iput-object p0, v3, Lher/mod/HerBadgesV3$RedeemResult;->error:Ljava/lang/String;
 
     const-string p0, "\u041d\u0435\u0432\u0435\u0440\u043d\u0430\u044f \u043f\u043e\u0434\u043f\u0438\u0441\u044c \u043a\u043e\u0434\u0430"
 
-    iput-object p0, v4, Lher/mod/HerBadgesV3$RedeemResult;->message:Ljava/lang/String;
+    iput-object p0, v3, Lher/mod/HerBadgesV3$RedeemResult;->message:Ljava/lang/String;
 
     :goto_0
-    return-object v4
+    return-object v3
 
     :cond_4
-    const-wide/16 v7, 0x0
+    const-wide/16 v6, 0x0
 
-    cmp-long v5, p2, v7
+    cmp-long v4, p2, v6
 
-    if-nez v5, :cond_6
+    if-nez v4, :cond_6
 
     invoke-static {p0}, Lher/mod/ModBadges;->getSelfUserId(Landroid/content/Context;)J
 
     move-result-wide p2
 
-    cmp-long v5, p2, v7
+    cmp-long v4, p2, v6
 
-    if-nez v5, :cond_5
+    if-nez v4, :cond_5
 
     const-string p0, "NO_PEER_ID"
 
-    iput-object p0, v4, Lher/mod/HerBadgesV3$RedeemResult;->error:Ljava/lang/String;
+    iput-object p0, v3, Lher/mod/HerBadgesV3$RedeemResult;->error:Ljava/lang/String;
 
     const-string p0, "\u041e\u0442\u043a\u0440\u043e\u0439\u0442\u0435 \u043b\u044e\u0431\u043e\u0439 \u0447\u0430\u0442 \u0438\u043b\u0438 \u0441\u0432\u043e\u0439 \u043f\u0440\u043e\u0444\u0438\u043b\u044c, \u0447\u0442\u043e\u0431\u044b \u043e\u043f\u0440\u0435\u0434\u0435\u043b\u0438\u0442\u044c MAX ID"
 
-    iput-object p0, v4, Lher/mod/HerBadgesV3$RedeemResult;->message:Ljava/lang/String;
+    iput-object p0, v3, Lher/mod/HerBadgesV3$RedeemResult;->message:Ljava/lang/String;
 
-    return-object v4
+    return-object v3
 
     :cond_5
     nop
 
-    iput-wide p2, v4, Lher/mod/HerBadgesV3$RedeemResult;->peerId:J
+    iput-wide p2, v3, Lher/mod/HerBadgesV3$RedeemResult;->peerId:J
 
     :cond_6
-    const/4 v5, 0x0
+    const/4 v4, 0x0
 
     :try_start_0
-    new-instance v7, Lorg/json/JSONObject;
-
-    invoke-direct {v7}, Lorg/json/JSONObject;-><init>()V
-
-    invoke-virtual {v7, v1, p1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
-
-    const-string v8, "peerId"
-
-    invoke-virtual {v7, v8, p2, p3}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
-
-    const-string v8, "POST"
-
-    const-string v9, "https://herstore.pages.dev/api/redeem"
-
-    invoke-virtual {v7}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
-
-    move-result-object v7
-
-    invoke-static {v8, v9, v7}, Lher/mod/HerBadgesV3;->httpCall(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v7
-
-    if-eqz v7, :cond_c
-
-    invoke-virtual {v7}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v8
-
-    if-eqz v8, :cond_7
-
-    goto/16 :goto_4
-
-    :cond_7
     new-instance v8, Lorg/json/JSONObject;
 
-    invoke-direct {v8, v7}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+    invoke-direct {v8}, Lorg/json/JSONObject;-><init>()V
 
-    const-string v7, "ok"
+    invoke-virtual {v8, v1, p1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    invoke-virtual {v8, v7, v5}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+    const-string v9, "peerId"
 
-    move-result v7
+    invoke-virtual {v8, v9, p2, p3}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
 
-    iput-boolean v7, v4, Lher/mod/HerBadgesV3$RedeemResult;->ok:Z
+    nop
 
-    const-string v7, "already"
+    if-eqz p4, :cond_7
 
-    invoke-virtual {v8, v7, v5}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+    invoke-virtual {p4}, Ljava/lang/String;->trim()Ljava/lang/String;
 
-    move-result v7
+    move-result-object v9
 
-    iput-boolean v7, v4, Lher/mod/HerBadgesV3$RedeemResult;->already:Z
+    invoke-virtual {v9}, Ljava/lang/String;->isEmpty()Z
 
-    const-string v7, "error"
+    move-result v9
 
-    invoke-virtual {v8, v7, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    if-eqz v9, :cond_9
 
-    move-result-object v7
+    :cond_7
+    cmp-long p4, p2, v6
 
-    iput-object v7, v4, Lher/mod/HerBadgesV3$RedeemResult;->error:Ljava/lang/String;
+    if-gez p4, :cond_8
 
-    const-string v7, "message"
-
-    invoke-virtual {v8, v7, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v7
-
-    iput-object v7, v4, Lher/mod/HerBadgesV3$RedeemResult;->message:Ljava/lang/String;
-
-    iget-boolean v7, v4, Lher/mod/HerBadgesV3$RedeemResult;->ok:Z
-
-    if-eqz v7, :cond_a
-
-    invoke-virtual {v8, v1, p1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p1
-
-    iput-object p1, v4, Lher/mod/HerBadgesV3$RedeemResult;->code:Ljava/lang/String;
-
-    const-string p1, "title_ru"
-
-    invoke-virtual {v8, p1, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p1
-
-    iput-object p1, v4, Lher/mod/HerBadgesV3$RedeemResult;->titleRu:Ljava/lang/String;
-
-    invoke-virtual {v8, v0}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
-
-    move-result-object p1
-
-    if-eqz p1, :cond_8
-
-    invoke-virtual {v8, v0}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
-
-    move-result-object p1
+    const-string p4, "chat"
 
     goto :goto_1
 
     :cond_8
-    new-instance p1, Lorg/json/JSONArray;
+    const-string p4, "user"
 
-    invoke-direct {p1}, Lorg/json/JSONArray;-><init>()V
-
+    :cond_9
     :goto_1
-    invoke-static {p1}, Lher/mod/HerBadgesV3;->parseJsonArray(Lorg/json/JSONArray;)Ljava/util/List;
+    const-string v6, "kind"
+
+    invoke-virtual {v8, v6, p4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    const-string p4, "POST"
+
+    const-string v6, "https://herstore.pages.dev/api/redeem"
+
+    invoke-virtual {v8}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-static {p4, v6, v7}, Lher/mod/HerBadgesV3;->httpCall(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p4
+
+    if-eqz p4, :cond_11
+
+    invoke-virtual {p4}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v6
+
+    if-eqz v6, :cond_a
+
+    goto/16 :goto_5
+
+    :cond_a
+    new-instance v6, Lorg/json/JSONObject;
+
+    invoke-direct {v6, p4}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+
+    const-string p4, "ok"
+
+    invoke-virtual {v6, p4, v4}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+
+    move-result p4
+
+    iput-boolean p4, v3, Lher/mod/HerBadgesV3$RedeemResult;->ok:Z
+
+    const-string p4, "already"
+
+    invoke-virtual {v6, p4, v4}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+
+    move-result p4
+
+    iput-boolean p4, v3, Lher/mod/HerBadgesV3$RedeemResult;->already:Z
+
+    invoke-virtual {v6, v1, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p4
+
+    const-string v7, "error"
+
+    invoke-virtual {v6, v7, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v7
+
+    const-string v8, "message"
+
+    invoke-virtual {v6, v8, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v8
+
+    iget-boolean v9, v3, Lher/mod/HerBadgesV3$RedeemResult;->ok:Z
+
+    if-eqz v9, :cond_d
+
+    invoke-virtual {v6, v1, p1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
-    new-instance v0, Ljava/util/LinkedHashSet;
+    iput-object p1, v3, Lher/mod/HerBadgesV3$RedeemResult;->code:Ljava/lang/String;
 
-    invoke-direct {v0}, Ljava/util/LinkedHashSet;-><init>()V
+    const-string p1, "title_ru"
+
+    invoke-virtual {v6, p1, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    iput-object p1, v3, Lher/mod/HerBadgesV3$RedeemResult;->titleRu:Ljava/lang/String;
+
+    invoke-static {v6}, Lher/mod/HerBadgesV3;->parsePresetsField(Lorg/json/JSONObject;)Ljava/util/List;
+
+    move-result-object p1
+
+    invoke-interface {p1}, Ljava/util/List;->isEmpty()Z
+
+    move-result p4
+
+    if-eqz p4, :cond_b
+
+    const-string p1, "supporter"
+
+    invoke-static {p1}, Ljava/util/Collections;->singletonList(Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object p1
+
+    :cond_b
+    new-instance p4, Ljava/util/LinkedHashSet;
+
+    invoke-direct {p4}, Ljava/util/LinkedHashSet;-><init>()V
 
     sget-object v1, Lher/mod/HerBadgesV3;->CLOUD_BADGES:Ljava/util/concurrent/ConcurrentHashMap;
 
     invoke-static {p2, p3}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
-    move-result-object v3
+    move-result-object v2
 
-    invoke-virtual {v1, v3}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v1, v2}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, Ljava/util/List;
 
-    if-eqz v1, :cond_9
+    if-eqz v1, :cond_c
 
-    invoke-virtual {v0, v1}, Ljava/util/LinkedHashSet;->addAll(Ljava/util/Collection;)Z
+    invoke-virtual {p4, v1}, Ljava/util/LinkedHashSet;->addAll(Ljava/util/Collection;)Z
 
-    :cond_9
-    invoke-virtual {v0, p1}, Ljava/util/LinkedHashSet;->addAll(Ljava/util/Collection;)Z
+    :cond_c
+    invoke-virtual {p4, p1}, Ljava/util/LinkedHashSet;->addAll(Ljava/util/Collection;)Z
 
-    invoke-static {v0}, Lher/mod/HerBadgesV3;->sortByPriority(Ljava/util/Set;)Ljava/util/List;
+    invoke-static {p4}, Lher/mod/HerBadgesV3;->sortByPriority(Ljava/util/Set;)Ljava/util/List;
 
-    move-result-object v0
+    move-result-object p4
 
-    invoke-static {p1, v5}, Lher/mod/HerBadgesV3;->normalizeList(Ljava/util/List;I)Ljava/util/List;
+    invoke-static {p1, v4}, Lher/mod/HerBadgesV3;->normalizeList(Ljava/util/List;I)Ljava/util/List;
 
     move-result-object p1
 
-    iput-object p1, v4, Lher/mod/HerBadgesV3$RedeemResult;->presets:Ljava/util/List;
+    iput-object p1, v3, Lher/mod/HerBadgesV3$RedeemResult;->presets:Ljava/util/List;
 
-    invoke-static {p2, p3, v0, v5}, Lher/mod/HerBadgesV3;->updatePeerEntry(JLjava/util/List;I)Z
+    invoke-static {p2, p3, p4, v4}, Lher/mod/HerBadgesV3;->updatePeerEntry(JLjava/util/List;I)Z
 
     invoke-static {p0}, Lher/mod/HerBadgesV3;->persistCloudMap(Landroid/content/Context;)V
 
@@ -2981,61 +3796,90 @@
 
     const/4 p1, 0x0
 
-    invoke-static {p0, v6, p1}, Lher/mod/HerBadgesV3;->syncAllAsync(Landroid/content/Context;ZLjava/lang/Runnable;)V
+    invoke-static {p0, v5, p1}, Lher/mod/HerBadgesV3;->syncAllAsync(Landroid/content/Context;ZLjava/lang/Runnable;)V
 
-    goto :goto_2
+    goto :goto_4
 
-    :cond_a
-    iget-object p0, v4, Lher/mod/HerBadgesV3$RedeemResult;->message:Ljava/lang/String;
-
-    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+    :cond_d
+    invoke-virtual {p4}, Ljava/lang/String;->isEmpty()Z
 
     move-result p0
 
-    if-eqz p0, :cond_b
+    if-nez p0, :cond_e
 
-    iget-object p0, v4, Lher/mod/HerBadgesV3$RedeemResult;->error:Ljava/lang/String;
+    goto :goto_2
 
-    invoke-static {p0}, Lher/mod/HerBadgesV3;->humanizeError(Ljava/lang/String;)Ljava/lang/String;
+    :cond_e
+    move-object p4, v7
 
-    move-result-object p0
+    :goto_2
+    iput-object p4, v3, Lher/mod/HerBadgesV3$RedeemResult;->error:Ljava/lang/String;
 
-    iput-object p0, v4, Lher/mod/HerBadgesV3$RedeemResult;->message:Ljava/lang/String;
+    invoke-virtual {v8}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p0
+
+    if-nez p0, :cond_f
+
+    move-object v7, v8
 
     goto :goto_3
 
-    :cond_b
-    :goto_2
-    nop
+    :cond_f
+    invoke-virtual {v7}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p0
+
+    if-nez p0, :cond_10
+
+    iget-object p0, v3, Lher/mod/HerBadgesV3$RedeemResult;->error:Ljava/lang/String;
+
+    invoke-virtual {v7, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_10
+
+    goto :goto_3
+
+    :cond_10
+    iget-object p0, v3, Lher/mod/HerBadgesV3$RedeemResult;->error:Ljava/lang/String;
+
+    invoke-static {p0}, Lher/mod/HerBadgesV3;->humanizeError(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v7
 
     :goto_3
-    goto :goto_5
+    iput-object v7, v3, Lher/mod/HerBadgesV3$RedeemResult;->message:Ljava/lang/String;
 
-    :cond_c
     :goto_4
-    iput-object v2, v4, Lher/mod/HerBadgesV3$RedeemResult;->error:Ljava/lang/String;
+    goto :goto_6
+
+    :cond_11
+    :goto_5
+    iput-object v0, v3, Lher/mod/HerBadgesV3$RedeemResult;->error:Ljava/lang/String;
 
     const-string p0, "\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0441\u0432\u044f\u0437\u0430\u0442\u044c\u0441\u044f \u0441 \u0441\u0435\u0440\u0432\u0435\u0440\u043e\u043c \u0430\u043a\u0442\u0438\u0432\u0430\u0446\u0438\u0438"
 
-    iput-object p0, v4, Lher/mod/HerBadgesV3$RedeemResult;->message:Ljava/lang/String;
+    iput-object p0, v3, Lher/mod/HerBadgesV3$RedeemResult;->message:Ljava/lang/String;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    return-object v4
+    return-object v3
 
     :catchall_0
     move-exception p0
 
-    iput-boolean v5, v4, Lher/mod/HerBadgesV3$RedeemResult;->ok:Z
+    iput-boolean v4, v3, Lher/mod/HerBadgesV3$RedeemResult;->ok:Z
 
-    iput-object v2, v4, Lher/mod/HerBadgesV3$RedeemResult;->error:Ljava/lang/String;
+    iput-object v0, v3, Lher/mod/HerBadgesV3$RedeemResult;->error:Ljava/lang/String;
 
     const-string p0, "\u041e\u0448\u0438\u0431\u043a\u0430 \u0441\u0435\u0442\u0438 \u043f\u0440\u0438 \u0430\u043a\u0442\u0438\u0432\u0430\u0446\u0438\u0438 \u043a\u043e\u0434\u0430"
 
-    iput-object p0, v4, Lher/mod/HerBadgesV3$RedeemResult;->message:Ljava/lang/String;
+    iput-object p0, v3, Lher/mod/HerBadgesV3$RedeemResult;->message:Ljava/lang/String;
 
-    :goto_5
-    return-object v4
+    :goto_6
+    return-object v3
 .end method
 
 .method private static refreshCaches()V
@@ -3086,6 +3930,27 @@
     nop
 
     :cond_1
+    return-void
+.end method
+
+.method public static setShowBadgesEnabled(Landroid/content/Context;Z)V
+    .locals 1
+
+    invoke-static {p0}, Lher/mod/ModPrefs;->ctx(Landroid/content/Context;)Landroid/content/Context;
+
+    move-result-object p0
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    const-string v0, "badge_show_v3"
+
+    invoke-static {p0, v0, p1}, Lher/mod/ModPrefs;->putBool(Landroid/content/Context;Ljava/lang/String;Z)V
+
+    invoke-static {}, Lher/mod/HerBadgesV3;->refreshCaches()V
+
     return-void
 .end method
 

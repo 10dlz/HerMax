@@ -3,12 +3,12 @@
 .source "SettingsActivity.java"
 
 # interfaces
-.implements Landroid/text/TextWatcher;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/SettingsActivity;->simpleWatcher(Lher/mod/SettingsActivity$StrConsumer;)Landroid/text/TextWatcher;
+    value = Lher/mod/SettingsActivity;->onCreate(Landroid/os/Bundle;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,33 +20,20 @@
 # instance fields
 .field final synthetic this$0:Lher/mod/SettingsActivity;
 
-.field final synthetic val$cb:Lher/mod/SettingsActivity$StrConsumer;
-
 
 # direct methods
-.method constructor <init>(Lher/mod/SettingsActivity;Lher/mod/SettingsActivity$StrConsumer;)V
+.method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
-            0x8010,
-            0x1010
+            0x8010
         }
         names = {
-            null,
             null
         }
     .end annotation
 
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
-
-    .line 1138
     iput-object p1, p0, Lher/mod/SettingsActivity$1;->this$0:Lher/mod/SettingsActivity;
-
-    iput-object p2, p0, Lher/mod/SettingsActivity$1;->val$cb:Lher/mod/SettingsActivity$StrConsumer;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -55,40 +42,43 @@
 
 
 # virtual methods
-.method public afterTextChanged(Landroid/text/Editable;)V
-    .locals 1
+.method public run()V
+    .locals 2
 
-    .line 1142
-    iget-object v0, p0, Lher/mod/SettingsActivity$1;->val$cb:Lher/mod/SettingsActivity$StrConsumer;
+    iget-object v0, p0, Lher/mod/SettingsActivity$1;->this$0:Lher/mod/SettingsActivity;
 
-    if-nez p1, :cond_0
+    invoke-virtual {v0}, Lher/mod/SettingsActivity;->isFinishing()Z
 
-    const-string p1, ""
+    move-result v0
 
-    goto :goto_0
+    if-nez v0, :cond_0
+
+    iget-object v0, p0, Lher/mod/SettingsActivity$1;->this$0:Lher/mod/SettingsActivity;
+
+    invoke-static {v0}, Lher/mod/SettingsActivity;->access$000(Lher/mod/SettingsActivity;)Ljava/lang/String;
+
+    move-result-object v0
+
+    if-nez v0, :cond_0
+
+    iget-object v0, p0, Lher/mod/SettingsActivity$1;->this$0:Lher/mod/SettingsActivity;
+
+    invoke-static {v0}, Lher/mod/SettingsActivity;->access$100(Lher/mod/SettingsActivity;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lher/mod/SettingsActivity$1;->this$0:Lher/mod/SettingsActivity;
+
+    const/4 v1, 0x0
+
+    invoke-static {v0, v1}, Lher/mod/SettingsActivity;->access$200(Lher/mod/SettingsActivity;Z)V
 
     :cond_0
-    invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    :goto_0
-    invoke-interface {v0, p1}, Lher/mod/SettingsActivity$StrConsumer;->accept(Ljava/lang/String;)V
-
-    .line 1143
-    return-void
-.end method
-
-.method public beforeTextChanged(Ljava/lang/CharSequence;III)V
-    .locals 0
-
-    .line 1139
-    return-void
-.end method
-
-.method public onTextChanged(Ljava/lang/CharSequence;III)V
-    .locals 0
-
-    .line 1140
     return-void
 .end method
