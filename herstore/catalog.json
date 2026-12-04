@@ -240,21 +240,21 @@
       "name": "HerTok",
       "base": "TikTok 48.0.3",
       "baseVersion": "48.0.3",
-      "version": "2.3.0",
+      "version": "2.3.1",
       "packageName": "com.zhiliaoapp.musically",
       "minAndroid": "Android 6.0+ · arm64",
       "sizeMb": "486.9 МБ",
       "publishedAt": "2026-12-04",
       "available": true,
       "statusType": "available",
-      "statusLabel": "v2.3.0 · Скачать",
+      "statusLabel": "v2.3.1 · Скачать",
       "icon": "assets/icons/icon_hertok.svg",
-      "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.3.0/HerTok.apk",
+      "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.3.1/HerTok.apk",
       "mirrorUrl": "",
       "repoUrl": "https://github.com/10dlz/HerTok",
       "telegramUrl": "https://t.me/HerT0k",
       "telegramLabel": "@HerT0k",
-      "sha256": "ee3b3ce5248599204ad7db3560aa72ba962dcbe3a1fce4ef7280fd89fd632f10",
+      "sha256": "61894f145274ea3f8538a6528d9656b9bebf901f183d685034c7741712fda882",
       "shortDesc": "Мод TikTok 48.0.3: настоящий Material You 3 со всеми цветами и формами аватарок, нижняя панель iPhone Liquid Glass, вкладка в Настройках TikTok, Авто-огоньки со своими стикерами и скачивание без знака.",
       "tags": [
         "TikTok 48.0.3",
@@ -298,6 +298,16 @@
         }
       ],
       "changelog": [
+        {
+          "tag": "v2.3.1",
+          "date": "2026-12-04",
+          "items": [
+            "Устранён краш (SIGSEGV / StackOverflow) и долгая загрузка / ANR при старте: исправлена бесконечная рекурсия HerTokDownloader ↔ Video.getPlayAddr*, холодный старт ~0.9 сек",
+            "Полностью починен ввод в чате: панель iPhone Liquid Glass строго ограничена главным экраном, никогда не перехватывает EditText и мгновенно скрывается при открытии чата и клавиатуры",
+            "Максимальная плавность и оптимизация: кэш HerTokTheme, O(1) быстрый фильтр флагов, 0 аллокаций в onDraw() дока, аппаратный SurfaceView по умолчанию, исправлен байткод PlayerSettingService",
+            "Починена иконка «Друзья» на нижней панели iPhone Liquid Glass, добавлена реальная аватарка в шапку настроек и превью 10 форм Material You Expressive, убраны все эмодзи из UI"
+          ]
+        },
         {
           "tag": "v2.3.0",
           "date": "2026-12-04",
