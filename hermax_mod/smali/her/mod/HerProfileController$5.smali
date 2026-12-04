@@ -52,66 +52,28 @@
 
 # virtual methods
 .method public run()V
-    .locals 3
+    .locals 2
 
     iget-object v0, p0, Lher/mod/HerProfileController$5;->val$rootView:Landroid/view/ViewGroup;
 
-    const v1, 0x7f0909a0
+    invoke-static {v0}, Lher/mod/HerProfileController;->access$300(Landroid/view/ViewGroup;)V
 
-    invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
+    iget-object v0, p0, Lher/mod/HerProfileController$5;->val$rootView:Landroid/view/ViewGroup;
+
+    invoke-static {v0}, Lher/mod/HerProfileController;->access$400(Landroid/view/ViewGroup;)Landroid/view/View;
 
     move-result-object v0
 
-    new-instance v1, Lher/mod/HerProfileController$5$1;
+    if-nez v0, :cond_0
 
-    invoke-direct {v1, p0, v0}, Lher/mod/HerProfileController$5$1;-><init>(Lher/mod/HerProfileController$5;Landroid/view/View;)V
-
-    if-eqz v0, :cond_0
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+    return-void
 
     :cond_0
-    if-eqz v0, :cond_1
+    new-instance v1, Lher/mod/HerProfileController$5$1;
 
-    invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v2
-
-    instance-of v2, v2, Landroid/view/View;
-
-    if-eqz v2, :cond_1
-
-    invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v2
-
-    check-cast v2, Landroid/view/View;
-
-    goto :goto_0
-
-    :cond_1
-    iget-object v2, p0, Lher/mod/HerProfileController$5;->val$appBar:Landroid/view/ViewGroup;
-
-    :goto_0
-    if-eq v2, v0, :cond_2
-
-    invoke-virtual {v2, v1}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
-
-    :cond_2
-    iget-object v0, p0, Lher/mod/HerProfileController$5;->val$rootView:Landroid/view/ViewGroup;
-
-    invoke-static {v0}, Lher/mod/HerProfileController;->access$300(Landroid/view/ViewGroup;)Landroid/view/View;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_3
-
-    new-instance v1, Lher/mod/HerProfileController$5$2;
-
-    invoke-direct {v1, p0}, Lher/mod/HerProfileController$5$2;-><init>(Lher/mod/HerProfileController$5;)V
+    invoke-direct {v1, p0}, Lher/mod/HerProfileController$5$1;-><init>(Lher/mod/HerProfileController$5;)V
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
-    :cond_3
     return-void
 .end method

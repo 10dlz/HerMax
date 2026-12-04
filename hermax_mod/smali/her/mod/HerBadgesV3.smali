@@ -3046,11 +3046,11 @@
 
     sget-object p1, Lher/mod/HerBadgesV3;->CLOUD_BADGES:Ljava/util/concurrent/ConcurrentHashMap;
 
-    invoke-virtual {p1}, Ljava/util/concurrent/ConcurrentHashMap;->keySet()Ljava/util/Set;
+    invoke-virtual {p1}, Ljava/util/concurrent/ConcurrentHashMap;->keySet()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;
 
     move-result-object p1
 
-    invoke-interface {p1}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+    invoke-virtual {p1}, Ljava/util/concurrent/ConcurrentHashMap$KeySetView;->iterator()Ljava/util/Iterator;
 
     move-result-object p1
     :try_end_3

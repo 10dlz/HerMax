@@ -113,17 +113,25 @@
     return-void
 .end method
 
-.method static synthetic access$300(Landroid/view/ViewGroup;)Landroid/view/View;
+.method static synthetic access$300(Landroid/view/ViewGroup;)V
     .locals 0
 
-    invoke-static {p0}, Lher/mod/HerProfileController;->findFirstRecyclerView(Landroid/view/ViewGroup;)Landroid/view/View;
+    invoke-static {p0}, Lher/mod/HerProfileController;->ensureCircleAvatarVisible(Landroid/view/ViewGroup;)V
+
+    return-void
+.end method
+
+.method static synthetic access$400(Landroid/view/ViewGroup;)Landroid/view/View;
+    .locals 0
+
+    invoke-static {p0}, Lher/mod/HerProfileController;->findNestedScrollView(Landroid/view/ViewGroup;)Landroid/view/View;
 
     move-result-object p0
 
     return-object p0
 .end method
 
-.method static synthetic access$400(Ljava/lang/String;)Landroid/graphics/Bitmap;
+.method static synthetic access$500(Ljava/lang/String;)Landroid/graphics/Bitmap;
     .locals 0
 
     invoke-static {p0}, Lher/mod/HerProfileController;->downloadAvatarBitmap(Ljava/lang/String;)Landroid/graphics/Bitmap;
@@ -133,7 +141,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$500()Ljava/util/concurrent/ConcurrentHashMap;
+.method static synthetic access$600()Ljava/util/concurrent/ConcurrentHashMap;
     .locals 1
 
     sget-object v0, Lher/mod/HerProfileController;->AVATAR_BMP_CACHE:Ljava/util/concurrent/ConcurrentHashMap;
@@ -141,7 +149,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$600()Landroid/os/Handler;
+.method static synthetic access$700()Landroid/os/Handler;
     .locals 1
 
     sget-object v0, Lher/mod/HerProfileController;->MAIN:Landroid/os/Handler;
@@ -156,11 +164,13 @@
 
     move-object/from16 v1, p1
 
+    invoke-static/range {p1 .. p1}, Lher/mod/HerProfileController;->ensureCircleAvatarVisible(Landroid/view/ViewGroup;)V
+
     invoke-virtual/range {p1 .. p1}, Landroid/view/ViewGroup;->getContext()Landroid/content/Context;
 
     move-result-object v2
 
-    if-eqz v2, :cond_5
+    if-eqz v2, :cond_4
 
     const-string v3, "tg_expand_avatar"
 
@@ -172,7 +182,7 @@
 
     if-nez v3, :cond_0
 
-    goto/16 :goto_2
+    goto/16 :goto_0
 
     :cond_0
     invoke-static/range {p1 .. p1}, Lher/mod/HerProfileController;->findAppBarLayout(Landroid/view/ViewGroup;)Landroid/view/ViewGroup;
@@ -190,31 +200,34 @@
 
     move-result-object v6
 
+    if-eqz v6, :cond_2
+
+    invoke-virtual {v3, v6}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+
+    :cond_2
+    invoke-virtual {v1, v5}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
+
+    move-result-object v6
+
     const v7, 0x7f610096
 
     const/4 v8, 0x0
 
-    if-eqz v6, :cond_2
+    if-eqz v6, :cond_3
 
     invoke-virtual {v6, v7}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
 
-    move-result-object v9
+    move-result-object v6
 
-    instance-of v9, v9, Lher/mod/HerProfileController$HeroStageHolder;
+    instance-of v6, v6, Lher/mod/HerProfileController$HeroStageHolder;
 
-    if-eqz v9, :cond_2
-
-    invoke-virtual {v6, v7}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Lher/mod/HerProfileController$HeroStageHolder;
+    if-eqz v6, :cond_3
 
     invoke-static {v0, v1, v8}, Lher/mod/HerProfileController;->updateHeroTitleAndPhoto(Ljava/lang/Object;Landroid/view/ViewGroup;Ljava/lang/CharSequence;)V
 
     return-void
 
-    :cond_2
+    :cond_3
     invoke-virtual {v2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v6
@@ -239,7 +252,7 @@
 
     iget v10, v10, Landroid/util/DisplayMetrics;->widthPixels:I
 
-    const/high16 v11, 0x43aa0000    # 340.0f
+    const/high16 v11, 0x43b40000    # 360.0f
 
     mul-float/2addr v11, v6
 
@@ -257,17 +270,29 @@
 
     iput v10, v11, Lher/mod/HerProfileController$HeroStageHolder;->maxHeightPx:I
 
-    new-instance v12, Landroid/widget/FrameLayout;
+    new-instance v10, Landroid/widget/FrameLayout;
 
-    invoke-direct {v12, v2}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v10, v2}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v12, v5}, Landroid/widget/FrameLayout;->setId(I)V
+    invoke-virtual {v10, v5}, Landroid/widget/FrameLayout;->setId(I)V
 
     iget v5, v9, Lher/mod/HerTheme;->surfaceElevated:I
 
-    invoke-virtual {v12, v5}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
+    invoke-virtual {v10, v5}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
 
-    invoke-virtual {v12, v4}, Landroid/widget/FrameLayout;->setClipChildren(Z)V
+    invoke-virtual {v10, v4}, Landroid/widget/FrameLayout;->setClipChildren(Z)V
+
+    const/16 v5, 0x8
+
+    invoke-virtual {v10, v5}, Landroid/widget/FrameLayout;->setVisibility(I)V
+
+    const/high16 v5, 0x41600000    # 14.0f
+
+    mul-float/2addr v5, v6
+
+    invoke-virtual {v10, v5}, Landroid/widget/FrameLayout;->setElevation(F)V
+
+    invoke-virtual {v10, v4}, Landroid/widget/FrameLayout;->setClickable(Z)V
 
     new-instance v5, Landroid/widget/ImageView;
 
@@ -279,27 +304,27 @@
 
     new-instance v9, Landroid/widget/FrameLayout$LayoutParams;
 
-    const/4 v13, -0x1
+    const/4 v12, -0x1
 
-    invoke-direct {v9, v13, v13}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v9, v12, v12}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v12, v5, v9}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v10, v5, v9}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     new-instance v9, Landroid/view/View;
 
     invoke-direct {v9, v2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    new-instance v14, Lher/mod/HerProfileController$2;
+    new-instance v13, Lher/mod/HerProfileController$2;
 
-    invoke-direct {v14}, Lher/mod/HerProfileController$2;-><init>()V
+    invoke-direct {v13}, Lher/mod/HerProfileController$2;-><init>()V
 
-    invoke-virtual {v9, v14}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v9, v13}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    new-instance v14, Landroid/widget/FrameLayout$LayoutParams;
+    new-instance v13, Landroid/widget/FrameLayout$LayoutParams;
 
-    invoke-direct {v14, v13, v13}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v13, v12, v12}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v12, v9, v14}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v10, v9, v13}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     new-instance v9, Landroid/widget/LinearLayout;
 
@@ -307,25 +332,25 @@
 
     invoke-virtual {v9, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    const/high16 v14, 0x41900000    # 18.0f
+    const/high16 v13, 0x41900000    # 18.0f
 
-    mul-float/2addr v14, v6
+    mul-float/2addr v13, v6
 
-    invoke-static {v14}, Ljava/lang/Math;->round(F)I
+    invoke-static {v13}, Ljava/lang/Math;->round(F)I
 
-    move-result v15
+    move-result v14
 
-    const/high16 v8, 0x41400000    # 12.0f
+    const/high16 v15, 0x41400000    # 12.0f
 
-    mul-float v16, v6, v8
+    mul-float v16, v6, v15
 
     invoke-static/range {v16 .. v16}, Ljava/lang/Math;->round(F)I
 
-    move-result v7
+    move-result v8
 
-    invoke-static {v14}, Ljava/lang/Math;->round(F)I
+    invoke-static {v13}, Ljava/lang/Math;->round(F)I
 
-    move-result v14
+    move-result v13
 
     const/high16 v16, 0x41800000    # 16.0f
 
@@ -333,15 +358,15 @@
 
     invoke-static/range {v16 .. v16}, Ljava/lang/Math;->round(F)I
 
-    move-result v8
+    move-result v7
 
-    invoke-virtual {v9, v15, v7, v14, v8}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v9, v14, v8, v13, v7}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     new-instance v7, Landroid/widget/TextView;
 
     invoke-direct {v7, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v7, v13}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v7, v12}, Landroid/widget/TextView;->setTextColor(I)V
 
     const/high16 v8, 0x41b00000    # 22.0f
 
@@ -367,7 +392,7 @@
 
     invoke-direct {v4, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    const-string v8, "\u0421\u0432\u0430\u0439\u043f \u0432\u0432\u0435\u0440\u0445 \u2014 \u0441\u0432\u0435\u0440\u043d\u0443\u0442\u044c \u0432 \u043a\u0440\u0443\u0433"
+    const-string v8, "\u0421\u0432\u0430\u0439\u043f \u0432\u0432\u0435\u0440\u0445 \u0438\u043b\u0438 \u0442\u0430\u043f \u2014 \u0441\u0432\u0435\u0440\u043d\u0443\u0442\u044c"
 
     invoke-virtual {v4, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -375,9 +400,7 @@
 
     invoke-virtual {v4, v8}, Landroid/widget/TextView;->setTextColor(I)V
 
-    const/high16 v8, 0x41400000    # 12.0f
-
-    invoke-virtual {v4, v8}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v4, v15}, Landroid/widget/TextView;->setTextSize(F)V
 
     const/high16 v8, 0x40000000    # 2.0f
 
@@ -397,81 +420,59 @@
 
     const/4 v6, -0x2
 
-    const/16 v14, 0x50
+    const/16 v13, 0x50
 
-    invoke-direct {v4, v13, v6, v14}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+    invoke-direct {v4, v12, v6, v13}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
-    invoke-virtual {v12, v9, v4}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v10, v9, v4}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    iput-object v12, v11, Lher/mod/HerProfileController$HeroStageHolder;->stage:Landroid/widget/FrameLayout;
+    iput-object v10, v11, Lher/mod/HerProfileController$HeroStageHolder;->stage:Landroid/widget/FrameLayout;
 
     iput-object v5, v11, Lher/mod/HerProfileController$HeroStageHolder;->heroImage:Landroid/widget/ImageView;
 
     iput-object v7, v11, Lher/mod/HerProfileController$HeroStageHolder;->nameOverlay:Landroid/widget/TextView;
 
-    const-string v4, "tg_avatar_start_expanded"
+    iput-boolean v8, v11, Lher/mod/HerProfileController$HeroStageHolder;->expanded:Z
 
-    invoke-static {v2, v4, v8}, Lher/mod/ModPrefs;->getBool(Landroid/content/Context;Ljava/lang/String;Z)Z
+    new-instance v4, Lher/mod/HerMotion$Spring;
 
-    move-result v4
-
-    iput-boolean v4, v11, Lher/mod/HerProfileController$HeroStageHolder;->expanded:Z
-
-    if-eqz v4, :cond_3
-
-    const/high16 v5, 0x3f800000    # 1.0f
-
-    goto :goto_0
-
-    :cond_3
     const/4 v5, 0x0
 
-    :goto_0
-    new-instance v6, Lher/mod/HerMotion$Spring;
+    invoke-direct {v4, v5}, Lher/mod/HerMotion$Spring;-><init>(F)V
 
-    invoke-direct {v6, v5}, Lher/mod/HerMotion$Spring;-><init>(F)V
+    const/high16 v5, 0x43d20000    # 420.0f
 
-    const/high16 v5, 0x43cd0000    # 410.0f
+    const v6, 0x3f428f5c    # 0.76f
 
-    const v7, 0x3f3d70a4    # 0.74f
+    invoke-virtual {v4, v5, v6}, Lher/mod/HerMotion$Spring;->configure(FF)Lher/mod/HerMotion$Spring;
 
-    invoke-virtual {v6, v5, v7}, Lher/mod/HerMotion$Spring;->configure(FF)Lher/mod/HerMotion$Spring;
+    move-result-object v4
 
-    move-result-object v5
+    const v5, 0x3b03126f    # 0.002f
 
-    const v6, 0x3b03126f    # 0.002f
+    invoke-virtual {v4, v5}, Lher/mod/HerMotion$Spring;->setPrecision(F)Lher/mod/HerMotion$Spring;
 
-    invoke-virtual {v5, v6}, Lher/mod/HerMotion$Spring;->setPrecision(F)Lher/mod/HerMotion$Spring;
+    move-result-object v4
 
-    move-result-object v5
+    new-instance v5, Lher/mod/HerProfileController$3;
 
-    new-instance v6, Lher/mod/HerProfileController$3;
+    invoke-direct {v5, v11, v1}, Lher/mod/HerProfileController$3;-><init>(Lher/mod/HerProfileController$HeroStageHolder;Landroid/view/ViewGroup;)V
 
-    invoke-direct {v6, v11, v1}, Lher/mod/HerProfileController$3;-><init>(Lher/mod/HerProfileController$HeroStageHolder;Landroid/view/ViewGroup;)V
+    invoke-virtual {v4, v5}, Lher/mod/HerMotion$Spring;->setListener(Lher/mod/HerMotion$SpringUpdateListener;)Lher/mod/HerMotion$Spring;
 
-    invoke-virtual {v5, v6}, Lher/mod/HerMotion$Spring;->setListener(Lher/mod/HerMotion$SpringUpdateListener;)Lher/mod/HerMotion$Spring;
+    move-result-object v4
 
-    move-result-object v5
+    iput-object v4, v11, Lher/mod/HerProfileController$HeroStageHolder;->expandSpring:Lher/mod/HerMotion$Spring;
 
-    iput-object v5, v11, Lher/mod/HerProfileController$HeroStageHolder;->expandSpring:Lher/mod/HerMotion$Spring;
+    const v4, 0x7f610096
 
-    const v5, 0x7f610096
+    invoke-virtual {v10, v4, v11}, Landroid/widget/FrameLayout;->setTag(ILjava/lang/Object;)V
 
-    invoke-virtual {v12, v5, v11}, Landroid/widget/FrameLayout;->setTag(ILjava/lang/Object;)V
+    new-instance v4, Landroid/view/ViewGroup$LayoutParams;
 
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {v4, v12, v8}, Landroid/view/ViewGroup$LayoutParams;-><init>(II)V
 
-    if-eqz v4, :cond_4
-
-    goto :goto_1
-
-    :cond_4
-    move v10, v8
-
-    :goto_1
-    invoke-direct {v5, v13, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v3, v12, v8, v5}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v10, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     invoke-static {v2}, Landroid/view/ViewConfiguration;->get(Landroid/content/Context;)Landroid/view/ViewConfiguration;
 
@@ -485,7 +486,7 @@
 
     invoke-direct {v4, v2, v11}, Lher/mod/HerProfileController$4;-><init>(ILher/mod/HerProfileController$HeroStageHolder;)V
 
-    invoke-virtual {v12, v4}, Landroid/widget/FrameLayout;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+    invoke-virtual {v10, v4}, Landroid/widget/FrameLayout;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
     invoke-static {v1, v3, v11, v2}, Lher/mod/HerProfileController;->bindHeaderExpandGesture(Landroid/view/ViewGroup;Landroid/view/ViewGroup;Lher/mod/HerProfileController$HeroStageHolder;I)V
 
@@ -495,8 +496,8 @@
 
     return-void
 
-    :cond_5
-    :goto_2
+    :cond_4
+    :goto_0
     return-void
 .end method
 
@@ -1007,6 +1008,73 @@
     return-object v0
 .end method
 
+.method private static ensureCircleAvatarVisible(Landroid/view/ViewGroup;)V
+    .locals 2
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    const v0, 0x7f0909a0
+
+    invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_4
+
+    invoke-virtual {p0}, Landroid/view/View;->getAlpha()F
+
+    move-result v0
+
+    const v1, 0x3f7d70a4    # 0.99f
+
+    cmpg-float v0, v0, v1
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    if-gez v0, :cond_1
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->setAlpha(F)V
+
+    :cond_1
+    invoke-virtual {p0}, Landroid/view/View;->getScaleX()F
+
+    move-result v0
+
+    cmpl-float v0, v0, v1
+
+    if-eqz v0, :cond_2
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->setScaleX(F)V
+
+    :cond_2
+    invoke-virtual {p0}, Landroid/view/View;->getScaleY()F
+
+    move-result v0
+
+    cmpl-float v0, v0, v1
+
+    if-eqz v0, :cond_3
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->setScaleY(F)V
+
+    :cond_3
+    invoke-virtual {p0}, Landroid/view/View;->getVisibility()I
+
+    move-result v0
+
+    if-eqz v0, :cond_4
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_4
+    return-void
+.end method
+
 .method private static findAppBarLayout(Landroid/view/ViewGroup;)Landroid/view/ViewGroup;
     .locals 6
 
@@ -1104,7 +1172,7 @@
     return-object v0
 .end method
 
-.method private static findFirstRecyclerView(Landroid/view/ViewGroup;)Landroid/view/View;
+.method private static findNestedScrollView(Landroid/view/ViewGroup;)Landroid/view/View;
     .locals 7
 
     const/4 v0, 0x0
@@ -1147,7 +1215,7 @@
 
     move-result-object v5
 
-    const-string v6, "RecyclerView"
+    const-string v6, "NestedScrollView"
 
     invoke-virtual {v5, v6}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
@@ -1171,7 +1239,7 @@
 
     check-cast v3, Landroid/view/ViewGroup;
 
-    invoke-static {v3}, Lher/mod/HerProfileController;->findFirstRecyclerView(Landroid/view/ViewGroup;)Landroid/view/View;
+    invoke-static {v3}, Lher/mod/HerProfileController;->findNestedScrollView(Landroid/view/ViewGroup;)Landroid/view/View;
 
     move-result-object v3
 
@@ -1244,6 +1312,126 @@
     const/4 p0, 0x0
 
     return-object p0
+.end method
+
+.method private static hasVisiblePixels(Landroid/graphics/Bitmap;)Z
+    .locals 7
+
+    const/4 v0, 0x0
+
+    if-eqz p0, :cond_3
+
+    invoke-virtual {p0}, Landroid/graphics/Bitmap;->isRecycled()Z
+
+    move-result v1
+
+    if-nez v1, :cond_3
+
+    invoke-virtual {p0}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v1
+
+    const/4 v2, 0x4
+
+    if-lt v1, v2, :cond_3
+
+    invoke-virtual {p0}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result v1
+
+    if-ge v1, v2, :cond_0
+
+    goto :goto_1
+
+    :cond_0
+    invoke-virtual {p0}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v1
+
+    invoke-virtual {p0}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result v2
+
+    div-int/lit8 v3, v1, 0x2
+
+    div-int/lit8 v4, v2, 0x2
+
+    filled-new-array {v3, v4}, [I
+
+    move-result-object v3
+
+    div-int/lit8 v4, v1, 0x3
+
+    div-int/lit8 v5, v2, 0x3
+
+    filled-new-array {v4, v5}, [I
+
+    move-result-object v6
+
+    mul-int/lit8 v1, v1, 0x2
+
+    div-int/lit8 v1, v1, 0x3
+
+    filled-new-array {v1, v5}, [I
+
+    move-result-object v5
+
+    mul-int/lit8 v2, v2, 0x2
+
+    div-int/lit8 v2, v2, 0x3
+
+    filled-new-array {v4, v2}, [I
+
+    move-result-object v4
+
+    filled-new-array {v1, v2}, [I
+
+    move-result-object v1
+
+    filled-new-array {v3, v6, v5, v4, v1}, [[I
+
+    move-result-object v1
+
+    move v2, v0
+
+    :goto_0
+    const/4 v3, 0x5
+
+    if-ge v2, v3, :cond_2
+
+    aget-object v3, v1, v2
+
+    aget v4, v3, v0
+
+    const/4 v5, 0x1
+
+    aget v3, v3, v5
+
+    invoke-virtual {p0, v4, v3}, Landroid/graphics/Bitmap;->getPixel(II)I
+
+    move-result v3
+
+    invoke-static {v3}, Landroid/graphics/Color;->alpha(I)I
+
+    move-result v3
+
+    const/16 v4, 0x14
+
+    if-le v3, v4, :cond_1
+
+    return v5
+
+    :cond_1
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_0
+
+    :cond_2
+    return v0
+
+    :cond_3
+    :goto_1
+    return v0
 .end method
 
 .method private static isBadgesStripView(Landroid/view/View;)Z
@@ -1723,22 +1911,15 @@
 .method private static updateHeroTitleAndPhoto(Ljava/lang/Object;Landroid/view/ViewGroup;Ljava/lang/CharSequence;)V
     .locals 3
 
-    invoke-static {p1}, Lher/mod/HerProfileController;->findAppBarLayout(Landroid/view/ViewGroup;)Landroid/view/ViewGroup;
+    invoke-static {p1}, Lher/mod/HerProfileController;->ensureCircleAvatarVisible(Landroid/view/ViewGroup;)V
+
+    const v0, 0x7f610095
+
+    invoke-virtual {p1, v0}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
 
     move-result-object v0
 
-    if-nez v0, :cond_0
-
-    return-void
-
-    :cond_0
-    const v1, 0x7f610095
-
-    invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_6
+    if-eqz v0, :cond_7
 
     const v1, 0x7f610096
 
@@ -1748,113 +1929,51 @@
 
     instance-of v2, v2, Lher/mod/HerProfileController$HeroStageHolder;
 
-    if-nez v2, :cond_1
+    if-nez v2, :cond_0
 
-    goto/16 :goto_1
+    goto/16 :goto_3
 
-    :cond_1
+    :cond_0
     invoke-virtual {v0, v1}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lher/mod/HerProfileController$HeroStageHolder;
 
-    if-eqz p2, :cond_2
+    if-eqz p2, :cond_1
 
     invoke-interface {p2}, Ljava/lang/CharSequence;->length()I
 
     move-result v1
 
-    if-lez v1, :cond_2
+    if-lez v1, :cond_1
 
     iget-object v1, v0, Lher/mod/HerProfileController$HeroStageHolder;->nameOverlay:Landroid/widget/TextView;
 
     invoke-virtual {v1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    :cond_2
-    const p2, 0x7f0909a0
-
-    invoke-virtual {p1, p2}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
-
-    move-result-object p1
-
-    iget-object p2, v0, Lher/mod/HerProfileController$HeroStageHolder;->heroImage:Landroid/widget/ImageView;
-
-    invoke-virtual {p2}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
-
-    move-result-object p2
-
-    if-nez p2, :cond_3
-
-    if-eqz p1, :cond_3
-
-    invoke-virtual {p1}, Landroid/view/View;->getWidth()I
-
-    move-result p2
-
-    if-lez p2, :cond_3
-
-    invoke-virtual {p1}, Landroid/view/View;->getHeight()I
-
-    move-result p2
-
-    if-lez p2, :cond_3
-
-    :try_start_0
-    invoke-virtual {p1}, Landroid/view/View;->getWidth()I
-
-    move-result p2
-
-    invoke-virtual {p1}, Landroid/view/View;->getHeight()I
-
-    move-result v1
-
-    sget-object v2, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
-
-    invoke-static {p2, v1, v2}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
-
-    move-result-object p2
-
-    new-instance v1, Landroid/graphics/Canvas;
-
-    invoke-direct {v1, p2}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
-
-    invoke-virtual {p1, v1}, Landroid/view/View;->draw(Landroid/graphics/Canvas;)V
-
-    iget-object p1, v0, Lher/mod/HerProfileController$HeroStageHolder;->heroImage:Landroid/widget/ImageView;
-
-    invoke-virtual {p1, p2}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    goto :goto_0
-
-    :catchall_0
-    move-exception p1
-
-    :goto_0
-    nop
-
-    :cond_3
+    :cond_1
     invoke-static {p0}, Lher/mod/HerCoreV3;->extractProfileAvatarUrl(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
-    if-eqz p0, :cond_5
+    const/4 p2, 0x1
+
+    if-eqz p0, :cond_3
 
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
-    move-result p1
+    move-result v1
 
-    if-nez p1, :cond_5
+    if-nez v1, :cond_3
 
-    iget-object p1, v0, Lher/mod/HerProfileController$HeroStageHolder;->loadedUrl:Ljava/lang/String;
+    iget-object v1, v0, Lher/mod/HerProfileController$HeroStageHolder;->loadedUrl:Ljava/lang/String;
 
-    invoke-virtual {p0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result p1
+    move-result v1
 
-    if-nez p1, :cond_5
+    if-nez v1, :cond_3
 
     iput-object p0, v0, Lher/mod/HerProfileController$HeroStageHolder;->loadedUrl:Ljava/lang/String;
 
@@ -1866,21 +1985,23 @@
 
     check-cast p1, Landroid/graphics/Bitmap;
 
-    if-eqz p1, :cond_4
+    if-eqz p1, :cond_2
 
     invoke-virtual {p1}, Landroid/graphics/Bitmap;->isRecycled()Z
 
-    move-result p2
+    move-result v1
 
-    if-nez p2, :cond_4
+    if-nez v1, :cond_2
 
     iget-object p0, v0, Lher/mod/HerProfileController$HeroStageHolder;->heroImage:Landroid/widget/ImageView;
 
     invoke-virtual {p0, p1}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
+    iput-boolean p2, v0, Lher/mod/HerProfileController$HeroStageHolder;->hasValidPhoto:Z
+
     return-void
 
-    :cond_4
+    :cond_2
     sget-object p1, Lher/mod/HerProfileController;->IMG_POOL:Ljava/util/concurrent/ExecutorService;
 
     new-instance p2, Lher/mod/HerProfileController$6;
@@ -1889,11 +2010,93 @@
 
     invoke-interface {p1, p2}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
+    goto :goto_1
+
+    :cond_3
+    iget-boolean p0, v0, Lher/mod/HerProfileController$HeroStageHolder;->hasValidPhoto:Z
+
+    if-nez p0, :cond_5
+
+    const p0, 0x7f0909a0
+
+    invoke-virtual {p1, p0}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_6
+
+    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
+
+    move-result p1
+
+    const/16 v1, 0x10
+
+    if-le p1, v1, :cond_6
+
+    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
+
+    move-result p1
+
+    if-le p1, v1, :cond_6
+
+    :try_start_0
+    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
+
+    move-result p1
+
+    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
+
+    move-result v1
+
+    sget-object v2, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
+
+    invoke-static {p1, v1, v2}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
+
+    move-result-object p1
+
+    new-instance v1, Landroid/graphics/Canvas;
+
+    invoke-direct {v1, p1}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->draw(Landroid/graphics/Canvas;)V
+
+    invoke-static {p1}, Lher/mod/HerProfileController;->hasVisiblePixels(Landroid/graphics/Bitmap;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_4
+
+    iget-object p0, v0, Lher/mod/HerProfileController$HeroStageHolder;->heroImage:Landroid/widget/ImageView;
+
+    invoke-virtual {p0, p1}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
+
+    iput-boolean p2, v0, Lher/mod/HerProfileController$HeroStageHolder;->hasValidPhoto:Z
+
+    goto :goto_0
+
+    :cond_4
+    invoke-virtual {p1}, Landroid/graphics/Bitmap;->recycle()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p0
+
+    :goto_0
+    goto :goto_2
+
     :cond_5
-    return-void
+    :goto_1
+    nop
 
     :cond_6
-    :goto_1
+    :goto_2
+    return-void
+
+    :cond_7
+    :goto_3
     return-void
 .end method
 

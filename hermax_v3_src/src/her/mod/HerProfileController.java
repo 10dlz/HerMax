@@ -247,23 +247,39 @@ public final class HerProfileController {
         FrameLayout stage;
         ImageView heroImage;
         TextView nameOverlay;
-        TextView hintChip;
         HerMotion.Spring expandSpring;
         boolean expanded = false;
+        boolean hasValidPhoto = false;
         String loadedUrl = "";
         int maxHeightPx;
     }
 
+    private static void ensureCircleAvatarVisible(ViewGroup rootView) {
+        if (rootView == null) return;
+        View circleAvatar = rootView.findViewById(ID_MAX_AVATAR_VIEW);
+        if (circleAvatar != null) {
+            if (circleAvatar.getAlpha() < 0.99f) circleAvatar.setAlpha(1f);
+            if (circleAvatar.getScaleX() != 1f) circleAvatar.setScaleX(1f);
+            if (circleAvatar.getScaleY() != 1f) circleAvatar.setScaleY(1f);
+            if (circleAvatar.getVisibility() != View.VISIBLE) circleAvatar.setVisibility(View.VISIBLE);
+        }
+    }
+
     private static void attachOrUpdateHeroAvatar(final Object profileScreen, final ViewGroup rootView) {
+        ensureCircleAvatarVisible(rootView);
         final Context ctx = rootView.getContext();
         if (ctx == null || !ModPrefs.getBool(ctx, "tg_expand_avatar", true)) return;
         final ViewGroup appBar = findAppBarLayout(rootView);
         if (appBar == null) return;
 
-        View existing = appBar.findViewById(ID_TG_HERO_STAGE);
-        HeroStageHolder holder;
+        // Clean up any legacy stage that might have been attached inside AppBarLayout
+        View legacyInAppBar = appBar.findViewById(ID_TG_HERO_STAGE);
+        if (legacyInAppBar != null) {
+            appBar.removeView(legacyInAppBar);
+        }
+
+        View existing = rootView.findViewById(ID_TG_HERO_STAGE);
         if (existing != null && existing.getTag(TAG_HERO_CTRL) instanceof HeroStageHolder) {
-            holder = (HeroStageHolder) existing.getTag(TAG_HERO_CTRL);
             updateHeroTitleAndPhoto(profileScreen, rootView, null);
             return;
         }
@@ -271,15 +287,21 @@ public final class HerProfileController {
         final float d = ctx.getResources().getDisplayMetrics().density;
         final HerTheme theme = HerTheme.resolve(ctx);
         int screenW = ctx.getResources().getDisplayMetrics().widthPixels;
-        final int targetHeight = Math.min(screenW, Math.round(340f * d));
+        final int targetHeight = Math.min(screenW, Math.round(360f * d));
 
         final HeroStageHolder h = new HeroStageHolder();
         h.maxHeightPx = targetHeight;
 
+        // Attach hero overlay to CoordinatorLayout rootView (NEVER inside AppBarLayout index 0!),
+        // and keep it View.GONE at rest so MAX's native CollapsingToolbarLayout & avatar (0x7f0909a0)
+        // are 100% untouched and can NEVER disappear or lose scroll behavior.
         FrameLayout stage = new FrameLayout(ctx);
         stage.setId(ID_TG_HERO_STAGE);
         stage.setBackgroundColor(theme.surfaceElevated);
         stage.setClipChildren(true);
+        stage.setVisibility(View.GONE);
+        stage.setElevation(14f * d);
+        stage.setClickable(true);
 
         ImageView heroIv = new ImageView(ctx);
         heroIv.setScaleType(ImageView.ScaleType.CENTER_CROP);
@@ -319,7 +341,7 @@ public final class HerProfileController {
         bottomInfo.addView(nameTv);
 
         TextView collapseHint = new TextView(ctx);
-        collapseHint.setText("Свайп вверх — свернуть в круг");
+        collapseHint.setText("Свайп вверх или тап — свернуть");
         collapseHint.setTextColor(0xCCFFFFFF);
         collapseHint.setTextSize(12f);
         collapseHint.setPadding(0, Math.round(2 * d), 0, 0);
@@ -331,44 +353,45 @@ public final class HerProfileController {
         h.stage = stage;
         h.heroImage = heroIv;
         h.nameOverlay = nameTv;
+        h.expanded = false;
 
-        boolean startOpen = ModPrefs.getBool(ctx, "tg_avatar_start_expanded", false);
-        h.expanded = startOpen;
-        float initProg = startOpen ? 1f : 0f;
-
-        h.expandSpring = new HerMotion.Spring(initProg).configure(410f, 0.74f).setPrecision(0.002f)
+        h.expandSpring = new HerMotion.Spring(0f).configure(420f, 0.76f).setPrecision(0.002f)
                 .setListener(new HerMotion.SpringUpdateListener() {
                     @Override
                     public void onSpringUpdate(float prog, float vel) {
                         float k = Math.max(0f, Math.min(1.06f, prog));
-                        int curH = Math.round(h.maxHeightPx * Math.min(1f, k));
+                        if (k <= 0.01f || !h.hasValidPhoto) {
+                            if (h.stage.getVisibility() != View.GONE) {
+                                h.stage.setVisibility(View.GONE);
+                            }
+                            h.stage.setAlpha(0f);
+                            ensureCircleAvatarVisible(rootView);
+                            return;
+                        }
+                        if (h.stage.getVisibility() != View.VISIBLE) {
+                            h.stage.setVisibility(View.VISIBLE);
+                            h.stage.bringToFront();
+                        }
+                        int curH = Math.max(1, Math.round(h.maxHeightPx * Math.min(1f, k)));
                         ViewGroup.LayoutParams lp = h.stage.getLayoutParams();
                         if (lp != null && lp.height != curH) {
                             lp.height = curH;
                             h.stage.setLayoutParams(lp);
                         }
-                        h.stage.setAlpha(Math.min(1f, k * 1.25f));
-                        float imgScale = 1.08f - 0.08f * Math.min(1f, k);
+                        h.stage.setAlpha(Math.min(1f, k * 1.35f));
+                        float imgScale = 1.07f - 0.07f * Math.min(1f, k);
                         h.heroImage.setScaleX(imgScale);
                         h.heroImage.setScaleY(imgScale);
-
-                        View circleAvatar = rootView.findViewById(ID_MAX_AVATAR_VIEW);
-                        if (circleAvatar != null) {
-                            float ca = Math.max(0f, 1f - k * 1.35f);
-                            circleAvatar.setAlpha(ca);
-                            float cs = 0.75f + 0.25f * ca;
-                            circleAvatar.setScaleX(cs);
-                            circleAvatar.setScaleY(cs);
-                        }
+                        // NEVER hide or zero-alpha MAX's native circular avatar (0x7f0909a0)!
+                        ensureCircleAvatarVisible(rootView);
                     }
                 });
 
         stage.setTag(TAG_HERO_CTRL, h);
-        ViewGroup.LayoutParams slp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, startOpen ? targetHeight : 0);
-        appBar.addView(stage, 0, slp);
+        ViewGroup.LayoutParams slp = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0);
+        rootView.addView(stage, slp);
 
-        // Collapse on vertical swipe up or tap on expanded stage
+        // Collapse smoothly on vertical swipe up or tap on expanded stage
         final int touchSlop = ViewConfiguration.get(ctx).getScaledTouchSlop();
         stage.setOnTouchListener(new View.OnTouchListener() {
             float downY;
@@ -384,20 +407,20 @@ public final class HerProfileController {
                     float dy = ev.getRawY() - downY;
                     if (Math.abs(dy) > touchSlop) {
                         dragging = true;
-                        v.getParent().requestDisallowInterceptTouchEvent(true);
-                        float frac = Math.max(0f, Math.min(1f, 1f + dy / Math.max(1f, h.maxHeightPx * 0.75f)));
+                        if (v.getParent() != null) v.getParent().requestDisallowInterceptTouchEvent(true);
+                        float frac = Math.max(0f, Math.min(1f, 1f + dy / Math.max(1f, h.maxHeightPx * 0.72f)));
                         h.expandSpring.snapTo(frac);
                     }
                     return true;
                 } else if (act == MotionEvent.ACTION_UP || act == MotionEvent.ACTION_CANCEL) {
                     float dy = ev.getRawY() - downY;
-                    if (!dragging || dy < -touchSlop * 1.4f || h.expandSpring.getValue() < 0.68f) {
+                    if (!dragging || dy < -touchSlop * 1.3f || h.expandSpring.getValue() < 0.68f) {
                         HerMotion.hapticTick(v);
                         h.expanded = false;
-                        h.expandSpring.configure(430f, 0.76f).animateTo(0f);
+                        h.expandSpring.configure(440f, 0.78f).animateTo(0f);
                     } else {
                         h.expanded = true;
-                        h.expandSpring.configure(430f, 0.72f).animateTo(1f);
+                        h.expandSpring.configure(430f, 0.74f).animateTo(1f);
                     }
                     return true;
                 }
@@ -405,7 +428,7 @@ public final class HerProfileController {
             }
         });
 
-        // Attach vertical pull/swipe-to-expand gesture directly onto the circular avatar & header area!
+        // Attach intentional pull-down-from-top gesture without interfering with normal scrolling or clicks
         bindHeaderExpandGesture(rootView, appBar, h, touchSlop);
         updateHeroTitleAndPhoto(profileScreen, rootView, null);
     }
@@ -415,163 +438,104 @@ public final class HerProfileController {
         appBar.post(new Runnable() {
             @Override
             public void run() {
-                final View circleAvatar = rootView.findViewById(ID_MAX_AVATAR_VIEW);
-                final View.OnTouchListener headerTouch = new View.OnTouchListener() {
+                ensureCircleAvatarVisible(rootView);
+                final View scrollHost = findNestedScrollView(rootView);
+                if (scrollHost == null) return;
+
+                // Only trigger Telegram-style hero expansion on intentional downward over-pull
+                // when BOTH NestedScrollView is at top (scrollY == 0) AND AppBarLayout is fully expanded (top >= 0)
+                // AND a real non-empty photo bitmap is actually loaded!
+                scrollHost.setOnTouchListener(new View.OnTouchListener() {
                     float startY, startX;
-                    boolean activePull;
+                    boolean pullingFromTop;
 
                     @Override
                     public boolean onTouch(View v, MotionEvent ev) {
-                        if (h.expanded) return false;
                         int a = ev.getActionMasked();
                         if (a == MotionEvent.ACTION_DOWN) {
                             startY = ev.getRawY();
                             startX = ev.getRawX();
-                            activePull = false;
+                            pullingFromTop = false;
                             return false;
                         } else if (a == MotionEvent.ACTION_MOVE) {
                             float dy = ev.getRawY() - startY;
                             float dx = ev.getRawX() - startX;
-                            if (!activePull && Math.abs(dy) > touchSlop * 1.15f && Math.abs(dy) > Math.abs(dx) * 1.25f) {
-                                boolean overAvatar = (v == circleAvatar);
-                                if (!overAvatar && circleAvatar != null) {
-                                    int[] loc = new int[2];
-                                    circleAvatar.getLocationOnScreen(loc);
-                                    float rx = ev.getRawX(), ry = startY;
-                                    overAvatar = rx >= loc[0] - 48 && rx <= loc[0] + circleAvatar.getWidth() + 48
-                                            && ry >= loc[1] - 48 && ry <= loc[1] + circleAvatar.getHeight() + 64;
-                                }
-                                if (dy > touchSlop * 1.15f || (overAvatar && dy < -touchSlop * 1.15f)) {
-                                    activePull = true;
-                                    HerMotion.hapticTick(v);
-                                    if (v.getParent() != null) {
-                                        v.getParent().requestDisallowInterceptTouchEvent(true);
-                                    }
-                                }
+                            if (h.expanded && dy < -touchSlop * 1.4f && Math.abs(dy) > Math.abs(dx) * 1.3f) {
+                                h.expanded = false;
+                                h.expandSpring.configure(430f, 0.78f).animateTo(0f);
+                                return false;
                             }
-                            if (activePull) {
-                                float dist = Math.abs(dy);
-                                float frac = Math.max(0.06f, Math.min(1f, dist / (h.maxHeightPx * 0.50f)));
+                            boolean atVeryTop = (v.getScrollY() <= 0) && (appBar.getTop() >= 0);
+                            if (!h.expanded && h.hasValidPhoto && atVeryTop
+                                    && dy > touchSlop * 2.2f && dy > Math.abs(dx) * 1.5f) {
+                                if (!pullingFromTop) {
+                                    pullingFromTop = true;
+                                    HerMotion.hapticTick(v);
+                                }
+                                float frac = Math.max(0.06f, Math.min(1f, (dy - touchSlop * 1.8f) / (h.maxHeightPx * 0.55f)));
                                 h.expandSpring.snapTo(frac);
                                 return true;
                             }
                         } else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) {
-                            if (activePull) {
-                                activePull = false;
-                                if (h.expandSpring.getValue() > 0.22f) {
+                            if (pullingFromTop) {
+                                pullingFromTop = false;
+                                if (h.expandSpring.getValue() > 0.28f) {
                                     h.expanded = true;
-                                    h.expandSpring.configure(390f, 0.70f).animateTo(1f);
+                                    h.expandSpring.configure(390f, 0.72f).animateTo(1f);
                                 } else {
                                     h.expanded = false;
-                                    h.expandSpring.configure(440f, 0.76f).animateTo(0f);
+                                    h.expandSpring.configure(440f, 0.78f).animateTo(0f);
                                 }
                                 return true;
                             }
                         }
                         return false;
                     }
-                };
-
-                if (circleAvatar != null) {
-                    circleAvatar.setOnTouchListener(headerTouch);
-                }
-                View gestureTarget = (circleAvatar != null && circleAvatar.getParent() instanceof View)
-                        ? (View) circleAvatar.getParent() : appBar;
-                if (gestureTarget != circleAvatar) {
-                    gestureTarget.setOnTouchListener(headerTouch);
-                }
-
-                // Also allow classic Telegram pull-down at top of profile list & scroll-up to collapse
-                final View listRv = findFirstRecyclerView(rootView);
-                if (listRv != null) {
-                    listRv.setOnTouchListener(new View.OnTouchListener() {
-                        float startY, startX;
-                        boolean pullingFromTop;
-
-                        @Override
-                        public boolean onTouch(View v, MotionEvent ev) {
-                            int a = ev.getActionMasked();
-                            if (a == MotionEvent.ACTION_DOWN) {
-                                startY = ev.getRawY();
-                                startX = ev.getRawX();
-                                pullingFromTop = false;
-                                return false;
-                            } else if (a == MotionEvent.ACTION_MOVE) {
-                                float dy = ev.getRawY() - startY;
-                                float dx = ev.getRawX() - startX;
-                                if (h.expanded && dy < -touchSlop * 1.4f && Math.abs(dy) > Math.abs(dx) * 1.3f) {
-                                    h.expanded = false;
-                                    h.expandSpring.configure(430f, 0.76f).animateTo(0f);
-                                    return false;
-                                }
-                                if (!h.expanded && !v.canScrollVertically(-1) && dy > touchSlop * 1.3f && dy > Math.abs(dx) * 1.3f) {
-                                    if (!pullingFromTop) {
-                                        pullingFromTop = true;
-                                        HerMotion.hapticTick(v);
-                                    }
-                                    float frac = Math.max(0.05f, Math.min(1f, (dy - touchSlop) / (h.maxHeightPx * 0.55f)));
-                                    h.expandSpring.snapTo(frac);
-                                    return true;
-                                }
-                            } else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) {
-                                if (pullingFromTop) {
-                                    pullingFromTop = false;
-                                    if (h.expandSpring.getValue() > 0.24f) {
-                                        h.expanded = true;
-                                        h.expandSpring.configure(390f, 0.70f).animateTo(1f);
-                                    } else {
-                                        h.expanded = false;
-                                        h.expandSpring.configure(440f, 0.76f).animateTo(0f);
-                                    }
-                                    return true;
-                                }
-                            }
-                            return false;
-                        }
-                    });
-                }
+                });
             }
         });
     }
 
-    private static View findFirstRecyclerView(ViewGroup root) {
+    private static View findNestedScrollView(ViewGroup root) {
         if (root == null) return null;
         for (int i = 0, n = root.getChildCount(); i < n; i++) {
             View c = root.getChildAt(i);
             if (c == null) continue;
             Class<?> cl = c.getClass();
             while (cl != null && cl != Object.class) {
-                if (cl.getName().endsWith("RecyclerView")) return c;
+                if (cl.getName().endsWith("NestedScrollView")) return c;
                 cl = cl.getSuperclass();
             }
             if (c instanceof ViewGroup) {
-                View hit = findFirstRecyclerView((ViewGroup) c);
+                View hit = findNestedScrollView((ViewGroup) c);
                 if (hit != null) return hit;
             }
         }
         return null;
     }
 
+    private static boolean hasVisiblePixels(Bitmap bmp) {
+        if (bmp == null || bmp.isRecycled() || bmp.getWidth() < 4 || bmp.getHeight() < 4) return false;
+        int w = bmp.getWidth();
+        int h = bmp.getHeight();
+        int[][] pts = new int[][]{
+                {w / 2, h / 2}, {w / 3, h / 3}, {2 * w / 3, h / 3},
+                {w / 3, 2 * h / 3}, {2 * w / 3, 2 * h / 3}
+        };
+        for (int[] p : pts) {
+            if (Color.alpha(bmp.getPixel(p[0], p[1])) > 20) return true;
+        }
+        return false;
+    }
+
     private static void updateHeroTitleAndPhoto(Object profileScreen, ViewGroup rootView, CharSequence optTitle) {
-        ViewGroup appBar = findAppBarLayout(rootView);
-        if (appBar == null) return;
-        View stageView = appBar.findViewById(ID_TG_HERO_STAGE);
+        ensureCircleAvatarVisible(rootView);
+        View stageView = rootView.findViewById(ID_TG_HERO_STAGE);
         if (stageView == null || !(stageView.getTag(TAG_HERO_CTRL) instanceof HeroStageHolder)) return;
         final HeroStageHolder h = (HeroStageHolder) stageView.getTag(TAG_HERO_CTRL);
 
         if (optTitle != null && optTitle.length() > 0) {
             h.nameOverlay.setText(optTitle);
-        }
-
-        // Fallback immediate snapshot from circular avatar view if hero has no image yet
-        View circleAvatar = rootView.findViewById(ID_MAX_AVATAR_VIEW);
-        if (h.heroImage.getDrawable() == null && circleAvatar != null && circleAvatar.getWidth() > 0 && circleAvatar.getHeight() > 0) {
-            try {
-                Bitmap snap = Bitmap.createBitmap(circleAvatar.getWidth(), circleAvatar.getHeight(), Bitmap.Config.ARGB_8888);
-                Canvas c = new Canvas(snap);
-                circleAvatar.draw(c);
-                h.heroImage.setImageBitmap(snap);
-            } catch (Throwable ignored) {}
         }
 
         final String url = HerCoreV3.extractProfileAvatarUrl(profileScreen);
@@ -580,24 +544,42 @@ public final class HerProfileController {
             Bitmap cached = AVATAR_BMP_CACHE.get(url);
             if (cached != null && !cached.isRecycled()) {
                 h.heroImage.setImageBitmap(cached);
+                h.hasValidPhoto = true;
                 return;
             }
             IMG_POOL.execute(new Runnable() {
                 @Override
                 public void run() {
                     final Bitmap bmp = downloadAvatarBitmap(url);
-                    if (bmp != null) {
+                    if (bmp != null && !bmp.isRecycled()) {
                         if (AVATAR_BMP_CACHE.size() > 28) AVATAR_BMP_CACHE.clear();
                         AVATAR_BMP_CACHE.put(url, bmp);
                         MAIN.post(new Runnable() {
                             @Override
                             public void run() {
                                 h.heroImage.setImageBitmap(bmp);
+                                h.hasValidPhoto = true;
                             }
                         });
                     }
                 }
             });
+        } else if (!h.hasValidPhoto) {
+            // Safe validated snapshot only if URL wasn't available yet and view actually has non-blank pixels
+            View circleAvatar = rootView.findViewById(ID_MAX_AVATAR_VIEW);
+            if (circleAvatar != null && circleAvatar.getWidth() > 16 && circleAvatar.getHeight() > 16) {
+                try {
+                    Bitmap snap = Bitmap.createBitmap(circleAvatar.getWidth(), circleAvatar.getHeight(), Bitmap.Config.ARGB_8888);
+                    Canvas c = new Canvas(snap);
+                    circleAvatar.draw(c);
+                    if (hasVisiblePixels(snap)) {
+                        h.heroImage.setImageBitmap(snap);
+                        h.hasValidPhoto = true;
+                    } else {
+                        snap.recycle();
+                    }
+                } catch (Throwable ignored) {}
+            }
         }
     }
 
