@@ -12,16 +12,16 @@ INDEX_PATH = HERSTORE / "index.html"
 SITEMAP_PATH = HERSTORE / "sitemap.xml"
 BASE_URL = "https://herstore.pages.dev"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "26"
+ASSET_VER = "28"
 
 SEO_META = {
     "hermax": {
-        "title": "Скачать HerMax 2.4.0 APK — мод MAX 26.34.1 | HerStore",
-        "h1": "HerMax 2.4.0 — скачать APK",
-        "meta_desc": "Скачать HerMax 2.4.0 APK на базе MAX 26.34.1. 8 палитр Pixel, 34 значка, коды HerStore, музыка в профиле, AyuGram, огоньки и проверка SHA-256.",
-        "keywords": "HerMax, скачать HerMax, HerMax APK, мод MAX, MAX 26.34.1 мод, HerMax Studio, ru.oneme.app, dlz10",
+        "title": "Скачать HerMax 2.5.0 APK — мод MAX 26.34.1 | HerStore",
+        "h1": "HerMax 2.5.0 — скачать APK",
+        "meta_desc": "Скачать HerMax 2.5.0 APK на базе MAX 26.34.1. M3 Expressive и Bubble Studio, раскрытие аватарки как в Telegram, музыка во всех профилях, удалённые сообщения в чате и проверка SHA-256.",
+        "keywords": "HerMax, скачать HerMax, HerMax 2.5, HerMax APK, мод MAX, MAX 26.34.1 мод, HerMax Studio, ru.oneme.app, dlz10",
         "category_schema": "CommunicationApplication",
-        "lead": "Мод клиента MAX (база 26.34.1) с настройками HerMax Studio, темами Material You 3, 34 значками, музыкой в профиле, AyuGram и огоньками.",
+        "lead": "Мод клиента MAX (база 26.34.1) с Material 3 Expressive, раскрытием аватарок как в Telegram, музыкой во всех профилях, удалёнными сообщениями прямо в чате, Bubble Studio и виджетом огоньков.",
         "faq": [
             ("Как установить HerMax поверх официального MAX?", "Удалите официальный клиент MAX перед установкой APK, так как подписи пакетов различаются. Затем откройте скачанный HerMax.apk и разрешите установку."),
             ("Где открыть настройки HerMax Studio?", "Откройте вкладку настроек внутри MAX и нажмите на верхнюю карточку HerMax Studio."),

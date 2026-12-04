@@ -10,6 +10,27 @@
 /index.html
   Cache-Control: no-cache, must-revalidate
 
+/app.js
+  Cache-Control: no-cache, must-revalidate
+
+/ui.js
+  Cache-Control: no-cache, must-revalidate
+
+/account-tools.js
+  Cache-Control: no-cache, must-revalidate
+
+/messages.js
+  Cache-Control: no-cache, must-revalidate
+
+/styles.css
+  Cache-Control: no-cache, must-revalidate
+
+/storefront.css
+  Cache-Control: no-cache, must-revalidate
+
+/addons.json
+  Cache-Control: no-cache, no-store, must-revalidate
+
 /hermax/
   Cache-Control: no-cache, must-revalidate
 
