@@ -1,11 +1,11 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "baseVersion": "Android 13",
-  "publishedAt": "2026-12-02",
-  "sizeMb": "1.46 МБ",
+  "publishedAt": "2026-12-04",
+  "sizeMb": "1.53 МБ",
   "url": "https://herstore.pages.dev/download/HerLauncher.apk",
   "apkUrl": "https://herstore.pages.dev/download/HerLauncher.apk",
   "repoUrl": "https://github.com/10dlz/HerLauncher",
-  "sha256": "7ddc5264609ce29fdb939e13febfea2938e86b68a3ab3e1d8f1af1895a82d146",
-  "notes": "HerLauncher 1.1.0: живое перетаскивание 120 Гц по сетке, в док и между страницами, Pixel-папки с созданием наложением и выносом иконок, верхняя панель действий и шторки Material You."
+  "sha256": "33132cf8b4b820d360c1eea9ea9777241571fbafd9cde6ebb52b83f2674859d3",
+  "notes": "HerLauncher 1.2.0: Liquid Glass на AGSL-шейдере Android 13, плавные прерываемые анимации открытия и возврата приложений 120 Гц, системные виджеты с изменением размера, точки уведомлений, папки в доке, жесты и расширенные настройки."
 }
