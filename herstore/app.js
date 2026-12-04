@@ -360,21 +360,21 @@
       name: "HerTok",
       base: "TikTok 48.0.3",
       baseVersion: "48.0.3",
-      version: "2.3.1",
+      version: "2.3.2",
       packageName: "com.zhiliaoapp.musically",
       minAndroid: "Android 6.0+ · arm64",
       sizeMb: "486.9 МБ",
       publishedAt: "2026-12-04",
       available: true,
       statusType: "available",
-      statusLabel: "v2.3.1 · Скачать",
+      statusLabel: "v2.3.2 · Скачать",
       icon: "assets/icons/icon_hertok.svg",
-      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v2.3.1/HerTok.apk",
+      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v2.3.2/HerTok.apk",
       mirrorUrl: "",
       repoUrl: "https://github.com/10dlz/HerTok",
       telegramUrl: "https://t.me/HerT0k",
       telegramLabel: "@HerT0k",
-      sha256: "61894f145274ea3f8538a6528d9656b9bebf901f183d685034c7741712fda882",
+      sha256: "6b4277496069d524873b4e69ba0948a3e280502fcce2a52917e673568915222b",
       shortDesc: "Мод TikTok 48.0.3: настоящий Material You 3 со всеми цветами и формами аватарок, нижняя панель iPhone Liquid Glass, вкладка в Настройках TikTok, Авто-огоньки со своими стикерами и скачивание без знака.",
       tags: ["TikTok 48.0.3", "486.9 МБ", "com.zhiliaoapp.musically"],
       features: [
@@ -390,6 +390,15 @@
         { src: "assets/screens/hertok_profiles.png?v=2", title: "Профиль, шрифты и значки" }
       ],
       changelog: [
+        {
+          tag: "v2.3.2",
+          date: "2026-12-04",
+          items: [
+            "Починена загрузка твоих стикеров для Авто-огонька: чтение избранных (LJIIJ) и наборов (StateFlow в LJIIL) + автоматическая подгрузка refreshFavouriteStickers и refreshAddedStickerSets",
+            "Починена реальная отправка Авто-огоньков стикером (исправлен NPE в LX/18Y6.LJIJ/LJIIJ) и текстом (исправлен X.0NYQ.LIZ(X.0NYQ)) + поддержка групповых чатов с огоньками",
+            "Устранён дубль профиля в нижней панели iPhone Liquid Glass: починена вкладка «Друзья» и добавлена жёсткая дедупликация слотов"
+          ]
+        },
         {
           tag: "v2.3.1",
           date: "2026-12-04",
@@ -475,7 +484,7 @@
       ],
       installSteps: [
         "У HerTok сохранён пакет com.zhiliaoapp.musically (arm64, без root). Перед установкой полностью удалите официальный TikTok.",
-        "Скачайте HerTok.apk (v2.3.1) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт включён браузерный OAuth-обход.",
+        "Скачайте HerTok.apk (v2.3.2) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт включён браузерный OAuth-обход.",
         "Откройте настройки TikTok и переключитесь на встроенную вкладку «Настройки HerTok»."
       ]
     },
