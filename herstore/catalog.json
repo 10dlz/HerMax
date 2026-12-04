@@ -143,22 +143,22 @@
       "name": "HerGram",
       "base": "Telegram Android",
       "baseVersion": "13.1.1",
-      "version": "2.2",
+      "version": "2.3",
       "packageName": "xyz.dlz10.hergram",
       "minAndroid": "Android 6.0+ · arm64",
       "sizeMb": "37.9 МБ",
-      "publishedAt": "2026-12-03",
+      "publishedAt": "2026-12-04",
       "available": true,
       "statusType": "available",
-      "statusLabel": "v2.2 · Скачать",
+      "statusLabel": "v2.3 · Скачать",
       "icon": "assets/icons/icon_hergram.svg",
-      "apkUrl": "https://github.com/10dlz/HerGram/releases/download/v2.2/HerGram-2.2-arm64.apk",
+      "apkUrl": "https://github.com/10dlz/HerGram/releases/download/v2.3/HerGram-2.3-arm64.apk",
       "mirrorUrl": "",
       "repoUrl": "https://github.com/10dlz/HerGram",
       "telegramUrl": "https://t.me/HerGramMod",
       "telegramLabel": "@HerGramMod",
-      "sha256": "1c59e825c519ad988136bb7ed231583cfe8b3ea1f6e5736eab63647a9a7f7977",
-      "shortDesc": "Мод Telegram 13.1.1 в пакете xyz.dlz10.hergram: Liquid Glass вкладки iOS 26, Невидимка, Архив удалённых, 10 тем с превью и 28 значков.",
+      "sha256": "cb5f6f5b2951fb84a007dcdf227d88d51f5f665f4d64d27d7b7810973c299a45",
+      "shortDesc": "Мод Telegram 13.1.1 (xyz.dlz10.hergram): настоящий Google Material You 3 Expressive, панель iPhone iOS 26 Liquid Glass 1-в-1, все цвета + Белая/Тёмная/AMOLED, 12 форм аватарок, Невидимка и AyuGram 2.1.",
       "tags": [
         "Telegram",
         "37.9 МБ",
@@ -166,22 +166,22 @@
       ],
       "features": [
         {
-          "title": "Liquid Glass и живое превью",
-          "text": "Плавающая выпуклая капсула на вкладках iOS 26 с радужным преломлением (SweepGradient), 10 палитр + HEX, Monet, 8 форм аватарок и интерактивное превью в настройках."
+          "title": "Material You 3 Expressive и все цвета",
+          "text": "Все 6 экранов переписаны с нуля без эмодзи и нижней плашки: Белая / Тёмная / AMOLED (#000000), 14 палитр, 360° HSV-спектр, HEX, Monet, 12 форм аватарок, живое превью и пресеты HGTHEME."
         },
         {
-          "title": "Невидимка и AyuGram 2.1",
-          "text": "Нечиталка (без статуса прочтения), скрытие «печатает…» и прослушивания ГС, подтверждение стикеров, Архив удалённых (до 500 сообщений) с копированием и Word-Diff правок."
+          "title": "Панель iPhone iOS 26 Liquid Glass 1-в-1",
+          "text": "Чистая матовая капсула в покое, физическая капля с преломлением при тапе, свайпе и драге пальцем, исправлены все баги переключения, 4 стиля панели (iOS 26 / M3 Pill / Без плашки / Сток) и компактные вкладки."
         },
         {
-          "title": "28 значков, коды и автодроп",
-          "text": "Векторные значки (Саппортер, Патрон, Донат-Котик) для профилей, групп и каналов по ECDSA P-256 кодам, автопостинг из ПК-админки в @HerGramMod и обновлённый HerUpdater."
+          "title": "Невидимка, AyuGram 2.1 и 28 значков",
+          "text": "Нечиталка, Архив удалённых (500 сообщений) с копированием, Word-Diff правок, скрытие историй, отключение следующего канала, секунды в сообщениях и 28 векторных значков."
         }
       ],
       "screens": [
         {
           "src": "assets/screens/hergram_glass_tabs.png?v=2",
-          "title": "Liquid Glass вкладки и чаты"
+          "title": "Панель iOS 26 Liquid Glass 1-в-1"
         },
         {
           "src": "assets/screens/hergram_badges_codes.png?v=2",
@@ -193,10 +193,21 @@
         },
         {
           "src": "assets/screens/hergram_themes_shapes.png?v=2",
-          "title": "Живое превью, темы и 8 форм"
+          "title": "Material You 3, все цвета и 12 форм"
         }
       ],
       "changelog": [
+        {
+          "tag": "v2.3",
+          "date": "2026-12-04",
+          "items": [
+            "Настоящий Google Material You 3 Expressive: переписаны все 6 экранов HerGram Studio без эмодзи, белых системных диалогов и нижней плашки (пружинные переключатели, сегменты, слайдеры и 360° спектр)",
+            "Режимы Авто / Белая / Тёмная / AMOLED (#000000), 14 палитр + выбор любого цвета спектра + HEX + Monet + живое превью (морфинг аватарок, пузыри, рабочий мини-док) и экспорт/импорт тем HGTHEME",
+            "Нижняя панель iPhone iOS 26 Liquid Glass 1-в-1: чистая капсула в покое, физическая капля с зумом 1.125× и параллаксом при свайпе и драге, починены все баги переключения (двойной клик, ViewPager), 4 стиля панели и компактные вкладки",
+            "12 форм аватарок Material You 3 (Волна 12, Клевер 4, Печенье 7, Цветок 9, Арка M3, Всплеск и др.) с починенной обрезкой по всему приложению (AvatarDrawable + ImageReceiver)",
+            "Исправлены фризы серий переписки (асинхронная очередь БД), убран мёртвый тумблер и спам-баннер; добавлены «Скрыть истории», «Отключить следующий канал» и «Секунды в сообщениях»"
+          ]
+        },
         {
           "tag": "v2.2",
           "date": "2026-12-03",
@@ -230,8 +241,8 @@
       ],
       "installSteps": [
         "У HerGram отдельный пакет xyz.dlz10.hergram — удалять официальный Telegram не нужно, клиенты работают параллельно (arm64).",
-        "Скачайте HerGram-2.2-arm64.apk напрямую с GitHub Releases и разрешите установку из этого источника.",
-        "Для активации кода значка откройте ссылку или введите код в Настройки → HerGram Studio → Облачные значки."
+        "Скачайте HerGram-2.3-arm64.apk напрямую с GitHub Releases и разрешите установку из этого источника.",
+        "Откройте Настройки → HerGram Studio, чтобы настроить тему Material You 3, панель iOS 26 и 12 форм аватарок."
       ]
     },
     {
