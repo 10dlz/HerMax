@@ -67,5 +67,13 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
+    iget-object v0, p0, Lher/mod/HerProfileController$6$1;->this$0:Lher/mod/HerProfileController$6;
+
+    iget-object v0, v0, Lher/mod/HerProfileController$6;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
+
+    const/4 v1, 0x1
+
+    iput-boolean v1, v0, Lher/mod/HerProfileController$HeroStageHolder;->hasValidPhoto:Z
+
     return-void
 .end method

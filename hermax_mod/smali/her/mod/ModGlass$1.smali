@@ -44,7 +44,7 @@
 
     iget-object v0, p0, Lher/mod/ModGlass$1;->val$writeRoot:Landroid/view/View;
 
-    invoke-static {v0}, Lher/mod/ModGlass;->access$600(Landroid/view/View;)V
+    invoke-static {v0}, Lher/mod/ModGlass;->access$800(Landroid/view/View;)V
 
     return-void
 .end method

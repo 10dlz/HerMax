@@ -19,9 +19,9 @@
 
 .field expanded:Z
 
-.field heroImage:Landroid/widget/ImageView;
+.field hasValidPhoto:Z
 
-.field hintChip:Landroid/widget/TextView;
+.field heroImage:Landroid/widget/ImageView;
 
 .field loadedUrl:Ljava/lang/String;
 
@@ -41,6 +41,8 @@
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lher/mod/HerProfileController$HeroStageHolder;->expanded:Z
+
+    iput-boolean v0, p0, Lher/mod/HerProfileController$HeroStageHolder;->hasValidPhoto:Z
 
     const-string v0, ""
 

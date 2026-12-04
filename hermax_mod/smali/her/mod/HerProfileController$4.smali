@@ -48,7 +48,7 @@
 
 # virtual methods
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
-    .locals 7
+    .locals 6
 
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
@@ -77,7 +77,7 @@
 
     const/high16 v5, 0x3f800000    # 1.0f
 
-    if-ne v0, v3, :cond_2
+    if-ne v0, v3, :cond_3
 
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawY()F
 
@@ -97,9 +97,15 @@
 
     cmpl-float v0, v0, v1
 
-    if-lez v0, :cond_1
+    if-lez v0, :cond_2
 
     iput-boolean v2, p0, Lher/mod/HerProfileController$4;->dragging:Z
+
+    invoke-virtual {p1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_1
 
     invoke-virtual {p1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
@@ -107,13 +113,14 @@
 
     invoke-interface {p1, v2}, Landroid/view/ViewParent;->requestDisallowInterceptTouchEvent(Z)V
 
+    :cond_1
     iget-object p1, p0, Lher/mod/HerProfileController$4;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
 
     iget p1, p1, Lher/mod/HerProfileController$HeroStageHolder;->maxHeightPx:I
 
     int-to-float p1, p1
 
-    const/high16 v0, 0x3f400000    # 0.75f
+    const v0, 0x3f3851ec    # 0.72f
 
     mul-float/2addr p1, v0
 
@@ -139,22 +146,22 @@
 
     invoke-virtual {p2, p1}, Lher/mod/HerMotion$Spring;->snapTo(F)V
 
-    :cond_1
+    :cond_2
     return v2
 
-    :cond_2
-    if-eq v0, v2, :cond_4
+    :cond_3
+    if-eq v0, v2, :cond_5
 
     const/4 v3, 0x3
 
-    if-ne v0, v3, :cond_3
+    if-ne v0, v3, :cond_4
 
     goto :goto_0
 
-    :cond_3
+    :cond_4
     return v1
 
-    :cond_4
+    :cond_5
     :goto_0
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawY()F
 
@@ -166,9 +173,7 @@
 
     iget-boolean v0, p0, Lher/mod/HerProfileController$4;->dragging:Z
 
-    const/high16 v3, 0x43d70000    # 430.0f
-
-    if-eqz v0, :cond_6
+    if-eqz v0, :cond_7
 
     iget v0, p0, Lher/mod/HerProfileController$4;->val$touchSlop:I
 
@@ -176,13 +181,13 @@
 
     int-to-float v0, v0
 
-    const v6, 0x3fb33333    # 1.4f
+    const v3, 0x3fa66666    # 1.3f
 
-    mul-float/2addr v0, v6
+    mul-float/2addr v0, v3
 
     cmpg-float p2, p2, v0
 
-    if-ltz p2, :cond_6
+    if-ltz p2, :cond_7
 
     iget-object p2, p0, Lher/mod/HerProfileController$4;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
 
@@ -196,11 +201,11 @@
 
     cmpg-float p2, p2, v0
 
-    if-gez p2, :cond_5
+    if-gez p2, :cond_6
 
     goto :goto_1
 
-    :cond_5
+    :cond_6
     iget-object p1, p0, Lher/mod/HerProfileController$4;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
 
     iput-boolean v2, p1, Lher/mod/HerProfileController$HeroStageHolder;->expanded:Z
@@ -209,9 +214,11 @@
 
     iget-object p1, p1, Lher/mod/HerProfileController$HeroStageHolder;->expandSpring:Lher/mod/HerMotion$Spring;
 
-    const p2, 0x3f3851ec    # 0.72f
+    const/high16 p2, 0x43d70000    # 430.0f
 
-    invoke-virtual {p1, v3, p2}, Lher/mod/HerMotion$Spring;->configure(FF)Lher/mod/HerMotion$Spring;
+    const v0, 0x3f3d70a4    # 0.74f
+
+    invoke-virtual {p1, p2, v0}, Lher/mod/HerMotion$Spring;->configure(FF)Lher/mod/HerMotion$Spring;
 
     move-result-object p1
 
@@ -219,7 +226,7 @@
 
     goto :goto_2
 
-    :cond_6
+    :cond_7
     :goto_1
     invoke-static {p1}, Lher/mod/HerMotion;->hapticTick(Landroid/view/View;)V
 
@@ -231,9 +238,11 @@
 
     iget-object p1, p1, Lher/mod/HerProfileController$HeroStageHolder;->expandSpring:Lher/mod/HerMotion$Spring;
 
-    const p2, 0x3f428f5c    # 0.76f
+    const/high16 p2, 0x43dc0000    # 440.0f
 
-    invoke-virtual {p1, v3, p2}, Lher/mod/HerMotion$Spring;->configure(FF)Lher/mod/HerMotion$Spring;
+    const v0, 0x3f47ae14    # 0.78f
+
+    invoke-virtual {p1, p2, v0}, Lher/mod/HerMotion$Spring;->configure(FF)Lher/mod/HerMotion$Spring;
 
     move-result-object p1
 

@@ -48,13 +48,19 @@
 
     iget-object v0, p0, Lher/mod/HerProfileController$6;->val$url:Ljava/lang/String;
 
-    invoke-static {v0}, Lher/mod/HerProfileController;->access$400(Ljava/lang/String;)Landroid/graphics/Bitmap;
+    invoke-static {v0}, Lher/mod/HerProfileController;->access$500(Ljava/lang/String;)Landroid/graphics/Bitmap;
 
     move-result-object v0
 
     if-eqz v0, :cond_1
 
-    invoke-static {}, Lher/mod/HerProfileController;->access$500()Ljava/util/concurrent/ConcurrentHashMap;
+    invoke-virtual {v0}, Landroid/graphics/Bitmap;->isRecycled()Z
+
+    move-result v1
+
+    if-nez v1, :cond_1
+
+    invoke-static {}, Lher/mod/HerProfileController;->access$600()Ljava/util/concurrent/ConcurrentHashMap;
 
     move-result-object v1
 
@@ -66,14 +72,14 @@
 
     if-le v1, v2, :cond_0
 
-    invoke-static {}, Lher/mod/HerProfileController;->access$500()Ljava/util/concurrent/ConcurrentHashMap;
+    invoke-static {}, Lher/mod/HerProfileController;->access$600()Ljava/util/concurrent/ConcurrentHashMap;
 
     move-result-object v1
 
     invoke-virtual {v1}, Ljava/util/concurrent/ConcurrentHashMap;->clear()V
 
     :cond_0
-    invoke-static {}, Lher/mod/HerProfileController;->access$500()Ljava/util/concurrent/ConcurrentHashMap;
+    invoke-static {}, Lher/mod/HerProfileController;->access$600()Ljava/util/concurrent/ConcurrentHashMap;
 
     move-result-object v1
 
@@ -81,7 +87,7 @@
 
     invoke-virtual {v1, v2, v0}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-static {}, Lher/mod/HerProfileController;->access$600()Landroid/os/Handler;
+    invoke-static {}, Lher/mod/HerProfileController;->access$700()Landroid/os/Handler;
 
     move-result-object v1
 

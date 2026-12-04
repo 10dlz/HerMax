@@ -44,7 +44,7 @@
 
 # virtual methods
 .method public onSpringUpdate(FF)V
-    .locals 4
+    .locals 3
 
     const p2, 0x3f87ae14    # 1.06f
 
@@ -58,119 +58,167 @@
 
     move-result p1
 
-    iget-object v0, p0, Lher/mod/HerProfileController$3;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
+    const v0, 0x3c23d70a    # 0.01f
 
-    iget v0, v0, Lher/mod/HerProfileController$HeroStageHolder;->maxHeightPx:I
+    cmpg-float v0, p1, v0
 
-    int-to-float v0, v0
-
-    const/high16 v1, 0x3f800000    # 1.0f
-
-    invoke-static {v1, p1}, Ljava/lang/Math;->min(FF)F
-
-    move-result v2
-
-    mul-float/2addr v0, v2
-
-    invoke-static {v0}, Ljava/lang/Math;->round(F)I
-
-    move-result v0
-
-    iget-object v2, p0, Lher/mod/HerProfileController$3;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
-
-    iget-object v2, v2, Lher/mod/HerProfileController$HeroStageHolder;->stage:Landroid/widget/FrameLayout;
-
-    invoke-virtual {v2}, Landroid/widget/FrameLayout;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v2
-
-    if-eqz v2, :cond_0
-
-    iget v3, v2, Landroid/view/ViewGroup$LayoutParams;->height:I
-
-    if-eq v3, v0, :cond_0
-
-    iput v0, v2, Landroid/view/ViewGroup$LayoutParams;->height:I
+    if-lez v0, :cond_3
 
     iget-object v0, p0, Lher/mod/HerProfileController$3;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
 
-    iget-object v0, v0, Lher/mod/HerProfileController$HeroStageHolder;->stage:Landroid/widget/FrameLayout;
+    iget-boolean v0, v0, Lher/mod/HerProfileController$HeroStageHolder;->hasValidPhoto:Z
 
-    invoke-virtual {v0, v2}, Landroid/widget/FrameLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    if-nez v0, :cond_0
+
+    goto :goto_0
 
     :cond_0
-    iget-object v0, p0, Lher/mod/HerProfileController$3;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
+    iget-object p2, p0, Lher/mod/HerProfileController$3;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
 
-    iget-object v0, v0, Lher/mod/HerProfileController$HeroStageHolder;->stage:Landroid/widget/FrameLayout;
+    iget-object p2, p2, Lher/mod/HerProfileController$HeroStageHolder;->stage:Landroid/widget/FrameLayout;
 
-    const/high16 v2, 0x3fa00000    # 1.25f
+    invoke-virtual {p2}, Landroid/widget/FrameLayout;->getVisibility()I
 
-    mul-float/2addr v2, p1
+    move-result p2
 
-    invoke-static {v1, v2}, Ljava/lang/Math;->min(FF)F
+    if-eqz p2, :cond_1
 
-    move-result v2
+    iget-object p2, p0, Lher/mod/HerProfileController$3;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
 
-    invoke-virtual {v0, v2}, Landroid/widget/FrameLayout;->setAlpha(F)V
+    iget-object p2, p2, Lher/mod/HerProfileController$HeroStageHolder;->stage:Landroid/widget/FrameLayout;
 
-    const v0, 0x3da3d70a    # 0.08f
+    const/4 v0, 0x0
 
-    invoke-static {v1, p1}, Ljava/lang/Math;->min(FF)F
+    invoke-virtual {p2, v0}, Landroid/widget/FrameLayout;->setVisibility(I)V
 
-    move-result v2
+    iget-object p2, p0, Lher/mod/HerProfileController$3;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
 
-    mul-float/2addr v2, v0
+    iget-object p2, p2, Lher/mod/HerProfileController$HeroStageHolder;->stage:Landroid/widget/FrameLayout;
 
-    const v0, 0x3f8a3d71    # 1.08f
+    invoke-virtual {p2}, Landroid/widget/FrameLayout;->bringToFront()V
 
-    sub-float/2addr v0, v2
+    :cond_1
+    iget-object p2, p0, Lher/mod/HerProfileController$3;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
 
-    iget-object v2, p0, Lher/mod/HerProfileController$3;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
+    iget p2, p2, Lher/mod/HerProfileController$HeroStageHolder;->maxHeightPx:I
 
-    iget-object v2, v2, Lher/mod/HerProfileController$HeroStageHolder;->heroImage:Landroid/widget/ImageView;
+    int-to-float p2, p2
 
-    invoke-virtual {v2, v0}, Landroid/widget/ImageView;->setScaleX(F)V
+    const/high16 v0, 0x3f800000    # 1.0f
 
-    iget-object v2, p0, Lher/mod/HerProfileController$3;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
+    invoke-static {v0, p1}, Ljava/lang/Math;->min(FF)F
 
-    iget-object v2, v2, Lher/mod/HerProfileController$HeroStageHolder;->heroImage:Landroid/widget/ImageView;
+    move-result v1
 
-    invoke-virtual {v2, v0}, Landroid/widget/ImageView;->setScaleY(F)V
+    mul-float/2addr p2, v1
 
-    iget-object v0, p0, Lher/mod/HerProfileController$3;->val$rootView:Landroid/view/ViewGroup;
+    invoke-static {p2}, Ljava/lang/Math;->round(F)I
 
-    const v2, 0x7f0909a0
+    move-result p2
 
-    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
+    const/4 v1, 0x1
 
-    move-result-object v0
+    invoke-static {v1, p2}, Ljava/lang/Math;->max(II)I
 
-    if-eqz v0, :cond_1
+    move-result p2
 
-    const v2, 0x3faccccd    # 1.35f
+    iget-object v1, p0, Lher/mod/HerProfileController$3;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
 
-    mul-float/2addr p1, v2
+    iget-object v1, v1, Lher/mod/HerProfileController$HeroStageHolder;->stage:Landroid/widget/FrameLayout;
 
-    sub-float/2addr v1, p1
+    invoke-virtual {v1}, Landroid/widget/FrameLayout;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
-    invoke-static {p2, v1}, Ljava/lang/Math;->max(FF)F
+    move-result-object v1
+
+    if-eqz v1, :cond_2
+
+    iget v2, v1, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    if-eq v2, p2, :cond_2
+
+    iput p2, v1, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    iget-object p2, p0, Lher/mod/HerProfileController$3;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
+
+    iget-object p2, p2, Lher/mod/HerProfileController$HeroStageHolder;->stage:Landroid/widget/FrameLayout;
+
+    invoke-virtual {p2, v1}, Landroid/widget/FrameLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_2
+    iget-object p2, p0, Lher/mod/HerProfileController$3;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
+
+    iget-object p2, p2, Lher/mod/HerProfileController$HeroStageHolder;->stage:Landroid/widget/FrameLayout;
+
+    const v1, 0x3faccccd    # 1.35f
+
+    mul-float/2addr v1, p1
+
+    invoke-static {v0, v1}, Ljava/lang/Math;->min(FF)F
+
+    move-result v1
+
+    invoke-virtual {p2, v1}, Landroid/widget/FrameLayout;->setAlpha(F)V
+
+    const p2, 0x3d8f5c29    # 0.07f
+
+    invoke-static {v0, p1}, Ljava/lang/Math;->min(FF)F
 
     move-result p1
 
-    invoke-virtual {v0, p1}, Landroid/view/View;->setAlpha(F)V
-
-    const/high16 p2, 0x3e800000    # 0.25f
-
     mul-float/2addr p1, p2
 
-    const/high16 p2, 0x3f400000    # 0.75f
+    const p2, 0x3f88f5c3    # 1.07f
 
-    add-float/2addr p1, p2
+    sub-float/2addr p2, p1
 
-    invoke-virtual {v0, p1}, Landroid/view/View;->setScaleX(F)V
+    iget-object p1, p0, Lher/mod/HerProfileController$3;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
 
-    invoke-virtual {v0, p1}, Landroid/view/View;->setScaleY(F)V
+    iget-object p1, p1, Lher/mod/HerProfileController$HeroStageHolder;->heroImage:Landroid/widget/ImageView;
 
-    :cond_1
+    invoke-virtual {p1, p2}, Landroid/widget/ImageView;->setScaleX(F)V
+
+    iget-object p1, p0, Lher/mod/HerProfileController$3;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
+
+    iget-object p1, p1, Lher/mod/HerProfileController$HeroStageHolder;->heroImage:Landroid/widget/ImageView;
+
+    invoke-virtual {p1, p2}, Landroid/widget/ImageView;->setScaleY(F)V
+
+    iget-object p1, p0, Lher/mod/HerProfileController$3;->val$rootView:Landroid/view/ViewGroup;
+
+    invoke-static {p1}, Lher/mod/HerProfileController;->access$300(Landroid/view/ViewGroup;)V
+
+    return-void
+
+    :cond_3
+    :goto_0
+    iget-object p1, p0, Lher/mod/HerProfileController$3;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
+
+    iget-object p1, p1, Lher/mod/HerProfileController$HeroStageHolder;->stage:Landroid/widget/FrameLayout;
+
+    invoke-virtual {p1}, Landroid/widget/FrameLayout;->getVisibility()I
+
+    move-result p1
+
+    const/16 v0, 0x8
+
+    if-eq p1, v0, :cond_4
+
+    iget-object p1, p0, Lher/mod/HerProfileController$3;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
+
+    iget-object p1, p1, Lher/mod/HerProfileController$HeroStageHolder;->stage:Landroid/widget/FrameLayout;
+
+    invoke-virtual {p1, v0}, Landroid/widget/FrameLayout;->setVisibility(I)V
+
+    :cond_4
+    iget-object p1, p0, Lher/mod/HerProfileController$3;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
+
+    iget-object p1, p1, Lher/mod/HerProfileController$HeroStageHolder;->stage:Landroid/widget/FrameLayout;
+
+    invoke-virtual {p1, p2}, Landroid/widget/FrameLayout;->setAlpha(F)V
+
+    iget-object p1, p0, Lher/mod/HerProfileController$3;->val$rootView:Landroid/view/ViewGroup;
+
+    invoke-static {p1}, Lher/mod/HerProfileController;->access$300(Landroid/view/ViewGroup;)V
+
     return-void
 .end method

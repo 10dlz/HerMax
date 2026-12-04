@@ -18,7 +18,7 @@
 
 
 # instance fields
-.field activePull:Z
+.field pullingFromTop:Z
 
 .field startX:F
 
@@ -26,32 +26,20 @@
 
 .field final synthetic this$0:Lher/mod/HerProfileController$5;
 
-.field final synthetic val$circleAvatar:Landroid/view/View;
-
 
 # direct methods
-.method constructor <init>(Lher/mod/HerProfileController$5;Landroid/view/View;)V
+.method constructor <init>(Lher/mod/HerProfileController$5;)V
     .locals 0
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
-            0x8010,
-            0x1010
+            0x8010
         }
         names = {
-            null,
             null
         }
     .end annotation
 
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
-
     iput-object p1, p0, Lher/mod/HerProfileController$5$1;->this$0:Lher/mod/HerProfileController$5;
-
-    iput-object p2, p0, Lher/mod/HerProfileController$5$1;->val$circleAvatar:Landroid/view/View;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -63,24 +51,13 @@
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .locals 9
 
-    iget-object v0, p0, Lher/mod/HerProfileController$5$1;->this$0:Lher/mod/HerProfileController$5;
-
-    iget-object v0, v0, Lher/mod/HerProfileController$5;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
-
-    iget-boolean v0, v0, Lher/mod/HerProfileController$HeroStageHolder;->expanded:Z
-
-    const/4 v1, 0x0
-
-    if-eqz v0, :cond_0
-
-    return v1
-
-    :cond_0
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
 
-    if-nez v0, :cond_1
+    const/4 v1, 0x0
+
+    if-nez v0, :cond_0
 
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawY()F
 
@@ -94,237 +71,206 @@
 
     iput p1, p0, Lher/mod/HerProfileController$5$1;->startX:F
 
-    iput-boolean v1, p0, Lher/mod/HerProfileController$5$1;->activePull:Z
+    iput-boolean v1, p0, Lher/mod/HerProfileController$5$1;->pullingFromTop:Z
 
     return v1
 
-    :cond_1
-    const/high16 v2, 0x3f800000    # 1.0f
+    :cond_0
+    const/4 v2, 0x2
 
-    const/4 v3, 0x2
+    const/high16 v3, 0x3f800000    # 1.0f
 
-    const/4 v4, 0x1
+    const/4 v4, 0x0
 
-    if-ne v0, v3, :cond_7
+    const v5, 0x3f47ae14    # 0.78f
+
+    const/4 v6, 0x1
+
+    if-ne v0, v2, :cond_4
 
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawY()F
 
     move-result v0
 
-    iget v5, p0, Lher/mod/HerProfileController$5$1;->startY:F
+    iget v2, p0, Lher/mod/HerProfileController$5$1;->startY:F
 
-    sub-float/2addr v0, v5
-
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawX()F
-
-    move-result v5
-
-    iget v6, p0, Lher/mod/HerProfileController$5$1;->startX:F
-
-    sub-float/2addr v5, v6
-
-    iget-boolean v6, p0, Lher/mod/HerProfileController$5$1;->activePull:Z
-
-    if-nez v6, :cond_6
-
-    invoke-static {v0}, Ljava/lang/Math;->abs(F)F
-
-    move-result v6
-
-    iget-object v7, p0, Lher/mod/HerProfileController$5$1;->this$0:Lher/mod/HerProfileController$5;
-
-    iget v7, v7, Lher/mod/HerProfileController$5;->val$touchSlop:I
-
-    int-to-float v7, v7
-
-    const v8, 0x3f933333    # 1.15f
-
-    mul-float/2addr v7, v8
-
-    cmpl-float v6, v6, v7
-
-    if-lez v6, :cond_6
-
-    invoke-static {v0}, Ljava/lang/Math;->abs(F)F
-
-    move-result v6
-
-    invoke-static {v5}, Ljava/lang/Math;->abs(F)F
-
-    move-result v5
-
-    const/high16 v7, 0x3fa00000    # 1.25f
-
-    mul-float/2addr v5, v7
-
-    cmpl-float v5, v6, v5
-
-    if-lez v5, :cond_6
-
-    iget-object v5, p0, Lher/mod/HerProfileController$5$1;->val$circleAvatar:Landroid/view/View;
-
-    if-ne p1, v5, :cond_2
-
-    move v5, v4
-
-    goto :goto_0
-
-    :cond_2
-    move v5, v1
-
-    :goto_0
-    if-nez v5, :cond_4
-
-    iget-object v6, p0, Lher/mod/HerProfileController$5$1;->val$circleAvatar:Landroid/view/View;
-
-    if-eqz v6, :cond_4
-
-    new-array v3, v3, [I
-
-    iget-object v5, p0, Lher/mod/HerProfileController$5$1;->val$circleAvatar:Landroid/view/View;
-
-    invoke-virtual {v5, v3}, Landroid/view/View;->getLocationOnScreen([I)V
+    sub-float/2addr v0, v2
 
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawX()F
 
     move-result p2
 
-    iget v5, p0, Lher/mod/HerProfileController$5$1;->startY:F
+    iget v2, p0, Lher/mod/HerProfileController$5$1;->startX:F
 
-    aget v6, v3, v1
+    sub-float/2addr p2, v2
 
-    add-int/lit8 v6, v6, -0x30
+    iget-object v2, p0, Lher/mod/HerProfileController$5$1;->this$0:Lher/mod/HerProfileController$5;
 
-    int-to-float v6, v6
+    iget-object v2, v2, Lher/mod/HerProfileController$5;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
 
-    cmpl-float v6, p2, v6
+    iget-boolean v2, v2, Lher/mod/HerProfileController$HeroStageHolder;->expanded:Z
 
-    if-ltz v6, :cond_3
+    if-eqz v2, :cond_1
 
-    aget v6, v3, v1
+    iget-object v2, p0, Lher/mod/HerProfileController$5$1;->this$0:Lher/mod/HerProfileController$5;
 
-    iget-object v7, p0, Lher/mod/HerProfileController$5$1;->val$circleAvatar:Landroid/view/View;
+    iget v2, v2, Lher/mod/HerProfileController$5;->val$touchSlop:I
 
-    invoke-virtual {v7}, Landroid/view/View;->getWidth()I
+    neg-int v2, v2
 
-    move-result v7
+    int-to-float v2, v2
 
-    add-int/2addr v6, v7
+    const v7, 0x3fb33333    # 1.4f
 
-    add-int/lit8 v6, v6, 0x30
+    mul-float/2addr v2, v7
 
-    int-to-float v6, v6
+    cmpg-float v2, v0, v2
 
-    cmpg-float p2, p2, v6
-
-    if-gtz p2, :cond_3
-
-    aget p2, v3, v4
-
-    add-int/lit8 p2, p2, -0x30
-
-    int-to-float p2, p2
-
-    cmpl-float p2, v5, p2
-
-    if-ltz p2, :cond_3
-
-    aget p2, v3, v4
-
-    iget-object v3, p0, Lher/mod/HerProfileController$5$1;->val$circleAvatar:Landroid/view/View;
-
-    invoke-virtual {v3}, Landroid/view/View;->getHeight()I
-
-    move-result v3
-
-    add-int/2addr p2, v3
-
-    add-int/lit8 p2, p2, 0x40
-
-    int-to-float p2, p2
-
-    cmpg-float p2, v5, p2
-
-    if-gtz p2, :cond_3
-
-    move v5, v4
-
-    goto :goto_1
-
-    :cond_3
-    move v5, v1
-
-    :cond_4
-    :goto_1
-    iget-object p2, p0, Lher/mod/HerProfileController$5$1;->this$0:Lher/mod/HerProfileController$5;
-
-    iget p2, p2, Lher/mod/HerProfileController$5;->val$touchSlop:I
-
-    int-to-float p2, p2
-
-    mul-float/2addr p2, v8
-
-    cmpl-float p2, v0, p2
-
-    if-gtz p2, :cond_5
-
-    if-eqz v5, :cond_6
-
-    iget-object p2, p0, Lher/mod/HerProfileController$5$1;->this$0:Lher/mod/HerProfileController$5;
-
-    iget p2, p2, Lher/mod/HerProfileController$5;->val$touchSlop:I
-
-    neg-int p2, p2
-
-    int-to-float p2, p2
-
-    mul-float/2addr p2, v8
-
-    cmpg-float p2, v0, p2
-
-    if-gez p2, :cond_6
-
-    :cond_5
-    iput-boolean v4, p0, Lher/mod/HerProfileController$5$1;->activePull:Z
-
-    invoke-static {p1}, Lher/mod/HerMotion;->hapticTick(Landroid/view/View;)V
-
-    invoke-virtual {p1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
-
-    move-result-object p2
-
-    if-eqz p2, :cond_6
-
-    invoke-virtual {p1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
-
-    move-result-object p1
-
-    invoke-interface {p1, v4}, Landroid/view/ViewParent;->requestDisallowInterceptTouchEvent(Z)V
-
-    :cond_6
-    iget-boolean p1, p0, Lher/mod/HerProfileController$5$1;->activePull:Z
-
-    if-eqz p1, :cond_8
+    if-gez v2, :cond_1
 
     invoke-static {v0}, Ljava/lang/Math;->abs(F)F
 
-    move-result p1
+    move-result v2
 
-    iget-object p2, p0, Lher/mod/HerProfileController$5$1;->this$0:Lher/mod/HerProfileController$5;
+    invoke-static {p2}, Ljava/lang/Math;->abs(F)F
 
-    iget-object p2, p2, Lher/mod/HerProfileController$5;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
+    move-result v7
 
-    iget p2, p2, Lher/mod/HerProfileController$HeroStageHolder;->maxHeightPx:I
+    const v8, 0x3fa66666    # 1.3f
 
-    int-to-float p2, p2
+    mul-float/2addr v7, v8
 
-    const/high16 v0, 0x3f000000    # 0.5f
+    cmpl-float v2, v2, v7
 
-    mul-float/2addr p2, v0
+    if-lez v2, :cond_1
 
-    div-float/2addr p1, p2
+    iget-object p1, p0, Lher/mod/HerProfileController$5$1;->this$0:Lher/mod/HerProfileController$5;
 
-    invoke-static {v2, p1}, Ljava/lang/Math;->min(FF)F
+    iget-object p1, p1, Lher/mod/HerProfileController$5;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
+
+    iput-boolean v1, p1, Lher/mod/HerProfileController$HeroStageHolder;->expanded:Z
+
+    iget-object p1, p0, Lher/mod/HerProfileController$5$1;->this$0:Lher/mod/HerProfileController$5;
+
+    iget-object p1, p1, Lher/mod/HerProfileController$5;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
+
+    iget-object p1, p1, Lher/mod/HerProfileController$HeroStageHolder;->expandSpring:Lher/mod/HerMotion$Spring;
+
+    const/high16 p2, 0x43d70000    # 430.0f
+
+    invoke-virtual {p1, p2, v5}, Lher/mod/HerMotion$Spring;->configure(FF)Lher/mod/HerMotion$Spring;
+
+    move-result-object p1
+
+    invoke-virtual {p1, v4}, Lher/mod/HerMotion$Spring;->animateTo(F)V
+
+    return v1
+
+    :cond_1
+    invoke-virtual {p1}, Landroid/view/View;->getScrollY()I
+
+    move-result v2
+
+    if-gtz v2, :cond_2
+
+    iget-object v2, p0, Lher/mod/HerProfileController$5$1;->this$0:Lher/mod/HerProfileController$5;
+
+    iget-object v2, v2, Lher/mod/HerProfileController$5;->val$appBar:Landroid/view/ViewGroup;
+
+    invoke-virtual {v2}, Landroid/view/ViewGroup;->getTop()I
+
+    move-result v2
+
+    if-ltz v2, :cond_2
+
+    move v2, v6
+
+    goto :goto_0
+
+    :cond_2
+    move v2, v1
+
+    :goto_0
+    iget-object v4, p0, Lher/mod/HerProfileController$5$1;->this$0:Lher/mod/HerProfileController$5;
+
+    iget-object v4, v4, Lher/mod/HerProfileController$5;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
+
+    iget-boolean v4, v4, Lher/mod/HerProfileController$HeroStageHolder;->expanded:Z
+
+    if-nez v4, :cond_5
+
+    iget-object v4, p0, Lher/mod/HerProfileController$5$1;->this$0:Lher/mod/HerProfileController$5;
+
+    iget-object v4, v4, Lher/mod/HerProfileController$5;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
+
+    iget-boolean v4, v4, Lher/mod/HerProfileController$HeroStageHolder;->hasValidPhoto:Z
+
+    if-eqz v4, :cond_5
+
+    if-eqz v2, :cond_5
+
+    iget-object v2, p0, Lher/mod/HerProfileController$5$1;->this$0:Lher/mod/HerProfileController$5;
+
+    iget v2, v2, Lher/mod/HerProfileController$5;->val$touchSlop:I
+
+    int-to-float v2, v2
+
+    const v4, 0x400ccccd    # 2.2f
+
+    mul-float/2addr v2, v4
+
+    cmpl-float v2, v0, v2
+
+    if-lez v2, :cond_5
+
+    invoke-static {p2}, Ljava/lang/Math;->abs(F)F
+
+    move-result p2
+
+    const/high16 v2, 0x3fc00000    # 1.5f
+
+    mul-float/2addr p2, v2
+
+    cmpl-float p2, v0, p2
+
+    if-lez p2, :cond_5
+
+    iget-boolean p2, p0, Lher/mod/HerProfileController$5$1;->pullingFromTop:Z
+
+    if-nez p2, :cond_3
+
+    iput-boolean v6, p0, Lher/mod/HerProfileController$5$1;->pullingFromTop:Z
+
+    invoke-static {p1}, Lher/mod/HerMotion;->hapticTick(Landroid/view/View;)V
+
+    :cond_3
+    iget-object p1, p0, Lher/mod/HerProfileController$5$1;->this$0:Lher/mod/HerProfileController$5;
+
+    iget p1, p1, Lher/mod/HerProfileController$5;->val$touchSlop:I
+
+    int-to-float p1, p1
+
+    const p2, 0x3fe66666    # 1.8f
+
+    mul-float/2addr p1, p2
+
+    sub-float/2addr v0, p1
+
+    iget-object p1, p0, Lher/mod/HerProfileController$5$1;->this$0:Lher/mod/HerProfileController$5;
+
+    iget-object p1, p1, Lher/mod/HerProfileController$5;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
+
+    iget p1, p1, Lher/mod/HerProfileController$HeroStageHolder;->maxHeightPx:I
+
+    int-to-float p1, p1
+
+    const p2, 0x3f0ccccd    # 0.55f
+
+    mul-float/2addr p1, p2
+
+    div-float/2addr v0, p1
+
+    invoke-static {v3, v0}, Ljava/lang/Math;->min(FF)F
 
     move-result p1
 
@@ -342,27 +288,27 @@
 
     invoke-virtual {p2, p1}, Lher/mod/HerMotion$Spring;->snapTo(F)V
 
-    return v4
+    return v6
 
-    :cond_7
-    if-eq v0, v4, :cond_9
+    :cond_4
+    if-eq v0, v6, :cond_6
 
     const/4 p1, 0x3
 
-    if-ne v0, p1, :cond_8
+    if-ne v0, p1, :cond_5
 
-    goto :goto_2
+    goto :goto_1
 
-    :cond_8
-    goto :goto_4
+    :cond_5
+    goto :goto_3
 
-    :cond_9
-    :goto_2
-    iget-boolean p1, p0, Lher/mod/HerProfileController$5$1;->activePull:Z
+    :cond_6
+    :goto_1
+    iget-boolean p1, p0, Lher/mod/HerProfileController$5$1;->pullingFromTop:Z
 
-    if-eqz p1, :cond_b
+    if-eqz p1, :cond_8
 
-    iput-boolean v1, p0, Lher/mod/HerProfileController$5$1;->activePull:Z
+    iput-boolean v1, p0, Lher/mod/HerProfileController$5$1;->pullingFromTop:Z
 
     iget-object p1, p0, Lher/mod/HerProfileController$5$1;->this$0:Lher/mod/HerProfileController$5;
 
@@ -374,17 +320,17 @@
 
     move-result p1
 
-    const p2, 0x3e6147ae    # 0.22f
+    const p2, 0x3e8f5c29    # 0.28f
 
     cmpl-float p1, p1, p2
 
-    if-lez p1, :cond_a
+    if-lez p1, :cond_7
 
     iget-object p1, p0, Lher/mod/HerProfileController$5$1;->this$0:Lher/mod/HerProfileController$5;
 
     iget-object p1, p1, Lher/mod/HerProfileController$5;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
 
-    iput-boolean v4, p1, Lher/mod/HerProfileController$HeroStageHolder;->expanded:Z
+    iput-boolean v6, p1, Lher/mod/HerProfileController$HeroStageHolder;->expanded:Z
 
     iget-object p1, p0, Lher/mod/HerProfileController$5$1;->this$0:Lher/mod/HerProfileController$5;
 
@@ -394,17 +340,17 @@
 
     const/high16 p2, 0x43c30000    # 390.0f
 
-    const v0, 0x3f333333    # 0.7f
+    const v0, 0x3f3851ec    # 0.72f
 
     invoke-virtual {p1, p2, v0}, Lher/mod/HerMotion$Spring;->configure(FF)Lher/mod/HerMotion$Spring;
 
     move-result-object p1
 
-    invoke-virtual {p1, v2}, Lher/mod/HerMotion$Spring;->animateTo(F)V
+    invoke-virtual {p1, v3}, Lher/mod/HerMotion$Spring;->animateTo(F)V
 
-    goto :goto_3
+    goto :goto_2
 
-    :cond_a
+    :cond_7
     iget-object p1, p0, Lher/mod/HerProfileController$5$1;->this$0:Lher/mod/HerProfileController$5;
 
     iget-object p1, p1, Lher/mod/HerProfileController$5;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
@@ -419,20 +365,16 @@
 
     const/high16 p2, 0x43dc0000    # 440.0f
 
-    const v0, 0x3f428f5c    # 0.76f
-
-    invoke-virtual {p1, p2, v0}, Lher/mod/HerMotion$Spring;->configure(FF)Lher/mod/HerMotion$Spring;
+    invoke-virtual {p1, p2, v5}, Lher/mod/HerMotion$Spring;->configure(FF)Lher/mod/HerMotion$Spring;
 
     move-result-object p1
 
-    const/4 p2, 0x0
+    invoke-virtual {p1, v4}, Lher/mod/HerMotion$Spring;->animateTo(F)V
 
-    invoke-virtual {p1, p2}, Lher/mod/HerMotion$Spring;->animateTo(F)V
+    :goto_2
+    return v6
 
+    :cond_8
     :goto_3
-    return v4
-
-    :cond_b
-    :goto_4
     return v1
 .end method
