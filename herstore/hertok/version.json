@@ -1,18 +1,16 @@
 {
-  "version": "2.3.1",
+  "version": "2.3.2",
   "baseVersion": "48.0.3",
   "publishedAt": "2026-12-04",
   "sizeMb": "486.9 МБ",
-  "url": "https://github.com/10dlz/HerTok/releases/download/v2.3.1/HerTok.apk",
-  "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.3.1/HerTok.apk",
+  "url": "https://github.com/10dlz/HerTok/releases/download/v2.3.2/HerTok.apk",
+  "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.3.2/HerTok.apk",
   "repoUrl": "https://github.com/10dlz/HerTok",
-  "sha256": "61894f145274ea3f8538a6528d9656b9bebf901f183d685034c7741712fda882",
-  "notes": "HerTok 2.3.1 (TikTok 48.0.3): исправлены краш и долгая загрузка при старте (бесконечная рекурсия Video), полностью починен ввод в чате и клавиатура, ускорена отрисовка (кэш темы, шейдеров, аватарок, O(1) флагов), починена иконка «Друзья» на iPhone Liquid Glass панели и полностью убраны эмодзи из интерфейса.",
+  "sha256": "6b4277496069d524873b4e69ba0948a3e280502fcce2a52917e673568915222b",
+  "notes": "HerTok 2.3.2 (TikTok 48.0.3): починена автоматическая загрузка твоих стикеров из IMStickerApi (избранные + наборы), починена реальная отправка Авто-огоньков стикером и текстом (+ групповые чаты) и устранён дубль профиля в нижней панели iPhone Liquid Glass.",
   "items": [
-    "Устранён краш (SIGSEGV / StackOverflow) и долгая загрузка / ANR при старте (исправлена рекурсия HerTokDownloader ↔ Video.getPlayAddr*, холодный старт ~0.9 сек)",
-    "Полностью починен ввод в чате: панель iPhone Liquid Glass строго ограничена главным экраном, никогда не перехватывает EditText и мгновенно скрывается при открытии чата и клавиатуры",
-    "Максимальная плавность: кэш HerTokTheme и O(1) фильтр флагов, 0 аллокаций в onDraw() дока, аппаратный SurfaceView по умолчанию, исправлен байткод PlayerSettingService и User.getNickname()",
-    "Починена иконка «Друзья» на нижней панели + реальная аватарка пользователя в шапке Настроек HerTok и превью 10 форм Material You Expressive",
-    "Чистый Material You 3 Expressive интерфейс без эмодзи — везде используются векторные Material Symbols"
+    "Починена загрузка твоих стикеров для Авто-огонька: правильное чтение избранных (LJIIJ) и наборов (StateFlow в LJIIL) + автоматический вызов refreshFavouriteStickers и refreshAddedStickerSets",
+    "Починена отправка Авто-огоньков стикером (передаются непустые Map-параметры в LX/18Y6.LJIJ/LJIIJ) и текстом (исправлен X.0NYQ.LIZ(X.0NYQ)) + добавлены групповые чаты с огоньками",
+    "Устранён дубль профиля в нижней панели iPhone Liquid Glass: починена вкладка «Друзья» и добавлена жёсткая дедупликация слотов панели"
   ]
 }
