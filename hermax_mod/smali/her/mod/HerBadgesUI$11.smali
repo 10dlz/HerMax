@@ -18,21 +18,17 @@
 
 
 # instance fields
-.field final synthetic val$act:Landroid/app/Activity;
+.field final synthetic val$lastChatId:J
 
-.field final synthetic val$chatEt:Landroid/widget/EditText;
+.field final synthetic val$peerIdInput:Landroid/widget/EditText;
 
-.field final synthetic val$mChat:Landroid/widget/TextView;
+.field final synthetic val$refreshTargetChips:Ljava/lang/Runnable;
 
-.field final synthetic val$mSelf:Landroid/widget/TextView;
-
-.field final synthetic val$pal:Lher/mod/ModPrefs$Palette;
-
-.field final synthetic val$targetChat:[Z
+.field final synthetic val$targetIdHolder:[J
 
 
 # direct methods
-.method constructor <init>([ZLandroid/widget/TextView;Landroid/app/Activity;Landroid/widget/TextView;Lher/mod/ModPrefs$Palette;Landroid/widget/EditText;)V
+.method constructor <init>([JJLandroid/widget/EditText;Ljava/lang/Runnable;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -40,17 +36,13 @@
         }
     .end annotation
 
-    iput-object p1, p0, Lher/mod/HerBadgesUI$11;->val$targetChat:[Z
+    iput-object p1, p0, Lher/mod/HerBadgesUI$11;->val$targetIdHolder:[J
 
-    iput-object p2, p0, Lher/mod/HerBadgesUI$11;->val$mChat:Landroid/widget/TextView;
+    iput-wide p2, p0, Lher/mod/HerBadgesUI$11;->val$lastChatId:J
 
-    iput-object p3, p0, Lher/mod/HerBadgesUI$11;->val$act:Landroid/app/Activity;
+    iput-object p4, p0, Lher/mod/HerBadgesUI$11;->val$peerIdInput:Landroid/widget/EditText;
 
-    iput-object p4, p0, Lher/mod/HerBadgesUI$11;->val$mSelf:Landroid/widget/TextView;
-
-    iput-object p5, p0, Lher/mod/HerBadgesUI$11;->val$pal:Lher/mod/ModPrefs$Palette;
-
-    iput-object p6, p0, Lher/mod/HerBadgesUI$11;->val$chatEt:Landroid/widget/EditText;
+    iput-object p5, p0, Lher/mod/HerBadgesUI$11;->val$refreshTargetChips:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -60,125 +52,31 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 4
+    .locals 3
 
-    iget-object v0, p0, Lher/mod/HerBadgesUI$11;->val$targetChat:[Z
+    invoke-static {p1}, Lher/mod/HerMotion;->hapticTick(Landroid/view/View;)V
 
-    iget-object v1, p0, Lher/mod/HerBadgesUI$11;->val$mChat:Landroid/widget/TextView;
+    iget-object p1, p0, Lher/mod/HerBadgesUI$11;->val$targetIdHolder:[J
 
-    const/4 v2, 0x0
+    const/4 v0, 0x0
 
-    if-ne p1, v1, :cond_0
+    iget-wide v1, p0, Lher/mod/HerBadgesUI$11;->val$lastChatId:J
 
-    const/4 p1, 0x1
+    aput-wide v1, p1, v0
 
-    goto :goto_0
+    iget-object p1, p0, Lher/mod/HerBadgesUI$11;->val$peerIdInput:Landroid/widget/EditText;
 
-    :cond_0
-    move p1, v2
+    iget-wide v0, p0, Lher/mod/HerBadgesUI$11;->val$lastChatId:J
 
-    :goto_0
-    aput-boolean p1, v0, v2
+    invoke-static {v0, v1}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
 
-    iget-object p1, p0, Lher/mod/HerBadgesUI$11;->val$act:Landroid/app/Activity;
+    move-result-object v0
 
-    iget-object v0, p0, Lher/mod/HerBadgesUI$11;->val$mSelf:Landroid/widget/TextView;
+    invoke-virtual {p1, v0}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object v1, p0, Lher/mod/HerBadgesUI$11;->val$targetChat:[Z
+    iget-object p1, p0, Lher/mod/HerBadgesUI$11;->val$refreshTargetChips:Ljava/lang/Runnable;
 
-    aget-boolean v1, v1, v2
-
-    if-eqz v1, :cond_1
-
-    iget-object v1, p0, Lher/mod/HerBadgesUI$11;->val$pal:Lher/mod/ModPrefs$Palette;
-
-    iget v1, v1, Lher/mod/ModPrefs$Palette;->surfaceAlt:I
-
-    goto :goto_1
-
-    :cond_1
-    iget-object v1, p0, Lher/mod/HerBadgesUI$11;->val$pal:Lher/mod/ModPrefs$Palette;
-
-    iget v1, v1, Lher/mod/ModPrefs$Palette;->accent:I
-
-    :goto_1
-    iget-object v3, p0, Lher/mod/HerBadgesUI$11;->val$targetChat:[Z
-
-    aget-boolean v3, v3, v2
-
-    if-eqz v3, :cond_2
-
-    iget-object v3, p0, Lher/mod/HerBadgesUI$11;->val$pal:Lher/mod/ModPrefs$Palette;
-
-    iget v3, v3, Lher/mod/ModPrefs$Palette;->ink:I
-
-    goto :goto_2
-
-    :cond_2
-    iget-object v3, p0, Lher/mod/HerBadgesUI$11;->val$pal:Lher/mod/ModPrefs$Palette;
-
-    iget v3, v3, Lher/mod/ModPrefs$Palette;->onAccent:I
-
-    :goto_2
-    invoke-static {p1, v0, v1, v3}, Lher/mod/HerBadgesUI;->access$000(Landroid/content/Context;Landroid/widget/TextView;II)V
-
-    iget-object p1, p0, Lher/mod/HerBadgesUI$11;->val$act:Landroid/app/Activity;
-
-    iget-object v0, p0, Lher/mod/HerBadgesUI$11;->val$mChat:Landroid/widget/TextView;
-
-    iget-object v1, p0, Lher/mod/HerBadgesUI$11;->val$targetChat:[Z
-
-    aget-boolean v1, v1, v2
-
-    if-eqz v1, :cond_3
-
-    iget-object v1, p0, Lher/mod/HerBadgesUI$11;->val$pal:Lher/mod/ModPrefs$Palette;
-
-    iget v1, v1, Lher/mod/ModPrefs$Palette;->accent:I
-
-    goto :goto_3
-
-    :cond_3
-    iget-object v1, p0, Lher/mod/HerBadgesUI$11;->val$pal:Lher/mod/ModPrefs$Palette;
-
-    iget v1, v1, Lher/mod/ModPrefs$Palette;->surfaceAlt:I
-
-    :goto_3
-    iget-object v3, p0, Lher/mod/HerBadgesUI$11;->val$targetChat:[Z
-
-    aget-boolean v3, v3, v2
-
-    if-eqz v3, :cond_4
-
-    iget-object v3, p0, Lher/mod/HerBadgesUI$11;->val$pal:Lher/mod/ModPrefs$Palette;
-
-    iget v3, v3, Lher/mod/ModPrefs$Palette;->onAccent:I
-
-    goto :goto_4
-
-    :cond_4
-    iget-object v3, p0, Lher/mod/HerBadgesUI$11;->val$pal:Lher/mod/ModPrefs$Palette;
-
-    iget v3, v3, Lher/mod/ModPrefs$Palette;->ink:I
-
-    :goto_4
-    invoke-static {p1, v0, v1, v3}, Lher/mod/HerBadgesUI;->access$000(Landroid/content/Context;Landroid/widget/TextView;II)V
-
-    iget-object p1, p0, Lher/mod/HerBadgesUI$11;->val$chatEt:Landroid/widget/EditText;
-
-    iget-object v0, p0, Lher/mod/HerBadgesUI$11;->val$targetChat:[Z
-
-    aget-boolean v0, v0, v2
-
-    if-eqz v0, :cond_5
-
-    goto :goto_5
-
-    :cond_5
-    const/16 v2, 0x8
-
-    :goto_5
-    invoke-virtual {p1, v2}, Landroid/widget/EditText;->setVisibility(I)V
+    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
     return-void
 .end method

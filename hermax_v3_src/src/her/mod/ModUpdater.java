@@ -42,8 +42,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public final class ModUpdater {
     public static final String BASE_APP_VERSION = "26.34.1";
-    public static final int MOD_VERSION_CODE = 240;
-    public static final String MOD_VERSION_NAME = "2.4.0";
+    public static final int MOD_VERSION_CODE = 250;
+    public static final String MOD_VERSION_NAME = "2.5.0";
 
     public static final String MANIFEST_URL = "https://herstore.pages.dev/hermax/version.json";
     public static final String CATALOG_URL = "https://herstore.pages.dev/catalog.json";
@@ -330,7 +330,7 @@ public final class ModUpdater {
             logTv.setTextSize(13f);
             logTv.setLineSpacing(0f, 1.3f);
             logTv.setPadding(Math.round(13 * d), Math.round(11 * d), Math.round(13 * d), Math.round(11 * d));
-            logTv.setBackground(HerShapes.squircleCard(theme.surfaceElevated, 0, 16 * d));
+            logTv.setBackground(HerShapes.squircleCard(theme.surfaceElevated, theme.strokeSubtle, Math.max(2, Math.round(1f * d)), 16 * d));
             LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             llp.bottomMargin = Math.round(12 * d);

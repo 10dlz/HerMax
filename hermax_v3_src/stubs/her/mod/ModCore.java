@@ -5,6 +5,7 @@ import android.graphics.Typeface;
 import android.view.View;
 
 public final class ModCore {
+    public static void attachProfileUI(Object screen, View root) {}
     public static long cleanAppCache(Context c) { return 0L; }
     public static void consumeRecreateIfNeeded(android.app.Activity a) {}
     public static void copyToClipboard(Context c, String label, String text, String toastMsg) {}

@@ -548,16 +548,47 @@ public final class HerBadgesV3 {
         Bitmap bmp = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bmp);
 
+        Path scallop = getScallopPath(sizePx);
+
         Paint bgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         bgPaint.setStyle(Paint.Style.FILL);
-        bgPaint.setColor(def.bg);
-        Path scallop = getScallopPath(sizePx);
+        bgPaint.setShader(new android.graphics.LinearGradient(
+                0f, 0f, sizePx, sizePx,
+                def.bg, def.bgEnd, android.graphics.Shader.TileMode.CLAMP));
         canvas.drawPath(scallop, bgPaint);
+
+        int save = canvas.save();
+        canvas.clipPath(scallop);
+        Paint sheenPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        sheenPaint.setStyle(Paint.Style.FILL);
+        sheenPaint.setShader(new android.graphics.RadialGradient(
+                sizePx * 0.28f, sizePx * 0.18f, sizePx * 0.62f,
+                0x36FFFFFF, 0x00FFFFFF, android.graphics.Shader.TileMode.CLAMP));
+        canvas.drawCircle(sizePx * 0.28f, sizePx * 0.18f, sizePx * 0.62f, sheenPaint);
+        canvas.restoreToCount(save);
+
+        if (sizePx >= 20) {
+            Paint rimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            rimPaint.setStyle(Paint.Style.STROKE);
+            rimPaint.setStrokeWidth(Math.max(1.1f, sizePx * 0.036f));
+            rimPaint.setColor(def.tier >= HerBadgesCatalog.TIER_OFFICIAL ? 0x58FFFFFF : 0x34FFFFFF);
+            canvas.drawPath(scallop, rimPaint);
+        }
+
+        Path fgPath = HerSvgPath.buildPath(def.fgSpec, sizePx, sizePx, def.trans512, def.scale512);
+        if (sizePx >= 24) {
+            Paint shadowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            shadowPaint.setStyle(Paint.Style.FILL);
+            shadowPaint.setColor(0x28000000);
+            canvas.save();
+            canvas.translate(0f, Math.max(0.8f, sizePx * 0.025f));
+            canvas.drawPath(fgPath, shadowPaint);
+            canvas.restore();
+        }
 
         Paint fgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         fgPaint.setStyle(Paint.Style.FILL);
         fgPaint.setColor(def.fg);
-        Path fgPath = HerSvgPath.buildPath(def.fgSpec, sizePx, sizePx, def.trans512, def.scale512);
         canvas.drawPath(fgPath, fgPaint);
 
         BitmapDrawable bd = new BitmapDrawable(ctx.getResources(), bmp);
@@ -872,6 +903,12 @@ public final class HerBadgesV3 {
         if (intent.getBooleanExtra("her_redeem_handled", false)) return;
         Uri data = intent.getData();
         if (data == null) return;
+        String host = data.getHost() == null ? "" : data.getHost().toLowerCase();
+        if ("theme".equals(host) || data.getQueryParameter("d") != null) {
+            intent.putExtra("her_redeem_handled", true);
+            HerThemeShare.showImportThemeSheet(act, data.toString(), null);
+            return;
+        }
         String code = extractCodeFromInput(data.toString());
         if (code.isEmpty()) return;
         intent.putExtra("her_redeem_handled", true);

@@ -75,13 +75,13 @@ public final class HerSheet {
             sheet.setBackground(HerShapes.topRoundedSheet(theme.surfaceCard, 28 * d));
             sheet.setPadding(Math.round(20 * d), Math.round(12 * d), Math.round(20 * d), Math.round(22 * d));
             View handle = new View(ctx);
-            handle.setBackground(HerShapes.squircleCard((theme.textSecondary & 0x00FFFFFF) | 0x55000000, 0, 3 * d));
+            handle.setBackground(HerShapes.squircleCard((theme.textSecondary & 0x00FFFFFF) | 0x55000000, 0, 0, 3 * d));
             LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(Math.round(38 * d), Math.round(4 * d));
             hlp.gravity = Gravity.CENTER_HORIZONTAL;
             hlp.bottomMargin = Math.round(16 * d);
             sheet.addView(handle, hlp);
         } else {
-            sheet.setBackground(HerShapes.squircleCard(theme.surfaceCard, theme.strokeSubtle, 28 * d));
+            sheet.setBackground(HerShapes.squircleCard(theme.surfaceCard, theme.strokeSubtle, Math.max(2, Math.round(1f * d)), 28 * d));
             sheet.setPadding(Math.round(20 * d), Math.round(20 * d), Math.round(20 * d), Math.round(20 * d));
         }
         return sheet;
@@ -126,6 +126,7 @@ public final class HerSheet {
 
         int bgColor;
         int fgColor;
+        int strokeColor = 0;
         if (style == 1) {
             bgColor = theme.primaryAccent;
             fgColor = theme.onPrimaryAccent;
@@ -135,9 +136,10 @@ public final class HerSheet {
         } else {
             bgColor = theme.surfaceElevated;
             fgColor = theme.textPrimary;
+            strokeColor = theme.strokeSubtle;
         }
         btn.setTextColor(fgColor);
-        btn.setBackground(HerShapes.rippleSquircle(bgColor, theme.primaryContainer, 0, 24 * d));
+        btn.setBackground(HerShapes.rippleSquircle(bgColor, theme.primaryContainer, strokeColor, Math.max(2, Math.round(1f * d)), 16 * d));
         HerMotion.touch(btn);
         btn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -159,7 +161,8 @@ public final class HerSheet {
         et.setTextSize(14.5f);
         et.setSingleLine(true);
         et.setPadding(Math.round(14 * d), Math.round(12 * d), Math.round(14 * d), Math.round(12 * d));
-        et.setBackground(HerShapes.squircleCard(theme.surfaceElevated, theme.primaryAccent, 16 * d));
+        int hairline = Math.max(2, Math.round(1.0f * d));
+        et.setBackground(HerShapes.squircleCard(theme.surfaceElevated, theme.strokeSubtle, hairline, 16 * d));
         if (et.getText().length() > 0) et.setSelection(et.getText().length());
         return et;
     }
@@ -391,7 +394,9 @@ public final class HerSheet {
             row.setPadding(Math.round(14 * d), Math.round(12 * d), Math.round(14 * d), Math.round(12 * d));
             row.setBackground(HerShapes.rippleSquircle(
                     sel ? theme.primaryContainer : theme.surfaceElevated,
-                    theme.primaryContainer, 0, 18 * d));
+                    theme.primaryContainer,
+                    sel ? theme.primaryAccent : theme.strokeSubtle,
+                    Math.max(2, Math.round(1f * d)), 18 * d));
 
             LinearLayout col = new LinearLayout(ctx);
             col.setOrientation(LinearLayout.VERTICAL);

@@ -54,17 +54,43 @@
 
 # direct methods
 .method public constructor <init>()V
-    .locals 1
+    .locals 2
 
-    .line 71
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 85
-    new-instance v0, Ljava/util/ArrayList;
+    const-string v0, ""
 
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+    iput-object v0, p0, Lher/mod/ModUpdater$UpdateInfo;->apkUrl:Ljava/lang/String;
 
-    iput-object v0, p0, Lher/mod/ModUpdater$UpdateInfo;->changelog:Ljava/util/List;
+    const-string v1, "26.34.1"
+
+    iput-object v1, p0, Lher/mod/ModUpdater$UpdateInfo;->baseVersion:Ljava/lang/String;
+
+    new-instance v1, Ljava/util/ArrayList;
+
+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+
+    iput-object v1, p0, Lher/mod/ModUpdater$UpdateInfo;->changelog:Ljava/util/List;
+
+    iput-object v0, p0, Lher/mod/ModUpdater$UpdateInfo;->modVersionName:Ljava/lang/String;
+
+    const-string v1, "https://herstore.pages.dev/#app=hermax"
+
+    iput-object v1, p0, Lher/mod/ModUpdater$UpdateInfo;->pageUrl:Ljava/lang/String;
+
+    iput-object v0, p0, Lher/mod/ModUpdater$UpdateInfo;->publishedAt:Ljava/lang/String;
+
+    iput-object v0, p0, Lher/mod/ModUpdater$UpdateInfo;->sha256:Ljava/lang/String;
+
+    iput-object v0, p0, Lher/mod/ModUpdater$UpdateInfo;->sizeMb:Ljava/lang/String;
+
+    iput-object v0, p0, Lher/mod/ModUpdater$UpdateInfo;->subtitle:Ljava/lang/String;
+
+    const-string v1, "https://t.me/HerDlz10"
+
+    iput-object v1, p0, Lher/mod/ModUpdater$UpdateInfo;->telegramUrl:Ljava/lang/String;
+
+    iput-object v0, p0, Lher/mod/ModUpdater$UpdateInfo;->title:Ljava/lang/String;
 
     return-void
 .end method

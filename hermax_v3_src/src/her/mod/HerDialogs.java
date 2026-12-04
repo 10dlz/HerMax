@@ -77,43 +77,46 @@ public final class HerDialogs {
         return sb.toString().trim();
     }
 
-    /** Expressive Pixel Material You 3 entry card displayed at the top of MAX Settings tab. */
+    /** HerStore Expressive promo banner displayed at the top of MAX Settings tab. */
     public static LinearLayout createModSettingsCard(final Context ctx, ModPrefs.Palette unused) {
         final HerTheme theme = HerTheme.resolve(ctx);
         float d = ctx.getResources().getDisplayMetrics().density;
+        int hairline = Math.max(2, Math.round(1.0f * d));
+        int endWash = HerTheme.blend(theme.surfaceCard, theme.primaryContainer, 0.58f);
 
         LinearLayout card = new LinearLayout(ctx);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
         card.setElevation(0f);
-        card.setBackground(HerShapes.rippleSquircle(theme.heroBg, theme.heroButtonBg, 0, 26 * d));
-        card.setPadding(Math.round(16 * d), Math.round(15 * d), Math.round(16 * d), Math.round(15 * d));
+        card.setBackground(HerShapes.storefrontHeroDrawable(
+                theme.surfaceCard, endWash, theme.primaryAccent, theme.strokeSubtle, hairline, 24 * d));
+        card.setPadding(Math.round(15 * d), Math.round(14 * d), Math.round(14 * d), Math.round(14 * d));
         HerMotion.touch(card);
 
         FrameLayout emblem = new FrameLayout(ctx);
-        emblem.setBackground(new HerShapes.ScallopedDrawable(theme.heroButtonBg, theme.heroButtonText, HerShapes.GlyphDrawable.ICON_COG, 10));
-        int eSz = Math.round(46 * d);
+        emblem.setBackground(new HerShapes.ScallopedDrawable(theme.primaryContainer, theme.primaryAccent, HerShapes.GlyphDrawable.ICON_COG, 12));
+        int eSz = Math.round(44 * d);
         card.addView(emblem, new LinearLayout.LayoutParams(eSz, eSz));
 
         LinearLayout col = new LinearLayout(ctx);
         col.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        clp.leftMargin = Math.round(14 * d);
-        clp.rightMargin = Math.round(8 * d);
+        clp.leftMargin = Math.round(13 * d);
+        clp.rightMargin = Math.round(10 * d);
 
         TextView title = new TextView(ctx);
-        title.setText("HerMax Studio");
-        title.setTextColor(theme.heroTextPrimary);
-        title.setTextSize(17f);
+        title.setText("HerMax 2.5");
+        title.setTextColor(theme.textPrimary);
+        title.setTextSize(17.5f);
         title.setSingleLine(true);
         title.setEllipsize(TextUtils.TruncateAt.END);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         col.addView(title);
 
         TextView sub = new TextView(ctx);
-        sub.setText("Оформление, значки, музыка и сеть");
-        sub.setTextColor(theme.heroTextSecondary);
-        sub.setTextSize(12.5f);
+        sub.setText("Оформление чатов, приватность, значки и каталог");
+        sub.setTextColor(theme.textSecondary);
+        sub.setTextSize(12.2f);
         sub.setSingleLine(true);
         sub.setEllipsize(TextUtils.TruncateAt.END);
         sub.setPadding(0, Math.round(2 * d), 0, 0);
@@ -121,9 +124,14 @@ public final class HerDialogs {
 
         card.addView(col, clp);
 
-        ImageView chev = new ImageView(ctx);
-        chev.setImageDrawable(new HerShapes.GlyphDrawable(HerShapes.GlyphDrawable.ICON_CHEVRON, theme.heroTextPrimary));
-        card.addView(chev, new LinearLayout.LayoutParams(Math.round(18 * d), Math.round(18 * d)));
+        TextView openPill = new TextView(ctx);
+        openPill.setText("Открыть");
+        openPill.setTextColor(theme.onPrimaryAccent);
+        openPill.setTextSize(12f);
+        openPill.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        openPill.setPadding(Math.round(12 * d), Math.round(7 * d), Math.round(12 * d), Math.round(7 * d));
+        openPill.setBackground(HerShapes.rippleSquircle(theme.primaryAccent, theme.primaryContainer, 0, 0, 13 * d));
+        card.addView(openPill);
 
         card.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -143,7 +151,7 @@ public final class HerDialogs {
             float d = ctx.getResources().getDisplayMetrics().density;
             int barStyle = ModPrefs.getBarStyle(ctx);
             int cardAlpha = ModPrefs.getCardAlpha(ctx);
-            String modeRaw = ModPrefs.getStr(ctx, "theme_mode", "pixel");
+            String modeRaw = ModPrefs.getStr(ctx, "theme_mode", "violet");
             HerTheme theme = HerTheme.resolve(ctx);
 
             int navInset = 0;
@@ -417,8 +425,11 @@ public final class HerDialogs {
         final LinearLayout card = new LinearLayout(ctx);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setPadding(Math.round(14 * d), Math.round(11 * d), Math.round(10 * d), Math.round(11 * d));
-        card.setBackground(HerShapes.rippleSquircle(theme.surfaceCard, theme.primaryContainer, theme.strokeSubtle, 20 * d));
+        int hairline = Math.max(2, Math.round(1.0f * d));
+        int endWash = HerTheme.blend(theme.surfaceCard, theme.primaryContainer, 0.46f);
+        card.setPadding(Math.round(14 * d), Math.round(12 * d), Math.round(10 * d), Math.round(12 * d));
+        card.setBackground(HerShapes.storefrontHeroDrawable(
+                theme.surfaceCard, endWash, theme.primaryAccent, theme.strokeSubtle, hairline, 22 * d));
 
         FrameLayout emblem = new FrameLayout(ctx);
         emblem.setBackground(new HerShapes.SoftEmblemDrawable(theme.flameBg, 0, true));
@@ -965,7 +976,7 @@ public final class HerDialogs {
             log.setTextSize(13f);
             log.setLineSpacing(0f, 1.3f);
             log.setPadding(Math.round(12 * d), Math.round(10 * d), Math.round(12 * d), Math.round(10 * d));
-            log.setBackground(HerShapes.squircleCard(theme.surfaceElevated, 0, 16 * d));
+            log.setBackground(HerShapes.squircleCard(theme.surfaceElevated, theme.strokeSubtle, Math.max(2, Math.round(1f * d)), 16 * d));
             body.addView(log);
         }
 

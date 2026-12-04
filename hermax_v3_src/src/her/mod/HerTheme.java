@@ -127,16 +127,16 @@ public final class HerTheme {
     }
 
     public static String normalizePresetId(String raw) {
-        if (raw == null) return "pixel";
+        if (raw == null) return "violet";
         String k = raw.trim().toLowerCase(Locale.ROOT);
-        if (k.isEmpty() || "default".equals(k)) return "pixel";
+        if (k.isEmpty() || "default".equals(k)) return "violet";
         if ("gold".equals(k)) return "amber";
         if ("sage".equals(k)) return "emerald";
         return k;
     }
 
     public static String getThemePreset(Context ctx) {
-        String raw = ModPrefs.getStr(ctx, "theme_mode", "pixel");
+        String raw = ModPrefs.getStr(ctx, "theme_mode", "violet");
         return normalizePresetId(raw);
     }
 
@@ -189,7 +189,11 @@ public final class HerTheme {
         boolean dark = resolveIsDark(ctx);
         boolean amoled = isAmoled(ctx) && dark;
         int customSeed = getCustomSeed(ctx);
+        return bySpec(preset, dark, amoled, customSeed);
+    }
 
+    public static HerTheme bySpec(String rawPreset, boolean dark, boolean amoled, int customSeed) {
+        String preset = normalizePresetId(rawPreset);
         HerTheme base;
         if ("blossom".equals(preset)) {
             base = dark ? blossomDark() : blossomLight();
@@ -206,12 +210,12 @@ public final class HerTheme {
         } else if ("mono".equals(preset)) {
             base = dark ? monoDark() : monoLight();
         } else if ("custom".equals(preset)) {
-            base = fromAccentSeed(customSeed, dark, "Monet");
+            base = fromAccentSeed(customSeed != 0 ? customSeed : 0xFF6750A4, dark, "Monet");
         } else {
             base = dark ? pixelDark() : pixelLight();
         }
 
-        if (amoled) {
+        if (amoled && dark) {
             base = base.asAmoled();
         }
         return base;
@@ -257,10 +261,24 @@ public final class HerTheme {
         float s = hsv[1];
         float v = hsv[2];
 
-        // Neutralize cold purple-tinted dark grays into Pixel matte neutral slate
-        if (isDark && s >= 0.04f && s <= 0.22f && h >= 225f && h <= 295f && v <= 0.26f) {
-            hsv[0] = 220f;
-            hsv[1] = 0.14f;
+        // Neutralize cold purple-tinted dark grays into the active website surface hue
+        if (isDark && s >= 0.04f && s <= 0.24f && h >= 220f && h <= 295f && v <= 0.28f) {
+            if ("violet".equals(cleanMode) || "lavender".equals(cleanMode)) {
+                hsv[0] = 262f;
+                hsv[1] = 0.16f;
+            } else if ("ocean".equals(cleanMode)) {
+                hsv[0] = 210f;
+                hsv[1] = 0.18f;
+            } else if ("emerald".equals(cleanMode)) {
+                hsv[0] = 142f;
+                hsv[1] = 0.14f;
+            } else if ("mono".equals(cleanMode)) {
+                hsv[0] = 240f;
+                hsv[1] = 0.04f;
+            } else {
+                hsv[0] = 220f;
+                hsv[1] = 0.14f;
+            }
             return Color.HSVToColor(a, hsv);
         }
 
@@ -344,36 +362,33 @@ public final class HerTheme {
             int onAccent = brightAccent
                     ? Color.HSVToColor(new float[]{hue, 0.75f, 0.15f})
                     : 0xFFFFFFFF;
-            int heroBg = blend(accent, 0xFFFFFFFF, 0.10f);
-            boolean heroLight = luminance(heroBg) > 0.52f;
-            int heroTxt = heroLight ? Color.HSVToColor(new float[]{hue, 0.68f, 0.14f}) : 0xFFFFFFFF;
-            int heroSub = heroLight ? Color.HSVToColor(new float[]{hue, 0.45f, 0.30f}) : 0xFFEAECEF;
-            int heroBtnBg = heroLight ? Color.HSVToColor(new float[]{hue, 0.62f, 0.18f}) : 0xFFFFFFFF;
-            int heroBtnTxt = heroLight ? blend(accent, 0xFFFFFFFF, 0.55f) : Color.HSVToColor(new float[]{hue, 0.65f, 0.16f});
+            int heroBg = blend(card, container, 0.56f);
+            int heroTxt = 0xFFECEEF2;
+            int heroSub = 0xFFA2A6AE;
             return new HerTheme(
                     "custom", name, bg, card, elev, container, accent, onAccent,
-                    blend(accent, 0xFFFFFFFF, 0.45f), 0xFFECEEF2, 0xFFA2A6AE,
+                    container, 0xFFECEEF2, 0xFFA2A6AE,
                     blend(accent, 0xFFFFFFFF, 0.40f), container,
                     (card & 0x00FFFFFF) | 0xDF000000, (accent & 0x00FFFFFF) | 0x42000000,
-                    0x26FFFFFF, (bg & 0x00FFFFFF) | 0x76000000, (accent & 0x00FFFFFF) | 0x5E000000,
+                    (elev & 0x00FFFFFF) | 0xB8000000, (bg & 0x00FFFFFF) | 0x76000000, (accent & 0x00FFFFFF) | 0x5E000000,
                     0x55FFFFFF, (accent & 0x00FFFFFF) | 0x2F000000, true, false,
-                    heroBg, heroTxt, heroSub, heroBtnBg, heroBtnTxt,
+                    heroBg, heroTxt, heroSub, accent, onAccent,
                     0x1AFFFFFF, 0xFF3E2918, 0xFFFFC178, defaultCatBg(true), defaultCatFg(true));
         } else {
             int bg = Color.HSVToColor(new float[]{hue, 0.04f, 0.985f});
-            int card = Color.HSVToColor(new float[]{hue, 0.06f, 0.955f});
-            int elev = Color.HSVToColor(new float[]{hue, 0.08f, 0.915f});
+            int card = 0xFFFFFFFF;
+            int elev = Color.HSVToColor(new float[]{hue, 0.06f, 0.935f});
             int accent = Color.HSVToColor(new float[]{hue, Math.min(0.84f, sat * 0.85f + 0.18f), 0.62f});
             int container = Color.HSVToColor(new float[]{hue, Math.min(0.34f, sat * 0.45f), 0.96f});
-            int heroBg = Color.HSVToColor(new float[]{hue, Math.min(0.32f, sat * 0.44f), 0.96f});
-            int heroTxt = Color.HSVToColor(new float[]{hue, 0.68f, 0.16f});
-            int heroSub = Color.HSVToColor(new float[]{hue, 0.42f, 0.34f});
+            int heroBg = blend(card, container, 0.72f);
+            int heroTxt = 0xFF1A1C1E;
+            int heroSub = 0xFF5D6067;
             return new HerTheme(
                     "custom", name, bg, card, elev, container, accent, 0xFFFFFFFF,
-                    Color.HSVToColor(new float[]{hue, 0.65f, 0.40f}), 0xFF1A1C1E, 0xFF5D6067,
+                    container, 0xFF1A1C1E, 0xFF5D6067,
                     accent, container,
                     (card & 0x00FFFFFF) | 0xEA000000, (container & 0x00FFFFFF) | 0xEE000000,
-                    (accent & 0x00FFFFFF) | 0x22000000, (card & 0x00FFFFFF) | 0x8C000000,
+                    (elev & 0x00FFFFFF) | 0xB8000000, (card & 0x00FFFFFF) | 0x8C000000,
                     (accent & 0x00FFFFFF) | 0x44000000, 0xCCFFFFFF, (accent & 0x00FFFFFF) | 0x33000000,
                     false, false,
                     heroBg, heroTxt, heroSub, accent, 0xFFFFFFFF,
@@ -381,7 +396,7 @@ public final class HerTheme {
         }
     }
 
-    private static int blend(int c1, int c2, float t) {
+    public static int blend(int c1, int c2, float t) {
         float k = Math.max(0f, Math.min(1f, t));
         int r = Math.round(Color.red(c1) + (Color.red(c2) - Color.red(c1)) * k);
         int g = Math.round(Color.green(c1) + (Color.green(c2) - Color.green(c1)) * k);
@@ -400,22 +415,22 @@ public final class HerTheme {
                 0xFF374719, 0xFFC8E86B, 0xFF1B2404, 0xFFE3F5AA,
                 0xFFECEEF2, 0xFFA2A6AE,
                 0xFFDFF49B, 0xFF324016,
-                0xE0181A1E, 0x44C8E86B, 0x28FFFFFF,
+                0xE0181A1E, 0x44C8E86B, 0x60384028,
                 0x74181A1E, 0x5EC8E86B, 0x58FFFFFF, 0x30C8E86B, true, false,
-                0xFFCBE96B, 0xFF1A2203, 0xFF3D4B16, 0xFF1B2304, 0xFFE8FA9C,
+                0xFF2B3519, 0xFFECEEF2, 0xFFA2A6AE, 0xFFC8E86B, 0xFF1B2404,
                 0x1AFFFFFF, 0xFF3A2D14, 0xFFFFC166, defaultCatBg(true), defaultCatFg(true));
     }
 
     public static HerTheme pixelLight() {
         return new HerTheme(
                 "pixel", "Pixel Lime",
-                0xFFFBF9F5, 0xFFF2F0EA, 0xFFE7E4DC,
-                0xFFDFF39C, 0xFF4C6600, 0xFFFFFFFF, 0xFF374A00,
+                0xFFFBF9F5, 0xFFFFFFFF, 0xFFF2F0EA,
+                0xFFDFF39C, 0xFF4C6600, 0xFFFFFFFF, 0xFFE8EFE0,
                 0xFF1A1C18, 0xFF5D6057,
                 0xFF3B5100, 0xFFE5F6A8,
-                0xEAFAF8F3, 0xFFD9EE90, 0x20000000,
+                0xEAFAF8F3, 0xFFD9EE90, 0xB8C6C8BA,
                 0x8CF4F2EC, 0x444C6600, 0xCCFFFFFF, 0x334C6600, false, false,
-                0xFFDDF68A, 0xFF192202, 0xFF425317, 0xFF2B3B00, 0xFFF0FFBA,
+                0xFFDFF39C, 0xFF1A1C18, 0xFF4B5240, 0xFF4C6600, 0xFFFFFFFF,
                 0x15000000, 0xFFFFE5BD, 0xFFB05600, defaultCatBg(false), defaultCatFg(false));
     }
 
@@ -423,172 +438,181 @@ public final class HerTheme {
         return new HerTheme(
                 "blossom", "Blossom",
                 0xFF161213, 0xFF211B1C, 0xFF2D2526,
-                0xFF5A3535, 0xFFF2B8B5, 0xFF3E1918, 0xFFF6D9B2,
+                0xFF5A3535, 0xFFF2B8B5, 0xFF3E1918, 0xFF462A2C,
                 0xFFF5ECEC, 0xFFB8A9A9,
                 0xFFFFDAD8, 0xFF583333,
-                0xE01C1718, 0x44F2B8B5, 0x28F2B8B5,
+                0xE01C1718, 0x44F2B8B5, 0xB84A383A,
                 0x741C1718, 0x5EF2B8B5, 0x58FFFFFF, 0x30F2B8B5, true, false,
-                0xFFF2B8B5, 0xFF331413, 0xFF57302E, 0xFF331413, 0xFFFFE5E3,
+                0xFF442728, 0xFFF5ECEC, 0xFFB8A9A9, 0xFFF2B8B5, 0xFF3E1918,
                 0x1AF5E5E5, 0xFF46271C, 0xFFFFBA92, defaultCatBg(true), defaultCatFg(true));
     }
 
     public static HerTheme blossomLight() {
         return new HerTheme(
                 "blossom", "Blossom",
-                0xFFFFF8F7, 0xFFF9EEEC, 0xFFF1E2E0,
-                0xFFFFDAD8, 0xFF8C4A47, 0xFFFFFFFF, 0xFF705829,
+                0xFFFFF8F7, 0xFFFFFFFF, 0xFFF5EAE8,
+                0xFFFFDAD8, 0xFF8C4A47, 0xFFFFFFFF, 0xFFF7DFDD,
                 0xFF231919, 0xFF6B5958,
                 0xFF733330, 0xFFFFDAD8,
-                0xEAFBF1F0, 0xFFFCDAD8, 0x208C4A47,
+                0xEAFBF1F0, 0xFFFCDAD8, 0xB8DAC6C4,
                 0x8CFCF3F2, 0x448C4A47, 0xCCFFFFFF, 0x338C4A47, false, false,
-                0xFFFAD8D5, 0xFF3A1816, 0xFF643B39, 0xFF7A3835, 0xFFFFF3F2,
+                0xFFFFDAD8, 0xFF231919, 0xFF6B5958, 0xFF8C4A47, 0xFFFFFFFF,
                 0x15000000, 0xFFFFDFD1, 0xFFB2491F, defaultCatBg(false), defaultCatFg(false));
     }
 
     public static HerTheme oceanDark() {
         return new HerTheme(
                 "ocean", "Ocean",
-                0xFF10141A, 0xFF192028, 0xFF242D38,
-                0xFF1E3D5E, 0xFF8CC4FF, 0xFF0A213B, 0xFFB8DEFF,
-                0xFFEAF1FA, 0xFF98A8BC,
-                0xFFCBE5FF, 0xFF234263,
-                0xE0151C24, 0x448CC4FF, 0x288CC4FF,
-                0x74151C24, 0x5E8CC4FF, 0x58FFFFFF, 0x308CC4FF, true, false,
-                0xFFA4D1FF, 0xFF07213B, 0xFF204366, 0xFF0B2745, 0xFFD9EDFF,
+                0xFF0F1419, 0xFF171E26, 0xFF212B36,
+                0xFF004A75, 0xFF8FD0FF, 0xFF003353, 0xFF283645,
+                0xFFE2E9F0, 0xFF93A3B3,
+                0xFFCFE5FF, 0xFF004A75,
+                0xE0131920, 0x448FD0FF, 0xB832404F,
+                0x74131920, 0x5E8FD0FF, 0x58FFFFFF, 0x308FD0FF, true, false,
+                0xFF16354E, 0xFFE2E9F0, 0xFF93A3B3, 0xFF8FD0FF, 0xFF003353,
                 0x1AFFFFFF, 0xFF332618, 0xFFFFBF73, defaultCatBg(true), defaultCatFg(true));
     }
 
     public static HerTheme oceanLight() {
         return new HerTheme(
                 "ocean", "Ocean",
-                0xFFF6F9FD, 0xFFECF2F9, 0xFFE1E9F4,
-                0xFFCBE4FF, 0xFF1B64A6, 0xFFFFFFFF, 0xFF24527A,
-                0xFF121A24, 0xFF536377,
-                0xFF14528A, 0xFFD5E9FF,
-                0xEAEEF4FB, 0xFFCBE4FF, 0x201B64A6,
-                0x8CF2F6FB, 0x441B64A6, 0xCCFFFFFF, 0x331B64A6, false, false,
-                0xFFCFE6FF, 0xFF0B2947, 0xFF284F78, 0xFF155794, 0xFFFFFFFF,
+                0xFFF4F8FC, 0xFFFFFFFF, 0xFFE1ECF6,
+                0xFFD1E7FC, 0xFF1B5D8C, 0xFFFFFFFF, 0xFFD8E5F2,
+                0xFF171C22, 0xFF51606E,
+                0xFF001D35, 0xFFD1E7FC,
+                0xEAEDF4FA, 0xFFD1E7FC, 0xB8C2CFD9,
+                0x8CF4F8FC, 0x441B5D8C, 0xCCFFFFFF, 0x331B5D8C, false, false,
+                0xFFD1E7FC, 0xFF171C22, 0xFF51606E, 0xFF1B5D8C, 0xFFFFFFFF,
                 0x15000000, 0xFFFFE5C2, 0xFFB05800, defaultCatBg(false), defaultCatFg(false));
     }
 
     public static HerTheme sageDark() {
         return new HerTheme(
                 "emerald", "Sage",
-                0xFF101513, 0xFF19211D, 0xFF232E29,
-                0xFF1F4738, 0xFF80DFBA, 0xFF07281C, 0xFFBDEFD9,
-                0xFFEBF5F0, 0xFF96ADA3,
-                0xFFC3F4DF, 0xFF1F4536,
-                0xE0151D19, 0x4480DFBA, 0x2880DFBA,
-                0x74151D19, 0x5E80DFBA, 0x58FFFFFF, 0x3080DFBA, true, false,
-                0xFF93E7C5, 0xFF07291C, 0xFF1E4C39, 0xFF0B3022, 0xFFD9FFF0,
+                0xFF101511, 0xFF181F19, 0xFF222B23,
+                0xFF1B5129, 0xFF9CD4A3, 0xFF023915, 0xFF2B382D,
+                0xFFE2E9E2, 0xFF95A496,
+                0xFFB7F0BF, 0xFF1B5129,
+                0xE0141A15, 0x449CD4A3, 0xB8354136,
+                0x74141A15, 0x5E9CD4A3, 0x58FFFFFF, 0x309CD4A3, true, false,
+                0xFF193822, 0xFFE2E9E2, 0xFF95A496, 0xFF9CD4A3, 0xFF023915,
                 0x1AFFFFFF, 0xFF3B2C16, 0xFFFFC166, defaultCatBg(true), defaultCatFg(true));
     }
 
     public static HerTheme sageLight() {
         return new HerTheme(
                 "emerald", "Sage",
-                0xFFF6FAF7, 0xFFEBF3EE, 0xFFE0EBE4,
-                0xFFC2EED9, 0xFF1B6C4E, 0xFFFFFFFF, 0xFF235643,
-                0xFF131D18, 0xFF50645B,
-                0xFF14583F, 0xFFCCF2DF,
-                0xEAEDF5F0, 0xFFC2EED9, 0x201B6C4E,
-                0x8CF2F8F4, 0x441B6C4E, 0xCCFFFFFF, 0x331B6C4E, false, false,
-                0xFFC7F2DC, 0xFF0A2E20, 0xFF255441, 0xFF166146, 0xFFFFFFFF,
+                0xFFF4F8F3, 0xFFFFFFFF, 0xFFE0EBE0,
+                0xFFB7F0BF, 0xFF34693F, 0xFFFFFFFF, 0xFFDAE8D9,
+                0xFF171D18, 0xFF526155,
+                0xFF002109, 0xFFB7F0BF,
+                0xEAECF3EB, 0xFFB7F0BF, 0xB8C3CFC4,
+                0x8CF4F8F3, 0x4434693F, 0xCCFFFFFF, 0x3334693F, false, false,
+                0xFFB7F0BF, 0xFF171D18, 0xFF526155, 0xFF34693F, 0xFFFFFFFF,
                 0x15000000, 0xFFFFE5BD, 0xFFAF5700, defaultCatBg(false), defaultCatFg(false));
     }
 
     public static HerTheme lavenderDark() {
         return new HerTheme(
                 "lavender", "Lavender",
-                0xFF131317, 0xFF1D1D23, 0xFF282831,
-                0xFF3D315C, 0xFFD0BCFF, 0xFF26174B, 0xFFEADDFF,
-                0xFFEFEBF7, 0xFFA49EB3,
-                0xFFEADDFF, 0xFF3E325D,
-                0xE0191820, 0x44D0BCFF, 0x28D0BCFF,
-                0x74191820, 0x5ED0BCFF, 0x58FFFFFF, 0x30D0BCFF, true, false,
-                0xFFD4C4FF, 0xFF241645, 0xFF473770, 0xFF2B1C52, 0xFFF1EBFF,
+                0xFF15121E, 0xFF211C2E, 0xFF2F2841,
+                0xFF3E335A, 0xFFDDCFFE, 0xFF27174A, 0xFF362E4E,
+                0xFFF5F0FF, 0xFFB0A4CC,
+                0xFFEDE4FF, 0xFF433661,
+                0xE0191820, 0x44DDCFFE, 0xB8443961,
+                0x74191820, 0x5EDDCFFE, 0x58FFFFFF, 0x30DDCFFE, true, false,
+                0xFF31284B, 0xFFF5F0FF, 0xFFB0A4CC, 0xFFDDCFFE, 0xFF27174A,
                 0x1AFFFFFF, 0xFF3F2B1A, 0xFFFFBF70, defaultCatBg(true), defaultCatFg(true));
     }
 
     public static HerTheme lavenderLight() {
         return new HerTheme(
                 "lavender", "Lavender",
-                0xFFFBF9FE, 0xFFF2EEF9, 0xFFE8E2F3,
-                0xFFE5DAFB, 0xFF6247AA, 0xFFFFFFFF, 0xFF4E398A,
-                0xFF1B1922, 0xFF5E5A6C,
-                0xFF4E3494, 0xFFEADDFF,
-                0xEAF4F1FA, 0xFFE3D7FA, 0x206247AA,
-                0x8CF8F5FD, 0x446247AA, 0xCCFFFFFF, 0x336247AA, false, false,
-                0xFFE7DDFF, 0xFF241546, 0xFF4D3C7A, 0xFF573EA0, 0xFFFFFFFF,
+                0xFFF7F4FD, 0xFFFFFFFF, 0xFFEAE2F9,
+                0xFFE0D5F9, 0xFF7156B5, 0xFFFFFFFF, 0xFFE7DDFB,
+                0xFF241B3B, 0xFF6E628E,
+                0xFF5D42A1, 0xFFE7DDFB,
+                0xEAF4F1FA, 0xFFE0D5F9, 0xB8CFC4E8,
+                0x8CF8F5FD, 0x447156B5, 0xCCFFFFFF, 0x337156B5, false, false,
+                0xFFE0D5F9, 0xFF241B3B, 0xFF6E628E, 0xFF7156B5, 0xFFFFFFFF,
                 0x15000000, 0xFFFFE5BD, 0xFFB05800, defaultCatBg(false), defaultCatFg(false));
     }
 
     public static HerTheme violetDark() {
         return new HerTheme(
                 "violet", "Violet",
-                0xFF131317, 0xFF1D1D23, 0xFF272730,
-                0xFF3F2E6B, 0xFFB89DF8, 0xFF211245, 0xFFDFD1FF,
-                0xFFEFEBF9, 0xFFA49EB4,
-                0xFFE5DBFF, 0xFF3B2B63,
-                0xE018181F, 0x44B89DF8, 0x28B89DF8,
-                0x7418181F, 0x5EB89DF8, 0x58FFFFFF, 0x30B89DF8, true, false,
-                0xFFCBB8FC, 0xFF211342, 0xFF42316B, 0xFF25154B, 0xFFF2ECFF,
+                0xFF131118, 0xFF1D1A24, 0xFF282332,
+                0xFF4F378B, 0xFFD0BCFF, 0xFF381E72, 0xFF39324A,
+                0xFFE9E4F0, 0xFFA8A0B5,
+                0xFFEADDFF, 0xFF4F378B,
+                0xE018151E, 0x44D0BCFF, 0xB83D374A,
+                0x7418151E, 0x5ED0BCFF, 0x58FFFFFF, 0x30D0BCFF, true, false,
+                0xFF362859, 0xFFE9E4F0, 0xFFA8A0B5, 0xFFD0BCFF, 0xFF381E72,
                 0x1AFFFFFF, 0xFF3F2B1A, 0xFFFFBF70, defaultCatBg(true), defaultCatFg(true));
     }
 
     public static HerTheme violetLight() {
-        return lavenderLight();
+        return new HerTheme(
+                "violet", "Violet",
+                0xFFF8F5FC, 0xFFFFFFFF, 0xFFEBE4F5,
+                0xFFE9DDFF, 0xFF6750A4, 0xFFFFFFFF, 0xFFE8DEF8,
+                0xFF1D1B20, 0xFF5A5565,
+                0xFF22005D, 0xFFE9DDFF,
+                0xEAF3EFF9, 0xFFE9DDFF, 0xB8CBC4D4,
+                0x8CF8F5FC, 0x446750A4, 0xCCFFFFFF, 0x336750A4, false, false,
+                0xFFE9DDFF, 0xFF1D1B20, 0xFF5A5565, 0xFF6750A4, 0xFFFFFFFF,
+                0x15000000, 0xFFFFE5C2, 0xFFB05800, defaultCatBg(false), defaultCatFg(false));
     }
 
     public static HerTheme amberDark() {
         return new HerTheme(
                 "amber", "Gold",
                 0xFF151310, 0xFF201C17, 0xFF2C2720,
-                0xFF4D3B19, 0xFFF4C56A, 0xFF2F2004, 0xFFFBE1AC,
+                0xFF4D3B19, 0xFFF4C56A, 0xFF2F2004, 0xFF3D311E,
                 0xFFF5F0E6, 0xFFB0A695,
                 0xFFFFE7B8, 0xFF4B3917,
-                0xE01B1813, 0x44F4C56A, 0x28F4C56A,
+                0xE01B1813, 0x44F4C56A, 0xB8463C2B,
                 0x741B1813, 0x5EF4C56A, 0x58FFFFFF, 0x30F4C56A, true, false,
-                0xFFF5CA76, 0xFF2B1C03, 0xFF533C13, 0xFF332204, 0xFFFFEFC7,
+                0xFF3B2E17, 0xFFF5F0E6, 0xFFB0A695, 0xFFF4C56A, 0xFF2F2004,
                 0x1AFFFFFF, 0xFF442A12, 0xFFFFC166, defaultCatBg(true), defaultCatFg(true));
     }
 
     public static HerTheme amberLight() {
         return new HerTheme(
                 "amber", "Gold",
-                0xFFFDFBF6, 0xFFF5F0E5, 0xFFEBE4D4,
-                0xFFFFE4AE, 0xFF8C5D00, 0xFFFFFFFF, 0xFF6B4800,
+                0xFFFDFBF6, 0xFFFFFFFF, 0xFFEBE4D4,
+                0xFFFFE4AE, 0xFF8C5D00, 0xFFFFFFFF, 0xFFF6E8CB,
                 0xFF211C13, 0xFF665D4E,
                 0xFF704A00, 0xFFFFE8BB,
-                0xEAF6F1E8, 0xFFFFE4AE, 0x208C5D00,
+                0xEAF6F1E8, 0xFFFFE4AE, 0xB8D8CEBC,
                 0x8CFAF6EE, 0x448C5D00, 0xCCFFFFFF, 0x338C5D00, false, false,
-                0xFFFFE5B2, 0xFF2D1E00, 0xFF5D4210, 0xFF7E5400, 0xFFFFFFFF,
+                0xFFFFE4AE, 0xFF211C13, 0xFF665D4E, 0xFF8C5D00, 0xFFFFFFFF,
                 0x15000000, 0xFFFFE1B0, 0xFFA65200, defaultCatBg(false), defaultCatFg(false));
     }
 
     public static HerTheme monoDark() {
         return new HerTheme(
                 "mono", "Mono",
-                0xFF101113, 0xFF1A1B1E, 0xFF26272B,
-                0xFF32343A, 0xFFE3E5EA, 0xFF141518, 0xFFC8CAD1,
-                0xFFF4F5F7, 0xFF9EA1AA,
-                0xFFFFFFFF, 0xFF303238,
-                0xE016171A, 0x44FFFFFF, 0x26D8DAE0,
-                0x74141518, 0x55FFFFFF, 0x66FFFFFF, 0x30D8DAE0, true, false,
-                0xFFE1E3E8, 0xFF151618, 0xFF3E4046, 0xFF17181B, 0xFFF4F5F7,
+                0xFF111114, 0xFF1B1B20, 0xFF26262D,
+                0xFF35353F, 0xFFE4E4EC, 0xFF141418, 0xFF2E2E36,
+                0xFFECECF1, 0xFF9999A6,
+                0xFFF0F0F5, 0xFF35353F,
+                0xE016161A, 0x44E4E4EC, 0xB83B3B45,
+                0x7416161A, 0x55E4E4EC, 0x66FFFFFF, 0x30D8DAE0, true, false,
+                0xFF282832, 0xFFECECF1, 0xFF9999A6, 0xFFE4E4EC, 0xFF141418,
                 0x1AFFFFFF, 0xFF2D2E34, 0xFFE8EAEE, defaultCatBg(true), defaultCatFg(true));
     }
 
     public static HerTheme monoLight() {
         return new HerTheme(
                 "mono", "Mono",
-                0xFFFAFAFB, 0xFFF0F1F4, 0xFFE4E6EB,
-                0xFFD8DBE2, 0xFF222429, 0xFFFFFFFF, 0xFF454850,
-                0xFF141518, 0xFF5D6068,
-                0xFF222429, 0xFFDFE2E8,
-                0xEAF1F2F5, 0xFFD9DCE3, 0x20222429,
-                0x8CF5F6F8, 0x44222429, 0xCCFFFFFF, 0x33222429, false, false,
-                0xFFE3E5EC, 0xFF16171A, 0xFF464950, 0xFF24262B, 0xFFFFFFFF,
+                0xFFF6F6F7, 0xFFFFFFFF, 0xFFE5E5EA,
+                0xFFE0E0E6, 0xFF1F1F24, 0xFFFFFFFF, 0xFFE6E6EB,
+                0xFF18181B, 0xFF60606B,
+                0xFF141417, 0xFFE0E0E6,
+                0xEAEFEFF2, 0xFFE0E0E6, 0xB8CCCCD4,
+                0x8CF6F6F7, 0x441F1F24, 0xCCFFFFFF, 0x331F1F24, false, false,
+                0xFFE0E0E6, 0xFF18181B, 0xFF60606B, 0xFF1F1F24, 0xFFFFFFFF,
                 0x15000000, 0xFFE3E5EC, 0xFF24262B, defaultCatBg(false), defaultCatFg(false));
     }
 }

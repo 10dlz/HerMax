@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/HerBadgesV3;->redeemCodeAsync(Landroid/content/Context;Ljava/lang/String;JLher/mod/HerBadgesV3$RedeemCallback;)V
+    value = Lher/mod/HerBadgesV3;->redeemCodeAsync(Landroid/content/Context;Ljava/lang/String;JLjava/lang/String;Lher/mod/HerBadgesV3$RedeemCallback;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -24,11 +24,13 @@
 
 .field final synthetic val$code:Ljava/lang/String;
 
+.field final synthetic val$peerKind:Ljava/lang/String;
+
 .field final synthetic val$targetPeerId:J
 
 
 # direct methods
-.method constructor <init>(Landroid/content/Context;Ljava/lang/String;JLher/mod/HerBadgesV3$RedeemCallback;)V
+.method constructor <init>(Landroid/content/Context;Ljava/lang/String;JLjava/lang/String;Lher/mod/HerBadgesV3$RedeemCallback;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -42,7 +44,9 @@
 
     iput-wide p3, p0, Lher/mod/HerBadgesV3$3;->val$targetPeerId:J
 
-    iput-object p5, p0, Lher/mod/HerBadgesV3$3;->val$cb:Lher/mod/HerBadgesV3$RedeemCallback;
+    iput-object p5, p0, Lher/mod/HerBadgesV3$3;->val$peerKind:Ljava/lang/String;
+
+    iput-object p6, p0, Lher/mod/HerBadgesV3$3;->val$cb:Lher/mod/HerBadgesV3$RedeemCallback;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -52,7 +56,7 @@
 
 # virtual methods
 .method public run()V
-    .locals 4
+    .locals 5
 
     iget-object v0, p0, Lher/mod/HerBadgesV3$3;->val$appCtx:Landroid/content/Context;
 
@@ -60,7 +64,9 @@
 
     iget-wide v2, p0, Lher/mod/HerBadgesV3$3;->val$targetPeerId:J
 
-    invoke-static {v0, v1, v2, v3}, Lher/mod/HerBadgesV3;->redeemCodeBlocking(Landroid/content/Context;Ljava/lang/String;J)Lher/mod/HerBadgesV3$RedeemResult;
+    iget-object v4, p0, Lher/mod/HerBadgesV3$3;->val$peerKind:Ljava/lang/String;
+
+    invoke-static {v0, v1, v2, v3, v4}, Lher/mod/HerBadgesV3;->redeemCodeBlocking(Landroid/content/Context;Ljava/lang/String;JLjava/lang/String;)Lher/mod/HerBadgesV3$RedeemResult;
 
     move-result-object v0
 

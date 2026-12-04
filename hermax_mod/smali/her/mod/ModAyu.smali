@@ -437,7 +437,7 @@
 
     .line 324
     :cond_4
-    const-string v6, "\ud83d\uddd1 [\u0423\u0434\u0430\u043b\u0435\u043d\u043e]"
+    const-string v6, "[\u0423\u0434\u0430\u043b\u0435\u043d\u043e]"
 
     invoke-virtual {p0, v6}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -450,7 +450,7 @@
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v9, "\ud83d\uddd1 [\u0423\u0434\u0430\u043b\u0435\u043d\u043e] "
+    const-string v9, "[\u0423\u0434\u0430\u043b\u0435\u043d\u043e] "
 
     invoke-virtual {v6, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -536,7 +536,7 @@
 
     move-result-object p0
 
-    const-string v1, "\n\u270f\ufe0f \u0411\u044b\u043b\u043e: "
+    const-string v1, "\n\u0411\u044b\u043b\u043e: "
 
     invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1395,6 +1395,8 @@
 
     if-nez v3, :cond_b
 
+    invoke-static/range {p0 .. p2}, Lher/mod/HerAyuPro;->onBeforeMessagesDeleted(JLjava/util/List;)V
+
     .line 237
     const-class v3, Lher/mod/ModAyu;
 
@@ -1954,6 +1956,8 @@
 
     .line 299
     invoke-static {v2}, Lher/mod/ModAyu;->indexEntry(Lher/mod/ModAyu$ArchiveEntry;)V
+
+    invoke-static {v2}, Lher/mod/HerAyuPro;->recordEditFromEntry(Lher/mod/ModAyu$ArchiveEntry;)V
 
     .line 300
     :goto_1

@@ -33,14 +33,145 @@ public final class HerShapes {
     }
 
     public static GradientDrawable squircleCard(int fillColor, int strokeColor, float radiusPx) {
+        return squircleCard(fillColor, strokeColor, 2, radiusPx);
+    }
+
+    public static GradientDrawable squircleCard(int fillColor, int strokeColor, int strokePx, float radiusPx) {
         GradientDrawable d = new GradientDrawable();
         d.setShape(GradientDrawable.RECTANGLE);
         d.setColor(fillColor);
         d.setCornerRadius(radiusPx);
-        if (strokeColor != 0) {
-            d.setStroke(2, strokeColor);
+        if (strokeColor != 0 && strokePx > 0) {
+            d.setStroke(strokePx, strokeColor);
         }
         return d;
+    }
+
+    public static GradientDrawable gradientCard(int startColor, int endColor, int strokeColor, int strokePx, float radiusPx) {
+        GradientDrawable d = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{startColor, endColor});
+        d.setShape(GradientDrawable.RECTANGLE);
+        d.setCornerRadius(radiusPx);
+        if (strokeColor != 0 && strokePx > 0) {
+            d.setStroke(strokePx, strokeColor);
+        }
+        return d;
+    }
+
+    public static Drawable rippleGradientCard(int startColor, int endColor, int rippleHighlight, int strokeColor, int strokePx, float radiusPx) {
+        GradientDrawable content = gradientCard(startColor, endColor, strokeColor, strokePx, radiusPx);
+        GradientDrawable mask = squircleCard(0xFFFFFFFF, 0, 0, radiusPx);
+        int ripple = (rippleHighlight & 0x00FFFFFF) | 0x36000000;
+        return new RippleDrawable(ColorStateList.valueOf(ripple), content, mask);
+    }
+
+    /** Expressive storefront card art with cached shaders, hairline outline and subtle orbital motif rings (zero draw allocations). */
+    public static Drawable storefrontHeroDrawable(final int surfaceColor, final int tintColor, final int motifColor, final int strokeColor, final int strokePx, final float radiusPx) {
+        return new Drawable() {
+            private final Paint bgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            private final Paint glowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            private final Paint orbitPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            private final Paint rimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            private final RectF box = new RectF();
+            private final Path clip = new Path();
+            private float orbX, orbY, orbR, baseR;
+
+            {
+                bgPaint.setStyle(Paint.Style.FILL);
+                glowPaint.setStyle(Paint.Style.FILL);
+                orbitPaint.setStyle(Paint.Style.STROKE);
+                orbitPaint.setStrokeWidth(Math.max(1.5f, strokePx * 0.9f));
+                rimPaint.setStyle(Paint.Style.STROKE);
+                rimPaint.setStrokeWidth(strokePx);
+                rimPaint.setColor(strokeColor);
+            }
+
+            @Override
+            protected void onBoundsChange(Rect b) {
+                super.onBoundsChange(b);
+                if (b.width() <= 0 || b.height() <= 0) return;
+                float inset = Math.max(1f, strokePx * 0.5f);
+                box.set(b.left + inset, b.top + inset, b.right - inset, b.bottom - inset);
+                bgPaint.setShader(new android.graphics.LinearGradient(
+                        box.left, box.top, box.right, box.bottom,
+                        surfaceColor, tintColor, android.graphics.Shader.TileMode.CLAMP));
+                clip.reset();
+                clip.addRoundRect(box, radiusPx, radiusPx, Path.Direction.CW);
+                orbX = box.right - box.width() * 0.14f;
+                orbY = box.top + box.height() * 0.16f;
+                orbR = Math.max(box.width(), box.height()) * 0.44f;
+                baseR = Math.min(box.width(), box.height()) * 0.24f;
+                glowPaint.setShader(new android.graphics.RadialGradient(
+                        orbX, orbY, Math.max(1f, orbR),
+                        (motifColor & 0x00FFFFFF) | 0x22000000,
+                        0x00000000,
+                        android.graphics.Shader.TileMode.CLAMP));
+            }
+
+            @Override
+            public void draw(Canvas canvas) {
+                if (box.width() <= 0 || box.height() <= 0) return;
+                canvas.drawRoundRect(box, radiusPx, radiusPx, bgPaint);
+
+                int save = canvas.save();
+                canvas.clipPath(clip);
+                canvas.drawCircle(orbX, orbY, orbR, glowPaint);
+
+                orbitPaint.setColor((motifColor & 0x00FFFFFF) | 0x1A000000);
+                float cy = box.bottom - baseR * 0.22f;
+                canvas.drawCircle(orbX, cy, baseR, orbitPaint);
+                canvas.drawCircle(orbX, cy, baseR * 1.55f, orbitPaint);
+                orbitPaint.setColor((motifColor & 0x00FFFFFF) | 0x0F000000);
+                canvas.drawCircle(orbX, cy, baseR * 2.15f, orbitPaint);
+                canvas.restoreToCount(save);
+
+                if (strokeColor != 0 && strokePx > 0) {
+                    canvas.drawRoundRect(box, radiusPx, radiusPx, rimPaint);
+                }
+            }
+
+            @Override public void setAlpha(int alpha) { bgPaint.setAlpha(alpha); }
+            @Override public void setColorFilter(ColorFilter cf) { bgPaint.setColorFilter(cf); }
+            @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
+        };
+    }
+
+    /** Computes 8-float corner radii array for an item inside a Material 3 Expressive connected group. */
+    public static float[] expressiveGroupRadii(int index, int count, float outerR, float innerR) {
+        if (count <= 1) {
+            return new float[]{outerR, outerR, outerR, outerR, outerR, outerR, outerR, outerR};
+        }
+        if (index <= 0) {
+            return new float[]{outerR, outerR, outerR, outerR, innerR, innerR, innerR, innerR};
+        }
+        if (index >= count - 1) {
+            return new float[]{innerR, innerR, innerR, innerR, outerR, outerR, outerR, outerR};
+        }
+        return new float[]{innerR, innerR, innerR, innerR, innerR, innerR, innerR, innerR};
+    }
+
+    /** Styles a clickable row as part of an M3 Expressive connected island with spring corner morphing on touch. */
+    public static Drawable applyExpressiveIslandRow(android.view.View row, int fillColor, int rippleHighlight,
+                                                    int strokeColor, int strokePx, int index, int count,
+                                                    float outerR, float innerR) {
+        float[] radii = expressiveGroupRadii(index, count, outerR, innerR);
+        GradientDrawable content = new GradientDrawable();
+        content.setShape(GradientDrawable.RECTANGLE);
+        content.setColor(fillColor);
+        content.setCornerRadii(radii.clone());
+        if (strokeColor != 0 && strokePx > 0) {
+            content.setStroke(strokePx, strokeColor);
+        }
+        GradientDrawable mask = new GradientDrawable();
+        mask.setShape(GradientDrawable.RECTANGLE);
+        mask.setColor(0xFFFFFFFF);
+        mask.setCornerRadii(radii.clone());
+        int ripple = (rippleHighlight & 0x00FFFFFF) | 0x32000000;
+        RippleDrawable rd = new RippleDrawable(ColorStateList.valueOf(ripple), content, mask);
+        if (row != null) {
+            row.setBackground(rd);
+            HerMotion.bindExpressiveIslandTouch(row, content, mask, radii, Math.max(innerR, outerR * 0.82f));
+        }
+        return rd;
     }
 
     public static GradientDrawable topRoundedSheet(int fillColor, float radiusPx) {
@@ -62,8 +193,12 @@ public final class HerShapes {
     }
 
     public static Drawable rippleSquircle(int baseColor, int rippleHighlight, int strokeColor, float radiusPx) {
-        GradientDrawable content = squircleCard(baseColor, strokeColor, radiusPx);
-        GradientDrawable mask = squircleCard(0xFFFFFFFF, 0, radiusPx);
+        return rippleSquircle(baseColor, rippleHighlight, strokeColor, 2, radiusPx);
+    }
+
+    public static Drawable rippleSquircle(int baseColor, int rippleHighlight, int strokeColor, int strokePx, float radiusPx) {
+        GradientDrawable content = squircleCard(baseColor, strokeColor, strokePx, radiusPx);
+        GradientDrawable mask = squircleCard(0xFFFFFFFF, 0, 0, radiusPx);
         int ripple = (rippleHighlight & 0x00FFFFFF) | 0x36000000;
         return new RippleDrawable(ColorStateList.valueOf(ripple), content, mask);
     }
@@ -113,24 +248,24 @@ public final class HerShapes {
         @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 
-    /** Scalloped Material You geometric cookie/flower backdrop (12 lobes) for Hero / Music pills. */
+    /** Scalloped Material You geometric cookie/flower backdrop (12 lobes) with cached Path & Glyph. */
     public static final class ScallopedDrawable extends Drawable {
         private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final int fgColor;
-        private final int glyphType;
+        private final Path cachedPath = new Path();
+        private final GlyphDrawable cachedGlyph;
         private final int lobes;
 
         public ScallopedDrawable(int bgColor, int fgColor, int glyphType, int lobes) {
             fillPaint.setColor(bgColor);
             fillPaint.setStyle(Paint.Style.FILL);
-            this.fgColor = fgColor;
-            this.glyphType = glyphType;
             this.lobes = Math.max(6, lobes);
+            this.cachedGlyph = glyphType >= 0 ? new GlyphDrawable(glyphType, fgColor) : null;
         }
 
         @Override
-        public void draw(Canvas canvas) {
-            Rect b = getBounds();
+        protected void onBoundsChange(Rect b) {
+            super.onBoundsChange(b);
+            cachedPath.reset();
             float s = Math.min(b.width(), b.height());
             if (s <= 0) return;
             float cx = b.exactCenterX();
@@ -138,30 +273,33 @@ public final class HerShapes {
             float outerR = s * 0.48f;
             float amp = outerR * 0.085f;
             float baseR = outerR - amp;
-
-            Path sc = new Path();
             int steps = lobes * 10;
             for (int i = 0; i <= steps; i++) {
                 double th = (Math.PI * 2.0 * i) / steps;
                 float r = baseR + amp * (float) Math.cos(th * lobes);
                 float x = cx + r * (float) Math.cos(th);
                 float y = cy + r * (float) Math.sin(th);
-                if (i == 0) sc.moveTo(x, y);
-                else sc.lineTo(x, y);
+                if (i == 0) cachedPath.moveTo(x, y);
+                else cachedPath.lineTo(x, y);
             }
-            sc.close();
-            canvas.drawPath(sc, fillPaint);
-
-            if (glyphType >= 0) {
-                GlyphDrawable g = new GlyphDrawable(glyphType, fgColor);
+            cachedPath.close();
+            if (cachedGlyph != null) {
                 int pad = Math.round(s * 0.24f);
-                g.setBounds(b.left + pad, b.top + pad, b.right - pad, b.bottom - pad);
-                g.draw(canvas);
+                cachedGlyph.setBounds(b.left + pad, b.top + pad, b.right - pad, b.bottom - pad);
             }
         }
 
-        @Override public void setAlpha(int alpha) { fillPaint.setAlpha(alpha); }
-        @Override public void setColorFilter(ColorFilter cf) { fillPaint.setColorFilter(cf); }
+        @Override
+        public void draw(Canvas canvas) {
+            if (cachedPath.isEmpty()) return;
+            canvas.drawPath(cachedPath, fillPaint);
+            if (cachedGlyph != null) {
+                cachedGlyph.draw(canvas);
+            }
+        }
+
+        @Override public void setAlpha(int alpha) { fillPaint.setAlpha(alpha); if (cachedGlyph != null) cachedGlyph.setAlpha(alpha); }
+        @Override public void setColorFilter(ColorFilter cf) { fillPaint.setColorFilter(cf); if (cachedGlyph != null) cachedGlyph.setColorFilter(cf); }
         @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 
@@ -205,6 +343,16 @@ public final class HerShapes {
         public static final int ICON_HEART = 35;
         public static final int ICON_PHONE = 36;
         public static final int ICON_COPY = 37;
+        public static final int ICON_MOON = 38;
+        public static final int ICON_LOCK = 39;
+        public static final int ICON_FINGERPRINT = 40;
+        public static final int ICON_BUBBLE = 41;
+        public static final int ICON_STORE = 42;
+        public static final int ICON_SHARE = 43;
+        public static final int ICON_WAVEFORM = 44;
+        public static final int ICON_WIDGET = 45;
+        public static final int ICON_GHOST = 46;
+        public static final int ICON_EXPAND = 47;
 
         private final int type;
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -588,6 +736,101 @@ public final class HerShapes {
                     ph.lineTo(cx + u * 0.66f, cy + u * 0.64f);
                     ph.cubicTo(cx + u * 0.32f, cy + u * 0.90f, cx - u * 0.88f, cy - u * 0.30f, cx - u * 0.62f, cy - u * 0.66f);
                     canvas.drawPath(ph, p);
+                    break;
+                }
+                case ICON_MOON: {
+                    Path moon = new Path();
+                    RectF outer = new RectF(cx - u * 0.72f, cy - u * 0.72f, cx + u * 0.72f, cy + u * 0.72f);
+                    moon.addArc(outer, -65f, 260f);
+                    moon.quadTo(cx - u * 0.14f, cy - u * 0.08f,
+                            cx + u * 0.72f * (float) Math.cos(Math.toRadians(-65.0)),
+                            cy + u * 0.72f * (float) Math.sin(Math.toRadians(-65.0)));
+                    canvas.drawPath(moon, p);
+                    break;
+                }
+                case ICON_LOCK: {
+                    RectF body = new RectF(cx - u * 0.62f, cy - u * 0.08f, cx + u * 0.62f, cy + u * 0.76f);
+                    canvas.drawRoundRect(body, u * 0.20f, u * 0.20f, p);
+                    RectF shackle = new RectF(cx - u * 0.38f, cy - u * 0.76f, cx + u * 0.38f, cy - u * 0.04f);
+                    canvas.drawArc(shackle, 180f, 180f, false, p);
+                    canvas.drawLine(cx, cy + u * 0.22f, cx, cy + u * 0.44f, p);
+                    break;
+                }
+                case ICON_FINGERPRINT: {
+                    canvas.drawArc(new RectF(cx - u * 0.76f, cy - u * 0.76f, cx + u * 0.76f, cy + u * 0.76f), 200f, 140f, false, p);
+                    canvas.drawArc(new RectF(cx - u * 0.50f, cy - u * 0.50f, cx + u * 0.50f, cy + u * 0.64f), 190f, 175f, false, p);
+                    canvas.drawArc(new RectF(cx - u * 0.24f, cy - u * 0.24f, cx + u * 0.24f, cy + u * 0.54f), 180f, 190f, false, p);
+                    canvas.drawLine(cx, cy - u * 0.02f, cx, cy + u * 0.74f, p);
+                    break;
+                }
+                case ICON_BUBBLE: {
+                    Path bbl = new Path();
+                    RectF r = new RectF(cx - u * 0.76f, cy - u * 0.66f, cx + u * 0.76f, cy + u * 0.46f);
+                    bbl.addRoundRect(r, u * 0.36f, u * 0.36f, Path.Direction.CW);
+                    canvas.drawPath(bbl, p);
+                    canvas.drawLine(cx - u * 0.36f, cy - u * 0.20f, cx + u * 0.36f, cy - u * 0.20f, p);
+                    canvas.drawLine(cx - u * 0.36f, cy + u * 0.10f, cx + u * 0.12f, cy + u * 0.10f, p);
+                    break;
+                }
+                case ICON_STORE: {
+                    RectF bag = new RectF(cx - u * 0.66f, cy - u * 0.28f, cx + u * 0.66f, cy + u * 0.76f);
+                    canvas.drawRoundRect(bag, u * 0.22f, u * 0.22f, p);
+                    canvas.drawArc(new RectF(cx - u * 0.34f, cy - u * 0.72f, cx + u * 0.34f, cy + u * 0.02f), 180f, 180f, false, p);
+                    break;
+                }
+                case ICON_SHARE: {
+                    canvas.drawCircle(cx + u * 0.46f, cy - u * 0.52f, u * 0.20f, p);
+                    canvas.drawCircle(cx - u * 0.50f, cy, u * 0.20f, p);
+                    canvas.drawCircle(cx + u * 0.46f, cy + u * 0.52f, u * 0.20f, p);
+                    canvas.drawLine(cx - u * 0.32f, cy - u * 0.10f, cx + u * 0.28f, cy - u * 0.42f, p);
+                    canvas.drawLine(cx - u * 0.32f, cy + u * 0.10f, cx + u * 0.28f, cy + u * 0.42f, p);
+                    break;
+                }
+                case ICON_WAVEFORM: {
+                    float[] xs = new float[]{-0.64f, -0.32f, 0f, 0.32f, 0.64f};
+                    float[] hs = new float[]{0.30f, 0.66f, 0.84f, 0.52f, 0.28f};
+                    for (int i = 0; i < xs.length; i++) {
+                        canvas.drawLine(cx + u * xs[i], cy - u * hs[i], cx + u * xs[i], cy + u * hs[i], p);
+                    }
+                    break;
+                }
+                case ICON_WIDGET: {
+                    float g = u * 0.10f;
+                    canvas.drawRoundRect(new RectF(cx - u * 0.72f, cy - u * 0.72f, cx - g, cy - g), u * 0.16f, u * 0.16f, p);
+                    canvas.drawRoundRect(new RectF(cx + g, cy - u * 0.72f, cx + u * 0.72f, cy - g), u * 0.16f, u * 0.16f, p);
+                    canvas.drawRoundRect(new RectF(cx - u * 0.72f, cy + g, cx + u * 0.72f, cy + u * 0.72f), u * 0.16f, u * 0.16f, p);
+                    break;
+                }
+                case ICON_GHOST: {
+                    Path gh = new Path();
+                    gh.moveTo(cx - u * 0.64f, cy + u * 0.72f);
+                    gh.lineTo(cx - u * 0.64f, cy - u * 0.12f);
+                    gh.arcTo(new RectF(cx - u * 0.64f, cy - u * 0.76f, cx + u * 0.64f, cy + u * 0.52f), 180f, 180f, false);
+                    gh.lineTo(cx + u * 0.64f, cy + u * 0.72f);
+                    gh.lineTo(cx + u * 0.32f, cy + u * 0.50f);
+                    gh.lineTo(cx, cy + u * 0.72f);
+                    gh.lineTo(cx - u * 0.32f, cy + u * 0.50f);
+                    gh.close();
+                    canvas.drawPath(gh, p);
+                    canvas.drawCircle(cx - u * 0.22f, cy - u * 0.10f, u * 0.08f, p);
+                    canvas.drawCircle(cx + u * 0.22f, cy - u * 0.10f, u * 0.08f, p);
+                    break;
+                }
+                case ICON_EXPAND: {
+                    Path ex = new Path();
+                    ex.moveTo(cx - u * 0.68f, cy - u * 0.24f);
+                    ex.lineTo(cx - u * 0.68f, cy - u * 0.68f);
+                    ex.lineTo(cx - u * 0.24f, cy - u * 0.68f);
+                    ex.moveTo(cx + u * 0.24f, cy - u * 0.68f);
+                    ex.lineTo(cx + u * 0.68f, cy - u * 0.68f);
+                    ex.lineTo(cx + u * 0.68f, cy - u * 0.24f);
+                    ex.moveTo(cx + u * 0.68f, cy + u * 0.24f);
+                    ex.lineTo(cx + u * 0.68f, cy + u * 0.68f);
+                    ex.lineTo(cx + u * 0.24f, cy + u * 0.68f);
+                    ex.moveTo(cx - u * 0.24f, cy + u * 0.68f);
+                    ex.lineTo(cx - u * 0.68f, cy + u * 0.68f);
+                    ex.lineTo(cx - u * 0.68f, cy + u * 0.24f);
+                    canvas.drawPath(ex, p);
                     break;
                 }
                 case ICON_COPY:

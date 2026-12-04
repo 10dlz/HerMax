@@ -59,9 +59,9 @@ public final class HerBadgesUI {
         idChip.setText((isGroup ? "ID чата: " : "MAX ID: ") + resolvedId);
         idChip.setTextColor(theme.primaryAccent);
         idChip.setTextSize(12.5f);
-        idChip.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        idChip.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
         idChip.setPadding(HerShapes.dp(ctx, 10), HerShapes.dp(ctx, 5), HerShapes.dp(ctx, 10), HerShapes.dp(ctx, 5));
-        idChip.setBackground(HerShapes.rippleSquircle(theme.primaryContainer, theme.primaryAccent, 0, HerShapes.dpf(ctx, 12)));
+        idChip.setBackground(HerShapes.rippleSquircle(theme.primaryContainer, theme.primaryAccent, theme.strokeSubtle, Math.max(2, HerShapes.dp(ctx, 1)), HerShapes.dpf(ctx, 12)));
         HerMotion.touch(idChip);
         idChip.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -118,7 +118,7 @@ public final class HerBadgesUI {
                 pill.setOrientation(LinearLayout.HORIZONTAL);
                 pill.setGravity(Gravity.CENTER_VERTICAL);
                 pill.setPadding(HerShapes.dp(ctx, 8), HerShapes.dp(ctx, 5), HerShapes.dp(ctx, 10), HerShapes.dp(ctx, 5));
-                pill.setBackground(HerShapes.rippleSquircle(theme.surfaceElevated, theme.primaryContainer, 0, HerShapes.dpf(ctx, 14)));
+                pill.setBackground(HerShapes.rippleSquircle(theme.surfaceElevated, theme.primaryContainer, theme.strokeSubtle, Math.max(2, HerShapes.dp(ctx, 1)), HerShapes.dpf(ctx, 14)));
 
                 ImageView iv = new ImageView(ctx);
                 int bSz = HerShapes.dp(ctx, 18);
@@ -178,41 +178,109 @@ public final class HerBadgesUI {
         body.setOrientation(LinearLayout.VERTICAL);
 
         if (focus != null) {
-            LinearLayout hero = new LinearLayout(act);
-            hero.setOrientation(LinearLayout.HORIZONTAL);
-            hero.setGravity(Gravity.CENTER_VERTICAL);
-            hero.setPadding(Math.round(14 * d), Math.round(12 * d), Math.round(14 * d), Math.round(12 * d));
-            hero.setBackground(HerShapes.squircleCard(theme.surfaceElevated, 0, 20 * d));
+            final float[] shimmerXY = new float[]{0f, 0f};
+            final FrameLayout tiltWrap = new FrameLayout(act);
+            tiltWrap.setClipChildren(false);
+            tiltWrap.setClipToPadding(false);
+
+            final LinearLayout hero = new LinearLayout(act);
+            hero.setOrientation(LinearLayout.VERTICAL);
+            hero.setGravity(Gravity.CENTER_HORIZONTAL);
+            hero.setPadding(Math.round(18 * d), Math.round(18 * d), Math.round(18 * d), Math.round(16 * d));
+            final int hairline = Math.max(2, Math.round(1f * d));
+            final Drawable holoBg = new Drawable() {
+                private final android.graphics.Paint bgP = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+                private final android.graphics.Paint glowP = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+                private final android.graphics.Paint rimP = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+                private final android.graphics.RectF rect = new android.graphics.RectF();
+                @Override
+                public void draw(android.graphics.Canvas c) {
+                    android.graphics.Rect b = getBounds();
+                    if (b.width() <= 0 || b.height() <= 0) return;
+                    rect.set(b.left + hairline, b.top + hairline, b.right - hairline, b.bottom - hairline);
+                    float r = 24f * d;
+                    int endTone = HerTheme.blend(theme.surfaceElevated, focus.bg, theme.isDark ? 0.24f : 0.16f);
+                    bgP.setStyle(android.graphics.Paint.Style.FILL);
+                    bgP.setShader(new android.graphics.LinearGradient(
+                            rect.left, rect.top, rect.right, rect.bottom,
+                            theme.surfaceCard, endTone, android.graphics.Shader.TileMode.CLAMP));
+                    c.drawRoundRect(rect, r, r, bgP);
+
+                    float gx = rect.centerX() + shimmerXY[0] * rect.width() * 0.36f;
+                    float gy = rect.centerY() + shimmerXY[1] * rect.height() * 0.34f;
+                    float gr = Math.max(rect.width(), rect.height()) * 0.62f;
+                    glowP.setStyle(android.graphics.Paint.Style.FILL);
+                    glowP.setShader(new android.graphics.RadialGradient(
+                            gx, gy, gr,
+                            (focus.bg & 0x00FFFFFF) | 0x36000000, 0x00000000,
+                            android.graphics.Shader.TileMode.CLAMP));
+                    int sv = c.save();
+                    android.graphics.Path cp = new android.graphics.Path();
+                    cp.addRoundRect(rect, r, r, android.graphics.Path.Direction.CW);
+                    c.clipPath(cp);
+                    c.drawCircle(gx, gy, gr, glowP);
+                    c.restoreToCount(sv);
+
+                    rimP.setStyle(android.graphics.Paint.Style.STROKE);
+                    rimP.setStrokeWidth(hairline);
+                    rimP.setColor(theme.strokeSubtle);
+                    c.drawRoundRect(rect, r, r, rimP);
+                }
+                @Override public void setAlpha(int a) {}
+                @Override public void setColorFilter(android.graphics.ColorFilter cf) {}
+                @Override public int getOpacity() { return android.graphics.PixelFormat.TRANSLUCENT; }
+            };
+            hero.setBackground(holoBg);
+
+            TextView tierPill = new TextView(act);
+            tierPill.setText(focus.tierLabelRu() + " · " + focus.category);
+            tierPill.setTextColor(theme.primaryAccent);
+            tierPill.setTextSize(11f);
+            tierPill.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+            tierPill.setPadding(Math.round(10 * d), Math.round(4 * d), Math.round(10 * d), Math.round(4 * d));
+            tierPill.setBackground(HerShapes.squircleCard(theme.primaryContainer, 0, 0, 999 * d));
+            hero.addView(tierPill, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
             ImageView iv = new ImageView(act);
-            int sz = Math.round(44 * d);
+            int sz = Math.round(68 * d);
             iv.setImageDrawable(HerBadgesV3.createBadgeDrawable(focus.id, sz));
-            hero.addView(iv, new LinearLayout.LayoutParams(sz, sz));
-
-            LinearLayout col = new LinearLayout(act);
-            col.setOrientation(LinearLayout.VERTICAL);
-            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            clp.leftMargin = Math.round(12 * d);
+            LinearLayout.LayoutParams ivLp = new LinearLayout.LayoutParams(sz, sz);
+            ivLp.topMargin = Math.round(12 * d);
+            ivLp.bottomMargin = Math.round(10 * d);
+            hero.addView(iv, ivLp);
 
             TextView t = new TextView(act);
             t.setText(focus.nameRu);
             t.setTextColor(theme.textPrimary);
-            t.setTextSize(16f);
+            t.setTextSize(18f);
+            t.setGravity(Gravity.CENTER);
             t.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-            col.addView(t);
+            hero.addView(t);
 
             TextView cat = new TextView(act);
-            cat.setText(focus.category + " · " + focus.descRu);
+            cat.setText(focus.descRu);
             cat.setTextColor(theme.textSecondary);
-            cat.setTextSize(12.5f);
-            cat.setPadding(0, Math.round(2 * d), 0, 0);
-            col.addView(cat);
+            cat.setTextSize(13f);
+            cat.setGravity(Gravity.CENTER);
+            cat.setPadding(Math.round(8 * d), Math.round(4 * d), Math.round(8 * d), 0);
+            hero.addView(cat);
 
-            hero.addView(col, clp);
+            HerMotion.attach3DTilt(hero, new HerMotion.TiltListener() {
+                @Override
+                public void onTilt(float normX, float normY, boolean active) {
+                    shimmerXY[0] = normX;
+                    shimmerXY[1] = normY;
+                    holoBg.invalidateSelf();
+                }
+            });
+
+            tiltWrap.addView(hero, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            hlp.bottomMargin = Math.round(10 * d);
-            body.addView(hero, hlp);
+            hlp.bottomMargin = Math.round(12 * d);
+            body.addView(tiltWrap, hlp);
         }
 
         if (owned != null && !owned.isEmpty()) {
@@ -599,7 +667,7 @@ public final class HerBadgesUI {
                     row.setOrientation(LinearLayout.HORIZONTAL);
                     row.setGravity(Gravity.CENTER_VERTICAL);
                     row.setPadding(Math.round(12 * d), Math.round(10 * d), Math.round(12 * d), Math.round(10 * d));
-                    row.setBackground(HerShapes.rippleSquircle(theme.surfaceElevated, theme.primaryContainer, 0, 18 * d));
+                    row.setBackground(HerShapes.rippleSquircle(theme.surfaceElevated, theme.primaryContainer, theme.strokeSubtle, Math.max(2, Math.round(1f * d)), 18 * d));
 
                     ImageView iv = new ImageView(act);
                     int bSz = Math.round(36 * d);

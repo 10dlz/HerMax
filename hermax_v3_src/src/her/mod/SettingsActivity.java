@@ -52,11 +52,13 @@ public final class SettingsActivity extends Activity {
     private static final String SEC_FONTS = "fonts";
     private static final String SEC_STREAKS = "streaks";
     private static final String SEC_AYU = "ayu";
+    private static final String SEC_STORE = "store";
     private static final String SEC_SYSTEM = "system";
 
     private HerTheme theme;
     private FrameLayout rootShell;
     private ScrollView mainScroll;
+    private LinearLayout tabsHost;
     private LinearLayout stageHost;
     private LinearLayout restartBar;
     private TextView headerTitle;
@@ -79,6 +81,8 @@ public final class SettingsActivity extends Activity {
 
         initialConfigVer = ModPrefs.getConfigVersion();
         ModAyu.ensureLoaded(this);
+        HerAyuPro.ensureLoaded(this);
+        HerPrivacy.ensureLoaded(this);
         ModStreaks.ensureLoaded(this);
         ModBadges.ensureLoaded(this);
         HerBadgesV3.ensureLoaded(this);
@@ -108,13 +112,17 @@ public final class SettingsActivity extends Activity {
         LinearLayout outer = new LinearLayout(this);
         outer.setOrientation(LinearLayout.VERTICAL);
 
-        // Single Pixel Top App Bar
+        // Website-style Sticky Frosted Top Bar + Inline Seed Picker & Light/Dark Toggle
+        LinearLayout topShell = new LinearLayout(this);
+        topShell.setOrientation(LinearLayout.VERTICAL);
+        topShell.setBackgroundColor(theme.isDark ? HerTheme.blend(theme.bgCanvas, theme.surfaceCard, 0.72f) : theme.surfaceCard);
+
         LinearLayout topBar = new LinearLayout(this);
         topBar.setOrientation(LinearLayout.HORIZONTAL);
         topBar.setGravity(Gravity.CENTER_VERTICAL);
-        topBar.setPadding(dp(16), dp(14), dp(16), dp(8));
+        topBar.setPadding(dp(14), dp(12), dp(14), dp(10));
 
-        FrameLayout backBtn = makeCircleIconBtn(HerShapes.GlyphDrawable.ICON_BACK, theme.textPrimary, theme.surfaceCard,
+        FrameLayout backBtn = makeCircleIconBtn(HerShapes.GlyphDrawable.ICON_BACK, theme.textPrimary, theme.surfaceElevated,
                 new View.OnClickListener() {
                     @Override public void onClick(View v) { onBackPressed(); }
                 });
@@ -123,18 +131,19 @@ public final class SettingsActivity extends Activity {
         LinearLayout titleCol = new LinearLayout(this);
         titleCol.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        tlp.setMargins(dp(12), 0, dp(8), 0);
+        tlp.setMargins(dp(10), 0, dp(6), 0);
 
         headerTitle = new TextView(this);
         headerTitle.setTextColor(theme.textPrimary);
-        headerTitle.setTextSize(19f);
+        headerTitle.setTextSize(17.5f);
         headerTitle.setSingleLine(true);
         headerTitle.setEllipsize(TextUtils.TruncateAt.END);
         headerTitle.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
 
         headerSub = new TextView(this);
         headerSub.setTextColor(theme.textSecondary);
-        headerSub.setTextSize(12f);
+        headerSub.setTextSize(10.5f);
+        headerSub.setTypeface(Typeface.MONOSPACE);
         headerSub.setSingleLine(true);
         headerSub.setEllipsize(TextUtils.TruncateAt.END);
 
@@ -142,56 +151,76 @@ public final class SettingsActivity extends Activity {
         titleCol.addView(headerSub);
         topBar.addView(titleCol, tlp);
 
-        FrameLayout codeBtn = makeCircleIconBtn(HerShapes.GlyphDrawable.ICON_TAG, theme.primaryAccent, theme.surfaceCard,
+        LinearLayout seedPill = buildHeaderSeedPicker();
+        LinearLayout.LayoutParams splp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        splp.rightMargin = dp(6);
+        topBar.addView(seedPill, splp);
+
+        FrameLayout modeBtn = makeCircleIconBtn(
+                theme.isDark ? HerShapes.GlyphDrawable.ICON_BRIGHTNESS : HerShapes.GlyphDrawable.ICON_MOON,
+                theme.textPrimary, theme.surfaceElevated,
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
-                        HerBadgesUI.showRedeemModal(SettingsActivity.this, "", 0L, new Runnable() {
-                            @Override public void run() { renderStageImmediate(false); }
-                        });
+                        ModPrefs.putStr(SettingsActivity.this, "theme_polarity", theme.isDark ? "light" : "dark");
+                        ModTheme.invalidateThemeCache();
+                        ModTheme.notifyAppThemeRefresh(SettingsActivity.this);
+                        markNeedsRestart();
+                        restyleKeepingScroll();
                     }
                 });
-        LinearLayout.LayoutParams cblp = new LinearLayout.LayoutParams(dp(38), dp(38));
-        cblp.rightMargin = dp(6);
-        topBar.addView(codeBtn, cblp);
+        topBar.addView(modeBtn);
+        topShell.addView(topBar);
 
-        FrameLayout guideBtn = makeCircleIconBtn(HerShapes.GlyphDrawable.ICON_BOOK, theme.textPrimary, theme.surfaceCard,
-                new View.OnClickListener() {
-                    @Override public void onClick(View v) { openTutorialSheet(0); }
-                });
-        topBar.addView(guideBtn, new LinearLayout.LayoutParams(dp(38), dp(38)));
-        outer.addView(topBar);
+        View topDiv = new View(this);
+        topDiv.setBackgroundColor(theme.strokeSubtle);
+        topShell.addView(topDiv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, hairlinePx()));
+        outer.addView(topShell);
 
-        // Pixel Pill Search Bar
+        // Website Pill Search Bar + Guide Button Row
+        LinearLayout searchRow = new LinearLayout(this);
+        searchRow.setOrientation(LinearLayout.HORIZONTAL);
+        searchRow.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams srlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        srlp.setMargins(dp(14), dp(11), dp(14), dp(9));
+
         LinearLayout searchWrap = new LinearLayout(this);
         searchWrap.setOrientation(LinearLayout.HORIZONTAL);
         searchWrap.setGravity(Gravity.CENTER_VERTICAL);
-        searchWrap.setPadding(dp(15), dp(6), dp(10), dp(6));
-        searchWrap.setBackground(HerShapes.squircleCard(theme.surfaceElevated, cardStroke(), dp(26)));
-        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        slp.setMargins(dp(16), dp(4), dp(16), dp(12));
+        searchWrap.setPadding(dp(13), dp(5), dp(8), dp(5));
+        searchWrap.setBackground(HerShapes.squircleCard(theme.surfaceCard, theme.strokeSubtle, hairlinePx(), dp(18)));
 
         ImageView searchIco = new ImageView(this);
         searchIco.setImageDrawable(new HerShapes.GlyphDrawable(HerShapes.GlyphDrawable.ICON_SEARCH, theme.textSecondary));
-        searchWrap.addView(searchIco, new LinearLayout.LayoutParams(dp(18), dp(18)));
+        searchWrap.addView(searchIco, new LinearLayout.LayoutParams(dp(17), dp(17)));
 
         searchInput = new EditText(this);
-        searchInput.setHint("Поиск по настройкам...");
+        searchInput.setHint("Поиск по функциям и настройкам...");
         searchInput.setHintTextColor(theme.textSecondary);
         searchInput.setTextColor(theme.textPrimary);
-        searchInput.setTextSize(14.5f);
+        searchInput.setTextSize(13.8f);
         searchInput.setBackground(null);
         searchInput.setSingleLine(true);
-        searchInput.setPadding(dp(12), dp(6), dp(8), dp(6));
+        searchInput.setPadding(dp(10), dp(6), dp(8), dp(6));
         searchInput.setText(searchQuery);
         if (!searchQuery.isEmpty()) searchInput.setSelection(searchQuery.length());
+
+        final TextView kbdHint = new TextView(this);
+        kbdHint.setText("/");
+        kbdHint.setTextColor(theme.textSecondary);
+        kbdHint.setTextSize(11f);
+        kbdHint.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+        kbdHint.setPadding(dp(7), dp(2), dp(7), dp(2));
+        kbdHint.setBackground(HerShapes.squircleCard(theme.surfaceElevated, theme.strokeSubtle, hairlinePx(), dp(7)));
+        kbdHint.setVisibility(searchQuery.isEmpty() ? View.VISIBLE : View.GONE);
 
         final FrameLayout clearBtn = new FrameLayout(this);
         clearBtn.setVisibility(searchQuery.isEmpty() ? View.GONE : View.VISIBLE);
         ImageView clearIco = new ImageView(this);
         clearIco.setImageDrawable(new HerShapes.GlyphDrawable(HerShapes.GlyphDrawable.ICON_CLOSE, theme.textSecondary));
-        clearBtn.addView(clearIco, new FrameLayout.LayoutParams(dp(16), dp(16), Gravity.CENTER));
+        clearBtn.addView(clearIco, new FrameLayout.LayoutParams(dp(15), dp(15), Gravity.CENTER));
         clearBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -205,7 +234,9 @@ public final class SettingsActivity extends Activity {
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
             @Override
             public void afterTextChanged(Editable s) {
-                clearBtn.setVisibility(s != null && s.length() > 0 ? View.VISIBLE : View.GONE);
+                boolean hasText = s != null && s.length() > 0;
+                clearBtn.setVisibility(hasText ? View.VISIBLE : View.GONE);
+                kbdHint.setVisibility(hasText ? View.GONE : View.VISIBLE);
                 String next = s == null ? "" : s.toString().trim();
                 if (!next.equals(searchQuery)) {
                     searchQuery = next;
@@ -214,15 +245,31 @@ public final class SettingsActivity extends Activity {
             }
         });
         searchWrap.addView(searchInput, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        searchWrap.addView(clearBtn, new LinearLayout.LayoutParams(dp(32), dp(32)));
-        outer.addView(searchWrap, slp);
+        searchWrap.addView(kbdHint);
+        searchWrap.addView(clearBtn, new LinearLayout.LayoutParams(dp(30), dp(30)));
+
+        LinearLayout.LayoutParams swlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        swlp.rightMargin = dp(8);
+        searchRow.addView(searchWrap, swlp);
+
+        FrameLayout guideBtn = makeCircleIconBtn(HerShapes.GlyphDrawable.ICON_BOOK, theme.primaryAccent, theme.surfaceCard,
+                new View.OnClickListener() {
+                    @Override public void onClick(View v) { openTutorialSheet(0); }
+                });
+        guideBtn.setLayoutParams(new LinearLayout.LayoutParams(dp(40), dp(40)));
+        searchRow.addView(guideBtn);
+        outer.addView(searchRow, srlp);
+
+        tabsHost = new LinearLayout(this);
+        tabsHost.setOrientation(LinearLayout.VERTICAL);
+        outer.addView(tabsHost, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         // Scrollable Content Stage
         mainScroll = new ScrollView(this);
         mainScroll.setVerticalScrollBarEnabled(false);
         stageHost = new LinearLayout(this);
         stageHost.setOrientation(LinearLayout.VERTICAL);
-        stageHost.setPadding(dp(16), dp(2), dp(16), dp(96));
+        stageHost.setPadding(dp(14), dp(2), dp(14), dp(96));
         mainScroll.addView(stageHost);
 
         outer.addView(mainScroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
@@ -283,102 +330,239 @@ public final class SettingsActivity extends Activity {
         });
     }
 
+    private LinearLayout buildHeaderSeedPicker() {
+        LinearLayout pill = new LinearLayout(this);
+        pill.setOrientation(LinearLayout.HORIZONTAL);
+        pill.setGravity(Gravity.CENTER_VERTICAL);
+        pill.setPadding(dp(5), dp(5), dp(5), dp(5));
+        pill.setBackground(HerShapes.squircleCard(theme.surfaceElevated, theme.strokeSubtle, hairlinePx(), dp(18)));
+
+        String cur = HerTheme.getThemePreset(this);
+        final String[] keys = new String[]{"violet", "ocean", "emerald", "mono"};
+        final int[] lightColors = new int[]{0xFF6750A4, 0xFF1B5D8C, 0xFF34693F, 0xFF3A3A42};
+        final int[] darkColors = new int[]{0xFFD0BCFF, 0xFF8FD0FF, 0xFF9CD4A3, 0xFFE4E4EC};
+
+        for (int i = 0; i < keys.length; i++) {
+            final String key = keys[i];
+            boolean sel = key.equals(cur);
+            View dot = new View(this);
+            int dotCol = theme.isDark ? darkColors[i] : lightColors[i];
+            if (sel) {
+                dot.setBackground(HerShapes.squircleCard(dotCol, theme.textPrimary, dp(1.8f), dp(6.5f)));
+            } else {
+                dot.setBackground(HerShapes.oval(dotCol, 0, 0));
+            }
+            HerMotion.touch(dot);
+            dot.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    HerMotion.hapticTick(v);
+                    applyThemePreset(key);
+                }
+            });
+            LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(dp(19), dp(19));
+            if (i > 0) dlp.leftMargin = dp(4);
+            pill.addView(dot, dlp);
+        }
+        return pill;
+    }
+
+    private void renderTabsStrip() {
+        if (tabsHost == null) return;
+        tabsHost.removeAllViews();
+        if (!searchQuery.isEmpty()) {
+            tabsHost.setVisibility(View.GONE);
+            return;
+        }
+        tabsHost.setVisibility(View.VISIBLE);
+
+        HorizontalScrollView hsv = new HorizontalScrollView(this);
+        hsv.setHorizontalScrollBarEnabled(false);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.HORIZONTAL);
+        box.setPadding(dp(4), dp(4), dp(4), dp(4));
+        box.setBackground(HerShapes.squircleCard(theme.surfaceCard, theme.strokeSubtle, hairlinePx(), dp(17)));
+
+        final String[] ids = new String[]{null, SEC_STORE, SEC_PROFILE, SEC_THEME, SEC_FONTS, SEC_STREAKS, SEC_AYU, SEC_SYSTEM};
+        final String[] names = new String[]{"Обзор", "Каталог", "Профиль", "Дизайн", "Шрифты", "Огоньки", "Приватность", "Система"};
+
+        for (int i = 0; i < ids.length; i++) {
+            final String id = ids[i];
+            boolean sel = (id == null && currentSection == null) || (id != null && id.equals(currentSection));
+            TextView tab = new TextView(this);
+            tab.setText(names[i]);
+            tab.setSingleLine(true);
+            tab.setTextSize(12.5f);
+            tab.setTypeface(Typeface.create("sans-serif-medium", sel ? Typeface.BOLD : Typeface.NORMAL));
+            tab.setTextColor(sel ? theme.onPrimaryAccent : theme.textSecondary);
+            tab.setPadding(dp(12), dp(7), dp(12), dp(7));
+            tab.setBackground(HerShapes.rippleSquircle(
+                    sel ? theme.primaryAccent : Color.TRANSPARENT,
+                    theme.primaryContainer, 0, 0, dp(12.5f)));
+            HerMotion.touch(tab);
+            tab.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    if (id == null && currentSection == null) return;
+                    if (id != null && id.equals(currentSection)) return;
+                    navigateToSection(id);
+                }
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            if (i > 0) lp.leftMargin = dp(4);
+            box.addView(tab, lp);
+        }
+
+        hsv.addView(box);
+        LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        hlp.setMargins(dp(14), 0, dp(14), dp(10));
+        tabsHost.addView(hsv, hlp);
+    }
+
     private void renderStageImmediate(boolean animateSearch) {
         if (stageHost == null) return;
         stageHost.removeAllViews();
+        renderTabsStrip();
 
         if (!searchQuery.isEmpty()) {
             headerTitle.setText("Поиск");
-            headerSub.setText("Запрос «" + searchQuery + "»");
+            headerSub.setText("Запрос: " + searchQuery);
             renderSearchResults(searchQuery);
             if (animateSearch) HerMotion.change(stageHost);
             return;
         }
 
         if (currentSection == null) {
-            headerTitle.setText("HerMax Studio");
-            headerSub.setText("HerMax v2.4 · " + (ModPrefs.reduceAnim(this) ? "Эко · " : "") + theme.name);
+            headerTitle.setText("HerMax");
+            headerSub.setText("Версия 2.5.0 · " + theme.name);
             renderHomeHub();
             HerMotion.staggerChildren(stageHost);
         } else {
             headerTitle.setText(sectionTitle(currentSection));
-            headerSub.setText("HerMax Studio");
+            headerSub.setText("HerMax 2.5 · " + theme.name);
             renderSectionDetail(currentSection);
             HerMotion.staggerChildren(stageHost);
         }
     }
 
-    // ---- Level 1: Pixel Settings Hub + Expressive Hero Card ----
+    // ---- Level 1: Material 3 Expressive Hub & Hero ----
 
     private void renderHomeHub() {
         stageHost.addView(buildHeroCard());
+        stageHost.addView(buildLiveShowcaseCard());
 
-        addSectionHeaderLabel("Оформление и профиль");
+        addSectionHeaderLabel(null, "Оформление и профиль");
         LinearLayout g1 = makeHubGroupContainer();
+
+        addHubRow(g1, 0, SEC_STORE, HerShapes.GlyphDrawable.ICON_STORE,
+                "Каталог дополнений HerStore",
+                "Готовые стили, кириллические .TTF шрифты и наборы в 1 тап");
 
         long selfId = ModBadges.getSelfUserId(this);
         List<String> owned = HerBadgesV3.getOrderedBadgeIds(this, selfId, true, 0);
         int bCnt = owned != null ? owned.size() : 0;
-        addHubRow(g1, 0, SEC_PROFILE, HerShapes.GlyphDrawable.ICON_BADGE,
+        addHubRow(g1, 1, SEC_PROFILE, HerShapes.GlyphDrawable.ICON_BADGE,
                 "Профиль, значки и музыка",
-                (bCnt > 0 ? ("Значков: " + bCnt + " · ") : "34 значка · ") + "Музыка 30с и рамки аватара");
-        addGroupDivider(g1);
+                (bCnt > 0 ? ("Значков: " + bCnt + " · ") : "") + "Аватар как в TG, Now Playing и рамки");
 
-        addHubRow(g1, 1, SEC_THEME, HerShapes.GlyphDrawable.ICON_PALETTE,
-                "Темы, палитра и масштаб",
-                theme.name + " · " + (HerTheme.isTotalGlass(this) ? "Стекло вкл" : "Чистые тона")
+        addHubRow(g1, 2, SEC_THEME, HerShapes.GlyphDrawable.ICON_BUBBLE,
+                "Темы, Liquid Glass и пузыри",
+                theme.name + " · " + ModGlass.bubbleStyleName(ModPrefs.getInt(this, "bubble_style", 0))
                         + " · " + ModZoom.getZoomPercent(this) + "%");
-        addGroupDivider(g1);
 
-        addHubRow(g1, 2, SEC_FONTS, HerShapes.GlyphDrawable.ICON_EDIT,
-                "Шрифты и стиль текста",
+        addHubRow(g1, 3, SEC_FONTS, HerShapes.GlyphDrawable.ICON_EDIT,
+                "Шрифты и типографика",
                 ModFonts.presetName(ModPrefs.getFontPreset(this)) + " · " + ModPrefs.getFontScale(this) + "%");
         stageHost.addView(g1);
 
-        addSectionHeaderLabel("Чаты, приватность и система");
+        addSectionHeaderLabel(null, "Чаты, приватность и система");
         LinearLayout g2 = makeHubGroupContainer();
 
         int streaks = ModStreaks.countActiveStreaks(this);
         int freezes = ModStreaksV2.getFreezeCount(this);
         addHubRow(g2, 3, SEC_STREAKS, HerShapes.GlyphDrawable.ICON_FIRE,
-                "Огоньки 1-на-1 и заморозки",
-                "Активных: " + streaks + " · Заморозок: " + freezes);
-        addGroupDivider(g2);
+                "Огоньки 1-на-1, фильтры и виджет",
+                "Активных: " + streaks + " · Заморозок: " + freezes + " · Чипы папок");
 
+        int hiddenCnt = HerPrivacy.getHiddenCount(this);
         addHubRow(g2, 4, SEC_AYU, HerShapes.GlyphDrawable.ICON_SHIELD,
-                "Приватность и AyuGram",
-                "Анти-удаление, архив правок, ГС и нечиталка");
-        addGroupDivider(g2);
+                "Приватность+ и Анти-удаление Pro",
+                "Полупрозрачные удалённые, сейф медиа" + (hiddenCnt > 0 ? (" · Скрыто: " + hiddenCnt) : " и биометрия"));
 
         addHubRow(g2, 5, SEC_SYSTEM, HerShapes.GlyphDrawable.ICON_TUNE,
                 "Панель, звонки и система",
-                "Док, обход сети, обновления и бэкап");
+                "Liquid Glass док, звонки, обновления и бэкап");
         stageHost.addView(g2);
     }
 
     private LinearLayout buildHeroCard() {
+        int endWash = HerTheme.blend(theme.surfaceCard, theme.primaryContainer, 0.60f);
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(16), dp(16), dp(16), dp(15));
-        card.setBackground(HerShapes.squircleCard(theme.heroBg, 0, dp(28)));
+        card.setPadding(dp(16), dp(15), dp(16), dp(15));
+        card.setBackground(HerShapes.storefrontHeroDrawable(
+                theme.surfaceCard, endWash, theme.primaryAccent, theme.strokeSubtle, hairlinePx(), dp(26)));
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        clp.bottomMargin = dp(14);
+        clp.bottomMargin = dp(13);
         card.setLayoutParams(clp);
+
+        LinearLayout eyeRow = new LinearLayout(this);
+        eyeRow.setOrientation(LinearLayout.HORIZONTAL);
+        eyeRow.setGravity(Gravity.CENTER_VERTICAL);
+
+        TextView eye = new TextView(this);
+        eye.setText("MAX 26.34.1 · Material 3 Expressive");
+        eye.setTextColor(theme.primaryAccent);
+        eye.setTextSize(10.5f);
+        eye.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        eye.setPadding(dp(10), dp(4), dp(10), dp(4));
+        eye.setBackground(HerShapes.squircleCard(
+                (theme.surfaceCard & 0x00FFFFFF) | 0xDE000000, theme.strokeSubtle, hairlinePx(), dp(99)));
+        eyeRow.addView(eye);
+
+        View spEye = new View(this);
+        eyeRow.addView(spEye, new LinearLayout.LayoutParams(0, 1, 1f));
+
+        TextView verPill = new TextView(this);
+        verPill.setText("2.5.0");
+        verPill.setTextColor(theme.textSecondary);
+        verPill.setTextSize(10.5f);
+        verPill.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+        verPill.setPadding(dp(8), dp(4), dp(8), dp(4));
+        verPill.setBackground(HerShapes.squircleCard(theme.surfaceElevated, theme.strokeSubtle, hairlinePx(), dp(8)));
+        eyeRow.addView(verPill);
+        card.addView(eyeRow);
 
         final long selfId = ModBadges.getSelfUserId(this);
         List<String> owned = HerBadgesV3.getOrderedBadgeIds(this, selfId, true, 0);
+        int bCnt = owned != null ? owned.size() : 0;
         String vibe = HerDialogs.cleanVibeText(ModPrefs.getStr(this, "self_vibe", ""));
         ModMusic.TrackItem track = ModMusic.currentTrack(this);
 
         LinearLayout top = new LinearLayout(this);
         top.setOrientation(LinearLayout.HORIZONTAL);
         top.setGravity(Gravity.CENTER_VERTICAL);
+        top.setPadding(0, dp(13), 0, 0);
 
-        FrameLayout emblem = new FrameLayout(this);
-        emblem.setBackground(new HerShapes.ScallopedDrawable(theme.heroButtonBg, theme.heroButtonText,
-                HerShapes.GlyphDrawable.ICON_SPARK, 12));
-        top.addView(emblem, new LinearLayout.LayoutParams(dp(52), dp(52)));
+        FrameLayout avatarHost = new FrameLayout(this);
+        FrameLayout frameView = null;
+        try {
+            frameView = ModFrames.makeFramePreviewView(this, ModPrefs.getFrameStyle(this), 56);
+        } catch (Throwable ignored) {}
+        if (frameView != null) {
+            FrameLayout innerLogo = new FrameLayout(this);
+            innerLogo.setBackground(new HerShapes.ScallopedDrawable(theme.primaryContainer, theme.primaryAccent,
+                    HerShapes.GlyphDrawable.ICON_SPARK, 12));
+            frameView.addView(innerLogo, new FrameLayout.LayoutParams(dp(40), dp(40), Gravity.CENTER));
+            avatarHost.addView(frameView, new FrameLayout.LayoutParams(dp(56), dp(56), Gravity.CENTER));
+        } else {
+            avatarHost.setBackground(new HerShapes.ScallopedDrawable(theme.primaryContainer, theme.primaryAccent,
+                    HerShapes.GlyphDrawable.ICON_SPARK, 12));
+        }
+        top.addView(avatarHost, new LinearLayout.LayoutParams(dp(56), dp(56)));
 
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
@@ -388,7 +572,7 @@ public final class SettingsActivity extends Activity {
         TextView titleTv = new TextView(this);
         titleTv.setText(selfId > 0L ? ("Профиль " + selfId) : "Мой профиль HerMax");
         titleTv.setTextColor(theme.heroTextPrimary);
-        titleTv.setTextSize(17.5f);
+        titleTv.setTextSize(18.5f);
         titleTv.setSingleLine(true);
         titleTv.setEllipsize(TextUtils.TruncateAt.END);
         titleTv.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
@@ -402,11 +586,11 @@ public final class SettingsActivity extends Activity {
         } else if (selfId > 0L) {
             subLine = "Нажмите для копирования MAX ID";
         } else {
-            subLine = "Откройте любой профиль MAX для привязки ID";
+            subLine = "Откройте профиль MAX для облачной привязки";
         }
         subTv.setText(subLine);
         subTv.setTextColor(theme.heroTextSecondary);
-        subTv.setTextSize(12.5f);
+        subTv.setTextSize(12.2f);
         subTv.setSingleLine(true);
         subTv.setEllipsize(TextUtils.TruncateAt.END);
         col.addView(subTv);
@@ -438,13 +622,29 @@ public final class SettingsActivity extends Activity {
         top.addView(col, ilp);
         card.addView(top);
 
-        // Clean Action Pills row
+        // .detail-stats Bento Strip
+        View statDiv = new View(this);
+        statDiv.setBackgroundColor(theme.strokeSubtle);
+        LinearLayout.LayoutParams sdl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, hairlinePx());
+        sdl.setMargins(0, dp(13), 0, dp(11));
+        card.addView(statDiv, sdl);
+
+        int streaks = ModStreaks.countActiveStreaks(this);
+        int freezes = ModStreaksV2.getFreezeCount(this);
+        LinearLayout statsRow = new LinearLayout(this);
+        statsRow.setOrientation(LinearLayout.HORIZONTAL);
+        statsRow.addView(makeStatTile(HerShapes.GlyphDrawable.ICON_BADGE, "Значки", bCnt > 0 ? (bCnt + "/34") : "34", true));
+        statsRow.addView(makeStatTile(HerShapes.GlyphDrawable.ICON_FIRE, "Серии", String.valueOf(streaks), true));
+        statsRow.addView(makeStatTile(HerShapes.GlyphDrawable.ICON_SHIELD, "Щиты", freezes + "x24ч", false));
+        card.addView(statsRow);
+
+        // Clean Action Pills row (.detail-actions)
         LinearLayout actions = new LinearLayout(this);
         actions.setOrientation(LinearLayout.HORIZONTAL);
         actions.setGravity(Gravity.CENTER_VERTICAL);
-        actions.setPadding(0, dp(13), 0, 0);
+        actions.setPadding(0, dp(12), 0, 0);
 
-        TextView syncCloud = makeHeroPill("Сохранить", true, new View.OnClickListener() {
+        TextView syncCloud = makeHeroPill("Сохранить в облако", true, new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 ModCloud.uploadSelfStateAsync(SettingsActivity.this, true);
@@ -453,7 +653,7 @@ public final class SettingsActivity extends Activity {
                 });
             }
         });
-        LinearLayout.LayoutParams ap1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        LinearLayout.LayoutParams ap1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.15f);
         ap1.rightMargin = dp(8);
         actions.addView(syncCloud, ap1);
 
@@ -465,17 +665,16 @@ public final class SettingsActivity extends Activity {
                 });
             }
         });
-        LinearLayout.LayoutParams ap2 = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        LinearLayout.LayoutParams ap2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.85f);
         ap2.rightMargin = dp(8);
         actions.addView(codeBtn, ap2);
 
         FrameLayout refreshBtn = new FrameLayout(this);
-        int rSz = dp(38);
+        int rSz = dp(40);
         refreshBtn.setBackground(HerShapes.rippleSquircle(
-                (theme.heroButtonBg & 0x00FFFFFF) | 0x26000000, theme.heroButtonBg, 0, rSz / 2f));
+                (theme.surfaceCard & 0x00FFFFFF) | 0xD8000000, theme.primaryContainer, theme.strokeSubtle, hairlinePx(), dp(13)));
         ImageView rIco = new ImageView(this);
-        rIco.setImageDrawable(new HerShapes.GlyphDrawable(HerShapes.GlyphDrawable.ICON_REFRESH, theme.heroTextPrimary));
+        rIco.setImageDrawable(new HerShapes.GlyphDrawable(HerShapes.GlyphDrawable.ICON_REFRESH, theme.primaryAccent));
         refreshBtn.addView(rIco, new FrameLayout.LayoutParams(dp(18), dp(18), Gravity.CENTER));
         HerMotion.touch(refreshBtn);
         refreshBtn.setOnClickListener(new View.OnClickListener() {
@@ -495,6 +694,184 @@ public final class SettingsActivity extends Activity {
         return card;
     }
 
+    private LinearLayout makeStatTile(int glyph, String label, String val, boolean marginRight) {
+        LinearLayout tile = new LinearLayout(this);
+        tile.setOrientation(LinearLayout.HORIZONTAL);
+        tile.setGravity(Gravity.CENTER_VERTICAL);
+        tile.setPadding(dp(9), dp(8), dp(8), dp(8));
+        int bgCol = (theme.surfaceCard & 0x00FFFFFF) | 0xB8000000;
+        tile.setBackground(HerShapes.squircleCard(bgCol, theme.strokeSubtle, hairlinePx(), dp(14)));
+
+        FrameLayout ico = new FrameLayout(this);
+        ico.setBackground(HerShapes.squircleCard(theme.surfaceElevated, 0, 0, dp(9)));
+        ImageView iv = new ImageView(this);
+        iv.setImageDrawable(new HerShapes.GlyphDrawable(glyph, theme.primaryAccent));
+        ico.addView(iv, new FrameLayout.LayoutParams(dp(14), dp(14), Gravity.CENTER));
+        tile.addView(ico, new LinearLayout.LayoutParams(dp(26), dp(26)));
+
+        LinearLayout c = new LinearLayout(this);
+        c.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        clp.leftMargin = dp(7);
+
+        TextView lt = new TextView(this);
+        lt.setText(label);
+        lt.setTextColor(theme.textSecondary);
+        lt.setTextSize(9.5f);
+        lt.setSingleLine(true);
+        c.addView(lt);
+
+        TextView vt = new TextView(this);
+        vt.setText(val);
+        vt.setTextColor(theme.textPrimary);
+        vt.setTextSize(12.5f);
+        vt.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+        vt.setSingleLine(true);
+        c.addView(vt);
+
+        tile.addView(c, clp);
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        if (marginRight) tlp.rightMargin = dp(7);
+        tile.setLayoutParams(tlp);
+        return tile;
+    }
+
+    private LinearLayout buildLiveShowcaseCard() {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackground(HerShapes.squircleCard(theme.surfaceCard, theme.strokeSubtle, hairlinePx(), dp(24)));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.bottomMargin = dp(14);
+        card.setLayoutParams(lp);
+
+        int topWash = HerTheme.blend(theme.surfaceCard, theme.primaryContainer, 0.45f);
+        LinearLayout cover = new LinearLayout(this);
+        cover.setOrientation(LinearLayout.HORIZONTAL);
+        cover.setGravity(Gravity.CENTER_VERTICAL);
+        cover.setPadding(dp(15), dp(12), dp(14), dp(12));
+        GradientDrawable cg = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, new int[]{theme.surfaceCard, topWash});
+        float r = dp(24);
+        cg.setCornerRadii(new float[]{r, r, r, r, 0f, 0f, 0f, 0f});
+        cover.setBackground(cg);
+
+        LinearLayout info = new LinearLayout(this);
+        info.setOrientation(LinearLayout.VERTICAL);
+        TextView ey = new TextView(this);
+        ey.setText("Быстрый доступ");
+        ey.setTextColor(theme.primaryAccent);
+        ey.setTextSize(11f);
+        ey.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        info.addView(ey);
+
+        int barStyle = ModPrefs.getBarStyle(this);
+        String barName = barStyle == 2 ? "Liquid Glass" : (barStyle == 1 ? "Капсула M3" : "Стандарт");
+        String frameName = ModFrames.styleName(ModPrefs.getFrameStyle(this));
+        TextView meta = new TextView(this);
+        meta.setText("Док: " + barName + " · Рамка: " + frameName);
+        meta.setTextColor(theme.textPrimary);
+        meta.setTextSize(13.5f);
+        meta.setSingleLine(true);
+        meta.setEllipsize(TextUtils.TruncateAt.END);
+        meta.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        meta.setPadding(0, dp(2), 0, 0);
+        info.addView(meta);
+        cover.addView(info, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView designPill = new TextView(this);
+        designPill.setText("Поделиться темой");
+        designPill.setTextColor(theme.primaryAccent);
+        designPill.setTextSize(11.5f);
+        designPill.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        designPill.setPadding(dp(11), dp(6), dp(11), dp(6));
+        designPill.setBackground(HerShapes.rippleSquircle(theme.surfaceCard, theme.primaryContainer, theme.strokeSubtle, hairlinePx(), dp(12)));
+        HerMotion.touch(designPill);
+        designPill.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { HerThemeShare.showShareSheet(SettingsActivity.this); }
+        });
+        cover.addView(designPill);
+        card.addView(cover);
+
+        View div = new View(this);
+        div.setBackgroundColor(theme.strokeSubtle);
+        card.addView(div, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, hairlinePx()));
+
+        // Music mini widget (matches #studio on website)
+        final ModMusic.TrackItem track = ModMusic.currentTrack(this);
+        final boolean hasTrack = track != null && track.path != null && !track.path.isEmpty();
+        LinearLayout mRow = new LinearLayout(this);
+        mRow.setOrientation(LinearLayout.HORIZONTAL);
+        mRow.setGravity(Gravity.CENTER_VERTICAL);
+        mRow.setPadding(dp(14), dp(11), dp(14), dp(12));
+
+        FrameLayout playBtn = new FrameLayout(this);
+        playBtn.setBackground(HerShapes.rippleOval(theme.primaryContainer, theme.primaryAccent));
+        ImageView pIv = new ImageView(this);
+        pIv.setImageDrawable(new HerShapes.GlyphDrawable(
+                ModMusic.isPlaying() ? HerShapes.GlyphDrawable.ICON_PAUSE : HerShapes.GlyphDrawable.ICON_PLAY,
+                theme.primaryAccent));
+        playBtn.addView(pIv, new FrameLayout.LayoutParams(dp(17), dp(17), Gravity.CENTER));
+        HerMotion.touch(playBtn);
+        playBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                HerMotion.hapticTick(v);
+                if (hasTrack) {
+                    ModMusic.togglePlay(SettingsActivity.this);
+                    renderStageImmediate(false);
+                } else {
+                    HerDialogs.showMusicSearchDialog(SettingsActivity.this, new Runnable() {
+                        @Override public void run() { renderStageImmediate(false); }
+                    });
+                }
+            }
+        });
+        mRow.addView(playBtn, new LinearLayout.LayoutParams(dp(38), dp(38)));
+
+        LinearLayout mCol = new LinearLayout(this);
+        mCol.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        mlp.leftMargin = dp(11);
+        mlp.rightMargin = dp(8);
+        TextView mT = new TextView(this);
+        mT.setText((track != null && track.title != null && !track.title.isEmpty()) ? track.title : "Музыка в профиле");
+        mT.setTextColor(theme.textPrimary);
+        mT.setTextSize(13.5f);
+        mT.setSingleLine(true);
+        mT.setEllipsize(TextUtils.TruncateAt.END);
+        mT.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        mCol.addView(mT);
+
+        TextView mA = new TextView(this);
+        mA.setText((track != null && track.artist != null && !track.artist.isEmpty()) ? track.artist : "Найдите трек или загрузите MP3");
+        mA.setTextColor(theme.textSecondary);
+        mA.setTextSize(11.5f);
+        mA.setSingleLine(true);
+        mA.setEllipsize(TextUtils.TruncateAt.END);
+        mCol.addView(mA);
+        mRow.addView(mCol, mlp);
+
+        TextView pickTrackBtn = new TextView(this);
+        pickTrackBtn.setText("Треки");
+        pickTrackBtn.setTextColor(theme.textPrimary);
+        pickTrackBtn.setTextSize(11.5f);
+        pickTrackBtn.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        pickTrackBtn.setPadding(dp(11), dp(7), dp(11), dp(7));
+        pickTrackBtn.setBackground(HerShapes.rippleSquircle(theme.surfaceElevated, theme.primaryContainer, theme.strokeSubtle, hairlinePx(), dp(12)));
+        HerMotion.touch(pickTrackBtn);
+        pickTrackBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                HerDialogs.showMusicSearchDialog(SettingsActivity.this, new Runnable() {
+                    @Override public void run() { markNeedsRestart(); renderStageImmediate(false); }
+                });
+            }
+        });
+        mRow.addView(pickTrackBtn);
+        card.addView(mRow);
+        return card;
+    }
+
     private TextView makeHeroPill(String label, boolean filled, final View.OnClickListener click) {
         TextView tv = new TextView(this);
         tv.setText(label);
@@ -505,13 +882,14 @@ public final class SettingsActivity extends Activity {
         tv.setEllipsize(TextUtils.TruncateAt.END);
         tv.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         if (filled) {
-            tv.setTextColor(theme.heroButtonText);
-            tv.setBackground(HerShapes.rippleSquircle(theme.heroButtonBg, theme.primaryContainer, 0, dp(19)));
+            tv.setTextColor(theme.onPrimaryAccent);
+            tv.setBackground(HerShapes.rippleSquircle(theme.primaryAccent, theme.primaryContainer, 0, 0, dp(15)));
         } else {
-            tv.setTextColor(theme.heroTextPrimary);
-            tv.setBackground(HerShapes.rippleSquircle((theme.heroButtonBg & 0x00FFFFFF) | 0x24000000, theme.heroButtonBg, 0, dp(19)));
+            tv.setTextColor(theme.textPrimary);
+            tv.setBackground(HerShapes.rippleSquircle(
+                    (theme.surfaceCard & 0x00FFFFFF) | 0xDE000000, theme.primaryContainer, theme.strokeSubtle, hairlinePx(), dp(15)));
         }
-        tv.setPadding(dp(12), dp(9), dp(12), dp(9));
+        tv.setPadding(dp(12), dp(10), dp(12), dp(10));
         HerMotion.touch(tv);
         tv.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -526,7 +904,15 @@ public final class SettingsActivity extends Activity {
     // ---- Level 2: Section Detail Screens ----
 
     private void renderSectionDetail(String sec) {
-        if (SEC_PROFILE.equals(sec)) {
+        if (SEC_STORE.equals(sec)) {
+            HerAddonsStore.populateStoreSection(this, stageHost, new Runnable() {
+                @Override
+                public void run() {
+                    markNeedsRestart();
+                    restyleKeepingScroll();
+                }
+            });
+        } else if (SEC_PROFILE.equals(sec)) {
             stageHost.addView(buildHeroCard());
             renderProfileSection(null);
         } else if (SEC_THEME.equals(sec)) {
@@ -636,6 +1022,17 @@ public final class SettingsActivity extends Activity {
                     "badge_peer_tag", ModPrefs.getBool(this, "badge_peer_tag", true), null);
 
             stageHost.addView(card);
+        }
+
+        if (matchesQuery(q, "телеграм аватарка аватар свайп профиль крупное фото разворачивать")) {
+            LinearLayout tgCard = makeGroupCard("Аватар профиля в стиле Telegram", "Жест разворачивания фото на всю ширину шапки без нажатия");
+            addSwitchRow(tgCard, "Разворачивать аватар свайпом",
+                    "Потяните шапку или аватарку в профиле, чтобы раскрыть полное фото",
+                    "tg_expand_avatar", ModPrefs.getBool(this, "tg_expand_avatar", true), null);
+            addSwitchRow(tgCard, "Открывать профиль сразу с крупным фото",
+                    "Показывать развёрнутую аватарку по умолчанию при входе в профиль",
+                    "tg_avatar_start_expanded", ModPrefs.getBool(this, "tg_avatar_start_expanded", false), null);
+            stageHost.addView(tgCard);
         }
 
         if (matchesQuery(q, "вайб статус рядом мечтаю наушниках")) {
@@ -806,12 +1203,12 @@ public final class SettingsActivity extends Activity {
     // ---- Section 2: Themes, Monet RGB, Glass & Zoom ----
 
     private LinearLayout buildThemeSwatchPreviewCard() {
-        LinearLayout card = makeGroupCard("Палитра Material You 3", "Нажмите на круглый образец, чтобы сменить цвет всего интерфейса");
+        LinearLayout card = makeGroupCard("Палитры HerStore и Pixel", "Первые 4 повторяют быстрый переключатель сайта, остальные — доп. темы");
 
-        final String[] keys = new String[]{"pixel", "blossom", "ocean", "emerald", "lavender", "violet", "amber", "mono", "custom", "default"};
-        final String[] labels = new String[]{"Lime", "Blossom", "Ocean", "Sage", "Lavender", "Violet", "Gold", "Mono", "Monet", "MAX"};
-        final int[] swatches = new int[]{0xFFC8E86B, 0xFFF2B8B5, 0xFF8CC4FF, 0xFF80DFBA, 0xFFD0BCFF, 0xFFB89DF8, 0xFFF4C56A, 0xFFE3E5EA, HerTheme.getCustomSeed(this), 0xFF3E7BFA};
-        String cur = ModPrefs.getStr(this, "theme_mode", "pixel");
+        final String[] keys = new String[]{"violet", "ocean", "emerald", "mono", "lavender", "blossom", "amber", "pixel", "custom", "default"};
+        final String[] labels = new String[]{"Violet", "Ocean", "Sage", "Mono", "Lavender", "Blossom", "Gold", "Lime", "Monet", "MAX"};
+        final int[] swatches = new int[]{0xFFD0BCFF, 0xFF8FD0FF, 0xFF9CD4A3, 0xFFE4E4EC, 0xFFDDCFFE, 0xFFF2B8B5, 0xFFF4C56A, 0xFFC8E86B, HerTheme.getCustomSeed(this), 0xFF3E7BFA};
+        String cur = ModPrefs.getStr(this, "theme_mode", "violet");
 
         HorizontalScrollView hsv = new HorizontalScrollView(this);
         hsv.setHorizontalScrollBarEnabled(false);
@@ -923,7 +1320,106 @@ public final class SettingsActivity extends Activity {
                     new View.OnClickListener() {
                         @Override public void onClick(View v) { showCustomMonetPickerSheet(); }
                     });
+            addActionRow(card, HerShapes.GlyphDrawable.ICON_SHARE,
+                    "Поделиться своим стилем (hermax://theme)",
+                    "Отправить готовую ссылку на вашу тему, пузыри и рамку другу",
+                    new View.OnClickListener() {
+                        @Override public void onClick(View v) { HerThemeShare.showShareSheet(SettingsActivity.this); }
+                    });
             stageHost.addView(card);
+        }
+
+        if (matchesQuery(q, "пузыри bubble studio чат liquid glass поле ввода шапка хвостики градиент aurora")) {
+            LinearLayout bCard = makeGroupCard("Bubble Studio и Liquid Glass в чате", "Живая настройка пузырей сообщений, капсулы ввода и шапки");
+
+            // Interactive live preview of incoming & outgoing chat bubbles
+            LinearLayout preview = new LinearLayout(this);
+            preview.setOrientation(LinearLayout.VERTICAL);
+            preview.setPadding(dp(14), dp(12), dp(14), dp(12));
+            preview.setBackground(HerShapes.squircleCard(theme.bgCanvas, theme.strokeSubtle, hairlinePx(), dp(20)));
+
+            int bRad = ModPrefs.getInt(this, "bubble_radius_dp", 18);
+            int bStyle = ModPrefs.getInt(this, "bubble_style", 0);
+            boolean tails = ModPrefs.getBool(this, "bubble_tails", true);
+            float mainR = dp(bRad);
+            float tailR = tails ? dp(5) : mainR;
+
+            TextView inB = new TextView(this);
+            inB.setText("Привет! Оцени новые стеклянные пузыри");
+            inB.setTextColor(theme.textPrimary);
+            inB.setTextSize(13.5f);
+            inB.setPadding(dp(13), dp(9), dp(13), dp(9));
+            GradientDrawable inGd = new GradientDrawable();
+            inGd.setColor(theme.surfaceElevated);
+            inGd.setCornerRadii(new float[]{mainR, mainR, mainR, mainR, mainR, mainR, tailR, tailR});
+            inGd.setStroke(hairlinePx(), theme.strokeSubtle);
+            inB.setBackground(inGd);
+            HerMotion.touch(inB);
+            inB.setClickable(true);
+            LinearLayout.LayoutParams inLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            inLp.gravity = Gravity.START;
+            inLp.bottomMargin = dp(8);
+            preview.addView(inB, inLp);
+
+            TextView outB = new TextView(this);
+            outB.setText("Стиль: " + ModGlass.bubbleStyleName(bStyle) + " · " + bRad + "dp");
+            outB.setTextColor(theme.onPrimaryAccent);
+            outB.setTextSize(13.5f);
+            outB.setPadding(dp(13), dp(9), dp(13), dp(9));
+            int outEnd = bStyle == 2
+                    ? HerTheme.blend(theme.primaryAccent, 0xFF4FC3F7, 0.38f)
+                    : HerTheme.blend(theme.primaryAccent, theme.primaryContainer, bStyle == 0 ? 0f : 0.30f);
+            GradientDrawable outGd = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                    new int[]{theme.primaryAccent, outEnd});
+            outGd.setCornerRadii(new float[]{mainR, mainR, mainR, mainR, tailR, tailR, mainR, mainR});
+            if (bStyle == 3) outGd.setStroke(hairlinePx(), 0x66FFFFFF);
+            outB.setBackground(outGd);
+            HerMotion.touch(outB);
+            outB.setClickable(true);
+            LinearLayout.LayoutParams outLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            outLp.gravity = Gravity.END;
+            preview.addView(outB, outLp);
+
+            LinearLayout.LayoutParams pvLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            pvLp.bottomMargin = dp(8);
+            bCard.addView(preview, pvLp);
+
+            addSubLabel(bCard, "Шейдер исходящих пузырей");
+            String[] styleLabels = new String[]{"Классика", "Tonal", "Aurora", "Liquid Glass"};
+            addChoiceChipsRow(bCard, styleLabels, styleLabels, bStyle, new OnPickIntListener() {
+                @Override
+                public void onPick(int idx) {
+                    ModPrefs.putInt(SettingsActivity.this, "bubble_style", idx);
+                    ModPrefs.bumpConfigVersion();
+                    markNeedsRestart();
+                    renderStageImmediate(false);
+                }
+            });
+
+            addSwitchRow(bCard, "Хвостики у пузырей сообщений",
+                    "Острый уголок со стороны автора сообщения",
+                    "bubble_tails", tails, new OnToggleListener() {
+                        @Override
+                        public void onToggle(boolean val) {
+                            ModPrefs.bumpConfigVersion();
+                            markNeedsRestart();
+                            renderStageImmediate(false);
+                        }
+                    });
+            addSwitchRow(bCard, "Парящая капсула ввода Liquid Glass",
+                    "Отделённое стеклянное поле набора текста с подсветкой фокуса",
+                    "chat_liquid_input", ModPrefs.getBool(this, "chat_liquid_input", true), new OnToggleListener() {
+                        @Override public void onToggle(boolean val) { markNeedsRestart(); }
+                    });
+            addSwitchRow(bCard, "Матовая шапка диалога",
+                    "Полупрозрачная верхняя панель внутри открытого чата",
+                    "chat_liquid_header", ModPrefs.getBool(this, "chat_liquid_header", true), new OnToggleListener() {
+                        @Override public void onToggle(boolean val) { markNeedsRestart(); }
+                    });
+            stageHost.addView(bCard);
         }
 
         if (matchesQuery(q, "стекло total glass прозрачность скругление пузыри масштаб ui zoom")) {
@@ -1089,8 +1585,14 @@ public final class SettingsActivity extends Activity {
     // ---- Section 4: 1-on-1 Streaks ----
 
     private void renderStreaksSection(String q) {
-        if (matchesQuery(q, "огоньки серии 1 на 1 заморозка чаты плашка")) {
-            LinearLayout card = makeGroupCard("Огоньки 1-на-1", "Только для личных диалогов (без групп и ботов)");
+        if (matchesQuery(q, "огоньки серии 1 на 1 заморозка чаты плашка фильтры папки виджет")) {
+            LinearLayout card = makeGroupCard("Огоньки 1-на-1 и фильтры чатов", "Взаимные серии, быстрые чипы папок и виджет на рабочий стол");
+            addSwitchRow(card, "Полоса чипов-фильтров над чатами",
+                    "Все, Непрочитанные, Личные, Группы и Огоньки с пружинным индикатором",
+                    "chat_filter_chips", ModPrefs.getBool(this, "chat_filter_chips", true), new OnToggleListener() {
+                        @Override public void onToggle(boolean val) { markNeedsRestart(); }
+                    });
+
             addSwitchRow(card, "Включить огоньки в личных чатах",
                     "Показывает серию после 3 дней взаимной переписки",
                     "streaks_enabled", ModPrefs.getBool(this, "streaks_enabled", true), new OnToggleListener() {
@@ -1099,7 +1601,6 @@ public final class SettingsActivity extends Activity {
                             markNeedsRestart();
                         }
                     });
-            addGroupDivider(card);
 
             addSwitchRow(card, "Плашка огоньков в списке чатов",
                     "Компактный баннер над списком диалогов",
@@ -1109,7 +1610,6 @@ public final class SettingsActivity extends Activity {
                             markNeedsRestart();
                         }
                     });
-            addGroupDivider(card);
 
             int freezes = ModStreaksV2.getFreezeCount(this);
             addActionRow(card, HerShapes.GlyphDrawable.ICON_FIRE,
@@ -1118,60 +1618,132 @@ public final class SettingsActivity extends Activity {
                     new View.OnClickListener() {
                         @Override public void onClick(View v) { HerDialogs.showStreaksHubDialog(SettingsActivity.this); }
                     });
+
+            addActionRow(card, HerShapes.GlyphDrawable.ICON_WIDGET,
+                    "Виджет «HerMax Огоньки» на главный экран",
+                    "Зажмите рабочий стол лаунчера Android → Виджеты → MAX (HerMax Огоньки)",
+                    new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            StreakWidgetProvider.requestUpdate(SettingsActivity.this);
+                            Toast.makeText(SettingsActivity.this, "Виджет обновлён! Добавьте его через меню виджетов лаунчера", Toast.LENGTH_LONG).show();
+                        }
+                    });
             stageHost.addView(card);
         }
     }
 
-    // ---- Section 5: Privacy & AyuGram ----
+    // ---- Section 5: Privacy+ & Anti-Delete Pro ----
 
     private void renderAyuSection(String q) {
-        if (matchesQuery(q, "ayugram анти удаление правки архив гс голосовые нечиталка оффлайн фото телефон набор")) {
-            LinearLayout card = makeGroupCard("AyuGram и сохранение сообщений", "Локальный перехват удалений и истории правок");
+        if (matchesQuery(q, "ayugram анти удаление правки архив гс голосовые нечиталка оффлайн фото телефон набор сейф скрытые биометрия пин призрак")) {
+            long vaultBytes = HerAyuPro.measureVaultBytes(this);
+            String vaultMb = String.format(Locale.US, "%.1f МБ", vaultBytes / 1048576.0f);
+
+            LinearLayout card = makeGroupCard("Анти-удаление Pro и Сейф медиа", "Полупрозрачные удалённые прямо в чате, таймлайн правок и кэш файлов");
             addActionRow(card, HerShapes.GlyphDrawable.ICON_HISTORY,
-                    "Архив удалённых и правок",
-                    "Открыть журнал перехваченных сообщений",
+                    "Архив сообщений и Сейф медиа",
+                    "Открыть журнал удалённых, правок, ГС и кружков · Занято: " + vaultMb,
                     new View.OnClickListener() {
                         @Override public void onClick(View v) { ModAyu.openArchiveScreen(SettingsActivity.this); }
                     });
-            addGroupDivider(card);
 
             addSwitchRow(card, "Анти-Удаление сообщений",
-                    "Сохраняет удалённые собеседником сообщения",
+                    "Оставляет удалённые собеседником сообщения в базе чата",
                     "anti_delete", ModPrefs.getBool(this, "anti_delete", true), null);
-            addGroupDivider(card);
 
-            addSwitchRow(card, "Анти-Редактирование (история)",
-                    "Оставляет прошлый текст рядом с правкой",
+            addSwitchRow(card, "Полупрозрачные удалённые прямо в чате",
+                    "Отображает удалённые пузыри с прозрачностью 54% и плашкой «удалено»",
+                    "ayu_ghost_bubbles", ModPrefs.getBool(this, "ayu_ghost_bubbles", true), null);
+
+            addSwitchRow(card, "Анти-Редактирование (полная история)",
+                    "Записывает все прошлые редакции текста с точным временем",
                     "anti_edit", ModPrefs.getBool(this, "anti_edit", true), null);
+
+            addSwitchRow(card, "Сохранять удалённые фото, ГС и кружки",
+                    "Автоматически копирует вложения в локальный сейф перед удалением",
+                    "ayu_save_media", ModPrefs.getBool(this, "ayu_save_media", true), null);
+
+            addSubLabel(card, "Лимит хранилища удалённых медиа");
+            final int[] quotas = new int[]{100, 250, 500, 0};
+            String[] qLabels = new String[]{"100 МБ", "250 МБ", "500 МБ", "Без лимита"};
+            int curQ = ModPrefs.getInt(this, "ayu_vault_quota_mb", 250);
+            int qIdx = 1;
+            for (int i = 0; i < quotas.length; i++) if (quotas[i] == curQ) qIdx = i;
+            addChoiceChipsRow(card, qLabels, qLabels, qIdx, new OnPickIntListener() {
+                @Override
+                public void onPick(int idx) {
+                    ModPrefs.putInt(SettingsActivity.this, "ayu_vault_quota_mb", quotas[idx]);
+                    renderStageImmediate(false);
+                }
+            });
             stageHost.addView(card);
 
-            LinearLayout priv = makeGroupCard("Невидимость и медиа", "Полный контроль статусов и качества");
+            LinearLayout vaultCard = makeGroupCard("Сейф скрытых чатов", "Вход из чатов: долгое нажатие на чип фильтра «Все»");
+            int hiddenCnt = HerPrivacy.getHiddenCount(this);
+            addActionRow(vaultCard, HerShapes.GlyphDrawable.ICON_LOCK,
+                    "Открыть Сейф скрытых чатов",
+                    hiddenCnt > 0 ? ("Скрыто диалогов: " + hiddenCnt) : "Спрятать личные диалоги под отпечаток пальца и PIN",
+                    new View.OnClickListener() {
+                        @Override public void onClick(View v) { HerPrivacy.unlockAndOpenVault(SettingsActivity.this, null); }
+                    });
+            addSwitchRow(vaultCard, "Разблокировка по биометрии",
+                    "Использовать отпечаток пальца или лицо перед запросом PIN",
+                    "vault_use_biometric", ModPrefs.getBool(this, "vault_use_biometric", true), null);
+            addActionRow(vaultCard, HerShapes.GlyphDrawable.ICON_FINGERPRINT,
+                    HerPrivacy.hasVaultPin(this) ? "Изменить PIN-код Сейфа" : "Задать 4-значный PIN-код Сейфа",
+                    "Защитный код на случай недоступности биометрии",
+                    new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            HerPrivacy.showPinSetupOrVerifySheet(SettingsActivity.this, true, new Runnable() {
+                                @Override public void run() { renderStageImmediate(false); }
+                            });
+                        }
+                    });
+            stageHost.addView(vaultCard);
+
+            LinearLayout priv = makeGroupCard("Режим Призрака и белый список", "Скрывайте активность глобально, оставляя исключения для близких");
+            addSwitchRow(priv, "Нечиталка сообщений",
+                    "Не отправляет отметку о прочтении (кроме белого списка)",
+                    null, HerPrivacy.isGlobalNoRead(this), new OnToggleListener() {
+                        @Override
+                        public void onToggle(boolean val) {
+                            HerPrivacy.setGlobalNoRead(SettingsActivity.this, val);
+                        }
+                    });
+
+            addSwitchRow(priv, "Скрыть «печатает...»",
+                    "Не отправляет статус набора текста (кроме белого списка)",
+                    "hide_typing", ModPrefs.getBool(this, "hide_typing", false), null);
+
+            int wlCnt = HerPrivacy.getWhitelistedIds(this).size();
+            addActionRow(priv, HerShapes.GlyphDrawable.ICON_GHOST,
+                    "Доверенные чаты (Ghost-исключения)",
+                    wlCnt > 0 ? ("В белом списке: " + wlCnt + " · им видны прочтение и печать")
+                            : "Выбрать друзей, для которых прочтение и печать работают обычно",
+                    new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            HerPrivacy.showChatPickerSheet(SettingsActivity.this, false, new Runnable() {
+                                @Override public void run() { renderStageImmediate(false); }
+                            });
+                        }
+                    });
+
             addSwitchRow(priv, "Не отмечать прослушивание ГС",
                     "Скрывает статус прослушки голосовых (AUDIO_PLAY)",
                     "nolisten", ModPrefs.getBool(this, "nolisten", false), null);
-            addGroupDivider(priv);
-
-            addSwitchRow(priv, "Нечиталка сообщений",
-                    "Не отправляет отметку о прочтении",
-                    "noread", ModPrefs.getBool(this, "noread", false), null);
-            addGroupDivider(priv);
 
             addSwitchRow(priv, "Оффлайн-режим",
                     "Скрывает статус «В сети» и блокирует онлайн-пинг",
                     "offline", ModPrefs.getBool(this, "offline", false), new OnToggleListener() {
                         @Override public void onToggle(boolean val) { ModCore.onOfflineToggled(SettingsActivity.this, val); }
                     });
-            addGroupDivider(priv);
-
-            addSwitchRow(priv, "Скрыть «печатает...»",
-                    "Не отправляет статус набора текста",
-                    "hide_typing", ModPrefs.getBool(this, "hide_typing", false), null);
-            addGroupDivider(priv);
 
             addSwitchRow(priv, "Фото в максимальном качестве",
-                    "Повышает JPEG-сжатие при отправке до 98%",
+                    "Повышает качество JPEG при отправке до 98%",
                     "orig_media", ModPrefs.getBool(this, "orig_media", true), null);
-            addGroupDivider(priv);
 
             addSwitchRow(priv, "Скрыть номер телефона",
                     "Маскирует ваш номер на экране профиля",
@@ -1246,7 +1818,7 @@ public final class SettingsActivity extends Activity {
 
             addActionRow(sysCard, HerShapes.GlyphDrawable.ICON_DOWNLOAD,
                     "Проверить обновления сейчас",
-                    "Текущая сборка: HerMax v2.4.0",
+                    "Текущая сборка: HerMax v2.5.0",
                     new View.OnClickListener() {
                         @Override public void onClick(View v) { ModUpdater.checkManual(SettingsActivity.this); }
                     });
@@ -1360,7 +1932,7 @@ public final class SettingsActivity extends Activity {
 
         String primaryLbl = idx < steps.length - 1 ? "Далее" : "Готово";
         String secLbl = idx > 0 ? "Назад" : "Закрыть";
-        HerSheet.showBottomSheet(this, theme, steps[idx][0], "Короткий гид по HerMax v2.4", tv,
+        HerSheet.showBottomSheet(this, theme, steps[idx][0], "Короткий гид по HerMax v2.5", tv,
                 primaryLbl, new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -1411,7 +1983,7 @@ public final class SettingsActivity extends Activity {
     private String exportConfigJson() {
         try {
             JSONObject obj = new JSONObject();
-            obj.put("theme_mode", ModPrefs.getStr(this, "theme_mode", "pixel"));
+            obj.put("theme_mode", ModPrefs.getStr(this, "theme_mode", "violet"));
             obj.put("theme_polarity", HerTheme.getPolarityMode(this));
             obj.put("total_glass", HerTheme.isTotalGlass(this));
             obj.put("bar_style", ModPrefs.getBarStyle(this));
@@ -1434,10 +2006,10 @@ public final class SettingsActivity extends Activity {
     private void importConfigJson(String raw) {
         try {
             JSONObject obj = new JSONObject(raw.trim());
-            if (obj.has("theme_mode")) ModPrefs.putStr(this, "theme_mode", obj.optString("theme_mode", "pixel"));
+            if (obj.has("theme_mode")) ModPrefs.putStr(this, "theme_mode", obj.optString("theme_mode", "violet"));
             if (obj.has("theme_polarity")) ModPrefs.putStr(this, "theme_polarity", obj.optString("theme_polarity", "auto"));
             if (obj.has("total_glass")) ModPrefs.putBool(this, "total_glass", obj.optBoolean("total_glass", false));
-            if (obj.has("bar_style")) ModPrefs.putInt(this, "bar_style", obj.optInt("bar_style", 1));
+            if (obj.has("bar_style")) ModPrefs.putInt(this, "bar_style", obj.optInt("bar_style", 2));
             if (obj.has("card_alpha")) ModPrefs.putInt(this, "card_alpha", obj.optInt("card_alpha", 255));
             if (obj.has("bubble_radius_dp")) ModPrefs.putInt(this, "bubble_radius_dp", obj.optInt("bubble_radius_dp", 20));
             if (obj.has("font_preset")) ModPrefs.putInt(this, "font_preset", obj.optInt("font_preset", 0));
@@ -1463,53 +2035,107 @@ public final class SettingsActivity extends Activity {
     private interface OnToggleListener { void onToggle(boolean val); }
     private interface OnPickIntListener { void onPick(int idx); }
 
-    private void addSectionHeaderLabel(String title) {
+    private static final int TAG_ISLAND_ITEM = 0x7f610099;
+
+    private void addSectionHeaderLabel(String eyebrow, String title) {
+        LinearLayout head = new LinearLayout(this);
+        head.setOrientation(LinearLayout.VERTICAL);
+        head.setPadding(dp(6), dp(6), dp(6), dp(8));
+
+        if (eyebrow != null && !eyebrow.isEmpty()) {
+            TextView eb = new TextView(this);
+            eb.setText(eyebrow);
+            eb.setTextColor(theme.primaryAccent);
+            eb.setTextSize(10.5f);
+            eb.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+            head.addView(eb);
+        }
+
         TextView lbl = new TextView(this);
         lbl.setText(title);
-        lbl.setTextColor(theme.primaryAccent);
-        lbl.setTextSize(13f);
+        lbl.setTextColor(theme.textPrimary);
+        lbl.setTextSize(17f);
         lbl.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-        lbl.setPadding(dp(8), dp(4), dp(8), dp(8));
-        stageHost.addView(lbl);
+        head.addView(lbl);
+
+        stageHost.addView(head);
+    }
+
+    private void attachAutoIslandGrouping(final LinearLayout container) {
+        container.setOnHierarchyChangeListener(new ViewGroup.OnHierarchyChangeListener() {
+            @Override
+            public void onChildViewAdded(View parent, View child) {
+                restackIslandChildren(container);
+            }
+
+            @Override
+            public void onChildViewRemoved(View parent, View child) {
+                restackIslandChildren(container);
+            }
+        });
+    }
+
+    private void restackIslandChildren(LinearLayout container) {
+        List<View> items = new ArrayList<>();
+        for (int i = 0, n = container.getChildCount(); i < n; i++) {
+            View c = container.getChildAt(i);
+            if (c != null && Boolean.TRUE.equals(c.getTag(TAG_ISLAND_ITEM))) {
+                items.add(c);
+            }
+        }
+        int total = items.size();
+        for (int i = 0; i < total; i++) {
+            View row = items.get(i);
+            HerShapes.applyExpressiveIslandRow(
+                    row, theme.surfaceCard, theme.primaryContainer,
+                    cardStroke(), hairlinePx(), i, total, dp(24), dp(6));
+            ViewGroup.LayoutParams rlp = row.getLayoutParams();
+            if (rlp instanceof LinearLayout.LayoutParams) {
+                ((LinearLayout.LayoutParams) rlp).bottomMargin = (i < total - 1) ? dp(2.5f) : 0;
+            }
+        }
     }
 
     private LinearLayout makeHubGroupContainer() {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(dp(4), dp(6), dp(4), dp(6));
-        box.setBackground(HerShapes.squircleCard(theme.surfaceCard, cardStroke(), dp(26)));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.bottomMargin = dp(14);
+        lp.bottomMargin = dp(16);
         box.setLayoutParams(lp);
+        attachAutoIslandGrouping(box);
         return box;
     }
 
     private LinearLayout makeGroupCard(String title, String sub) {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(15), dp(14), dp(15), dp(14));
-        card.setBackground(HerShapes.squircleCard(theme.surfaceCard, cardStroke(), dp(24)));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.bottomMargin = dp(13);
+        lp.bottomMargin = dp(16);
         card.setLayoutParams(lp);
+
+        LinearLayout headerWrap = new LinearLayout(this);
+        headerWrap.setOrientation(LinearLayout.VERTICAL);
+        headerWrap.setPadding(dp(6), dp(2), dp(6), dp(8));
 
         TextView tTv = new TextView(this);
         tTv.setText(title);
         tTv.setTextColor(theme.textPrimary);
-        tTv.setTextSize(15.5f);
+        tTv.setTextSize(16f);
         tTv.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-        card.addView(tTv);
+        headerWrap.addView(tTv);
 
         if (sub != null && !sub.isEmpty()) {
             TextView sTv = new TextView(this);
             sTv.setText(sub);
             sTv.setTextColor(theme.textSecondary);
             sTv.setTextSize(12.2f);
-            sTv.setPadding(0, dp(2), 0, dp(10));
-            card.addView(sTv);
+            sTv.setPadding(0, dp(2), 0, 0);
+            headerWrap.addView(sTv);
         }
+        card.addView(headerWrap);
+        attachAutoIslandGrouping(card);
         return card;
     }
 
@@ -1519,29 +2145,24 @@ public final class SettingsActivity extends Activity {
         tv.setTextColor(theme.primaryAccent);
         tv.setTextSize(12.5f);
         tv.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-        tv.setPadding(0, dp(8), 0, dp(6));
+        tv.setPadding(dp(8), dp(10), dp(8), dp(6));
         card.addView(tv);
     }
 
     private void addGroupDivider(LinearLayout box) {
-        View line = new View(this);
-        line.setBackgroundColor(theme.dividerColor);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, dp(0.75f)));
-        lp.leftMargin = dp(52);
-        lp.rightMargin = dp(8);
-        box.addView(line, lp);
+        // M3 Expressive island groups use 2.5dp tonal surface gaps instead of hard divider lines
     }
 
     private void addHubRow(LinearLayout parent, int catIdx, final String secId, int iconType, String title, String sub) {
         LinearLayout row = new LinearLayout(this);
+        row.setTag(TAG_ISLAND_ITEM, Boolean.TRUE);
+        row.setClickable(true);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(dp(12), dp(13), dp(12), dp(13));
-        row.setBackground(HerShapes.rippleSquircle(Color.TRANSPARENT, theme.primaryContainer, 0, dp(22)));
+        row.setPadding(dp(15), dp(14), dp(14), dp(14));
 
         FrameLayout emblem = new FrameLayout(this);
-        emblem.setBackground(new HerShapes.SoftEmblemDrawable(theme.catBg(catIdx), 0, true));
+        emblem.setBackground(new HerShapes.SoftEmblemDrawable(theme.catBg(catIdx), 0, false));
         ImageView iv = new ImageView(this);
         iv.setImageDrawable(new HerShapes.GlyphDrawable(iconType, theme.catFg(catIdx)));
         emblem.addView(iv, new FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER));
@@ -1574,7 +2195,6 @@ public final class SettingsActivity extends Activity {
         chev.setImageDrawable(new HerShapes.GlyphDrawable(HerShapes.GlyphDrawable.ICON_CHEVRON, theme.textSecondary));
         row.addView(chev, new LinearLayout.LayoutParams(dp(16), dp(16)));
 
-        HerMotion.touch(row);
         row.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -1582,14 +2202,17 @@ public final class SettingsActivity extends Activity {
                 navigateToSection(secId);
             }
         });
-        parent.addView(row);
+        parent.addView(row, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
     private void addSwitchRow(LinearLayout parent, String title, String sub, final String prefKey, boolean initial, final OnToggleListener listener) {
         LinearLayout row = new LinearLayout(this);
+        row.setTag(TAG_ISLAND_ITEM, Boolean.TRUE);
+        row.setClickable(true);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(0, dp(9), 0, dp(9));
+        row.setPadding(dp(16), dp(13), dp(14), dp(13));
 
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
@@ -1626,22 +2249,24 @@ public final class SettingsActivity extends Activity {
         row.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { sw.performClick(); }
         });
-        parent.addView(row);
+        parent.addView(row, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
     private void addActionRow(LinearLayout parent, int glyph, String title, String sub, final View.OnClickListener click) {
         LinearLayout row = new LinearLayout(this);
+        row.setTag(TAG_ISLAND_ITEM, Boolean.TRUE);
+        row.setClickable(true);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(dp(6), dp(10), dp(4), dp(10));
-        row.setBackground(HerShapes.rippleSquircle(Color.TRANSPARENT, theme.primaryContainer, 0, dp(16)));
+        row.setPadding(dp(14), dp(13), dp(14), dp(13));
 
         FrameLayout emblem = new FrameLayout(this);
-        emblem.setBackground(new HerShapes.SoftEmblemDrawable(theme.surfaceElevated, 0, true));
+        emblem.setBackground(new HerShapes.SoftEmblemDrawable(theme.surfaceElevated, 0, false));
         ImageView iv = new ImageView(this);
         iv.setImageDrawable(new HerShapes.GlyphDrawable(glyph, theme.primaryAccent));
         emblem.addView(iv, new FrameLayout.LayoutParams(dp(18), dp(18), Gravity.CENTER));
-        row.addView(emblem, new LinearLayout.LayoutParams(dp(38), dp(38)));
+        row.addView(emblem, new LinearLayout.LayoutParams(dp(40), dp(40)));
 
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
@@ -1670,7 +2295,6 @@ public final class SettingsActivity extends Activity {
         chev.setImageDrawable(new HerShapes.GlyphDrawable(HerShapes.GlyphDrawable.ICON_CHEVRON, theme.textSecondary));
         row.addView(chev, new LinearLayout.LayoutParams(dp(16), dp(16)));
 
-        HerMotion.touch(row);
         row.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -1678,7 +2302,8 @@ public final class SettingsActivity extends Activity {
                 if (click != null) click.onClick(v);
             }
         });
-        parent.addView(row);
+        parent.addView(row, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
     private void addChoiceChipsRow(LinearLayout parent, String[] titles, String[] unused, int activeIdx, final OnPickIntListener onPick) {
@@ -1686,7 +2311,8 @@ public final class SettingsActivity extends Activity {
         hsv.setHorizontalScrollBarEnabled(false);
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setPadding(0, dp(4), 0, dp(8));
+        row.setPadding(dp(4), dp(4), dp(4), dp(4));
+        row.setBackground(HerShapes.squircleCard(theme.surfaceElevated, theme.strokeSubtle, hairlinePx(), dp(16)));
 
         for (int i = 0; i < titles.length; i++) {
             final int idx = i;
@@ -1694,13 +2320,13 @@ public final class SettingsActivity extends Activity {
             TextView chip = new TextView(this);
             chip.setText(titles[i]);
             chip.setSingleLine(true);
-            chip.setTextSize(13f);
-            chip.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-            chip.setTextColor(sel ? theme.onPrimaryAccent : theme.textPrimary);
-            chip.setPadding(dp(14), dp(8), dp(14), dp(8));
+            chip.setTextSize(12.5f);
+            chip.setTypeface(Typeface.create("sans-serif-medium", sel ? Typeface.BOLD : Typeface.NORMAL));
+            chip.setTextColor(sel ? theme.onPrimaryAccent : theme.textSecondary);
+            chip.setPadding(dp(13), dp(7), dp(13), dp(7));
             chip.setBackground(HerShapes.rippleSquircle(
-                    sel ? theme.primaryAccent : theme.surfaceElevated,
-                    theme.primaryContainer, 0, dp(16)));
+                    sel ? theme.primaryAccent : Color.TRANSPARENT,
+                    theme.primaryContainer, 0, 0, dp(12)));
             HerMotion.touch(chip);
             chip.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -1711,37 +2337,64 @@ public final class SettingsActivity extends Activity {
             });
             LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            clp.rightMargin = dp(8);
+            if (i > 0) clp.leftMargin = dp(4);
             row.addView(chip, clp);
         }
         hsv.addView(row);
-        parent.addView(hsv);
+        LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        hlp.topMargin = dp(4);
+        hlp.bottomMargin = dp(8);
+        parent.addView(hsv, hlp);
     }
 
     private LinearLayout buildFloatingRestartBar() {
         LinearLayout bar = new LinearLayout(this);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(dp(16), dp(11), dp(12), dp(11));
-        bar.setBackground(HerShapes.squircleCard(theme.primaryContainer, theme.primaryAccent, dp(24)));
+        bar.setPadding(dp(12), dp(10), dp(10), dp(10));
+        bar.setElevation(dp(8));
+        bar.setBackground(HerShapes.squircleCard(theme.surfaceCard, theme.strokeSubtle, hairlinePx(), dp(22)));
         bar.setVisibility(View.GONE);
 
+        FrameLayout ico = new FrameLayout(this);
+        ico.setBackground(HerShapes.squircleCard(theme.primaryContainer, 0, 0, dp(12)));
+        ImageView iv = new ImageView(this);
+        iv.setImageDrawable(new HerShapes.GlyphDrawable(HerShapes.GlyphDrawable.ICON_REFRESH, theme.primaryAccent));
+        ico.addView(iv, new FrameLayout.LayoutParams(dp(18), dp(18), Gravity.CENTER));
+        bar.addView(ico, new LinearLayout.LayoutParams(dp(36), dp(36)));
+
+        LinearLayout mCol = new LinearLayout(this);
+        mCol.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        mlp.leftMargin = dp(10);
+        mlp.rightMargin = dp(8);
         TextView msg = new TextView(this);
-        msg.setText("Есть изменения — перезапустить MAX?");
+        msg.setText("Есть изменения");
         msg.setTextColor(theme.textPrimary);
         msg.setTextSize(13f);
         msg.setSingleLine(true);
         msg.setEllipsize(TextUtils.TruncateAt.END);
         msg.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-        bar.addView(msg, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        mCol.addView(msg);
+
+        TextView sub = new TextView(this);
+        sub.setText("Перезапустите MAX для применения");
+        sub.setTextColor(theme.textSecondary);
+        sub.setTextSize(11f);
+        sub.setSingleLine(true);
+        sub.setEllipsize(TextUtils.TruncateAt.END);
+        mCol.addView(sub);
+        bar.addView(mCol, mlp);
 
         TextView btn = new TextView(this);
         btn.setText("Перезапуск");
         btn.setTextColor(theme.onPrimaryAccent);
         btn.setTextSize(12.5f);
         btn.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-        btn.setPadding(dp(14), dp(8), dp(14), dp(8));
-        btn.setBackground(HerShapes.rippleSquircle(theme.primaryAccent, theme.heroButtonBg, 0, dp(16)));
+        btn.setPadding(dp(14), dp(9), dp(14), dp(9));
+        btn.setBackground(HerShapes.rippleSquircle(theme.primaryAccent, theme.primaryContainer, 0, 0, dp(14)));
+        HerMotion.touch(btn);
         btn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { restartAppNow(); }
         });
@@ -1789,12 +2442,16 @@ public final class SettingsActivity extends Activity {
                 if (click != null) click.onClick(v);
             }
         });
-        btn.setLayoutParams(new LinearLayout.LayoutParams(dp(38), dp(38)));
+        btn.setLayoutParams(new LinearLayout.LayoutParams(dp(36), dp(36)));
         return btn;
     }
 
     private int cardStroke() {
-        return HerTheme.isTotalGlass(this) ? theme.strokeSubtle : 0;
+        return theme.strokeSubtle;
+    }
+
+    private int hairlinePx() {
+        return Math.max(2, dp(1f));
     }
 
     private static int closestIdx(int[] values, int target) {
@@ -1811,6 +2468,7 @@ public final class SettingsActivity extends Activity {
     }
 
     private static String sectionTitle(String sec) {
+        if (SEC_STORE.equals(sec)) return "Каталог HerStore";
         if (SEC_PROFILE.equals(sec)) return "Профиль и значки";
         if (SEC_THEME.equals(sec)) return "Темы и палитра";
         if (SEC_FONTS.equals(sec)) return "Шрифты";

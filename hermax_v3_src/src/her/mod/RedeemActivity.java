@@ -48,6 +48,16 @@ public class RedeemActivity extends Activity {
         long targetPeer = 0L;
         if (intent != null && intent.getData() != null) {
             Uri uri = intent.getData();
+            String host = uri.getHost() == null ? "" : uri.getHost().toLowerCase();
+            if ("theme".equals(host) || uri.getQueryParameter("d") != null) {
+                HerThemeShare.showImportThemeSheet(this, uri.toString(), new Runnable() {
+                    @Override
+                    public void run() {
+                        if (!isFinishing()) finish();
+                    }
+                });
+                return;
+            }
             rawCode = HerBadgesV3.extractCodeFromInput(uri.toString());
             try {
                 String p = uri.getQueryParameter("peer");

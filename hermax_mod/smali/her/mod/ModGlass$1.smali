@@ -1,11 +1,14 @@
 .class Lher/mod/ModGlass$1;
-.super Landroid/view/ViewOutlineProvider;
+.super Ljava/lang/Object;
 .source "ModGlass.java"
+
+# interfaces
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/ModGlass;->styleBottomBar(Landroid/view/View;)V
+    value = Lher/mod/ModGlass;->styleChatInputBar(Landroid/view/View;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -15,45 +18,33 @@
 
 
 # instance fields
-.field final synthetic val$rr:F
+.field final synthetic val$writeRoot:Landroid/view/View;
 
 
 # direct methods
-.method constructor <init>(F)V
+.method constructor <init>(Landroid/view/View;)V
     .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 85
-    iput p1, p0, Lher/mod/ModGlass$1;->val$rr:F
+    iput-object p1, p0, Lher/mod/ModGlass$1;->val$writeRoot:Landroid/view/View;
 
-    invoke-direct {p0}, Landroid/view/ViewOutlineProvider;-><init>()V
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public getOutline(Landroid/view/View;Landroid/graphics/Outline;)V
-    .locals 6
+.method public run()V
+    .locals 1
 
-    .line 88
-    invoke-virtual {p1}, Landroid/view/View;->getWidth()I
+    iget-object v0, p0, Lher/mod/ModGlass$1;->val$writeRoot:Landroid/view/View;
 
-    move-result v3
+    invoke-static {v0}, Lher/mod/ModGlass;->access$300(Landroid/view/View;)V
 
-    invoke-virtual {p1}, Landroid/view/View;->getHeight()I
-
-    move-result v4
-
-    iget v5, p0, Lher/mod/ModGlass$1;->val$rr:F
-
-    const/4 v1, 0x0
-
-    const/4 v2, 0x0
-
-    move-object v0, p2
-
-    invoke-virtual/range {v0 .. v5}, Landroid/graphics/Outline;->setRoundRect(IIIIF)V
-
-    .line 89
     return-void
 .end method
