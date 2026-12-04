@@ -1451,7 +1451,7 @@
 .end method
 
 .method private static drawGhostDeletedPill(Landroid/content/Context;Landroid/view/View;Landroid/graphics/Canvas;Lher/mod/HerAyuPro$BubbleCellCache;)V
-    .locals 8
+    .locals 11
 
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -1471,7 +1471,7 @@
 
     iget-object v1, p3, Lher/mod/HerAyuPro$BubbleCellCache;->pillText:Landroid/graphics/Paint;
 
-    const/high16 v2, 0x41280000    # 10.5f
+    const/high16 v2, 0x41180000    # 9.5f
 
     mul-float/2addr v2, v0
 
@@ -1483,7 +1483,7 @@
 
     if-eqz v2, :cond_0
 
-    const v2, -0x152008
+    const v2, -0xf1901
 
     goto :goto_0
 
@@ -1501,11 +1501,11 @@
 
     move-result v1
 
-    const/high16 v3, 0x40e00000    # 7.0f
+    const/high16 v3, 0x40c00000    # 6.0f
 
     mul-float/2addr v3, v0
 
-    const/high16 v4, 0x41900000    # 18.0f
+    const/high16 v4, 0x41780000    # 15.5f
 
     mul-float/2addr v4, v0
 
@@ -1517,68 +1517,110 @@
 
     invoke-virtual {p1}, Landroid/view/View;->getWidth()I
 
+    move-result v6
+
+    int-to-float v6, v6
+
+    const/high16 v7, 0x40400000    # 3.0f
+
+    mul-float/2addr v7, v0
+
+    sub-float/2addr v6, v7
+
+    const/high16 v7, 0x3fc00000    # 1.5f
+
+    mul-float/2addr v7, v0
+
+    invoke-virtual {p1}, Landroid/view/View;->getHeight()I
+
+    move-result v8
+
+    const/high16 v9, 0x41e00000    # 28.0f
+
+    mul-float/2addr v9, v0
+
+    invoke-static {v9}, Ljava/lang/Math;->round(F)I
+
+    move-result v9
+
+    const/high16 v10, 0x3f000000    # 0.5f
+
+    if-lt v8, v9, :cond_1
+
+    mul-float/2addr v5, v0
+
+    goto :goto_1
+
+    :cond_1
+    invoke-virtual {p1}, Landroid/view/View;->getHeight()I
+
     move-result p1
 
     int-to-float p1, p1
 
-    const/high16 v6, 0x40800000    # 4.0f
+    sub-float/2addr p1, v4
 
-    mul-float/2addr v6, v0
+    mul-float v5, p1, v10
 
-    sub-float/2addr p1, v6
+    :goto_1
+    invoke-static {v7, v5}, Ljava/lang/Math;->max(FF)F
+
+    move-result p1
+
+    const/high16 v5, 0x40800000    # 4.0f
 
     mul-float/2addr v5, v0
 
-    cmpg-float v6, p1, v1
+    add-float/2addr v5, v1
 
-    if-gtz v6, :cond_1
+    cmpg-float v5, v6, v5
+
+    if-gtz v5, :cond_2
 
     return-void
 
-    :cond_1
-    iget-object v6, p3, Lher/mod/HerAyuPro$BubbleCellCache;->pillRect:Landroid/graphics/RectF;
+    :cond_2
+    iget-object v5, p3, Lher/mod/HerAyuPro$BubbleCellCache;->pillRect:Landroid/graphics/RectF;
 
-    sub-float v1, p1, v1
+    sub-float v1, v6, v1
 
-    add-float v7, v5, v4
+    add-float v7, p1, v4
 
-    invoke-virtual {v6, v1, v5, p1, v7}, Landroid/graphics/RectF;->set(FFFF)V
+    invoke-virtual {v5, v1, p1, v6, v7}, Landroid/graphics/RectF;->set(FFFF)V
 
     iget-object p1, p3, Lher/mod/HerAyuPro$BubbleCellCache;->pillFill:Landroid/graphics/Paint;
 
     iget-boolean v1, p0, Lher/mod/HerTheme;->isDark:Z
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_3
 
-    const v1, -0x33d5dec7    # -4.45985E7f
+    const v1, -0x27d9e1cc
 
-    goto :goto_1
+    goto :goto_2
 
-    :cond_2
-    const v1, -0x23162201
+    :cond_3
+    const v1, -0x19162201
 
-    :goto_1
+    :goto_2
     invoke-virtual {p1, v1}, Landroid/graphics/Paint;->setColor(I)V
 
     iget-object p1, p3, Lher/mod/HerAyuPro$BubbleCellCache;->pillRect:Landroid/graphics/RectF;
 
-    const/high16 v1, 0x3f000000    # 0.5f
+    mul-float/2addr v4, v10
 
-    mul-float/2addr v4, v1
+    iget-object v1, p3, Lher/mod/HerAyuPro$BubbleCellCache;->pillFill:Landroid/graphics/Paint;
 
-    iget-object v5, p3, Lher/mod/HerAyuPro$BubbleCellCache;->pillFill:Landroid/graphics/Paint;
-
-    invoke-virtual {p2, p1, v4, v4, v5}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+    invoke-virtual {p2, p1, v4, v4, v1}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
     iget-object p1, p3, Lher/mod/HerAyuPro$BubbleCellCache;->pillStroke:Landroid/graphics/Paint;
 
-    const v5, 0x3f666666    # 0.9f
+    const v1, 0x3f59999a    # 0.85f
 
-    mul-float/2addr v0, v5
+    mul-float/2addr v0, v1
 
-    const v5, 0x3f99999a    # 1.2f
+    const v1, 0x3f8ccccd    # 1.1f
 
-    invoke-static {v5, v0}, Ljava/lang/Math;->max(FF)F
+    invoke-static {v1, v0}, Ljava/lang/Math;->max(FF)F
 
     move-result v0
 
@@ -1614,7 +1656,7 @@
 
     add-float/2addr v0, p0
 
-    mul-float/2addr v0, v1
+    mul-float/2addr v0, v10
 
     sub-float/2addr p1, v0
 
@@ -2908,12 +2950,6 @@
 
     move-result-object p0
 
-    const-string v1, "  \u00b7 \u0443\u0434\u0430\u043b\u0435\u043d\u043e"
-
-    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
     invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v1
@@ -4098,7 +4134,7 @@
 .method public static postDrawChatCell(Landroid/view/View;Landroid/graphics/Canvas;)V
     .locals 8
 
-    if-eqz p0, :cond_12
+    if-eqz p0, :cond_11
 
     if-nez p1, :cond_0
 
@@ -4343,10 +4379,6 @@
 
     invoke-static {p0, v1}, Lher/mod/HerAyuPro;->applyBubbleAlpha(Landroid/view/View;F)V
 
-    iget-boolean v1, v6, Lher/mod/HerAyuPro$BubbleCellCache;->newlyLiveDeleted:Z
-
-    if-eqz v1, :cond_11
-
     invoke-static {v0, p0, p1, v6}, Lher/mod/HerAyuPro;->drawGhostDeletedPill(Landroid/content/Context;Landroid/view/View;Landroid/graphics/Canvas;Lher/mod/HerAyuPro$BubbleCellCache;)V
 
     goto :goto_a
@@ -4367,13 +4399,12 @@
     :catchall_0
     move-exception p0
 
-    :cond_11
     :goto_a
     nop
 
     return-void
 
-    :cond_12
+    :cond_11
     :goto_b
     return-void
 .end method
