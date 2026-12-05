@@ -1,0 +1,2644 @@
+(function () {
+  const html = document.documentElement;
+  const catalogView = document.getElementById("catalogView");
+  const detailView = document.getElementById("detailView");
+  const settingsView = document.getElementById("settingsView");
+  const accountView = document.getElementById("accountView");
+  const RTDB_STORE = "https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/herstore";
+  const reviewsCache = {};
+  const reviewErrors = {};
+  const reviewDrafts = {};
+  let fbAuth = null;
+  let fbUser = null;
+  let resolveAuthReady = null;
+  const authReady = new Promise((resolve) => {
+    resolveAuthReady = resolve;
+    setTimeout(resolve, 2500);
+  });
+  if (typeof firebase !== "undefined") {
+    try {
+      if (!firebase.apps.length) {
+        firebase.initializeApp({
+          apiKey: "AIzaSyCNgBSYNdVmwewbW-8yybKvpxweZZjLhsY",
+          authDomain: "hermax-app.firebaseapp.com",
+          databaseURL: "https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app",
+          projectId: "hermax-app",
+          appId: "1:526126871825:web:e91072e8c0f77e177548b0"
+        });
+      }
+      fbAuth = firebase.auth();
+      fbAuth.onAuthStateChanged(async (u) => {
+        const prevUid = fbUser ? fbUser.uid : null;
+        const hadUser = Boolean(getUser());
+        fbUser = u || null;
+        if (fbUser) {
+          try {
+            const res = await fetch(`${RTDB_STORE}/uidMap/${fbUser.uid}.json`, { cache: "no-store" });
+            const mapped = res.ok ? await res.json() : null;
+            if (mapped && mapped.handle) {
+              const previous = getUser();
+              localStorage.setItem("herstore_user", JSON.stringify({
+                uid: fbUser.uid,
+                handle: mapped.handle,
+                name: mapped.name || fbUser.displayName || mapped.handle,
+                avatar: previous && previous.uid === fbUser.uid ? previous.avatar || fbUser.photoURL || "" : fbUser.photoURL || ""
+              }));
+            } else {
+              localStorage.removeItem("herstore_user");
+            }
+          } catch (_) {}
+        } else {
+          const curLocal = getUser();
+          if (!curLocal || !curLocal.tgId) localStorage.removeItem("herstore_user");
+        }
+        if (resolveAuthReady) { resolveAuthReady(); resolveAuthReady = null; }
+        const h = window.location.hash || "";
+        const inMessages = h === "#messages" || h.startsWith("#chat=");
+        const curUser = getUser();
+        if (fbUser || curUser) {
+          if (inMessages) {
+            if (!hadUser || !window.HSMessages?.isOpen() || (fbUser ? fbUser.uid : null) !== prevUid) {
+              handleRoute();
+            }
+          } else if (h === "#account" || h.startsWith("#app=")) {
+            handleRoute();
+          }
+        } else if (inMessages) {
+          if (window.HSMessages) window.HSMessages.clear();
+          handleRoute();
+        }
+      });
+    } catch (_) {
+      if (resolveAuthReady) { resolveAuthReady(); resolveAuthReady = null; }
+    }
+  } else if (resolveAuthReady) {
+    resolveAuthReady();
+    resolveAuthReady = null;
+  }
+  const VERIFIED_BADGE = `<span class="verified-badge" title="Подтверждённый разработчик"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 14.9 4.2l3.6-.3 1.1 3.4 3 2-1.1 3.4 1.1 3.4-3 2-1.1 3.4-3.6-.3L12 22l-2.9-2.2-3.6.3-1.1-3.4-3-2 1.1-3.4-1.1-3.4 3-2 1.1-3.4 3.6.3L12 2zm-1.2 13.3 5.5-5.5-1.4-1.4-4.1 4.1-1.9-1.9-1.4 1.4 3.3 3.3z"/></svg></span>`;
+  function avatarInnerHtml(avatar, label) {
+    const source = typeof avatar === "string" ? avatar : "";
+    if (/^https?:\/\//i.test(source) || source.startsWith("data:image/") || source.startsWith("assets/")) {
+      return `<img src="${escapeHtml(source)}" alt="" loading="lazy" />`;
+    }
+    return escapeHtml(String(label || "H").charAt(0).toUpperCase());
+  }
+  function authorHtml(handle, name, avatar) {
+    const h = String(handle || "").toLowerCase();
+    const isDev = h === "dlz10";
+    const av = name ? `<span class="mini-avatar">${avatarInnerHtml(avatar, name)}</span>` : "";
+    const label = name ? `${av}${escapeHtml(name)} <span class="review-meta">@${escapeHtml(h)}</span>` : `@${escapeHtml(h)}`;
+    return `<a href="#u=${encodeURIComponent(h)}" data-stop-card style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">${label}${isDev ? VERIFIED_BADGE : ""}</a>`;
+  }
+  const BADGE_DEFS = {
+    verified:   { label: "Проверенный",    icon: "assets/icons/badge_verified.svg" },
+    owner:      { label: "Создатель",      icon: "assets/icons/badge_owner.svg" },
+    dev:        { label: "Разработчик",    icon: "assets/icons/badge_dev.svg" },
+    team:       { label: "Команда HerMax", icon: "assets/icons/badge_team.svg" },
+    partner:    { label: "Партнёр / Канал",icon: "assets/icons/badge_partner.svg" },
+    supporter:  { label: "Саппортер",      icon: "assets/icons/badge_supporter.svg" },
+    vip:        { label: "VIP",            icon: "assets/icons/badge_vip.svg" },
+    sponsor:    { label: "Спонсор",        icon: "assets/icons/badge_sponsor.svg" },
+    donor:      { label: "Меценат",        icon: "assets/icons/badge_donor.svg" },
+    booster:    { label: "Бустер",         icon: "assets/icons/badge_booster.svg" },
+    early:      { label: "Ранний доступ",  icon: "assets/icons/badge_early.svg" },
+    hermax:     { label: "HerMax",         icon: "assets/icons/badge_hermax.svg" },
+    hergram:    { label: "HerGram",        icon: "assets/icons/badge_hergram.svg" },
+    hertok:     { label: "HerTok",         icon: "assets/icons/badge_hertok.svg" },
+    herstore:   { label: "HerStore",       icon: "assets/icons/badge_herstore.svg" },
+    friend:     { label: "Друг @HerDlz",   icon: "assets/icons/badge_friend.svg" },
+    kitty:      { label: "Котик HerMax",   icon: "assets/icons/badge_kitty.svg" },
+    heart:      { label: "Любимчик",       icon: "assets/icons/badge_heart.svg" },
+    flame:      { label: "Огонёк",        icon: "assets/icons/badge_flame.svg" },
+    music:      { label: "Меломан",        icon: "assets/icons/badge_music.svg" },
+    dj:         { label: "Вайб / DJ",      icon: "assets/icons/badge_dj.svg" },
+    sound:      { label: "Аудиофил",       icon: "assets/icons/badge_sound.svg" },
+    star:       { label: "Звезда",         icon: "assets/icons/badge_star.svg" },
+    gift:       { label: "Подарочный",     icon: "assets/icons/badge_gift.svg" },
+    legend:     { label: "Легенда",        icon: "assets/icons/badge_legend.svg" },
+    trophy:     { label: "Чемпион",        icon: "assets/icons/badge_trophy.svg" },
+    bug_hunter: { label: "Баг-хантер",     icon: "assets/icons/badge_bug_hunter.svg" },
+    beta:       { label: "Бета-тестер",    icon: "assets/icons/badge_beta.svg" },
+    designer:   { label: "Дизайнер",       icon: "assets/icons/badge_designer.svg" },
+    media:      { label: "Контент-мейкер", icon: "assets/icons/badge_media.svg" },
+    night:      { label: "AMOLED",         icon: "assets/icons/badge_night.svg" },
+    ghost:      { label: "Призрак",        icon: "assets/icons/badge_ghost.svg" },
+    gamer:      { label: "Геймер",         icon: "assets/icons/badge_gamer.svg" },
+    chill:      { label: "Чилл",           icon: "assets/icons/badge_chill.svg" }
+  };
+  const BADGE_ALIASES = {
+    creator: "owner", patron: "donor", official: "partner", mod: "team",
+    og: "early", fire: "flame", lightning: "booster", sparkles: "legend",
+    rocket: "early", moon: "night", coffee: "chill", headphones: "dj",
+    donor_gold: "donor", donor_cat: "kitty", paw: "kitty", h: "hermax",
+    channel: "partner", bot: "verified", creator_media: "media", spark: "legend"
+  };
+  function resolveBadgeDef(key) {
+    const clean = String(key || "").toLowerCase().trim();
+    return BADGE_DEFS[clean] || BADGE_DEFS[BADGE_ALIASES[clean]] || null;
+  }
+  function renderBadgesHtml(badgeMap, isDev) {
+    const map = Object.assign({}, badgeMap || {});
+    if (isDev) { map.owner = true; map.dev = true; map.verified = true; map.hermax = true; map.flame = true; }
+    const keys = Object.keys(map).filter((k) => map[k] && resolveBadgeDef(k));
+    if (!keys.length) return "";
+    return `<div class="profile-badges-row">${keys.map((k, i) => {
+      const def = resolveBadgeDef(k);
+      return `<span class="profile-badge-pill" style="--i:${i}"><img src="${def.icon}" alt="" /><span>${escapeHtml(def.label)}</span></span>`;
+    }).join("")}</div>`;
+  }
+  function censorText(str) {
+    let out = String(str || "").replace(/https?:\/\/\S+|t\.me\/\S+/gi, "[ссылка удалена]");
+    const bad = /(ху[йяеёи]|пизд|бля[дт]?|еба[тлн]|ёб|сук[аи]|муд[аио]|пидор|шлюх|гандон|fuck|bitch|shit|whore)/gi;
+    return out.replace(bad, "***");
+  }
+  const appsGrid = document.getElementById("appsGrid");
+  const emptySearch = document.getElementById("emptySearch");
+  const searchInput = document.getElementById("searchInput");
+  const resetSearchBtn = document.getElementById("resetSearchBtn");
+  const snackbar = document.getElementById("snackbar");
+  const lightboxDialog = document.getElementById("lightboxDialog");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxClose = document.getElementById("lightboxClose");
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+  const THEME_COLORS = {
+    violet: { light: "#f8f5fc", dark: "#131118" },
+    ocean: { light: "#f4f8fc", dark: "#0f1419" },
+    sage: { light: "#f4f8f3", dark: "#101511" },
+    mono: { light: "#f6f6f7", dark: "#111114" }
+  };
+
+  const APPS = {
+    hermax: {
+      id: "hermax",
+      category: "messenger",
+      name: "HerMax",
+      base: "MAX 26.34.1",
+      baseVersion: "26.34.1",
+      version: "2.5.0",
+      packageName: "ru.oneme.app",
+      minAndroid: "Android 8.0+",
+      sizeMb: "74.8 МБ",
+      publishedAt: "2026-12-04",
+      available: true,
+      statusType: "available",
+      statusLabel: "v2.5.0 · Скачать",
+      icon: "assets/icons/icon_hermax.svg",
+      apkUrl: "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax.apk",
+      mirrorUrl: "https://hermax-app.web.app/download/HerMax.apk",
+      repoUrl: "https://github.com/10dlz/HerMax",
+      telegramUrl: "https://t.me/HerMaxs",
+      telegramLabel: "@HerMaxs",
+      sha256: "631e8c969dc77b20fa5dbad73de93abb25f2ae882e332dec0376abba36e035c6",
+      shortDesc: "Мод MAX 26.34.1: M3 Expressive и Bubble Studio, раскрытие аватарки как в Telegram, музыка во всех профилях, удалённые сообщения в чате, сейф по биометрии и виджет огоньков.",
+      tags: ["MAX 26.34.1", "74.8 МБ", "ru.oneme.app"],
+      features: [
+        { title: "M3 Expressive, Liquid Glass и Bubble Studio", text: "Пружинные анимации 120 Гц, стеклянная капсула ввода, 4 шейдера пузырей с живым превью, 8 палитр + RGB, каталог тем и .ttf шрифтов прямо в настройках и ссылки hermax://theme." },
+        { title: "Профили, музыка и 3D-значки", text: "Свайп вниз в профиле плавно раскрывает аватарку на весь экран как в Telegram, музыка и 34 значка стабильно отображаются во всех профилях, группах и каналах." },
+        { title: "Анти-удаление в чате, сейф и огоньки", text: "Удалённые сообщения остаются в диалоге полупрозрачными с плашкой «удалено», медиа-сейф сохраняет фото, ГС и кружки, плюс скрытые чаты по отпечатку/PIN, фильтры диалогов и виджет огоньков." }
+      ],
+      screens: [
+        { src: "assets/screens/mockup_settings_studio_1080x1920.png", title: "HerMax Studio" },
+        { src: "assets/screens/mockup_profile_music_badges_1080x1920.png", title: "Профиль, музыка и значки" },
+        { src: "assets/screens/mockup_chats_streaks_1080x1920.png", title: "Личные чаты и огоньки" },
+        { src: "assets/screens/mockup_welcome_banner_1080x1920.png", title: "Приветственная плашка" }
+      ],
+      changelog: [
+        {
+          tag: "v2.5.0",
+          date: "2026-12-04",
+          items: [
+            "Интерфейс Material 3 Expressive: пружинная физика 60–120 Гц, сцепленные карточки настроек, 3D-осмотр значков и плавный скролл чатов без фризов",
+            "Профили без багов: музыка и значки работают при любом открытии профиля, а свайп вниз раскрывает полноразмерную аватарку прямо в шапке как в Telegram",
+            "Анти-удаление прямо в переписке: удалённые сообщения остаются полупрозрачными с пометкой «удалено», добавлены полная история правок и сейф удалённых фото, ГС и кружков",
+            "Liquid Glass 2.0 и Bubble Studio: парящая капсула ввода, 4 стиля пузырей сообщений с живым превью и быстрые фильтры диалогов над списком чатов",
+            "Скрытый сейф чатов по отпечатку/PIN, белый список невидимки, виджет огоньков на рабочий стол, ссылки тем hermax://theme и встроенный каталог шрифтов и тем HerStore"
+          ]
+        },
+        {
+          tag: "v2.4.0",
+          date: "2026-12-02",
+          items: [
+            "Полный редизайн Material You 3 + Google Pixel Settings: 8 палитр (Pixel Lime, Blossom, Ocean, Sage, Lavender, Violet, Gold, Mono), свой RGB-акцент, 38 векторных иконок без эмодзи, единый Top App Bar и поиск по настройкам",
+            "Восстановлены гудки и звук голоса в звонках: отключено сжатие аудиоресурсов звонков и исправлено определение сети в WebRTC",
+            "Обновлена активация кодов и облачных значков под актуальную схему HerStore (профили, группы, каналы и ссылки hermax://redeem)",
+            "BottomSheet-диалоги вместо белых системных окон, M3-переключатели и обновлённый «Архив удалённых и правок»"
+          ]
+        },
+        {
+          tag: "v2.3.1",
+          date: "2026-12-01",
+          items: [
+            "Исправлен вылет при открытии «Настроек MAX / HerMax Studio» (VerifyError) и профилей пользователей/чатов",
+            "34 векторных значка Material You 3 Duotone (Саппортер, VIP, Спонсор, Меценат, Бустер, Котик HerMax, Легенда и др.)",
+            "Значки и копирование ID работают в личных чатах, группах и каналах + активация кодов и ссылок hermax://redeem"
+          ]
+        },
+        {
+          tag: "v2.3.1",
+          date: "2026-12-05",
+          items: [
+            "Новая 3-проходная оптическая капля Liquid Glass на нижней панели: выпуклая линза выпирает за границы дока, в реальном времени увеличивает (до 1.28×) и преломляет контент прямо внутри контура капли, с глянцевым куполом, нижней каустикой и хрустальным бликом",
+            "Исправлены все баги нижней панели: починена пружинная анимация при тапе (selectTab -> onHerTabSelected), убран аппаратный обрез капли (LAYER_TYPE_HARDWARE), починен скраббинг пальцем и синхронизация с ViewPager"
+          ]
+        },
+        {
+          tag: "v2.3",
+          date: "2026-12-01",
+          items: [
+            "34 векторных значка Material You 3 Duotone (Саппортер за донат, VIP, Спонсор, Меценат, Бустер, Котик HerMax, Легенда и др.)",
+            "Значки и копирование ID работают не только в личных чатах, но и в группах и каналах (шапка, список чатов, профиль)",
+            "Активация сложных кодов (ABCD_123FHG456) и глубоких ссылок hermax://redeem прямо внутри приложения и в Настройках"
+          ]
+        },
+        {
+          tag: "v2.2",
+          date: "2026-11-27",
+          items: [
+            "Добавлена подсказка и кнопка «Обновить профили» в разделе значков для быстрой синхронизации с облаком",
+            "Обновлён интерфейс раздела значков и облачной синхронизации в едином стиле без эмодзи"
+          ]
+        },
+        {
+          tag: "v2.1",
+          date: "2026-11-26",
+          items: [
+            "Облачная синхронизация значков, выдачи от владельца, 30-сек превью музыки, вайбов и цветов",
+            "Исправлена форма «Волна» + новые рамки (Сквиркл, Соты, Неон): аватар обрезается под форму рамки",
+            "Стеклянная нижняя панель Liquid Glass с анимированной капсулой и скрытием лишних вкладок",
+            "UI Zoom (85%–130%) и выбор собственного цвета акцента Monet прямо в настройках",
+            "Полный AyuGram: реальное анти-удаление и анти-редактирование, Архив, без прослушки ГС, фото 98%",
+            "Видимая плашка «Огоньки в HerMax» в списке чатов, прогресс с 0/3 и заморозка на 24ч"
+          ]
+        },
+        {
+          tag: "v2.0",
+          date: "База 26.34.1",
+          items: [
+            "Новый интерфейс настроек Material You 3 с крутилкой и категориями",
+            "Обход детекта VPN для сообщений и звонков",
+            "Подтверждение звонка и маскировка номера телефона",
+            "Очистка кэша MAX и безопасный откат настроек мода"
+          ]
+        }
+      ],
+      installSteps: [
+        "Полностью удалите оригинальный MAX перед установкой (подписи пакетов различаются). Проверьте клонирование приложений и Второе пространство, чтобы не осталось дубликата.",
+        "Скачайте HerMax.apk напрямую с GitHub Releases или с зеркала Firebase и разрешите установку из этого источника.",
+        "Последующие обновления приходят автоматически при запуске или через HerMax Studio → Система."
+      ]
+    },
+    hergram: {
+      id: "hergram",
+      category: "messenger",
+      name: "HerGram",
+      base: "Telegram Android",
+      baseVersion: "13.1.1",
+      version: "2.3.1",
+      packageName: "xyz.dlz10.hergram",
+      minAndroid: "Android 6.0+ · arm64",
+      sizeMb: "37.9 МБ",
+      publishedAt: "2026-12-05",
+      available: true,
+      statusType: "available",
+      statusLabel: "v2.3.1 · Скачать",
+      icon: "assets/icons/icon_hergram.svg",
+      apkUrl: "https://github.com/10dlz/HerGram/releases/download/v2.3.1/HerGram-2.3.1-arm64.apk",
+      mirrorUrl: "",
+      repoUrl: "https://github.com/10dlz/HerGram",
+      telegramUrl: "https://t.me/HerGramMod",
+      telegramLabel: "@HerGramMod",
+      sha256: "b09923bfb624a8ace155f65382831afe8eda14267b4f68cc432438350a28c8be",
+      shortDesc: "Мод Telegram 13.1.1 (xyz.dlz10.hergram): настоящий Google Material You 3 Expressive, панель iPhone iOS 26 Liquid Glass 1-в-1, все цвета + Белая/Тёмная/AMOLED, 12 форм аватарок, Невидимка и AyuGram 2.1.",
+      tags: ["Telegram", "37.9 МБ", "xyz.dlz10.hergram"],
+      features: [
+        { title: "Material You 3 Expressive и все цвета", text: "Все 6 экранов переписаны с нуля без эмодзи и нижней плашки: Белая / Тёмная / AMOLED (#000000), 14 палитр, 360° HSV-спектр, HEX, Monet, 12 форм аватарок, живое превью и пресеты HGTHEME." },
+        { title: "Панель iPhone iOS 26 Liquid Glass 1-в-1", text: "Чистая матовая капсула в покое, физическая капля с преломлением при тапе, свайпе и драге пальцем, исправлены все баги переключения, 4 стиля панели (iOS 26 / M3 Pill / Без плашки / Сток) и компактные вкладки." },
+        { title: "Невидимка, AyuGram 2.1 и 28 значков", text: "Нечиталка, Архив удалённых (500 сообщений) с копированием, Word-Diff правок, скрытие историй, отключение следующего канала, секунды в сообщениях и 28 векторных значков." }
+      ],
+      screens: [
+        { src: "assets/screens/hergram_glass_tabs.png?v=3", title: "HerGram Studio · Material You 3" },
+        { src: "assets/screens/hergram_themes_shapes.png?v=3", title: "Редактор темы, все цвета и превью" },
+        { src: "assets/screens/hergram_badges_codes.png?v=3", title: "360° спектр и 12 форм аватарок" },
+        { src: "assets/screens/hergram_ayugram.png?v=3", title: "Чаты и AyuGram 2.1" }
+      ],
+      changelog: [
+        {
+          tag: "v2.3",
+          date: "2026-12-04",
+          items: [
+            "Настоящий Google Material You 3 Expressive: переписаны все 6 экранов HerGram Studio без эмодзи, белых системных диалогов и нижней плашки (пружинные переключатели, сегменты, слайдеры и 360° спектр)",
+            "Режимы Авто / Белая / Тёмная / AMOLED (#000000), 14 палитр + выбор любого цвета спектра + HEX + Monet + живое превью (морфинг аватарок, пузыри, рабочий мини-док) и экспорт/импорт тем HGTHEME",
+            "Нижняя панель iPhone iOS 26 Liquid Glass 1-в-1: чистая капсула в покое, физическая капля с зумом 1.125× и параллаксом при свайпе и драге, починены все баги переключения (двойной клик, ViewPager), 4 стиля панели и компактные вкладки",
+            "12 форм аватарок Material You 3 (Волна 12, Клевер 4, Печенье 7, Цветок 9, Арка M3, Всплеск и др.) с починенной обрезкой по всему приложению (AvatarDrawable + ImageReceiver)",
+            "Исправлены фризы серий переписки (асинхронная очередь БД), убран мёртвый тумблер и спам-баннер; добавлены «Скрыть истории», «Отключить следующий канал» и «Секунды в сообщениях»"
+          ]
+        },
+        {
+          tag: "v2.2",
+          date: "2026-12-03",
+          items: [
+            "iOS 26 Liquid Glass вкладки (HerGlassLens): плавающая матовая капсула с пружинной физикой, выпуклым расширением капли при перетаскивании (160 мс), зумом 1.075× и призматической рамкой (3 уровня)",
+            "Живая интерактивная превью-карточка в «Оформлении и иконках» + диалог обновлений HerUpdater с changelog",
+            "Невидимка и Нечиталка: отключение readHistory, скрытие «печатает…» и прослушивания ГС/кружков, подтверждение стикеров + быстрый тумблер в меню чатов",
+            "AyuGram 2.1: полноценный «Архив удалённых (N)» до 500 сообщений с отправителем, временем и копированием + счётчик правок «История изменений (N)»",
+            "ПК-админка badge_admin.py --post и пункт [8] для автодропа кодов значков прямо в @HerGramMod"
+          ]
+        },
+        {
+          tag: "v2.1",
+          date: "2026-12-01",
+          items: [
+            "28 векторных облачных значков (4 формы герба, градиенты, до 3 значков рядом), включая Саппортер / Патрон / Донат-Котик",
+            "Активация сложных кодов (ABCD_123FHG456) и ссылок в приложении и на сайте + прокси /api/hergram-badges без VPN и полная поддержка групп и каналов",
+            "AyuGram 2.0: удалённые сообщения становятся приглушённо-серыми с пометкой «удалено», плавные изменения (420 мс) + анимированный diff правок",
+            "10 палитр + свой HEX-цвет, скругление пузырей (4–22 dp), размер шрифта, 8 форм аватарок, подтверждение звонка и копирование Telegram ID в профиле"
+          ]
+        },
+        {
+          tag: "v2.0",
+          date: "2026-11-28",
+          items: [
+            "Полностью переписанная clean-room архитектура xyz.dlz10.hergram (код и патч хуков открыты на GitHub)",
+            "Фирменная тема Material You 3 Violet, облачные бейджи и профиль через Firebase RTDB",
+            "Исправлена вечная загрузка при входе (реальные API ключи, таймауты, 15-сек watchdog и выбор прокси)"
+          ]
+        }
+      ],
+      installSteps: [
+        "У HerGram отдельный пакет xyz.dlz10.hergram — удалять официальный Telegram не нужно, клиенты работают параллельно (arm64).",
+        "Скачайте HerGram-2.3.1-arm64.apk напрямую с GitHub Releases и разрешите установку из этого источника.",
+        "Откройте Настройки → HerGram Studio, чтобы настроить тему Material You 3, панель iOS 26 и 12 форм аватарок."
+      ]
+    },
+    hertok: {
+      id: "hertok",
+      category: "media",
+      name: "HerTok",
+      base: "TikTok 48.0.3",
+      baseVersion: "48.0.3",
+      version: "2.4.0",
+      packageName: "com.zhiliaoapp.musically",
+      minAndroid: "Android 6.0+ · arm64",
+      sizeMb: "486.9 МБ",
+      publishedAt: "2026-12-04",
+      available: true,
+      statusType: "available",
+      statusLabel: "v2.4.0 · Скачать",
+      icon: "assets/icons/icon_hertok.svg",
+      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v2.4.0/HerTok.apk",
+      mirrorUrl: "",
+      repoUrl: "https://github.com/10dlz/HerTok",
+      telegramUrl: "https://t.me/HerT0k",
+      telegramLabel: "@HerT0k",
+      sha256: "bced8aa9f9bd5aa8a8c41df9dd3db70ee008b4445ba0e19d92e66418ced0dda4",
+      shortDesc: "Мод TikTok 48.0.3: флагманский Material You 3 Expressive (Bento 2×2, слайдеры Android 16, все цвета и 10 форм аватарок), панель iPhone Liquid Glass и Авто-огоньки по точному расписанию HH:MM со стикерами.",
+      tags: ["TikTok 48.0.3", "486.9 МБ", "com.zhiliaoapp.musically"],
+      features: [
+        { title: "Material You 3 Expressive, Bento и 10 форм", text: "Hero-карточка с радиальным свечением и статус-плитками, Bento-сетка 2×2, Android 16 ExpressiveSlider, 14 палитр + спектр + быстрая смена Светлая/Тёмная/AMOLED в шапке и 10 форм аватарок." },
+        { title: "Авто-огоньки по расписанию HH:MM", text: "Точный выбор времени через плавное 24ч колесо и пресеты, выбор дней недели Пн–Вс, режимы По времени / До сгорания / Оба, фоновый AlarmManager, фильтры твоих стикеров и превью чата dlz10.xyz («АГАНЕК!!»)." },
+        { title: "Панель iPhone Liquid Glass и без знака", text: "Стеклянная капсула iOS 26 (+ Split, Material 3 и Компакт) с живым превью, скачивание 1080p/MP3 без водяного знака, Ghost-невидимка и редактор экрана v3." }
+      ],
+      screens: [
+        { src: "assets/screens/hertok_studio.png?v=2", title: "HerTok Studio и Hero-карточка" },
+        { src: "assets/screens/hertok_themes.png?v=2", title: "Темы System You и контраст" },
+        { src: "assets/screens/hertok_wellbeing.png?v=2", title: "Цифровое благополучие (7 дней)" },
+        { src: "assets/screens/hertok_editor.png?v=2", title: "Визуальный редактор UI v2" },
+        { src: "assets/screens/hertok_profiles.png?v=2", title: "Профиль, шрифты и значки" }
+      ],
+      changelog: [
+        {
+          tag: "v2.4.0",
+          date: "2026-12-04",
+          items: [
+            "Точное расписание отправки Авто-огоньков: плавное 24-часовое колесо выбора HH:MM + пресеты (09:00, 13:00, 19:00, 21:00, 23:30), выбор дней недели Пн–Вс, 3 режима (По времени / До сгорания / Оба), порог 2–12 ч., естественная задержка (+1–3 мин) и тихие уведомления",
+            "Фоновый движок AlarmManager (HerStreakAlarmReceiver + автовосстановление после перезагрузки), живой обратный отсчёт до запуска, режим «Каждый день» / «Старт 3 дня» для каждого друга и кнопка мгновенной отправки в 1 тап",
+            "Флагманский редизайн Material You 3 Expressive: быстрая смена Светлая/Тёмная/AMOLED в шапке, Hero-карточка с радиальным свечением и 3 статус-плитками, Bento-сетка 2×2, слайдеры Android 16 ExpressiveSlider и фильтры стикеров по источникам"
+          ]
+        },
+        {
+          tag: "v2.3.3",
+          date: "2026-12-04",
+          items: [
+            "Починена загрузка твоих стикеров на TikTok 48.0.3: подключён единый репозиторий X.0Ais.LLLLZIL() (X.0Hff/X.0Hfe) + X.0Hfd.LJI() + встроенный BasicStickerRepository (X.18X8) + недавние X.0fvg",
+            "Починены превью и отправка стикеров: сбор всех URL с декодированием WebP/HEIC через ImageDecoder, фильтрация заглушки X.18Xi и резервная отправка через X.18Y6 с проверкой доставки X.0E6W",
+            "Полировка интерфейса: живая синхронизация цветов вкладки «TikTok | Настройки HerTok» и статус-бара при смене темы, подгрузка аватара в карточках тем и исправленная кнопка сброса цвета"
+          ]
+        },
+        {
+          tag: "v2.3.2",
+          date: "2026-12-04",
+          items: [
+            "Починена загрузка твоих стикеров для Авто-огонька: чтение избранных (LJIIJ) и наборов (StateFlow в LJIIL) + автоматическая подгрузка refreshFavouriteStickers и refreshAddedStickerSets",
+            "Починена реальная отправка Авто-огоньков стикером (исправлен NPE в LX/18Y6.LJIJ/LJIIJ) и текстом (исправлен X.0NYQ.LIZ(X.0NYQ)) + поддержка групповых чатов с огоньками",
+            "Устранён дубль профиля в нижней панели iPhone Liquid Glass: починена вкладка «Друзья» и добавлена жёсткая дедупликация слотов"
+          ]
+        },
+        {
+          tag: "v2.3.1",
+          date: "2026-12-04",
+          items: [
+            "Устранён краш (SIGSEGV / StackOverflow) и долгая загрузка / ANR при старте: исправлена бесконечная рекурсия HerTokDownloader ↔ Video.getPlayAddr*, холодный старт ~0.9 сек",
+            "Полностью починен ввод в чате: панель iPhone Liquid Glass строго ограничена главным экраном, никогда не перехватывает EditText и мгновенно скрывается при открытии чата и клавиатуры",
+            "Максимальная плавность и оптимизация: кэш HerTokTheme, O(1) быстрый фильтр флагов, 0 аллокаций в onDraw() дока, аппаратный SurfaceView по умолчанию, исправлен байткод PlayerSettingService",
+            "Починена иконка «Друзья» на нижней панели iPhone Liquid Glass, добавлена реальная аватарка в шапку настроек и превью 10 форм Material You Expressive, убраны все эмодзи из UI"
+          ]
+        },
+        {
+          tag: "v2.3.0",
+          date: "2026-12-04",
+          items: [
+            "Настоящий Google Material You 3 Expressive: сегментированные карточки Android 16 Pixel без лишних рамок, 14 палитр + System You + интерактивный выбор любого цвета спектра (Светлая / Тёмная / AMOLED / Авто), плавные пружинные анимации и живое превью",
+            "Новая нижняя панель iPhone iOS 26 Liquid Glass (+ iPhone Split с отдельной круглой кнопкой «+», Material You 3 и Компакт): чистый стеклянный блик, скраббинг пальцем, исправлены все баги и отскоки переключения вкладок, гибкая настройка и живое превью",
+            "Отдельная встроенная вкладка «Настройки HerTok» прямо в Настройках TikTok — нижняя плавающая плашка полностью убрана",
+            "Починена доставка Авто-огоньков: реальная отправка твоих стикеров через IMStickerApi и MessageSender TikTok 48.0.3 с проверкой доставки, выбор из своих стикеров и живое превью чата dlz10.xyz («АГАНЕК!!»)",
+            "10 форм аватарок Material You Expressive (Волны 8/12, Клевер, Цветок, Вспышка, Сквиркл, Арка, Гексагон, Звезда), редактор экрана v3 (прозрачность, масштаб, сдвиг X/Y, Undo) и починка всех хуков TikTok 48.0.3"
+          ]
+        },
+        {
+          tag: "v2.2.3",
+          date: "2026-12-03",
+          items: [
+            "Обновление базы на TikTok 48.0.3 и полная починка скачивания без водяного знака: вырезан клиентский водяной знак (AwemeVideoDownloadConfiguration.LJFF) и подключены чистые потоки getRawBitRate()",
+            "Новое модальное окно скачивания: выбор разрешения видео (1080p Full HD, 720p HD, 540p, HEVC), Только звук (MP3), Слайдшоу фото, Чистый кадр (PNG) и штатный экспорт без знака",
+            "Исправлена ошибка «Пакет повреждён» при OTA-обновлениях: системная установка через PackageInstaller.Session, проверка ZIP-сигнатуры, полноты потока и максимальное сжатие APK",
+            "Редизайн HerTok Studio, Hero-карточки (с 4-колоночной статистикой и радиальным свечением) и модальных окон в фирменном стиле сайта HerStore"
+          ]
+        },
+        {
+          tag: "v2.2.2",
+          date: "2026-12-03",
+          items: [
+            "Нижняя панель в стиле iOS 26 Liquid Glass: морфинг-капсула надувается и выплывает за пределы дока при тапе/удержании, а в покое аккуратно усаживается",
+            "Интерактивный скраббинг пальцем по вкладкам дока с мягким откликом, оптическим увеличением 1.24x и мениск-преломлением (drawBitmapMesh)",
+            "Хроматическая дисперсионная кромка (Cyan / Amber) и блик Френеля при движении, плюс встроенный фикс выхода из Live-стримов и 24 значка Material You 3"
+          ]
+        },
+        {
+          tag: "v2.2.1",
+          date: "2026-12-02",
+          items: [
+            "Полностью переделаны 24 значка в чистый Google Material You 3 (убраны скучные, добавлены Какашка, Клоун, Череп, Токсик, Бот и Бомба)",
+            "Устранены лаги при просмотре прямых эфиров и выходе из стрима обратно в ленту (фоновый I/O вместо QueuedWork и аппаратный SurfaceView в Live)",
+            "Отключены тяжёлые getBitmap()-readback и лишние обходы View-иерархии в стримах, оптимизирована отрисовка нижней панели и дебаунс редактора"
+          ]
+        },
+        {
+          tag: "v2.2.0",
+          date: "2026-12-02",
+          items: [
+            "32 перерисованных векторных значка Material You 3 и актуальный контакт Telegram @HerDlz",
+            "Темы System You из обоев Android 12+ (API 31+), режимы тонального контраста (Мягкий / Стандарт / Контраст) и живое мини-превью",
+            "Быстрые профили настроек в 3 слота и обмен конфигурацией через deep-link hertok://preset?data=...",
+            "Визуальный редактор UI v2: хлебные крошки контейнеров, подсветка скрытых элементов пунктиром и быстрые пресеты чистоты",
+            "Умный плеер: защита от случайных свайпов (18% верх / 15% низ), двойной тап перемотки, ночной лимитер громкости + fade-in и Pocket Lock",
+            "Цифровое благополучие с 7-дневным графиком и таймером перерывов, умные загрузки Video/Audio/Slides и встроенный OTA с SHA-256"
+          ]
+        },
+        {
+          tag: "v2.1.0",
+          date: "2026-12-01",
+          items: [
+            "Обновлённый HerTok Studio 2.1: чистый Material You 3 без эмодзи, единый экран настроек без системного ActionBar, 7 разделов с поиском и 5-шаговый гайд",
+            "Темы Material You 3: 8 палитр (Pixel Lime, Blossom, Ocean, Sage, Lavender, Violet, Amber, Mono), свои RGB/HEX-цвета, AMOLED, LiveGlass и Ambilight",
+            "Фирменные Material You диалоги и BottomSheet вместо системных окон, стабильная нижняя панель на всех вкладках и обновлённый визуальный редактор элементов",
+            "Плеер и загрузки: опциональные жесты яркости/громкости (отключены по умолчанию), скраббер HerSeekBar, пропуск сегментов, X-Ray и сохранение MP4/MP3/слайдов",
+            "Лента и приватность: Zen-режим, дата публикаций, анти-повтор, очистка ссылок HerTokShareCleaner, центр огоньков «Авто 3 дня» и режим Призрака"
+          ]
+        },
+        {
+          tag: "v2.0.0",
+          date: "2026-11-28",
+          items: [
+            "Запуск модульной архитектуры HerTok Studio 2.0 для TikTok 47.2.41 с открытым исходным кодом на GitHub",
+            "Material You 3 Duotone (Violet / Ocean / Lavender / Mono), акцент по всему TikTok и плавающая панель навигации",
+            "Блокировка рекламы, фильтр по свежести и чёрный список слов, скорость до 4x и загрузка без водяного знака",
+            "60+ регионов и SIM-спуфинг, режим Призрак, огоньки и экспорт/импорт настроек в JSON"
+          ]
+        }
+      ],
+      installSteps: [
+        "У HerTok сохранён пакет com.zhiliaoapp.musically (arm64, без root). Перед установкой полностью удалите официальный TikTok.",
+        "Скачайте HerTok.apk (v2.4.0) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт включён браузерный OAuth-обход.",
+        "Откройте настройки TikTok и переключитесь на встроенную вкладку «Настройки HerTok»."
+      ]
+    },
+    herlauncher: {
+      id: "herlauncher",
+      category: "system",
+      name: "HerLauncher",
+      base: "Pixel Style · Android 13",
+      baseVersion: "Android 13",
+      version: "1.2.0",
+      packageName: "com.herlauncher.app",
+      minAndroid: "Android 8.0+",
+      sizeMb: "1.53 МБ",
+      publishedAt: "2026-12-04",
+      available: true,
+      statusType: "available",
+      statusLabel: "v1.2.0 · Скачать",
+      icon: "assets/icons/icon_herlauncher.svg",
+      apkUrl: "https://herstore.pages.dev/download/HerLauncher.apk",
+      mirrorUrl: "",
+      repoUrl: "https://github.com/10dlz/HerLauncher",
+      telegramUrl: "https://t.me/HerDlz10",
+      telegramLabel: "@HerDlz10",
+      sha256: "33132cf8b4b820d360c1eea9ea9777241571fbafd9cde6ebb52b83f2674859d3",
+      shortDesc: "Лаунчер в стиле Pixel: жидкое стекло Liquid Glass (AGSL), прерываемые анимации 120 Гц, системные виджеты и точки уведомлений.",
+      tags: ["Android 13", "1.53 МБ", "com.herlauncher.app"],
+      features: [
+        { title: "Liquid Glass (AGSL) и анимации 120 Гц", text: "Режим «Жидкое стекло» с преломлением и призматической кромкой в доке и капсулах, плюс прерываемые GPU-анимации открытия и возврата приложений." },
+        { title: "Системные виджеты, уведомления и папки", text: "Виджеты установленных приложений (AppWidgetHost) с изменением размера, точки уведомлений с превью, папки в доке и стиль «Обложка»." },
+        { title: "Material You 3, пресеты и жесты", text: "Палитры OKLCH Monet, пресеты в 1 нажатие (Pixel 13, Liquid Glass, Минимализм, Her Violet), блокировка двойным касанием и обновления HerStore." }
+      ],
+      screens: [],
+      changelog: [
+        {
+          tag: "v1.2.0",
+          date: "2026-12-04",
+          items: [
+            "Liquid Glass на AGSL-шейдере Android 13: оптическая линза с преломлением и хроматической кромкой в доке и плавающих капсулах",
+            "Плавные прерываемые 120 Гц GPU-анимации открытия и возврата приложений с настройкой стиля, скорости и зума обоев",
+            "Системные виджеты Android (AppWidgetHost) с изменением размера (Ш×В) на рабочем столе",
+            "Точки уведомлений на значках и папках + превью последнего уведомления при удержании",
+            "Папки в нижнем доке, изменение порядка внутри папок, стиль «Обложка», блокировка двойным касанием, пресеты и проверка обновлений HerStore"
+          ]
+        },
+        {
+          tag: "v1.1.0",
+          date: "2026-12-02",
+          items: [
+            "Настоящее перетаскивание пальцем по рабочему столу, в док, из открытой папки и из меню приложений с автоперелистыванием страниц",
+            "Обновлённые папки Pixel: создание перетаскиванием иконки на иконку, кольцо предпросмотра, редактирование названия и поиск при добавлении",
+            "Пружинные анимации 120 Гц для сетки, нажатий, док-слотов и переходов в настройках Pixel + верхняя панель «Убрать / О приложении / Удалить»",
+            "Шторки действий Material You 3 (ModalBottomSheet) вместо системных диалогов"
+          ]
+        },
+        {
+          tag: "v1.0.0",
+          date: "2026-12-02",
+          items: [
+            "Первый релиз HerLauncher: рабочий стол, док, меню приложений и экран настроек в стиле Pixel Android 13",
+            "Нативные тематические значки Android 13 + принудительная перекраска всех иконок в Material You + поддержка Icon Packs",
+            "Настраиваемая стеклянная нижняя панель (плотность, размытие, скругление, оттенок, блик контура) с кэшированным фоновым размытием",
+            "Встроенные виджеты Material You (цифровые и волнистые часы, календарь, батарея, заметка), папки и экспорт/импорт раскладки в JSON"
+          ]
+        }
+      ],
+      installSteps: [
+        "Скачайте HerLauncher.apk (1.53 МБ) с HerStore и разрешите установку из этого источника.",
+        "Откройте HerLauncher и в настройках лаунчера нажмите на верхний баннер «Завершите настройку», чтобы выбрать HerLauncher главным экраном по умолчанию.",
+        "Откройте раздел «Обои и стиль» для настройки стеклянного дока, формы иконок и палитры Material You."
+      ]
+    }
+  };
+
+  let currentFilter = "all";
+  let currentQuery = "";
+  let currentDetailTab = "overview";
+  let snackbarTimer = null;
+
+  async function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { await navigator.clipboard.writeText(text); return; } catch (_) {}
+    }
+    const field = document.createElement("textarea");
+    const previous = document.activeElement;
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.cssText = "position:fixed;opacity:0;left:0;top:0";
+    document.body.appendChild(field);
+    field.select();
+    try {
+      if (!document.execCommand("copy")) throw new Error("copy failed");
+    } finally {
+      field.remove();
+      if (previous && previous.isConnected) previous.focus({ preventScroll: true });
+    }
+  }
+
+  async function fetchWithTimeout(url, options = {}) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    try { return await fetch(url, { ...options, signal: controller.signal }); }
+    finally { clearTimeout(timer); }
+  }
+
+  function showSnackbar(msg) {
+    if (!snackbar) return;
+    snackbar.textContent = msg;
+    snackbar.classList.add("show");
+    clearTimeout(snackbarTimer);
+    snackbarTimer = setTimeout(() => snackbar.classList.remove("show"), Math.min(5200, 2000 + String(msg).length * 28));
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function applyTheme(seed, mode, persist) {
+    const safeSeed = THEME_COLORS[seed] ? seed : "violet";
+    const safeMode = mode === "dark" ? "dark" : "light";
+    html.setAttribute("data-seed", safeSeed);
+    html.setAttribute("data-mode", safeMode);
+
+    document.querySelectorAll(".seed-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-seed") === safeSeed);
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-seed") === safeSeed));
+    });
+    const modeButton = document.getElementById("modeBtn");
+    if (modeButton) modeButton.setAttribute("aria-label", safeMode === "dark" ? "Включить светлую тему" : "Включить тёмную тему");
+
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute("content", THEME_COLORS[safeSeed][safeMode]);
+    }
+
+    if (persist === false) return;
+    try {
+      localStorage.setItem("herstore_seed", safeSeed);
+      if (persist !== "seed") localStorage.setItem("herstore_mode", safeMode);
+    } catch (_) {}
+  }
+
+  function systemMode() {
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
+  function themeSwap(ev, update) {
+    const ui = window.HSUI;
+    if (!ui) {
+      update();
+      return;
+    }
+    const el = ev && ev.currentTarget && ev.currentTarget.getBoundingClientRect ? ev.currentTarget : null;
+    const r = el ? el.getBoundingClientRect() : null;
+    ui.themeTransition(update, r ? r.left + r.width / 2 : undefined, r ? r.top + r.height / 2 : undefined);
+  }
+
+  function initTheme() {
+    let savedSeed = "violet";
+    let savedMode = systemMode();
+    try {
+      savedSeed = localStorage.getItem("herstore_seed") || "violet";
+      savedMode = localStorage.getItem("herstore_mode") || systemMode();
+      if (localStorage.getItem("herstore_compact") === "1") document.body.classList.add("compact-cards");
+    } catch (_) {}
+    applyTheme(savedSeed, savedMode, false);
+
+    if (window.matchMedia) {
+      const mq = window.matchMedia("(prefers-color-scheme: dark)");
+      const onSystemChange = () => {
+        let saved = null;
+        try { saved = localStorage.getItem("herstore_mode"); } catch (_) {}
+        if (!saved) applyTheme(html.getAttribute("data-seed"), systemMode(), false);
+      };
+      if (mq.addEventListener) mq.addEventListener("change", onSystemChange);
+    }
+
+    document.querySelectorAll(".seed-btn").forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        themeSwap(ev, () => applyTheme(btn.getAttribute("data-seed"), html.getAttribute("data-mode"), "seed"));
+      });
+    });
+
+    const modeBtn = document.getElementById("modeBtn");
+    if (modeBtn) {
+      modeBtn.addEventListener("click", (ev) => {
+        const nextMode = html.getAttribute("data-mode") === "dark" ? "light" : "dark";
+        themeSwap(ev, () => applyTheme(html.getAttribute("data-seed"), nextMode));
+      });
+    }
+  }
+
+  function appIconHtml(app, cls, size) {
+    const ui = window.HSUI;
+    const inner = ui ? ui.iconSvg(app.id) : `<img src="${escapeHtml(app.icon)}" alt="" width="${size}" height="${size}" />`;
+    return `<span class="${cls} hs-icon" role="img" aria-label="${escapeHtml(app.name)}" style="view-transition-name: icon-${escapeHtml(app.id)}">${inner}</span>`;
+  }
+
+  let lastCatalogIds = "";
+  let lastCatalogSig = "";
+  const APP_PRESENTATION = {
+    hermax: { category: 'Мессенджер', caption: 'MAX 26.34.1 · Темы, значки и AyuGram', motif: 'spark' },
+    hergram: { category: 'Мессенджер', caption: 'Telegram 13.1.1 · Отдельный пакет', motif: 'send' },
+    hertok: { category: 'Видео', caption: 'TikTok 48.0.3 · Выбор качества и HerStore UI', motif: 'play' },
+    herlauncher: { category: 'Система', caption: 'Лаунчер Pixel · Monet и Icon Packs', motif: 'home' }
+  };
+
+  function renderCatalog() {
+    document.querySelectorAll('[data-release-label]').forEach(label=>{
+      const app=APPS[label.dataset.releaseLabel];
+      if(app)label.textContent='v'+app.version;
+    });
+    const list = Object.values(APPS).filter((app) => {
+      if (currentFilter !== "all" && app.category !== currentFilter) return false;
+      if (currentQuery) {
+        const hay = `${app.name} ${app.base} ${app.packageName} ${app.shortDesc}`.toLowerCase();
+        if (!hay.includes(currentQuery)) return false;
+      }
+      return true;
+    });
+
+    emptySearch.classList.toggle("hidden", list.length > 0);
+    const resultCount = document.getElementById("catalogResultCount");
+    if (resultCount) resultCount.textContent = `${list.length} ${plural(list.length, ["приложение", "приложения", "приложений"])}`;
+    const clearButton = document.getElementById("clearSearchBtn");
+    if (clearButton) clearButton.hidden = !currentQuery;
+
+    const ids = list.map((a) => a.id).join("|");
+    const sig = list.map((a) => [a.id, a.version, a.statusLabel, a.apkUrl, a.shortDesc, a.sizeMb, a.tags.join(",")].join("~")).join("|");
+    if (ids === lastCatalogIds && sig === lastCatalogSig && appsGrid.childElementCount === list.length) return;
+    const sameSet = ids === lastCatalogIds && appsGrid.childElementCount === list.length;
+    lastCatalogIds = ids;
+    lastCatalogSig = sig;
+
+    appsGrid.innerHTML = "";
+
+    list.forEach((app, index) => {
+      const card = document.createElement("article");
+      card.className = `surface-card app-card ${app.apkUrl ? "is-available" : ""} clickable${sameSet ? " no-enter" : ""}`;
+      card.setAttribute("data-app-card", app.id);
+      card.setAttribute("data-motion-scene", "");
+      card.style.setProperty("--i", String(index));
+
+      const presentation=APP_PRESENTATION[app.id];
+      const metaPills = [app.minAndroid,app.sizeMb]
+        .map((tag) => `<span class="meta-pill">${escapeHtml(tag)}</span>`)
+        .join("");
+
+      const repoButton = app.repoUrl
+        ? `
+          <a class="m3-btn m3-btn-outlined m3-btn-source" href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer" data-stop-card>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 18-6-6 6-6" /><path d="m16 6 6 6-6 6" /></svg>
+            <span>Открытый код</span>
+          </a>
+        `
+        : "";
+
+      const actionButtons = app.apkUrl
+        ? `
+          <a class="m3-btn m3-btn-filled grow" href="${escapeHtml(app.apkUrl)}" data-stop-card>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11" /><path d="m7 10 5 5 5-5" /><path d="M5 20h14" /></svg>
+            <span>Скачать APK</span>
+          </a>
+          <a class="m3-btn m3-btn-tonal" href="#app=${escapeHtml(app.id)}" data-stop-card>Подробнее</a>
+          ${repoButton}
+        `
+        : `
+          <button class="m3-btn m3-btn-tonal grow" type="button" data-open-app="${escapeHtml(app.id)}">Подробнее · ${escapeHtml(app.sizeMb)}</button>
+          <a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.telegramUrl)}" target="_blank" rel="noopener noreferrer" data-stop-card>${escapeHtml(app.telegramLabel || "Telegram")}</a>
+          ${repoButton}
+        `;
+
+      card.innerHTML = `
+        <div class="app-card-top">
+          <span class="app-cover-category">${escapeHtml(presentation.category)}</span>
+          ${appIconHtml(app, "app-icon", 64)}
+          <span class="status-badge ${escapeHtml(app.statusType)}">${escapeHtml(app.statusLabel)}</span>
+          <span class="app-cover-motif" aria-hidden="true">${svgIcon(presentation.motif,100)}</span>
+          <span class="card-art" aria-hidden="true"><span></span><span></span><span></span></span>
+        </div>
+
+        <div class="app-card-content">
+        <div class="app-title-wrap">
+          <h3 class="app-name"><a href="#app=${escapeHtml(app.id)}" data-stop-card>${escapeHtml(app.name)}</a></h3>
+          <div class="app-caption">${escapeHtml(presentation.caption)}</div>
+          <div class="app-base">${escapeHtml(app.base)} · ${authorHtml("dlz10")}</div>
+        </div>
+
+        <p class="app-desc">${escapeHtml(app.shortDesc)}</p>
+
+        <div class="app-meta-row card-tags">${metaPills}</div>
+
+        <div class="app-actions">${actionButtons}</div>
+        </div>
+      `;
+
+      card.addEventListener("click", (ev) => {
+        if (ev.target.closest("[data-stop-card]")) return;
+        openApp(app.id);
+      });
+
+      appsGrid.appendChild(card);
+    });
+  }
+
+  const ICON_PATHS = {
+    version: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z" /><circle cx="7.5" cy="7.5" r="1.5" />',
+    base: '<rect x="6" y="2.5" width="12" height="19" rx="3" /><path d="M11 18.5h2" />',
+    size: '<path d="M21 8 12 3 3 8v8l9 5 9-5V8z" /><path d="m3 8 9 5 9-5" /><path d="M12 13v8" />',
+    date: '<rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M8 3v4M16 3v4M3.5 10.5h17" />',
+    back: '<path d="M19 12H5" /><path d="m11 18-6-6 6-6" />',
+    download: '<path d="M12 4v11" /><path d="m7 10 5 5 5-5" /><path d="M5 20h14" />',
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M5 15V6a2 2 0 0 1 2-2h9" />',
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5" />',
+    star: '<path d="m12 3 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.6l6.2-.9Z"/>',
+    paw: '<ellipse cx="12" cy="16" rx="6" ry="4.5"/><ellipse cx="5" cy="8" rx="2" ry="3"/><ellipse cx="10" cy="5.5" rx="2" ry="3"/><ellipse cx="15" cy="5.5" rx="2" ry="3"/><ellipse cx="20" cy="8" rx="2" ry="3"/>',
+    heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',
+    spark: '<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/>',
+    send: '<path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/>',
+    play: '<rect x="3" y="3" width="18" height="18" rx="6"/><path d="m10 8 6 4-6 4V8Z"/>',
+    home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z"/>',
+    share: '<path d="M12 16V3m-4 4 4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>'
+  };
+
+  function svgIcon(name, size) {
+    const s = size || 20;
+    return `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name] || ""}</svg>`;
+  }
+
+  function clampRating(v) {
+    return Math.max(0, Math.min(5, Math.round(Number(v) || 0)));
+  }
+
+  function starsText(v) {
+    const n = clampRating(v);
+    return [1,2,3,4,5].map(i=>`<span class="rating-star${i<=n?' is-filled':''}">${svgIcon('star',18)}</span>`).join('');
+  }
+
+  function renderDetail(appId) {
+    const app = APPS[appId];
+    if (!app) {
+      showCatalog();
+      return;
+    }
+
+    const isRerender = !detailView.classList.contains("hidden") && detailView.getAttribute("data-rendered") === appId;
+    const focusedElement = detailView.contains(document.activeElement) ? document.activeElement : null;
+    const focusedId = focusedElement && focusedElement.id;
+    const focusedSelection = focusedElement && typeof focusedElement.selectionStart === "number" ? [focusedElement.selectionStart, focusedElement.selectionEnd] : null;
+    const isSamePanel = isRerender && detailView.getAttribute("data-tab") === currentDetailTab;
+    detailView.setAttribute("data-tab", currentDetailTab);
+    catalogView.classList.add("hidden");
+    detailView.classList.remove("hidden");
+    detailView.setAttribute("data-rendered", appId);
+
+    const tabs = [
+      { id: "overview", label: "Обзор" },
+      ...(app.screens && app.screens.length > 0 ? [{ id: "screens", label: "Скриншоты" }] : []),
+      { id: "changelog", label: "Изменения" },
+      { id: "reviews", label: "Отзывы" },
+      { id: "install", label: "Установка и SHA-256" }
+    ];
+
+    if (!tabs.some((t) => t.id === currentDetailTab)) {
+      currentDetailTab = tabs[0].id;
+    }
+    detailView.setAttribute("data-tab", currentDetailTab);
+
+    const repoBtnHtml = app.repoUrl
+      ? `<a class="m3-btn m3-btn-outlined m3-btn-source" href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 18-6-6 6-6" /><path d="m16 6 6 6-6 6" /></svg><span>Открытый код</span></a>`
+      : "";
+    const actionsHtml = app.apkUrl
+      ? `
+        <a class="m3-btn m3-btn-filled m3-btn-lg" href="${escapeHtml(app.apkUrl)}">${svgIcon("download", 18)}<span>Скачать APK (${escapeHtml(app.sizeMb)})</span></a>
+        ${(app.id === "hergram" || app.id === "hertok") ? `<a class="m3-btn m3-btn-tonal" href="#${escapeHtml(app.id)}-badges">Активировать код значка</a>` : ""}
+        ${app.mirrorUrl ? `<a class="m3-btn m3-btn-tonal" href="${escapeHtml(app.mirrorUrl)}" target="_blank" rel="noopener noreferrer">Зеркало Firebase</a>` : ""}
+        ${repoBtnHtml}
+        <a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.telegramUrl)}" target="_blank" rel="noopener noreferrer">Telegram ${escapeHtml(app.telegramLabel || "")}</a>
+      `
+      : `
+        <button class="m3-btn m3-btn-tonal" type="button" disabled>Ожидает загрузки APK (${escapeHtml(app.sizeMb)})</button>
+        ${repoBtnHtml}
+        <a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.telegramUrl)}" target="_blank" rel="noopener noreferrer">Канал ${escapeHtml(app.telegramLabel || "")}</a>
+      `;
+
+    const stats = [
+      { icon: "version", label: "Версия мода", val: app.version },
+      { icon: "base", label: "База клиента", val: app.baseVersion },
+      { icon: "size", label: "Размер APK", val: app.sizeMb },
+      { icon: "date", label: "Собран", val: app.publishedAt }
+    ];
+    const statsHtml = stats.map((st, i) => `
+      <div class="stat-item" style="--i:${i}">
+        <span class="stat-icon">${svgIcon(st.icon, 19)}</span>
+        <span class="stat-text"><span class="stat-label">${escapeHtml(st.label)}</span><span class="stat-val">${escapeHtml(st.val)}</span></span>
+      </div>
+    `).join("");
+
+    const tabsHtml = tabs
+      .map((t) => `<button id="tab-${t.id}" class="m3-chip ${t.id === currentDetailTab ? "active" : ""}" type="button" role="tab" tabindex="${t.id === currentDetailTab ? "0" : "-1"}" aria-controls="detailPanel" aria-selected="${t.id === currentDetailTab ? "true" : "false"}" data-detail-tab="${escapeHtml(t.id)}">${escapeHtml(t.label)}</button>`)
+      .join("");
+
+    let panelHtml = "";
+    if (currentDetailTab === "overview") {
+      panelHtml = `
+        ${app.uploadNotice && !app.apkUrl ? `<div class="sha-box" style="margin-top:0;margin-bottom:16px;"><div class="info-text">${escapeHtml(app.uploadNotice)}</div></div>` : ""}
+        <h3>Основные возможности</h3>
+        <div class="feature-grid">
+          ${app.features.map((f, i) => `
+            <article class="feature-tile" style="--i:${i}">
+              <span class="feature-num" aria-hidden="true">${i + 1}</span>
+              <h4>${escapeHtml(f.title)}</h4>
+              <p>${escapeHtml(f.text)}</p>
+            </article>
+          `).join("")}
+        </div>
+      `;
+    } else if (currentDetailTab === "screens") {
+      panelHtml = `
+        <h3>Экраны приложения</h3>
+        <div class="screens-rail">
+          ${app.screens
+            .map(
+              (s, i) => `
+                <button class="screen-thumb" type="button" style="--i:${i}" data-zoom-src="${escapeHtml(s.src)}" data-zoom-title="${escapeHtml(s.title)}">
+                  <img src="${escapeHtml(s.src)}" alt="${escapeHtml(s.title)}" loading="lazy" decoding="async" />
+                  <span>${escapeHtml(s.title)}</span>
+                </button>
+              `
+            )
+            .join("")}
+        </div>
+      `;
+    } else if (currentDetailTab === "changelog") {
+      panelHtml = `
+        <h3>История версий</h3>
+        <ol class="timeline">
+          ${app.changelog
+            .map(
+              (rel, i) => `
+                <li class="timeline-item ${i === 0 ? "is-latest" : ""}" style="--i:${i}">
+                  <div class="timeline-head">
+                    <span class="version-chip">${escapeHtml(rel.tag)}</span>
+                    <span class="release-date">${escapeHtml(rel.date)}</span>
+                    ${i === 0 ? `<span class="badge-pill">Последняя</span>` : ""}
+                  </div>
+                  <ul class="plain-list">
+                    ${rel.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+                  </ul>
+                </li>
+              `
+            )
+            .join("")}
+        </ol>
+      `;
+    } else if (currentDetailTab === "install") {
+      panelHtml = `
+        <h3>Установка</h3>
+        <ol class="plain-list">
+          ${app.installSteps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}
+        </ol>
+        <div class="sha-box">
+          <div>
+            <div class="stat-label">Контрольная сумма SHA-256 (<code>${escapeHtml(app.packageName)}</code>)</div>
+            <div class="sha-value mono">${escapeHtml(app.sha256)}</div>
+          </div>
+          <button class="m3-btn m3-btn-tonal" type="button" id="copyDetailShaBtn">${svgIcon("copy", 17)}<span>Копировать SHA-256</span></button>
+        </div>
+      `;
+    } else if (currentDetailTab === "reviews") {
+      panelHtml = reviewsPanelHtml(app);
+    }
+
+    const prevTabs = detailView.querySelector(".detail-tabs");
+    const prevTabsScroll = isRerender && prevTabs ? prevTabs.scrollLeft : 0;
+
+    detailView.innerHTML = `
+      <div class="back-row">
+        <button class="m3-btn m3-btn-text back-btn" type="button" id="backToCatalogBtn">${svgIcon("back", 18)}<span>Назад в каталог</span></button>
+        <button class="m3-btn m3-btn-tonal share-app-btn" type="button" data-share-app>${svgIcon('share',17)}<span>Поделиться</span></button>
+      </div>
+
+      <article class="surface-card detail-hero-card ${isRerender ? "no-enter" : ""}" data-app-theme="${escapeHtml(app.id)}">
+        <div class="detail-hero">
+          <div class="detail-identity">
+            ${appIconHtml(app, "detail-icon", 96)}
+            <div>
+              <span class="section-eyebrow">${escapeHtml(APP_PRESENTATION[app.id].category)} · HERSTORE</span>
+              <div class="detail-title-row">
+                <h1 class="detail-title">${escapeHtml(app.name)}</h1>
+                <span class="status-badge ${escapeHtml(app.statusType)}">${escapeHtml(app.statusLabel)}</span>
+              </div>
+              <p class="detail-sub">${escapeHtml(app.base)} · ${escapeHtml(app.minAndroid)} · ${escapeHtml(app.packageName)} · Автор: ${authorHtml("dlz10")}</p>
+            </div>
+          </div>
+
+          <p class="detail-summary">${escapeHtml(app.shortDesc)}</p>
+          <div class="detail-actions">${actionsHtml}</div>
+        </div>
+
+        <div class="detail-stats">${statsHtml}</div>
+      </article>
+
+      <div class="detail-tabs" role="tablist" aria-label="Разделы приложения" data-indicator-group="detail"${isRerender ? "" : " data-indicator-reset"}>${tabsHtml}</div>
+
+      <section id="detailPanel" class="surface-card detail-panel ${isSamePanel ? "no-enter" : ""}" role="tabpanel" aria-labelledby="tab-${currentDetailTab}" tabindex="0">${panelHtml}</section>
+      ${app.apkUrl?`<aside class="download-dock" aria-label="Скачать ${escapeHtml(app.name)}" inert>
+        <span class="hs-icon" data-icon="${escapeHtml(app.id)}" aria-hidden="true"></span>
+        <span class="download-dock-copy"><strong>${escapeHtml(app.name)}</strong><small>v${escapeHtml(app.version)} · ${escapeHtml(app.sizeMb)}</small></span>
+        <a href="${escapeHtml(app.apkUrl)}" class="m3-btn m3-btn-filled">${svgIcon('download',18)}<span>Скачать APK</span></a>
+      </aside>`:''}
+    `;
+    if(window.HSUI?.syncDownload)window.HSUI.syncDownload();
+
+    const tabsRow = detailView.querySelector(".detail-tabs");
+    const activeTab = tabsRow && tabsRow.querySelector(".m3-chip.active");
+    if (tabsRow && activeTab && tabsRow.scrollWidth > tabsRow.clientWidth) {
+      tabsRow.scrollLeft = prevTabsScroll;
+      const target = activeTab.offsetLeft - (tabsRow.clientWidth - activeTab.offsetWidth) / 2;
+      const reduced = window.HSUI && window.HSUI.isReduced();
+      tabsRow.scrollTo({ left: Math.max(0, target), behavior: reduced ? "auto" : "smooth" });
+    }
+
+    wireDetail(app, appId);
+    if (focusedId) {
+      const replacement = document.getElementById(focusedId);
+      if (replacement) {
+        replacement.focus({ preventScroll: true });
+        if (focusedSelection && replacement.setSelectionRange) replacement.setSelectionRange(...focusedSelection);
+      }
+    }
+  }
+
+  function plural(n, forms) {
+    const m10 = n % 10;
+    const m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return forms[0];
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return forms[1];
+    return forms[2];
+  }
+
+  function reviewsPanelHtml(app) {
+    const user = getUser();
+    const draft = reviewDrafts[app.id] || { text: "", rating: 5 };
+    const items = reviewsCache[app.id] || null;
+    const ratings = items ? items.map((r) => clampRating(r.rating)) : [];
+    const avgNum = ratings.length ? ratings.reduce((sum, n) => sum + n, 0) / ratings.length : 0;
+    const summary = ratings.length ? `
+      <div class="rating-summary">
+        <div class="rating-big">
+          <strong>${avgNum.toFixed(1)}</strong>
+          <span class="review-stars" aria-hidden="true">${starsText(avgNum)}</span>
+          <span>${ratings.length} ${plural(ratings.length, ["отзыв", "отзыва", "отзывов"])}</span>
+        </div>
+        <div class="rating-bars">
+          ${[5, 4, 3, 2, 1].map((n, i) => {
+            const c = ratings.filter((x) => x === n).length;
+            return `<div class="rating-bar" style="--i:${i}"><span>${n}</span><span class="bar"><i style="--w:${Math.round((c / ratings.length) * 100)}%"></i></span><span>${c}</span></div>`;
+          }).join("")}
+        </div>
+      </div>
+    ` : "";
+
+    const formHtml = user ? `
+      <form id="reviewForm" class="review-form">
+        <div class="stars-row" id="starsPicker" role="group" aria-label="Оценка">
+          ${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="star-btn ${n <= draft.rating ? "filled" : ""} ${n === draft.rating ? "active" : ""}" data-star="${n}" aria-label="${n} из 5" aria-pressed="${n === draft.rating ? "true" : "false"}">${svgIcon('star',26)}</button>`).join("")}
+        </div>
+        <textarea class="m3-input" id="reviewText" aria-label="Ваш отзыв о ${escapeHtml(app.name)}" maxlength="600" placeholder="Напишите ваш отзыв о ${escapeHtml(app.name)}..." required>${escapeHtml(draft.text)}</textarea>
+        <input type="text" id="reviewHp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" aria-hidden="true" />
+        <button class="m3-btn m3-btn-filled" type="submit">Опубликовать от имени @${escapeHtml(user.handle)}</button>
+      </form>
+    ` : `
+      <div class="sha-box" style="margin-top:0;">
+        <div class="info-text">Войдите или зарегистрируйтесь, чтобы оставить отзыв и оценку.</div>
+        <a class="m3-btn m3-btn-tonal" href="#account">Войти в аккаунт</a>
+      </div>
+    `;
+
+    const listHtml = reviewErrors[app.id]
+      ? `<div class="review-load-error"><p class="info-text">Не удалось загрузить отзывы. Проверьте соединение и попробуйте ещё раз.</p><button class="m3-btn m3-btn-tonal" type="button" id="retryReviewsBtn">Повторить загрузку</button></div>`
+      : items === null
+      ? [0, 1, 2].map((i) => `<div class="review-item" style="--i:${i}" aria-hidden="true"><span class="skeleton skeleton-line w-40"></span><span class="skeleton skeleton-line w-90"></span><span class="skeleton skeleton-line w-70"></span></div>`).join("")
+      : items.length === 0
+        ? `<p class="info-text">Отзывов пока нет.</p>`
+        : items.map((r, i) => `
+          <div class="review-item" style="--i:${Math.min(i, 8)}">
+            <div class="review-head">
+              <span class="review-author">${authorHtml(r.handle, r.author, r.avatar)}</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="review-stars" aria-label="Оценка ${clampRating(r.rating)} из 5">${starsText(r.rating)}</span>
+                ${(user && user.handle === "dlz10" && r._key) ? `<button type="button" class="review-del-btn" data-del-review="${escapeHtml(r._key)}">Удалить</button>` : ""}
+              </div>
+            </div>
+            <div class="info-text" style="margin:0;">${escapeHtml(censorText(r.text))}</div>
+          </div>
+        `).join("");
+
+    return `
+      <h3>Отзывы</h3>
+      ${summary}
+      ${formHtml}
+      <div class="review-list" id="reviewsList">${listHtml}</div>
+    `;
+  }
+
+  function wireDetail(app, appId) {
+    detailView.querySelector('[data-share-app]')?.addEventListener('click',async()=>{
+      const url='https://herstore.pages.dev/#app='+appId;
+      try {
+        if(navigator.share)await navigator.share({title:app.name+' — HerStore',url});
+        else {await copyText(url);showSnackbar('Ссылка на '+app.name+' скопирована');}
+      }catch(error){if(error.name!=='AbortError')showSnackbar('Не удалось поделиться ссылкой. Попробуйте ещё раз.');}
+    });
+    const backBtn = document.getElementById("backToCatalogBtn");
+    if (backBtn) {
+      backBtn.addEventListener("click", () => {
+        window.location.hash = "#/";
+      });
+    }
+
+    detailView.querySelectorAll("[data-detail-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = btn.getAttribute("data-detail-tab") || "overview";
+        if (next === currentDetailTab) return;
+        currentDetailTab = next;
+        renderDetail(appId);
+        detailView.querySelector(`[data-detail-tab="${next}"]`).focus({ preventScroll: true });
+      });
+    });
+
+    detailView.querySelectorAll("[data-zoom-src]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openLightbox(btn.getAttribute("data-zoom-src"), btn.getAttribute("data-zoom-title"));
+      });
+    });
+
+    const copySha = document.getElementById("copyDetailShaBtn");
+    if (copySha) {
+      copySha.addEventListener("click", async () => {
+        try {
+          await copyText(app.sha256);
+          showSnackbar("SHA-256 скопирован");
+          copySha.classList.add("is-done");
+          copySha.innerHTML = `${svgIcon("check", 17)}<span>Скопировано</span>`;
+          setTimeout(() => {
+            if (!copySha.isConnected) return;
+            copySha.classList.remove("is-done");
+            copySha.innerHTML = `${svgIcon("copy", 17)}<span>Копировать SHA-256</span>`;
+          }, 1800);
+        } catch (_) {
+          showSnackbar(app.sha256);
+        }
+      });
+    }
+
+    if (currentDetailTab !== "reviews") return;
+
+    if (reviewsCache[app.id] === undefined && !reviewErrors[app.id]) {
+      loadReviews(app.id);
+    }
+    const retryReviews = document.getElementById("retryReviewsBtn");
+    if (retryReviews) retryReviews.addEventListener("click", () => {
+      delete reviewErrors[app.id];
+      delete reviewsCache[app.id];
+      renderDetail(appId);
+    });
+    let chosenStar = (reviewDrafts[app.id] || {}).rating || 5;
+    const reviewText = document.getElementById("reviewText");
+    const saveDraft = () => { reviewDrafts[app.id] = { text: reviewText ? reviewText.value : "", rating: chosenStar }; };
+    if (reviewText) reviewText.addEventListener("input", saveDraft);
+    detailView.querySelectorAll("[data-star]").forEach((b) => {
+      b.addEventListener("click", () => {
+        chosenStar = Number(b.getAttribute("data-star")) || 5;
+        saveDraft();
+        detailView.querySelectorAll("[data-star]").forEach((x) => {
+          const n = Number(x.getAttribute("data-star"));
+          x.classList.toggle("filled", n <= chosenStar);
+          x.classList.toggle("active", n === chosenStar);
+          x.setAttribute("aria-pressed", n === chosenStar ? "true" : "false");
+        });
+      });
+    });
+    const rForm = document.getElementById("reviewForm");
+    if (rForm) {
+      rForm.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const hp = document.getElementById("reviewHp");
+        if (hp && hp.value) return;
+        const now = Date.now();
+        let lastAt = 0;
+        try { lastAt = Number(sessionStorage.getItem("hs_last_rev") || 0); } catch (_) {}
+        if (now - lastAt < 10000) { showSnackbar("Подождите 10 секунд перед следующей отправкой"); return; }
+        const u = getUser();
+        const txtEl = document.getElementById("reviewText");
+        const text = censorText(txtEl ? txtEl.value.trim() : "");
+        if (!u || (!fbUser && !u.tgId) || text.length < 2) {
+          rForm.classList.remove("is-shaking");
+          void rForm.offsetWidth;
+          rForm.classList.add("is-shaking");
+          showSnackbar("Войдите и введите минимум 2 символа");
+          return;
+        }
+        const submitBtn = rForm.querySelector("button[type='submit']");
+        if (submitBtn) submitBtn.disabled = true;
+        const entry = { author: u.name, handle: u.handle, rating: chosenStar, text, ts: Date.now() };
+        if (u.avatar) entry.avatar = u.avatar;
+        if (u.tgId) entry.tgId = u.tgId;
+        try {
+          const uidKey = fbUser ? fbUser.uid : `tg_${u.tgId}`;
+          const q = fbUser ? `?auth=${encodeURIComponent(await fbUser.getIdToken())}` : "";
+          const res = await fetch(`${RTDB_STORE}/reviews/${app.id}/${uidKey}.json${q}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(entry)
+          });
+          if (!res.ok) throw new Error("RTDB error");
+          try { sessionStorage.setItem("hs_last_rev", String(now)); } catch (_) {}
+          delete reviewDrafts[app.id];
+          entry._key = uidKey;
+          reviewsCache[app.id] = [entry, ...(reviewsCache[app.id] || []).filter((x) => x._key !== uidKey)];
+          showSnackbar("Отзыв опубликован!");
+          if (window.location.hash.toLowerCase() === `#app=${appId}` && currentDetailTab === "reviews") renderDetail(appId);
+        } catch (_) {
+          if (submitBtn) submitBtn.disabled = false;
+          showSnackbar("Ошибка отправки отзыва");
+        }
+      });
+    }
+    detailView.querySelectorAll("[data-del-review]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const rKey = btn.getAttribute("data-del-review");
+        if (!rKey || !fbUser) { showSnackbar("Для удаления войдите через Google как @HerDlz"); return; }
+        try {
+          const tok = await fbUser.getIdToken();
+          const res = await fetch(`${RTDB_STORE}/reviews/${app.id}/${rKey}.json?auth=${encodeURIComponent(tok)}`, { method: "DELETE" });
+          if (!res.ok) throw new Error("delete failed");
+          reviewsCache[app.id] = (reviewsCache[app.id] || []).filter((x) => x._key !== rKey);
+          showSnackbar("Отзыв удалён");
+          renderDetail(appId);
+        } catch (_) {
+          showSnackbar("Нет прав на удаление");
+        }
+      });
+    });
+  }
+
+  function getUser() {
+    try {
+      const raw = localStorage.getItem("herstore_user");
+      const user = raw ? JSON.parse(raw) : null;
+      return user && typeof user === "object" && typeof user.handle === "string" && /^[a-z0-9_]{3,64}$/i.test(user.handle) ? user : null;
+    } catch (_) { return null; }
+  }
+
+  async function sha256Hex(str) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  async function loadReviews(appId) {
+    try {
+      const res = await fetchWithTimeout(`${RTDB_STORE}/reviews/${appId}.json`, { cache: "no-store" });
+      if (!res.ok) throw new Error("reviews unavailable");
+      const data = await res.json();
+      const arr = data ? Object.entries(data).filter(([, x]) => x && x.text).map(([k, x]) => ({ ...x, _key: k })).sort((a, b) => (b.ts || 0) - (a.ts || 0)) : [];
+      reviewsCache[appId] = arr;
+    } catch (_) {
+      reviewErrors[appId] = true;
+    }
+    if (window.location.hash.toLowerCase() === `#app=${appId}` && currentDetailTab === "reviews") {
+      renderDetail(appId);
+    }
+  }
+
+  function showCatalog() {
+    if (settingsView) settingsView.classList.add("hidden");
+    if (accountView) accountView.classList.add("hidden");
+    detailView.classList.add("hidden");
+    detailView.removeAttribute("data-rendered");
+    catalogView.classList.remove("hidden");
+    renderCatalog();
+  }
+
+  function openApp(appId) {
+    currentDetailTab = "overview";
+    window.location.hash = `#app=${appId}`;
+  }
+
+  function renderSettings() {
+    if (!settingsView) return;
+    const isRerender = !settingsView.classList.contains("hidden");
+    catalogView.classList.add("hidden");
+    detailView.classList.add("hidden");
+    settingsView.classList.remove("hidden");
+
+    const curSeed = html.getAttribute("data-seed") || "violet";
+    let compact = false;
+    let savedMode = null;
+    let reducedMotion = false;
+    try {
+      compact = localStorage.getItem("herstore_compact") === "1";
+      savedMode = localStorage.getItem("herstore_mode");
+      reducedMotion = localStorage.getItem("herstore_motion") === "reduced";
+    } catch (_) {}
+    const modeChoice = savedMode === "light" || savedMode === "dark" ? savedMode : "system";
+
+    const seeds = [
+      { id: "violet", label: "Фиолет" },
+      { id: "ocean", label: "Океан" },
+      { id: "sage", label: "Шалфей" },
+      { id: "mono", label: "Моно" }
+    ];
+    const modes = [
+      { id: "light", label: "Светлая" },
+      { id: "dark", label: "Тёмная" },
+      { id: "system", label: "Как в системе" }
+    ];
+    let i = 0;
+    const n = () => i++;
+
+    settingsView.innerHTML = `
+      <div class="settings-page ${isRerender ? "no-enter" : ""}">
+        <div class="settings-head">
+          <a class="m3-btn m3-btn-tonal" href="#/">← Назад</a>
+          <h1>Настройки</h1>
+        </div>
+
+        <div class="settings-group-title">Внешний вид</div>
+        <div class="settings-stack">
+          <div class="settings-card" style="--i:${n()}">
+            <div class="settings-label">Тема оформления</div>
+            <div class="settings-pills">
+              ${modes.map((m) => `<button class="settings-pill ${modeChoice === m.id ? "active" : ""}" data-set-mode="${m.id}" type="button" aria-pressed="${modeChoice === m.id ? "true" : "false"}">${m.label}</button>`).join("")}
+            </div>
+          </div>
+          <div class="settings-card" style="--i:${n()}">
+            <div class="settings-label">Палитра Material You 3</div>
+            <div class="settings-pills">
+              ${seeds.map((sd) => `<button class="settings-pill ${curSeed === sd.id ? "active" : ""}" data-set-seed="${sd.id}" type="button" aria-pressed="${curSeed === sd.id ? "true" : "false"}"><span class="pill-swatch" data-seed-swatch="${sd.id}"></span>${sd.label}</button>`).join("")}
+            </div>
+          </div>
+          <div class="settings-card settings-row" style="--i:${n()}">
+            <div>
+              <div class="settings-label" style="margin-bottom:2px">Уменьшить анимацию</div>
+              <div class="settings-sub">Отключает пружинные переходы, параллакс и вращение фигур</div>
+            </div>
+            <button id="motionSwitch" class="m3-switch" type="button" role="switch" aria-checked="${reducedMotion ? "true" : "false"}" aria-label="Уменьшить анимацию"></button>
+          </div>
+        </div>
+
+        <div class="settings-group-title">Каталог</div>
+        <div class="settings-stack">
+          <div class="settings-card settings-row" style="--i:${n()}">
+            <div>
+              <div class="settings-label" style="margin-bottom:2px">Компактные карточки</div>
+              <div class="settings-sub">Скрывать описание и теги версии и пакета на главной странице</div>
+            </div>
+            <button id="compactSwitch" class="m3-switch" type="button" role="switch" aria-checked="${compact ? "true" : "false"}" aria-label="Компактные карточки"></button>
+          </div>
+        </div>
+
+        <div class="settings-group-title">О магазине HerStore</div>
+        <div class="settings-stack">
+          <a class="settings-card settings-link-row" style="--i:${n()}" href="download/HerStore.apk" download>
+            <div>
+              <div class="settings-label" style="margin-bottom:2px">HerStore APK (Android)</div>
+              <div class="settings-sub">v2.1.1 · Android 7.0+</div>
+            </div>
+            <span class="settings-chev">›</span>
+          </a>
+          <a class="settings-card settings-link-row" style="--i:${n()}" href="https://github.com/10dlz/HerStore/releases/download/v2.1.1/HerStore.ipa">
+            <div>
+              <div class="settings-label" style="margin-bottom:2px">HerStore IPA (iPhone)</div>
+              <div class="settings-sub">v2.1.1 · iOS 15.0+ · AltStore / SideStore</div>
+            </div>
+            <span class="settings-chev">›</span>
+          </a>
+          <a class="settings-card settings-link-row" style="--i:${n()}" href="https://t.me/HerDlz10" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="settings-label" style="margin-bottom:2px">Канал @HerDlz10</div>
+              <div class="settings-sub">Релизы и списки изменений</div>
+            </div>
+            <span class="settings-chev">›</span>
+          </a>
+          <a class="settings-card settings-link-row" style="--i:${n()}" href="https://t.me/HerDlz" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="settings-label" style="margin-bottom:2px">Автор @HerDlz</div>
+              <div class="settings-sub">Вопросы, баги и значки</div>
+            </div>
+            <span class="settings-chev">›</span>
+          </a>
+          <div class="settings-card" style="--i:${n()}">
+            <div class="settings-label" style="margin-bottom:2px">Исходный код</div>
+            <div class="settings-sub">github.com/10dlz · Открытые модули HerStore.</div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    settingsView.querySelectorAll("[data-set-mode]").forEach((b) => {
+      b.addEventListener("click", (ev) => {
+        const choice = b.getAttribute("data-set-mode");
+        themeSwap(ev, () => {
+          if (choice === "system") {
+            try { localStorage.removeItem("herstore_mode"); } catch (_) {}
+            applyTheme(html.getAttribute("data-seed"), systemMode(), "seed");
+          } else {
+            applyTheme(html.getAttribute("data-seed"), choice);
+          }
+          renderSettings();
+        });
+      });
+    });
+    settingsView.querySelectorAll("[data-set-seed]").forEach((b) => {
+      b.addEventListener("click", (ev) => {
+        themeSwap(ev, () => {
+          applyTheme(b.getAttribute("data-set-seed"), html.getAttribute("data-mode"), "seed");
+          renderSettings();
+        });
+      });
+    });
+    const motionSw = document.getElementById("motionSwitch");
+    if (motionSw) {
+      motionSw.addEventListener("click", () => {
+        const next = motionSw.getAttribute("aria-checked") !== "true";
+        motionSw.setAttribute("aria-checked", next ? "true" : "false");
+        html.classList.toggle("reduce-motion", next);
+        try { localStorage.setItem("herstore_motion", next ? "reduced" : "full"); } catch (_) {}
+        showSnackbar(next ? "Анимации уменьшены" : "Анимации включены");
+      });
+    }
+    const sw = document.getElementById("compactSwitch");
+    if (sw) {
+      sw.addEventListener("click", () => {
+        const next = sw.getAttribute("aria-checked") !== "true";
+        sw.setAttribute("aria-checked", next ? "true" : "false");
+        document.body.classList.toggle("compact-cards", next);
+        try { localStorage.setItem("herstore_compact", next ? "1" : "0"); } catch (_) {}
+      });
+    }
+  }
+
+  function renderAccount(forceLogin = false) {
+    if (!accountView) return;
+    catalogView.classList.add("hidden");
+    detailView.classList.add("hidden");
+    if (settingsView) settingsView.classList.add("hidden");
+    accountView.classList.remove("hidden");
+
+    const user = getUser();
+    if (!forceLogin && ((fbUser && user) || (user && user.tgId))) {
+      accountView.innerHTML = `
+        <div class="settings-page auth-box">
+          <div class="settings-head">
+            <a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a>
+            <h1>Аккаунт</h1>
+          </div>
+          <div class="surface-card profile-card">
+            <div class="auth-avatar">${avatarInnerHtml(user.avatar, user.name || user.handle)}</div>
+            <h2 style="margin:4px 0 2px;">${escapeHtml(user.name)} ${user.handle === "dlz10" ? VERIFIED_BADGE : ""}</h2>
+            <p class="info-text" style="margin:0 0 12px;">@${escapeHtml(user.handle)} · Вход выполнен</p>
+            <div data-account-badges>${renderBadgesHtml({}, user.handle === "dlz10")}</div>
+            <div class="avatar-presets">
+              ${["assets/cats/kitty_h_lavender.webp", "assets/cats/kitty_send_purple.webp", "assets/cats/kitty_music_purple.webp", "assets/cats/kitty_h_dark.webp"].map((p) => `<button type="button" class="avatar-preset-btn" data-set-avatar="${p}" title="Поставить котика"><img src="${p}" alt="" /></button>`).join("")}
+            </div>
+            <div class="profile-actions">
+              <a class="m3-btn m3-btn-filled" href="#messages">Сообщения</a>
+              ${user.tgId ? '<button class="m3-btn m3-btn-tonal" id="verifyTelegramBtn" type="button">Подтвердить вход для ЛС</button>' : ''}
+              <label class="m3-btn m3-btn-tonal" style="cursor:pointer;">Загрузить фото<input id="avatarFileInput" type="file" accept="image/*" hidden /></label>
+              <a class="m3-btn m3-btn-tonal" href="#u=${escapeHtml(user.handle)}">Мой профиль</a>
+              <button class="m3-btn m3-btn-outlined" id="logoutBtn" type="button">Выйти</button>
+            </div>
+          </div>
+        </div>
+      `;
+      if(window.HSAccount)window.HSAccount.mountAccount(accountView);
+      fetchWithTimeout(`${RTDB_STORE}/badges/${encodeURIComponent(user.handle)}.json`, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((bData) => {
+          const box = accountView && accountView.querySelector("[data-account-badges]");
+          if (box && bData) box.innerHTML = renderBadgesHtml(bData, user.handle === "dlz10");
+        })
+        .catch(() => {});
+      const saveNewAvatar = async (avVal) => {
+        try {
+          if (user.tgId) {
+            await window.HSMessages.request({action:"avatar",avatar:avVal});
+            user.avatar=avVal;
+            localStorage.setItem("herstore_user",JSON.stringify(user));
+            showSnackbar("Аватарка обновлена!");
+            if(window.location.hash==="#account") renderAccount();
+            return;
+          }
+          const q = fbUser ? `?auth=${encodeURIComponent(await fbUser.getIdToken())}` : "";
+          const body = { avatar: avVal };
+          if (user.tgId) body.tgId = user.tgId;
+          const res = await fetch(`${RTDB_STORE}/accounts/${user.handle}.json${q}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+          });
+          if (!res.ok) throw new Error("avatar save failed");
+          user.avatar = avVal;
+          localStorage.setItem("herstore_user", JSON.stringify(user));
+          showSnackbar("Аватарка обновлена!");
+          if (window.location.hash === "#account") renderAccount();
+        } catch (_) {
+          showSnackbar("Ошибка сохранения аватарки");
+        }
+      };
+      const verifyTelegram=document.getElementById("verifyTelegramBtn");
+      if(verifyTelegram) verifyTelegram.addEventListener("click",()=>renderAccount(true));
+      accountView.querySelectorAll("[data-set-avatar]").forEach((b) => {
+        b.addEventListener("click", () => saveNewAvatar(b.getAttribute("data-set-avatar")));
+      });
+      const avFile = document.getElementById("avatarFileInput");
+      if (avFile) {
+        avFile.addEventListener("change", () => {
+          const file = avFile.files && avFile.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement("canvas");
+              canvas.width = 144;
+              canvas.height = 144;
+              const ctx = canvas.getContext("2d");
+              const min = Math.min(img.width, img.height);
+              ctx.drawImage(img, (img.width - min) / 2, (img.height - min) / 2, min, min, 0, 0, 144, 144);
+              saveNewAvatar(canvas.toDataURL("image/webp", 0.82));
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+      const lo = document.getElementById("logoutBtn");
+      if (lo) {
+        lo.addEventListener("click", async () => {
+          if (window.HSMessages) {
+            await window.HSMessages.request({action:"logout"}).catch(()=>{});
+            window.HSMessages.clear();
+            window.HSAccount?.clear();
+          }
+          localStorage.removeItem("herstore_user");
+          if (fbAuth) await fbAuth.signOut();
+          showSnackbar("Вы вышли из аккаунта");
+          renderAccount();
+        });
+      }
+      return;
+    }
+
+    if (fbUser && !user) {
+      accountView.innerHTML = `
+        <div class="settings-page auth-box">
+          <div class="settings-head">
+            <a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a>
+            <h1>Выберите @юз</h1>
+          </div>
+          <div class="surface-card">
+            <p class="info-text" style="margin-top:0;">Выберите юзернейм и имя для вашего профиля HerStore.</p>
+            <div id="claimHandleForm">
+              <input class="m3-input" id="claimHandle" type="text" maxlength="25" placeholder="Ваш юзернейм" />
+              <input class="m3-input" id="claimName" type="text" maxlength="32" value="${escapeHtml(fbUser.displayName || "")}" placeholder="Отображаемое имя" />
+              <button class="m3-btn m3-btn-filled" id="claimSubmitBtn" type="button" style="width:100%;justify-content:center;">Сохранить профиль</button>
+              <p id="claimStatus" class="info-text" style="margin:10px 0 0;min-height:18px;"></p>
+            </div>
+          </div>
+        </div>
+      `;
+      const cBtn = document.getElementById("claimSubmitBtn");
+      const cStat = document.getElementById("claimStatus");
+      if (cBtn) {
+        cBtn.addEventListener("click", async () => {
+          const handle = (document.getElementById("claimHandle").value || "").trim().toLowerCase().replace(/^@+/, "");
+          const name = (document.getElementById("claimName").value || "").trim() || handle;
+          if (!/^[a-z0-9_]{3,24}$/.test(handle)) {
+            const msg = "Юзернейм: 3–24 символа (латиница, цифры, _)";
+            if (cStat) cStat.textContent = msg;
+            showSnackbar(msg);
+            return;
+          }
+          cBtn.disabled = true;
+          cBtn.textContent = "Сохранение...";
+          if (cStat) cStat.textContent = "Проверка юзернейма...";
+          try {
+            const check = await fetch(`${RTDB_STORE}/accounts/${handle}.json`, { cache: "no-store" });
+            const existing = check.ok ? await check.json() : null;
+            if (existing) {
+              const msg = "Этот юзернейм уже занят!";
+              if (cStat) cStat.textContent = msg;
+              showSnackbar(msg);
+              cBtn.disabled = false;
+              cBtn.textContent = "Сохранить профиль";
+              return;
+            }
+            if (cStat) cStat.textContent = "Сохранение в Firebase...";
+            const tok = await fbUser.getIdToken(true);
+            const q = `?auth=${encodeURIComponent(tok)}`;
+            const accRes = await fetch(`${RTDB_STORE}/accounts/${handle}.json${q}`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ uid: fbUser.uid, handle, name, avatar: fbUser.photoURL || "", createdAt: Date.now() })
+            });
+            if (!accRes.ok) {
+              const errTxt = await accRes.text().catch(() => "");
+              throw new Error(`account ${accRes.status}: ${errTxt}`);
+            }
+            const mapRes = await fetch(`${RTDB_STORE}/uidMap/${fbUser.uid}.json${q}`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ handle, name })
+            });
+            if (!mapRes.ok) {
+              const errTxt = await mapRes.text().catch(() => "");
+              throw new Error(`uidMap ${mapRes.status}: ${errTxt}`);
+            }
+            localStorage.setItem("herstore_user", JSON.stringify({ uid: fbUser.uid, handle, name }));
+            showSnackbar(`Профиль @${handle} создан!`);
+            if (window.location.hash === "#account") renderAccount();
+          } catch (e) {
+            const msg = "Ошибка регистрации: " + ((e && e.message) ? e.message : "проверьте соединение");
+            if (cStat) cStat.textContent = msg;
+            showSnackbar(msg);
+            cBtn.disabled = false;
+            cBtn.textContent = "Сохранить профиль";
+          }
+        });
+      }
+      return;
+    }
+
+    accountView.innerHTML = `
+      <div class="settings-page auth-box">
+        <div class="settings-head">
+          <a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a>
+          <h1>Аккаунт HerStore</h1>
+        </div>
+        <div class="surface-card profile-card">
+          <div class="auth-avatar">H</div>
+          <h2 style="margin:4px 0 6px;">Вход в HerStore</h2>
+          <p class="info-text" style="margin:0 0 18px;">Войдите через Google или Telegram, чтобы оставлять отзывы и создать свой профиль.</p>
+          <div class="login-stack">
+          <button class="m3-btn m3-btn-filled m3-btn-lg" id="googleLoginBtn" type="button" style="width:100%;">Войти через Google</button>
+          <div class="tg-login-box" role="button" aria-label="Войти через Telegram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65 10.06 14l8.48-7.66c.37-.33-.08-.5-.57-.19L7.48 12.74 2.95 11.3c-.98-.3-.99-.97.22-1.45L20.86 3c.82-.3 1.54.2 1.27 1.45l-3.01 14.18c-.21.99-.81 1.23-1.64.77l-4.54-3.35-2.19 2.11c-.24.24-.45.45-.97.49Z"/></svg>
+            <span>Войти через Telegram</span>
+            <div id="tgLoginWrap" class="tg-widget-overlay"></div>
+          </div>
+          </div>
+        </div>
+      </div>
+    `;
+    const gBtn = document.getElementById("googleLoginBtn");
+    if (gBtn) {
+      gBtn.addEventListener("click", async () => {
+        if (!fbAuth) { showSnackbar("Firebase Auth не загружен"); return; }
+        try {
+          await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+        } catch (err) {
+          if (err && (err.code === "auth/popup-blocked" || err.code === "auth/cancelled-popup-request")) {
+            await fbAuth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());
+          } else {
+            showSnackbar((err && err.message) ? err.message : "Вход через Google отменён");
+          }
+        }
+      });
+    }
+    const tgWrap = document.getElementById("tgLoginWrap");
+    if (tgWrap) {
+      window.onTelegramAuth = async (tgUser) => {
+        if (!tgUser || !tgUser.id) return;
+        try {
+          const verified=await window.HSMessages.request({action:"telegram-login",user:tgUser});
+          localStorage.setItem("herstore_user",JSON.stringify({...verified.user,uid:verified.uid,tgId:verified.tgId}));
+          if(fbAuth && fbUser) await fbAuth.signOut();
+          showSnackbar(`Вход через Telegram: ${verified.user.name}`);
+          if (window.location.hash === "#account") renderAccount();
+        } catch (error) {
+          showSnackbar(error.message || "Ошибка входа через Telegram");
+        }
+      };
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://telegram.org/js/telegram-widget.js?22";
+      s.setAttribute("data-telegram-login", "herstorebot");
+      s.setAttribute("data-size", "large");
+      s.setAttribute("data-radius", "14");
+      s.setAttribute("data-onauth", "onTelegramAuth(user)");
+      s.setAttribute("data-request-access", "write");
+      tgWrap.appendChild(s);
+    }
+  }
+
+  let profileRequest = 0;
+  async function renderProfile(handle) {
+    if (!accountView) return;
+    const requestId = ++profileRequest;
+    const clean = String(handle || "").trim().toLowerCase().replace(/^@/, "");
+    const profileRoute = window.location.hash.toLowerCase();
+    catalogView.classList.add("hidden");
+    detailView.classList.add("hidden");
+    if (settingsView) settingsView.classList.add("hidden");
+    accountView.classList.remove("hidden");
+
+    if (routeChanged) accountView.innerHTML = `<div class="settings-page"><div class="settings-head"><a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a><h1>Профиль</h1></div><div class="surface-card profile-card" aria-busy="true"><span class="skeleton skeleton-avatar"></span><span class="skeleton skeleton-line w-40" style="margin:16px auto 0;height:20px;"></span><span class="skeleton skeleton-line w-70" style="margin:12px auto 0;"></span><p class="sr-only">Загрузка профиля @${escapeHtml(clean)}...</p></div></div>`;
+
+    let acc = null;
+    try {
+      const r = await fetch(`${RTDB_STORE}/accounts/${clean}.json`, { cache: "no-store" });
+      if (r.ok) acc = await r.json();
+    } catch (_) {}
+
+    const isDev = clean === "dlz10";
+    const displayName = (acc && acc.name) ? acc.name : (isDev ? "dlz10" : clean);
+    const userReviews = [];
+    try {
+      const rr = await fetch(`${RTDB_STORE}/reviews.json`, { cache: "no-store" });
+      const allRevs = rr.ok ? await rr.json() : null;
+      if (allRevs) {
+        Object.keys(allRevs).forEach((appId) => {
+          const map = allRevs[appId] || {};
+          Object.values(map).forEach((rev) => {
+            if (rev && String(rev.handle || "").toLowerCase() === clean) {
+              userReviews.push({ appId, ...rev });
+            }
+          });
+        });
+        userReviews.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      }
+    } catch (_) {}
+
+    const appsBlock = isDev ? `
+      <div class="settings-group-title">Приложения разработчика</div>
+      <div class="settings-stack">
+        ${Object.values(APPS).map((a) => `
+          <a class="settings-card settings-link-row" href="#app=${escapeHtml(a.id)}">
+            <div>
+              <div class="settings-label" style="margin-bottom:2px">${escapeHtml(a.name)} · v${escapeHtml(a.version)}</div>
+              <div class="settings-sub">${escapeHtml(a.base)} · ${escapeHtml(a.sizeMb)}</div>
+            </div>
+            <span class="settings-chev">›</span>
+          </a>
+        `).join("")}
+      </div>
+    ` : "";
+
+    let badges = {};
+    try {
+      const br = await fetch(`${RTDB_STORE}/badges/${clean}.json`, { cache: "no-store" });
+      if (br.ok) badges = (await br.json()) || {};
+    } catch (_) {}
+
+    if (requestId !== profileRequest || window.location.hash.toLowerCase() !== profileRoute) return;
+    const me = getUser();
+    const hasVerified = isDev || Boolean(badges.verified);
+
+    accountView.innerHTML = `
+      <div class="settings-page no-enter">
+        <div class="settings-head">
+          <a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a>
+          <h1>Профиль</h1>
+        </div>
+        <div class="surface-card profile-card">
+          <div class="auth-avatar">${avatarInnerHtml(acc && acc.avatar, displayName)}</div>
+          <h2 style="margin:4px 0 2px;">${escapeHtml(displayName)} ${hasVerified ? VERIFIED_BADGE : ""}</h2>
+          <p class="info-text" style="margin:0;">@${escapeHtml(clean)} · ${isDev ? "Официальный разработчик" : (acc ? "Участник HerStore" : "Профиль")}</p>
+          ${renderBadgesHtml(badges, isDev)}
+          ${acc && (!me || me.handle!==clean) ? `<div class="profile-actions"><a class="m3-btn m3-btn-filled" href="#chat=${escapeHtml(clean)}">Написать сообщение</a></div>` : acc ? '<div class="profile-actions"><a class="m3-btn m3-btn-filled" href="#messages">Мои сообщения</a></div>' : ''}
+        </div>
+        ${appsBlock}
+        <div class="settings-group-title">Отзывы пользователя (${userReviews.length})</div>
+        <div class="review-list">
+          ${userReviews.length === 0
+            ? `<div class="surface-card"><p class="info-text" style="margin:0;">Пока нет отзывов.</p></div>`
+            : userReviews.map((r) => `
+              <div class="review-item">
+                <div class="review-head">
+                  <a href="#app=${escapeHtml(r.appId)}" class="review-author" style="color:inherit;text-decoration:none;">${escapeHtml((APPS[r.appId] && APPS[r.appId].name) || r.appId)}</a>
+                  <span class="review-stars">${starsText(r.rating)}</span>
+                </div>
+                <div class="info-text" style="margin:0;">${escapeHtml(censorText(r.text))}</div>
+              </div>
+            `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function playPurr() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      const osc = ctx.createOscillator();
+      const lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = 68;
+      lfo.frequency.value = 26;
+      lfoGain.gain.value = 18;
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.11, ctx.currentTime + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      lfo.start();
+      osc.stop(ctx.currentTime + 0.58);
+      lfo.stop(ctx.currentTime + 0.58);
+      osc.onended = () => { ctx.close().catch(() => {}); };
+    } catch (_) {}
+  }
+
+  function spawnPaws(x, y) {
+    const icons = ["paw", "heart", "spark", "star"];
+    const cx = x || window.innerWidth / 2;
+    const cy = y || window.innerHeight / 2;
+    const count = window.HSUI && window.HSUI.isReduced() ? 2 : 7;
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement("span");
+      el.className = "paw-particle";
+      el.innerHTML = svgIcon(icons[Math.floor(Math.random() * icons.length)],22);
+      const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
+      const dist = 50 + Math.random() * 60;
+      el.style.setProperty("--x", `${cx - 10}px`);
+      el.style.setProperty("--y", `${cy - 12}px`);
+      el.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+      el.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+      el.style.setProperty("--r", `${(Math.random() - 0.5) * 70}deg`);
+      el.style.animationDelay = `${i * 25}ms`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1100 + i * 25);
+    }
+  }
+
+  function renderKittyVault() {
+    if (!accountView) return;
+    catalogView.classList.add("hidden");
+    detailView.classList.add("hidden");
+    if (settingsView) settingsView.classList.add("hidden");
+    accountView.classList.remove("hidden");
+
+    let pets = 0;
+    try { pets = Number(localStorage.getItem("herstore_kitty_pets") || 0); } catch (_) {}
+
+    const kitties = [
+      { img: "assets/cats/kitty_h_lavender.webp", title: "Лавандовый Котик", sub: "Талисман HerStore и HerMax" },
+      { img: "assets/cats/kitty_send_purple.webp", title: "Котик-Почтальон", sub: "Доставляет сообщения в HerGram" },
+      { img: "assets/cats/kitty_music_purple.webp", title: "Котик-Меломан", sub: "Слушает треки и ищет тексты" },
+      { img: "assets/cats/kitty_h_dark.webp", title: "Ночной Котик", sub: "Хранитель тёмной темы AMOLED" }
+    ];
+
+    accountView.innerHTML = `
+      <div class="settings-page">
+        <div class="settings-head">
+          <a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a>
+          <h1>Кошачий тайник</h1>
+        </div>
+        <div class="surface-card">
+          <p class="info-text" style="margin-top:0;">Нажми на любого котика, чтобы погладить его (со звуком мурлыканья!). Всего поглаживаний: <strong id="kittyPetsCount" class="pet-counter">${pets}</strong></p>
+          <div class="kitty-vault-grid">
+            ${kitties.map((k, i) => `
+              <div class="kitty-card" style="--i:${i}" data-pet-kitty>
+                <img src="${k.img}" alt="${escapeHtml(k.title)}" />
+                <div class="kitty-card-title">${escapeHtml(k.title)}</div>
+                <div class="kitty-card-sub">${escapeHtml(k.sub)}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+    `;
+    accountView.querySelectorAll("[data-pet-kitty]").forEach((card) => {
+      card.addEventListener("click", (ev) => {
+        pets += 1;
+        try { localStorage.setItem("herstore_kitty_pets", String(pets)); } catch (_) {}
+        const cnt = document.getElementById("kittyPetsCount");
+        if (cnt) {
+          cnt.textContent = String(pets);
+          cnt.classList.remove("bump");
+          void cnt.offsetWidth;
+          cnt.classList.add("bump");
+        }
+        card.classList.remove("is-petted");
+        void card.offsetWidth;
+        card.classList.add("is-petted");
+        playPurr();
+        spawnPaws(ev.clientX, ev.clientY);
+        showSnackbar("Муррр~");
+      });
+    });
+  }
+
+  function renderAppBadgePage(appHint, initialCode) {
+    if (!accountView) return;
+    catalogView.classList.add("hidden");
+    detailView.classList.add("hidden");
+    if (settingsView) settingsView.classList.add("hidden");
+    accountView.classList.remove("hidden");
+
+    const appId = ["hermax", "hergram", "hertok"].includes(appHint) ? appHint : "hermax";
+    const appMeta = {
+      hermax:  { name: "HerMax",  back: "#app=hermax",  scheme: (c) => `hermax://redeem?code=${encodeURIComponent(c)}`, hint: "HerMax Studio → Значки → Активировать код" },
+      hergram: { name: "HerGram", back: "#app=hergram", scheme: (c) => `tg://hergram?badge=${encodeURIComponent(c)}`,     hint: "Настройки → HerGram Studio → Активировать код значка" },
+      hertok:  { name: "HerTok",  back: "#app=hertok",  scheme: (c) => `hertok://redeem?code=${encodeURIComponent(c)}`,  hint: "HerTok Studio → Значки → Активировать код" }
+    }[appId];
+
+    const cleanCode = String(initialCode || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+    accountView.innerHTML = `
+      <div class="settings-page">
+        <div class="settings-head">
+          <a class="m3-btn m3-btn-tonal" href="${appMeta.back}">← К ${appMeta.name}</a>
+          <h1>Значки ${appMeta.name}</h1>
+        </div>
+        <div class="surface-card" style="margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+            <span class="hs-icon" data-icon="${appId}" style="width:52px;height:52px;border-radius:16px;"></span>
+            <div>
+              <h2 style="margin:0;font-size:19px;">Активация кода и Саппортер</h2>
+              <div class="info-text" style="margin:2px 0 0;">Выдаётся в приложении ${appMeta.name} (для профиля, групп и каналов)</div>
+            </div>
+          </div>
+          <form id="appCodeForm" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <input id="appCodeInput" class="m3-input" type="text" placeholder="Код, напр. ABCD_123FHG456" value="${escapeHtml(cleanCode)}" style="flex:1;min-width:210px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;min-height:44px;resize:none;" />
+            <button type="submit" class="m3-btn m3-btn-filled">Проверить код</button>
+          </form>
+          <div id="appCodeResult" style="margin-top:14px;"></div>
+        </div>
+        <div class="surface-card">
+          <h3 style="margin-top:0;">Значок Саппортера за поддержку проекта</h3>
+          <p class="info-text" style="margin-top:0;">Поддержите развитие проекта и получите от <strong>@HerDlz</strong> персональный код или прямую ссылку на значок <strong>Саппортер</strong> для приложения.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a class="m3-btn m3-btn-filled" href="https://t.me/HerDlz" target="_blank" rel="noopener noreferrer">Написать @HerDlz</a>
+            <a class="m3-btn m3-btn-tonal" href="https://t.me/HerDlz10" target="_blank" rel="noopener noreferrer">Канал @HerDlz10</a>
+            <a class="m3-btn m3-btn-outlined" href="${appMeta.back}">Скачать ${appMeta.name}</a>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const resEl = document.getElementById("appCodeResult");
+    const inputEl = document.getElementById("appCodeInput");
+    const formEl = document.getElementById("appCodeForm");
+
+    async function lookupCodeForApp(candidateApp, codeStr) {
+      let hadNetworkError = false;
+      try {
+        const resp = await fetchWithTimeout(`https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/${candidateApp}/codes/${encodeURIComponent(codeStr)}.json`, { cache: "no-store" });
+        if (resp.ok) {
+          const doc = await resp.json();
+          if (doc && (doc.cid || doc.m || doc.presets || doc.preset)) {
+            return { candidateApp, doc, claims: null, networkError: false };
+          }
+          return { candidateApp, doc: null, claims: null, networkError: false };
+        }
+        hadNetworkError = true;
+      } catch (_) {
+        hadNetworkError = true;
+      }
+      try {
+        const pResp = await fetchWithTimeout(`/api/hergram-badges?action=code&app=${encodeURIComponent(candidateApp)}&code=${encodeURIComponent(codeStr)}`, { cache: "no-store" });
+        if (pResp.ok) {
+          const payload = await pResp.json();
+          if (payload && payload.ok) {
+            if (payload.found && payload.doc) {
+              return { candidateApp, doc: payload.doc, claims: payload.claims || null, networkError: false };
+            }
+            return { candidateApp, doc: null, claims: null, networkError: false };
+          }
+        }
+        hadNetworkError = true;
+      } catch (_) {
+        hadNetworkError = true;
+      }
+      return { candidateApp, doc: null, claims: null, networkError: hadNetworkError };
+    }
+
+    async function lookupAcrossApps(codeStr) {
+      const allApps = ["hergram", "hermax", "hertok"];
+      const order = appHint ? [appId, ...allApps.filter((x) => x !== appId)] : ["hermax", "hergram", "hertok"];
+      let allFailed = true;
+      for (const candidateApp of order) {
+        const res = await lookupCodeForApp(candidateApp, codeStr);
+        if (!res.networkError) allFailed = false;
+        if (res.doc) return { ...res, allFailed: false };
+      }
+      return { doc: null, allFailed };
+    }
+
+    async function inspectCode(codeVal) {
+      const c = String(codeVal || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+      if (!c) {
+        resEl.innerHTML = `<p class="info-text">Введите сложный код от @HerDlz (например <code>ABCD_123FHG456</code>), чтобы проверить его статус и открыть активацию в приложении.</p>`;
+        return;
+      }
+      resEl.innerHTML = `<p class="info-text">Проверяю код <code>${escapeHtml(c)}</code>...</p>`;
+      try {
+        const hit = await lookupAcrossApps(c);
+        if (!hit || !hit.doc) {
+          const msg = hit && hit.allFailed
+            ? `Ошибка сети при проверке кода <code>${escapeHtml(c)}</code>. Попробуйте ещё раз.`
+            : `Код <code>${escapeHtml(c)}</code> не найден или отозван.`;
+          resEl.innerHTML = `<div class="sha-box" style="margin:0;"><div class="info-text" style="margin:0;">${msg}</div></div>`;
+          return;
+        }
+        const targetApp = hit.candidateApp;
+        const doc = hit.doc;
+        const targetMeta = {
+          hermax: { name: "HerMax", scheme: (x) => `hermax://redeem?code=${encodeURIComponent(x)}`, hint: "HerMax Studio → Значки → Активировать код" },
+          hergram: { name: "HerGram", scheme: (x) => `tg://hergram?badge=${encodeURIComponent(x)}`, hint: "Настройки → HerGram Studio → Активировать код значка" },
+          hertok: { name: "HerTok", scheme: (x) => `hertok://redeem?code=${encodeURIComponent(x)}`, hint: "HerTok Studio → Значки → Активировать код" }
+        }[targetApp];
+
+        let used = 0;
+        if (hit.claims !== null && hit.claims !== undefined) {
+          const cData = hit.claims;
+          if (Array.isArray(cData)) used = cData.filter(Boolean).length;
+          else if (cData && typeof cData === "object") used = Object.keys(cData).length;
+        } else if (doc.cid) {
+          try {
+            const cResp = await fetchWithTimeout(`https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/${targetApp}/vclaims/${encodeURIComponent(doc.cid)}/s.json`, { cache: "no-store" });
+            const cData = cResp.ok ? await cResp.json() : null;
+            if (Array.isArray(cData)) used = cData.filter(Boolean).length;
+            else if (cData && typeof cData === "object") used = Object.keys(cData).length;
+          } catch (_) {}
+        }
+        const max = Math.max(1, Number(doc.max || 1));
+        const left = Math.max(0, max - used);
+        const rawPresets = String(doc.presets || doc.preset || "supporter").split(/[,\s]+/).filter(Boolean);
+        const badgePills = rawPresets.map((p) => {
+          const def = resolveBadgeDef(p);
+          return def
+            ? `<span class="profile-badge-pill"><img src="${def.icon}" alt="" /><span>${escapeHtml(def.label)}</span></span>`
+            : `<span class="badge-pill">${escapeHtml(p)}</span>`;
+        }).join("");
+        const title = doc.title_ru || doc.title || `Значок ${targetMeta.name}`;
+        const about = doc.about_ru || doc.about || "Выдан разработчиком @HerDlz";
+        const allowChats = doc.allow_chats !== 0;
+        const deepUrl = targetMeta.scheme(c);
+        resEl.innerHTML = `
+          <div class="sha-box" style="margin:0;flex-direction:column;align-items:flex-start;gap:10px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              ${badgePills}
+              <span class="badge-pill">${escapeHtml(title)}</span>
+              <span class="badge-pill">${left > 0 ? `Осталось ${left} из ${max}` : `Исчерпан (${used}/${max})`}</span>
+              ${targetApp !== "hertok" ? `<span class="badge-pill">${allowChats ? "Профиль / Группа / Канал" : "Только профиль"}</span>` : ""}
+            </div>
+            <div class="info-text" style="margin:0;">${escapeHtml(about)}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;">
+              ${left > 0 ? `<a class="m3-btn m3-btn-filled" href="${escapeHtml(deepUrl)}">Открыть и активировать в ${targetMeta.name}</a>` : ""}
+              <button type="button" class="m3-btn m3-btn-tonal" id="appCopyCodeBtn">Скопировать код (${escapeHtml(c)})</button>
+            </div>
+            <div class="info-text" style="margin:0;font-size:12px;">В приложении: <strong>${escapeHtml(targetMeta.hint)}</strong></div>
+          </div>
+        `;
+        document.getElementById("appCopyCodeBtn")?.addEventListener("click", async () => {
+          await copyText(c);
+          showSnackbar("Код скопирован: " + c);
+        });
+      } catch (_) {
+        resEl.innerHTML = `<div class="sha-box" style="margin:0;"><div class="info-text" style="margin:0;">Ошибка сети при проверке кода.</div></div>`;
+      }
+    }
+
+    if (formEl) {
+      formEl.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = (inputEl ? inputEl.value : "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+        if (val) window.location.hash = `#${appId}-code=${val}`;
+        else inspectCode("");
+      });
+    }
+    inspectCode(cleanCode);
+  }
+
+  function renderLegal(type) {
+    if (!accountView) return;
+    catalogView.classList.add("hidden");
+    detailView.classList.add("hidden");
+    if (settingsView) settingsView.classList.add("hidden");
+    accountView.classList.remove("hidden");
+    const isPrivacy = type === "privacy";
+    accountView.innerHTML = `
+      <div class="settings-page">
+        <div class="settings-head">
+          <a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a>
+          <h1>${isPrivacy ? "Конфиденциальность" : "Пользовательское соглашение"}</h1>
+        </div>
+        <div class="surface-card">
+          ${isPrivacy ? `
+            <p class="info-text" style="margin-top:0;"><strong>Какие данные хранит HerStore:</strong></p>
+            <ul class="plain-list">
+              <li>При входе через Google или Telegram сохраняются ваш <code>@юз</code>, отображаемое имя, выбранная фотография и идентификатор для привязки профиля, отзывов и личных сообщений.</li>
+              <li>Личные сообщения, время отправки, отметки о прочтении и блокировки хранятся в Firebase. Доступ к переписке через сайт разрешён только её участникам; сквозное шифрование не используется. Блокировка запрещает новые сообщения в обе стороны, но не удаляет историю.</li>
+              <li>Для подтверждённого входа через Telegram используется защищённый <code>HttpOnly</code>-cookie сроком до 7 дней. При выходе из аккаунта этот cookie удаляется.</li>
+              <li>Фотографии в ЛС хранятся отдельно от текста и выдаются только участникам диалога. Статус «печатает» автоматически исчезает через несколько секунд. Настройки входящих сообщений и подписки на обновления сохраняются в профиле.</li>
+              <li>При входе мобильного приложения используется одноразовый код с проверкой PKCE. Сеансы приложения можно отключить в аккаунте; токены не передаются в ссылках возврата.</li>
+              <li>Настройки оформления (тема, акцент, компактный режим) и счётчик поглаживаний котиков хранятся локально в вашем браузере (<code>localStorage</code>).</li>
+              <li>Мы не продаём данные и не используем рекламные трекеры.</li>
+            </ul>
+          ` : `
+            <p class="info-text" style="margin-top:0;"><strong>Условия использования HerStore и сборок @HerDlz:</strong></p>
+            <ul class="plain-list">
+              <li>Исходный код фирменных модулей <strong>HerMax</strong>, <strong>HerGram</strong>, <strong>HerTok</strong> и <strong>HerLauncher</strong> открыт для просмотра и аудита безопасности в репозиториях <a href="https://github.com/10dlz" target="_blank" rel="noopener noreferrer">github.com/10dlz</a> (All Rights Reserved — View &amp; Audit Only).</li>
+              <li>При использовании или публикации сборок на основе открытого кода сохраняйте ссылку на первоисточник <code>@HerDlz</code> и оригинальный репозиторий.</li>
+              <li>Отзывы должны быть корректными; спам и автоматическая накрутка блокируются.</li>
+            </ul>
+          `}
+        </div>
+      </div>
+    `;
+  }
+
+  let lastRoutedHash = null;
+  let routeChanged = true;
+  let catalogScrollY = 0;
+
+  function scrollTopOnRoute() {
+    if (routeChanged) window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function handleRoute() {
+    let hash = window.location.hash || "";
+    const isFirstRoute = lastRoutedHash === null;
+    if (!hash && isFirstRoute) {
+      const pathMatch = window.location.pathname.match(/^\/(hermax|hergram|hertok|herlauncher)\/?$/i);
+      const codeParam = new URLSearchParams(window.location.search).get("code");
+      if (pathMatch) {
+        const appId = pathMatch[1].toLowerCase();
+        hash = codeParam
+          ? `#${appId}-code=${encodeURIComponent(codeParam)}`
+          : `#app=${appId}`;
+        try {
+          window.history.replaceState(null, "", "/" + hash);
+        } catch (_) {}
+      } else if (codeParam) {
+        hash = `#redeem=${encodeURIComponent(codeParam)}`;
+        try {
+          window.history.replaceState(null, "", "/" + hash);
+        } catch (_) {}
+      }
+    }
+    if(window.HSMessages) window.HSMessages.stop();
+    profileRequest += 1;
+    routeChanged = hash !== lastRoutedHash;
+    if (routeChanged && !isFirstRoute && !catalogView.classList.contains("hidden")) {
+      catalogScrollY = window.scrollY || 0;
+    }
+    lastRoutedHash = hash;
+    const loginMatch=hash.match(/^#app-login=([A-Za-z0-9_-]{32})$/);
+    if(loginMatch&&window.HSAccount){catalogView.classList.add('hidden');detailView.classList.add('hidden');settingsView?.classList.add('hidden');accountView.classList.remove('hidden');window.HSAccount.mountLogin(accountView,loginMatch[1]);scrollTopOnRoute();return;}
+    const chatMatch=hash.match(/^#chat=([a-z0-9_]{3,64})$/i);
+    if(hash==="#messages" || chatMatch) {
+      catalogView.classList.add("hidden");
+      detailView.classList.add("hidden");
+      if(settingsView) settingsView.classList.add("hidden");
+      if(accountView) {
+        accountView.classList.remove("hidden");
+        window.HSMessages.mount(accountView,chatMatch?chatMatch[1].toLowerCase():null);
+      }
+      scrollTopOnRoute();
+      return;
+    }
+    if (accountView) accountView.classList.toggle("is-static", !routeChanged);
+    if (hash === "#download") {
+      if (accountView) {
+        catalogView.classList.add("hidden");
+        detailView.classList.add("hidden");
+        if (settingsView) settingsView.classList.add("hidden");
+        accountView.classList.remove("hidden");
+        accountView.innerHTML = `
+          <div class="settings-page">
+            <div class="settings-head">
+              <a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a>
+              <h1>Скачать HerStore</h1>
+            </div>
+            <div class="surface-card app-promo-banner" style="margin-bottom:16px;">
+              <div class="app-promo-left">
+                <span class="app-promo-icon hs-icon" data-icon="herstore" role="img" aria-label="HerStore" style="width:56px;height:56px;"></span>
+                <div>
+                  <h2 style="margin:0 0 4px;font-size:20px;">HerStore</h2>
+                  <div class="app-promo-sub">Для Android 7+ и iPhone (iOS 15+)</div>
+                </div>
+              </div>
+              <div class="app-promo-actions">
+                <a class="m3-btn m3-btn-filled" href="download/HerStore.apk" download>Android · 2.1.1 · APK</a>
+                <a class="m3-btn m3-btn-outlined" href="https://github.com/10dlz/HerStore/releases/download/v2.1.1/HerStore.ipa">iPhone · 2.1.1 · IPA</a>
+              </div>
+            </div>
+            <div class="surface-card" style="margin-bottom:12px;">
+              <h3 style="margin-top:0;">Как поставить на Android</h3>
+              <ol class="plain-list">
+                <li>Скачайте <code>HerStore.apk</code> (v2.1.1) и откройте файл.</li>
+                <li>Если система спросит, разрешите установку из этого источника.</li>
+                <li>Каталог, коды значков, отзывы и темы Material You работают сразу после запуска.</li>
+                <li>Для личных сообщений и отзывов нажмите «Войти» — браузер безопасно вернёт вас в приложение.</li>
+              </ol>
+            </div>
+            <div class="surface-card">
+              <h3 style="margin-top:0;">Как поставить на iPhone</h3>
+              <ol class="plain-list">
+                <li>Скачайте <code>HerStore.ipa</code> (v2.1.1).</li>
+                <li>Подпишите и установите IPA через AltStore или SideStore с вашей учётной записью Apple. Сборка не распространяется через App Store и требует собственной подписи.</li>
+                <li>Откройте приложение: каталог, темы и проверка кодов работают сразу, а для сообщений и профиля войдите через браузер.</li>
+                <li>Если приложение устанавливать не хотите, можно <a href="#ios-install" style="color:var(--md-primary);">добавить сайт на экран «Домой»</a>. Это ярлык сайта, не нативная IPA.</li>
+              </ol>
+            </div>
+          </div>
+        `;
+      }
+      scrollTopOnRoute();
+      return;
+    }
+    if (hash === "#ios-install") {
+      if (accountView) {
+        catalogView.classList.add("hidden");
+        detailView.classList.add("hidden");
+        if (settingsView) settingsView.classList.add("hidden");
+        accountView.classList.remove("hidden");
+        accountView.innerHTML = `
+          <div class="settings-page">
+            <div class="settings-head">
+              <a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a>
+              <h1>HerStore для iPhone</h1>
+            </div>
+            <div class="surface-card">
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+                <span class="hs-icon" data-icon="herstore" role="img" aria-label="HerStore" style="width:52px;height:52px;border-radius:15px;"></span>
+                <div>
+                  <h2 style="margin:0;font-size:18px;">Ярлык сайта на iOS (Safari)</h2>
+                  <div class="info-text" style="margin:2px 0 0;">Открывает сайт с экрана «Домой». Нативная версия доступна отдельно в <a href="#download">IPA</a>.</div>
+                </div>
+              </div>
+              <ol class="plain-list">
+                <li>Откройте <strong>herstore.pages.dev</strong> в браузере <strong>Safari</strong> на iPhone или iPad.</li>
+                <li>Нажмите кнопку <strong>«Поделиться»</strong> (квадрат со стрелкой вверх внизу экрана).</li>
+                <li>Пролистайте вниз и выберите <strong>«На экран «Домой»»</strong> (Add to Home Screen).</li>
+                <li>Нажмите <strong>«Добавить»</strong> — иконка HerStore появится на рабочем столе!</li>
+              </ol>
+            </div>
+          </div>
+        `;
+      }
+      scrollTopOnRoute();
+      return;
+    }
+    if (hash === "#privacy" || hash === "#terms") {
+      renderLegal(hash.slice(1));
+      scrollTopOnRoute();
+      return;
+    }
+    if (hash === "#kitties") {
+      renderKittyVault();
+      scrollTopOnRoute();
+      return;
+    }
+    const appBadgePage = hash.match(/^#(hermax|hergram|hertok)-badges$/i);
+    if (appBadgePage) {
+      renderAppBadgePage(appBadgePage[1].toLowerCase(), "");
+      scrollTopOnRoute();
+      return;
+    }
+    const appCodeMatch = hash.match(/^#(hermax|hergram|hertok)-code=([A-Za-z0-9_-]{4,64})$/i);
+    if (appCodeMatch) {
+      renderAppBadgePage(appCodeMatch[1].toLowerCase(), appCodeMatch[2]);
+      scrollTopOnRoute();
+      return;
+    }
+    const redeemMatch = hash.match(/^#redeem=([A-Za-z0-9_-]{4,64})$/i);
+    if (redeemMatch) {
+      renderAppBadgePage("", redeemMatch[1]);
+      scrollTopOnRoute();
+      return;
+    }
+    if (hash === "#settings") {
+      if (accountView) accountView.classList.add("hidden");
+      renderSettings();
+      scrollTopOnRoute();
+      return;
+    }
+    if (hash === "#account") {
+      renderAccount();
+      scrollTopOnRoute();
+      return;
+    }
+    const uMatch = hash.match(/^#u=([a-z0-9_]+)$/i);
+    if (uMatch) {
+      renderProfile(uMatch[1]);
+      scrollTopOnRoute();
+      return;
+    }
+    const match = hash.match(/^#app=(hermax|hergram|hertok|herlauncher)$/i);
+    if (match) {
+      const appId = match[1].toLowerCase();
+      if (detailView.getAttribute("data-rendered") !== appId) currentDetailTab = "overview";
+      if (settingsView) settingsView.classList.add("hidden");
+      if (accountView) accountView.classList.add("hidden");
+      renderDetail(appId);
+      scrollTopOnRoute();
+    } else {
+      showCatalog();
+      if (routeChanged && !isFirstRoute) window.scrollTo({ top: catalogScrollY, behavior: "instant" });
+    }
+  }
+
+  function openLightbox(src, title) {
+    if (!lightboxDialog || !lightboxImg) return;
+    lightboxImg.src = src || "";
+    lightboxImg.alt = title || "";
+    if (lightboxCaption) lightboxCaption.textContent = title || "";
+    if (typeof lightboxDialog.showModal === "function") {
+      lightboxDialog.showModal();
+      document.documentElement.classList.add("lightbox-open");
+    }
+  }
+
+  function initControls() {
+    const applyLayout=layout=>{
+      const next=layout==='list'?'list':'grid';
+      appsGrid.dataset.layout=next;
+      document.querySelectorAll('[data-catalog-layout]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.catalogLayout===next)));
+    };
+    try{applyLayout(localStorage.getItem('herstore_catalog_layout'));}catch(_){applyLayout('grid');}
+    document.querySelectorAll('[data-catalog-layout]').forEach(button=>button.addEventListener('click',()=>{
+      applyLayout(button.dataset.catalogLayout);
+      try{localStorage.setItem('herstore_catalog_layout',appsGrid.dataset.layout);}catch(_){}
+    }));
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.getAttribute("data-filter") || "all";
+        document.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCatalog();
+      });
+    });
+
+    if (searchInput) {
+      const clearSearch = document.getElementById("clearSearchBtn");
+      if (clearSearch) clearSearch.addEventListener("click", () => {
+        searchInput.value = "";
+        searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+        searchInput.focus();
+      });
+      searchInput.addEventListener("input", () => {
+        currentQuery = searchInput.value.trim().toLowerCase();
+        if (clearSearch) clearSearch.hidden = !currentQuery;
+        if (!catalogView.classList.contains("hidden")) {
+          renderCatalog();
+        } else if (currentQuery) {
+          window.location.hash = "#/";
+        }
+      });
+    }
+
+    if (resetSearchBtn) {
+      resetSearchBtn.addEventListener("click", () => {
+        currentFilter = "all";
+        currentQuery = "";
+        if (searchInput) searchInput.value = "";
+        document.querySelectorAll("[data-filter]").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-filter") === "all");
+        });
+        renderCatalog();
+      });
+    }
+
+    if (lightboxClose && lightboxDialog) {
+      lightboxDialog.addEventListener("close", () => html.classList.remove("lightbox-open"));
+      lightboxClose.addEventListener("click", () => lightboxDialog.close());
+      lightboxDialog.addEventListener("click", (ev) => {
+        if (ev.target === lightboxDialog) lightboxDialog.close();
+      });
+    }
+
+    window.addEventListener("hashchange", () => {
+      if (lightboxDialog && lightboxDialog.open) lightboxDialog.close();
+      if (window.HSUI) window.HSUI.transition(handleRoute);
+      else handleRoute();
+    });
+  }
+
+  function refreshAppData(appId) {
+    renderCatalog();
+    if (window.location.hash.toLowerCase() !== `#app=${appId}`) return;
+    // A background release check must not replace a review being written.
+    if (currentDetailTab === "reviews" || (lightboxDialog && lightboxDialog.open)) return;
+    renderDetail(appId);
+  }
+
+  async function syncHerMaxManifest() {
+    const endpoints = [
+      "https://hermax-dihz.vercel.app/version.json",
+      "https://hermax-app.web.app/version.json"
+    ];
+
+    for (const url of endpoints) {
+      try {
+        const res = await fetchWithTimeout(url, { cache: "no-store" });
+        if (!res.ok) continue;
+        const data = await res.json();
+        if (!data || !data.modVersionName) continue;
+
+        const hm = APPS.hermax;
+        hm.version = data.modVersionName;
+        if (data.baseVersion) {
+          hm.baseVersion = data.baseVersion;
+          hm.base = `MAX ${data.baseVersion}`;
+        }
+        if (data.sizeMb) hm.sizeMb = data.sizeMb;
+        if (data.apkUrl && /^https?:\/\//i.test(data.apkUrl)) hm.apkUrl = data.apkUrl;
+        if (data.sha256) hm.sha256 = data.sha256;
+        if (data.publishedAt) hm.publishedAt = data.publishedAt;
+        if (data.telegramUrl) hm.telegramUrl = data.telegramUrl;
+
+        hm.statusLabel = `v${hm.version} · Скачать`;
+        hm.tags = [hm.base, hm.sizeMb, hm.packageName];
+
+        if (Array.isArray(data.changelog) && data.changelog.length > 0) {
+          hm.changelog[0] = {
+            tag: `v${hm.version}`,
+            date: hm.publishedAt,
+            items: data.changelog
+          };
+        }
+
+        refreshAppData("hermax");
+        return;
+      } catch (_) {}
+    }
+  }
+
+  async function syncHerGramManifest() {
+    let data = null;
+    try {
+      const pRes = await fetchWithTimeout("/api/hergram-badges?action=version", { cache: "no-store" });
+      if (pRes.ok) {
+        const wrap = await pRes.json();
+        if (wrap && wrap.ok && wrap.version) data = wrap.version;
+      }
+    } catch (_) {}
+    if (!data) {
+      try {
+        const res = await fetchWithTimeout("https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/hergram/version.json", { cache: "no-store" });
+        if (res.ok) data = await res.json();
+      } catch (_) {}
+    }
+
+    const hg = APPS.hergram;
+    if (data && typeof data === "object") {
+      if (data.version) hg.version = String(data.version);
+      if (data.about_ru) hg.shortDesc = String(data.about_ru);
+      if (data.sizeMb) hg.sizeMb = String(data.sizeMb);
+      if (data.sha256) hg.sha256 = String(data.sha256);
+      if (data.publishedAt) hg.publishedAt = String(data.publishedAt);
+      if (data.telegramUrl) hg.telegramUrl = String(data.telegramUrl);
+      if (data.telegramLabel) hg.telegramLabel = String(data.telegramLabel);
+      const liveApk = data.apk || data.url || data.apkUrl || "";
+      if (liveApk || hg.apkUrl) {
+        if (typeof liveApk === "string" && /^https?:\/\//i.test(liveApk)) hg.apkUrl = liveApk;
+        hg.statusType = "available";
+        hg.statusLabel = `v${hg.version} · Скачать`;
+        hg.uploadNotice = "";
+      } else {
+        hg.statusLabel = `v${hg.version} · Собран`;
+      }
+      hg.tags = [hg.base, hg.sizeMb, hg.packageName];
+      if (Array.isArray(data.changelog) && data.changelog.length > 0) {
+        hg.changelog[0] = {
+          tag: `v${hg.version}`,
+          date: hg.publishedAt || "",
+          items: data.changelog
+        };
+      }
+      refreshAppData("hergram");
+      return;
+    }
+
+    try {
+      const ghRes = await fetchWithTimeout("https://api.github.com/repos/10dlz/HerGram/releases/latest", { cache: "no-store" });
+      if (!ghRes.ok) return;
+      const rel = await ghRes.json();
+      const tag = String(rel.tag_name || "").replace(/^v/i, "");
+      if (!tag) return;
+      hg.version = tag;
+      const apkAsset = (rel.assets || []).find((a) => String(a.name || "").toLowerCase().endsWith(".apk"));
+      if (apkAsset) {
+        hg.apkUrl = apkAsset.browser_download_url || hg.apkUrl;
+        if (apkAsset.size) hg.sizeMb = `${(apkAsset.size / (1024 * 1024)).toFixed(1)} МБ`;
+        if (typeof apkAsset.digest === "string" && apkAsset.digest.startsWith("sha256:")) {
+          hg.sha256 = apkAsset.digest.split(":", 2)[1];
+        }
+      }
+      if (rel.published_at) hg.publishedAt = String(rel.published_at).slice(0, 10);
+      hg.statusType = "available";
+      hg.statusLabel = `v${hg.version} · Скачать`;
+      hg.tags = [hg.base, hg.sizeMb, hg.packageName];
+      refreshAppData("hergram");
+    } catch (_) {}
+  }
+
+  async function syncHerTokManifest() {
+    try {
+      const res = await fetchWithTimeout("/hertok/version.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || !data.version) return;
+
+      const ht = APPS.hertok;
+      ht.version = data.version;
+      if (data.baseVersion) {
+        ht.baseVersion = data.baseVersion;
+        ht.base = `TikTok ${data.baseVersion}`;
+      }
+      if (data.sizeMb) ht.sizeMb = data.sizeMb;
+      if (data.publishedAt) ht.publishedAt = data.publishedAt;
+      if (data.sha256) ht.sha256 = data.sha256;
+      const liveApk = data.apkUrl || data.url || "";
+      if (typeof liveApk === "string" && /^https?:\/\//i.test(liveApk)) ht.apkUrl = liveApk;
+      if (typeof data.repoUrl === "string" && /^https?:\/\//i.test(data.repoUrl)) ht.repoUrl = data.repoUrl;
+      ht.statusType = "available";
+      ht.statusLabel = `v${ht.version} · Скачать`;
+      ht.tags = [ht.base, ht.sizeMb, ht.packageName];
+      refreshAppData("hertok");
+    } catch (_) {}
+  }
+
+  async function syncHerLauncherManifest() {
+    try {
+      const res = await fetchWithTimeout("/herlauncher/version.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || !data.version) return;
+
+      const hl = APPS.herlauncher;
+      hl.version = data.version;
+      if (data.sizeMb) hl.sizeMb = data.sizeMb;
+      if (data.publishedAt) hl.publishedAt = data.publishedAt;
+      if (data.sha256) hl.sha256 = data.sha256;
+      const liveApk = data.apkUrl || data.url || "";
+      if (typeof liveApk === "string" && /^https?:\/\//i.test(liveApk)) hl.apkUrl = liveApk;
+      if (typeof data.repoUrl === "string" && /^https?:\/\//i.test(data.repoUrl)) hl.repoUrl = data.repoUrl;
+      hl.statusType = "available";
+      hl.statusLabel = `v${hl.version} · Скачать`;
+      hl.tags = [hl.baseVersion, hl.sizeMb, hl.packageName];
+      refreshAppData("herlauncher");
+    } catch (_) {}
+  }
+
+  function initKittyEasterEggs() {
+    const peek = document.createElement("button");
+    peek.className = "kitty-peek";
+    peek.type = "button";
+    peek.title = "Мяу? Нажми!";
+    peek.setAttribute("aria-label", "Секретный котик HerStore");
+    peek.innerHTML = `<img src="assets/cats/kitty_h_lavender.webp" alt="Котик HerStore" />`;
+    peek.addEventListener("click", (ev) => {
+      playPurr();
+      spawnPaws(ev.clientX, ev.clientY);
+      window.location.hash = "#kitties";
+    });
+    document.body.appendChild(peek);
+
+    const brand = document.getElementById("brandHomeLink");
+    let taps = 0;
+    let tapTimer = null;
+    if (brand) {
+      brand.addEventListener("click", (ev) => {
+        taps += 1;
+        clearTimeout(tapTimer);
+        tapTimer = setTimeout(() => { taps = 0; }, 1400);
+        if (taps >= 5) {
+          ev.preventDefault();
+          taps = 0;
+          playPurr();
+          spawnPaws(ev.clientX, ev.clientY);
+          window.location.hash = "#kitties";
+        }
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        const v = searchInput.value.trim().toLowerCase();
+        if (v === "мяу" || v === "meow" || v === "kitty" || v === "кот") {
+          playPurr();
+          window.location.hash = "#kitties";
+        }
+      });
+    }
+  }
+
+  function initBotGate() {
+    // Do not block initial catalog or landing pages with a full-screen Turnstile modal
+    // so search crawlers and users from Google/Yandex can read content immediately.
+    const gate = document.getElementById("botGate");
+    if (gate) gate.classList.add("hidden");
+  }
+
+  if(window.HSMessages) window.HSMessages.configure({getUser,waitAuth:()=>authReady,getToken:async()=>{await authReady;return fbUser?fbUser.getIdToken():null;},notify:showSnackbar});
+  if(window.HSAccount) window.HSAccount.configure({getUser,notify:showSnackbar});
+  initTheme();
+  initBotGate();
+  initControls();
+  initKittyEasterEggs();
+  handleRoute();
+  syncHerMaxManifest();
+  syncHerGramManifest();
+  syncHerTokManifest();
+  syncHerLauncherManifest();
+})();
