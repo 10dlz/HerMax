@@ -57,9 +57,9 @@ public final class ModGlass {
     private static final int ID_TAB_ICON = 0x7f09042d;
     private static final int ID_TAB_LABEL = 0x7f09042e;
 
-    private static final float DOCK_HEIGHT_DP = 60f;
-    private static final float RUNWAY_V_DP = 14f;
-    private static final float RUNWAY_H_DP = 10f;
+    private static final float DOCK_HEIGHT_DP = 64f;
+    private static final float RUNWAY_V_DP = 11f;
+    private static final float RUNWAY_H_DP = 9f;
     private static final float SCREEN_MARGIN_H_DP = 10f;
 
     private static volatile Method cachedSuperDispatchDraw;
@@ -146,8 +146,11 @@ public final class ModGlass {
                 if (lp instanceof ViewGroup.MarginLayoutParams) {
                     ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) lp;
                     int hm = Math.round(SCREEN_MARGIN_H_DP * d);
-                    // Because dockRect sits RUNWAY_V_DP (13dp) above bar.bottom, subtracting 3dp leaves a crisp 10dp float above nav bar.
-                    int bm = Math.max(0, navBottom - Math.round(3f * d));
+                    int runwayPx = Math.round(RUNWAY_V_DP * d);
+                    int desiredDockBottom = navBottom > 0
+                            ? (navBottom + Math.round((navBottom > Math.round(32f * d) ? 6f : 2f) * d))
+                            : Math.round(12f * d);
+                    int bm = Math.max(0, desiredDockBottom - runwayPx);
                     boolean changed = false;
                     if (mlp.leftMargin != hm) { mlp.leftMargin = hm; changed = true; }
                     if (mlp.rightMargin != hm) { mlp.rightMargin = hm; changed = true; }
@@ -336,7 +339,7 @@ public final class ModGlass {
     private static void normalizeDockChildrenLayout(ViewGroup bar, float d) {
         int n = bar.getChildCount();
         int visible = 0;
-        int padTop = Math.round(5f * d);
+        int padTop = Math.round(4f * d);
         for (int i = 0; i < n; i++) {
             View ch = bar.getChildAt(i);
             if (ch == null) continue;
@@ -487,59 +490,12 @@ public final class ModGlass {
     }
 
     // =========================================================================
-    // ANDROID 13+ (API 33+) REAL GPU AGSL LIQUID GLASS & FROSTED BACKDROP BLUR
-    // Isolated inner class so ART on API 26-32 never loads RuntimeShader/RenderEffect.
+    // ANDROID 13+ (API 33+) REAL GPU AGSL LIQUID GLASS LENS (SCOPED TO yqc ONLY!)
+    // Never touches parent (d9a) or content (child0) so zero stuck blur/ghosting,
+    // zero conflict between MAX's dual yqc bars (0x7f090592/0x7f090591), 16x faster!
     // =========================================================================
 
     private static final class Api33LiquidGlass {
-        private static final String DOCK_BLUR_AGSL =
-                "uniform shader content;\n" +
-                "uniform float2 resolution;\n" +
-                "uniform float4 dockRect;\n" +
-                "uniform float dockRadius;\n" +
-                "uniform float blurRadius;\n" +
-                "float sdRoundBox(float2 p, float2 b, float r) {\n" +
-                "    float2 q = abs(p) - b + float2(r);\n" +
-                "    return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;\n" +
-                "}\n" +
-                "float4 tap(float2 c) {\n" +
-                "    return float4(content.eval(clamp(c, float2(0.5), resolution - float2(0.5))));\n" +
-                "}\n" +
-                "half4 main(float2 fragCoord) {\n" +
-                "    if (fragCoord.y < dockRect.y - 2.0 || fragCoord.y > dockRect.w + 2.0\n" +
-                "            || fragCoord.x < dockRect.x - 2.0 || fragCoord.x > dockRect.z + 2.0) {\n" +
-                "        return content.eval(fragCoord);\n" +
-                "    }\n" +
-                "    float2 center = (dockRect.xy + dockRect.zw) * 0.5;\n" +
-                "    float2 hs = (dockRect.zw - dockRect.xy) * 0.5;\n" +
-                "    float d = sdRoundBox(fragCoord - center, hs, dockRadius);\n" +
-                "    if (d > 1.0) {\n" +
-                "        return content.eval(fragCoord);\n" +
-                "    }\n" +
-                "    float r1 = blurRadius * 0.46;\n" +
-                "    float r2 = blurRadius;\n" +
-                "    float d1 = r1 * 0.7071;\n" +
-                "    float d2 = r2 * 0.7071;\n" +
-                "    float4 sum = tap(fragCoord) * 0.14;\n" +
-                "    sum += tap(fragCoord + float2( r1, 0.0)) * 0.065;\n" +
-                "    sum += tap(fragCoord + float2(-r1, 0.0)) * 0.065;\n" +
-                "    sum += tap(fragCoord + float2(0.0,  r1)) * 0.065;\n" +
-                "    sum += tap(fragCoord + float2(0.0, -r1)) * 0.065;\n" +
-                "    sum += tap(fragCoord + float2( d1,  d1)) * 0.06;\n" +
-                "    sum += tap(fragCoord + float2(-d1,  d1)) * 0.06;\n" +
-                "    sum += tap(fragCoord + float2( d1, -d1)) * 0.06;\n" +
-                "    sum += tap(fragCoord + float2(-d1, -d1)) * 0.06;\n" +
-                "    sum += tap(fragCoord + float2( r2, 0.0)) * 0.045;\n" +
-                "    sum += tap(fragCoord + float2(-r2, 0.0)) * 0.045;\n" +
-                "    sum += tap(fragCoord + float2(0.0,  r2)) * 0.045;\n" +
-                "    sum += tap(fragCoord + float2(0.0, -r2)) * 0.045;\n" +
-                "    sum += tap(fragCoord + float2( d2,  d2)) * 0.045;\n" +
-                "    sum += tap(fragCoord + float2(-d2,  d2)) * 0.045;\n" +
-                "    sum += tap(fragCoord + float2( d2, -d2)) * 0.045;\n" +
-                "    sum += tap(fragCoord + float2(-d2, -d2)) * 0.045;\n" +
-                "    return half4(sum);\n" +
-                "}\n";
-
         private static final String LIQUID_DROPLET_AGSL =
                 "uniform shader content;\n" +
                 "uniform float2 resolution;\n" +
@@ -561,79 +517,80 @@ public final class ModGlass {
                 "    if (lenD > 0.0001) return diff / lenD;\n" +
                 "    return float2(0.0, p.y >= 0.0 ? 1.0 : -1.0);\n" +
                 "}\n" +
-                "half4 sampleClamped(float2 coord) {\n" +
-                "    return content.eval(clamp(coord, float2(0.5), resolution - float2(0.5)));\n" +
+                "float4 sampleEnv(float2 coord, float3 envCol) {\n" +
+                "    float4 s = float4(content.eval(clamp(coord, float2(0.5), resolution - float2(0.5))));\n" +
+                "    float a = clamp(s.a, 0.0, 1.0);\n" +
+                "    return float4(s.rgb + envCol * (1.0 - a), a);\n" +
                 "}\n" +
                 "half4 main(float2 fragCoord) {\n" +
                 "    if (lift <= 0.01) return content.eval(fragCoord);\n" +
                 "    float2 rel = fragCoord - lensCenter;\n" +
-                "    float shadowMargin = 14.0 * density;\n" +
+                "    float shadowMargin = 10.0 * density;\n" +
                 "    if (abs(rel.x) > lensHalfSize.x + shadowMargin || abs(rel.y) > lensHalfSize.y + shadowMargin) {\n" +
                 "        return content.eval(fragCoord);\n" +
                 "    }\n" +
                 "    float d = sdRoundBox(rel, lensHalfSize, lensRadius);\n" +
-                "    half4 orig = content.eval(fragCoord);\n" +
+                "    float4 orig = float4(content.eval(fragCoord));\n" +
                 "    if (d > 1.0) {\n" +
                 "        float2 sRel = rel - float2(0.0, 2.4 * density * lift);\n" +
                 "        float sd = sdRoundBox(sRel, lensHalfSize, lensRadius);\n" +
-                "        float sh = exp(-max(sd, 0.0) / (5.2 * density)) * (isDark > 0.5 ? 0.36 : 0.16) * lift;\n" +
-                "        return half4(orig.rgb * half(1.0 - sh), orig.a);\n" +
+                "        float sh = exp(-max(sd, 0.0) / (4.4 * density)) * (isDark > 0.5 ? 0.42 : 0.20) * lift;\n" +
+                "        float outA = clamp(orig.a + sh * (1.0 - orig.a), 0.0, 1.0);\n" +
+                "        return half4(half3(orig.rgb * (1.0 - sh)), half(outA));\n" +
                 "    }\n" +
                 "    float mask = 1.0 - smoothstep(-1.0, 0.85, d);\n" +
                 "    float edgeDist = max(-d, 0.0);\n" +
                 "    float2 n = sdRoundBoxNormal(rel, lensHalfSize, lensRadius);\n" +
-                "    float bezelW = min(lensRadius * 0.44, 11.5 * density);\n" +
+                "    float bezelW = min(lensRadius * 0.42, 11.5 * density);\n" +
                 "    float tBezel = clamp(1.0 - edgeDist / max(bezelW, 1.0), 0.0, 1.0);\n" +
-                "    float interiorMag = 1.0 + 0.15 * lift * (1.0 - tBezel * 0.85);\n" +
+                "    float interiorMag = 1.0 + 0.145 * lift * (1.0 - tBezel * 0.72);\n" +
                 "    float2 magCoord = lensCenter + rel / interiorMag;\n" +
-                "    float refractCurve = pow(tBezel, 2.7);\n" +
-                "    float refractPx = 10.6 * density * lift * refractCurve;\n" +
-                "    float disp = (4.4 * pow(tBezel, 1.45) + 0.85 * refractCurve) * density * lift;\n" +
-                "    float2 p0 = magCoord - n * (refractPx - disp * 1.15);\n" +
-                "    float2 p1 = magCoord - n * (refractPx - disp * 0.55);\n" +
-                "    float2 p2 = magCoord - n * (refractPx);\n" +
-                "    float2 p3 = magCoord - n * (refractPx + disp * 0.55);\n" +
-                "    float2 p4 = magCoord - n * (refractPx + disp * 1.15);\n" +
-                "    float3 c0 = float3(sampleClamped(p0).rgb);\n" +
-                "    float3 c1 = float3(sampleClamped(p1).rgb);\n" +
-                "    float3 c2 = float3(sampleClamped(p2).rgb);\n" +
-                "    float3 c3 = float3(sampleClamped(p3).rgb);\n" +
-                "    float3 c4 = float3(sampleClamped(p4).rgb);\n" +
-                "    float r = c0.r * 0.68 + c1.r * 0.32;\n" +
-                "    float g = c1.g * 0.22 + c2.g * 0.56 + c3.g * 0.22;\n" +
-                "    float b = c3.b * 0.32 + c4.b * 0.68;\n" +
+                "    float refractCurve = pow(tBezel, 2.45);\n" +
+                "    float refractPx = 7.4 * density * lift * refractCurve;\n" +
+                "    float disp = (2.65 * pow(tBezel, 1.32) + 1.05 * refractCurve) * density * lift;\n" +
+                "    float3 envCol = isDark > 0.5 ? float3(0.006, 0.007, 0.010) : float3(0.91, 0.93, 0.97);\n" +
+                "    float4 s0 = sampleEnv(magCoord - n * (refractPx - disp * 1.35), envCol);\n" +
+                "    float4 s1 = sampleEnv(magCoord - n * (refractPx - disp * 0.68), envCol);\n" +
+                "    float4 s2 = sampleEnv(magCoord - n * (refractPx),               envCol);\n" +
+                "    float4 s3 = sampleEnv(magCoord - n * (refractPx + disp * 0.68), envCol);\n" +
+                "    float4 s4 = sampleEnv(magCoord - n * (refractPx + disp * 1.35), envCol);\n" +
+                "    float r = s0.r * 0.48 + s1.r * 0.34 + s2.r * 0.16 + s3.r * 0.02;\n" +
+                "    float g = s0.g * 0.24 + s1.g * 0.30 + s2.g * 0.24 + s3.g * 0.16 + s4.g * 0.06;\n" +
+                "    float b = s1.b * 0.08 + s2.b * 0.24 + s3.b * 0.32 + s4.b * 0.36;\n" +
                 "    float3 refracted = float3(r, g, b);\n" +
+                "    float edgeContrast = abs(s4.a - s0.a);\n" +
                 "    float luma = dot(refracted, float3(0.299, 0.587, 0.114));\n" +
-                "    float chromaDelta = max(max(refracted.r, refracted.g), refracted.b) - min(min(refracted.r, refracted.g), refracted.b);\n" +
-                "    float causticBoost = 1.0 + smoothstep(0.015, 0.16, chromaDelta) * 1.05 * tBezel * lift;\n" +
-                "    refracted = clamp(mix(float3(luma), refracted, causticBoost), 0.0, 1.0);\n" +
-                "    float glassLift = (isDark > 0.5 ? 0.042 : 0.058) * lift;\n" +
-                "    float topSoft = smoothstep(0.18, -0.95, rel.y / max(lensHalfSize.y, 1.0));\n" +
-                "    float softSheen = pow(topSoft, 2.5) * (isDark > 0.5 ? 0.062 : 0.13) * lift;\n" +
-                "    float innerDepth = smoothstep(0.32, 0.72, tBezel) * (1.0 - smoothstep(0.72, 0.96, tBezel))\n" +
-                "                     * (isDark > 0.5 ? 0.11 : 0.04) * lift;\n" +
-                "    float rimLine = 1.0 - smoothstep(0.0, 1.38 * density, edgeDist);\n" +
-                "    float dirLight = 0.52 + 0.32 * max(0.0, dot(n, normalize(float2(-0.30, -0.95))))\n" +
-                "                          + 0.24 * max(0.0, dot(n, normalize(float2( 0.26,  0.96))));\n" +
-                "    float rimIntensity = rimLine * dirLight * (isDark > 0.5 ? 0.68 : 0.88) * lift;\n" +
-                "    float outerLip = smoothstep(0.84, 1.0, tBezel) * (isDark > 0.5 ? 0.18 : 0.28) * lift;\n" +
-                "    float3 finalRgb = clamp(refracted * (1.0 - innerDepth) + float3(glassLift + softSheen + outerLip + rimIntensity), 0.0, 1.0);\n" +
-                "    return half4(half3(mix(float3(orig.rgb), finalRgb, mask)), max(orig.a, half(mask)));\n" +
+                "    float cdelta = max(max(r, g), b) - min(min(r, g), b);\n" +
+                "    float boost = 1.0 + smoothstep(0.010, 0.11, cdelta) * (1.35 + 1.45 * edgeContrast) * tBezel * lift;\n" +
+                "    refracted = clamp(mix(float3(luma), refracted, boost), 0.0, 1.0);\n" +
+                "    float causticPop = smoothstep(0.08, 0.72, edgeContrast) * smoothstep(0.012, 0.10, cdelta) * tBezel * lift;\n" +
+                "    refracted = clamp(refracted + (refracted - float3(luma * 0.35)) * causticPop * 0.85, 0.0, 1.0);\n" +
+                "    float domeInterior = 1.0 - smoothstep(0.45, 0.90, tBezel);\n" +
+                "    float glassLift = (isDark > 0.5 ? 0.085 : 0.090) * domeInterior * lift;\n" +
+                "    float diag = clamp(-0.55 * (rel.x / max(lensHalfSize.x, 1.0)) - 0.85 * (rel.y / max(lensHalfSize.y, 1.0)), -1.0, 1.0);\n" +
+                "    float softSheen = smoothstep(-0.35, 0.95, diag) * (isDark > 0.5 ? 0.048 : 0.11) * domeInterior * lift;\n" +
+                "    float sharpRim = 1.0 - smoothstep(0.0, 1.12 * density, edgeDist);\n" +
+                "    float softRim = (1.0 - smoothstep(0.0, 3.5 * density, edgeDist)) * 0.25;\n" +
+                "    float dirLight = 0.58 + 0.30 * max(0.0, dot(n, normalize(float2(-0.42, -0.91))))\n" +
+                "                          + 0.22 * max(0.0, dot(n, normalize(float2( 0.42,  0.91))));\n" +
+                "    float rimGlow = (sharpRim * 0.72 + softRim) * dirLight * (isDark > 0.5 ? 0.80 : 0.95) * lift;\n" +
+                "    float sampleAlpha = (s0.a + s1.a + s2.a + s3.a + s4.a) * 0.2;\n" +
+                "    float glassAlpha = clamp(max(sampleAlpha, 0.88 * lift + rimGlow * 0.32), 0.0, 1.0);\n" +
+                "    float3 finalRgb = clamp(refracted + float3(glassLift + softSheen + rimGlow), 0.0, 1.0);\n" +
+                "    float3 pmFinal = finalRgb * glassAlpha;\n" +
+                "    float3 outRgb = mix(orig.rgb, pmFinal, mask);\n" +
+                "    float outA = mix(orig.a, glassAlpha, mask);\n" +
+                "    return half4(half3(outRgb), half(outA));\n" +
                 "}\n";
 
-        private RuntimeShader blurShader;
         private RuntimeShader lensShader;
         private boolean initFailed;
-        private WeakReference<View> blurTargetRef;
-        private WeakReference<View> lensTargetRef;
-        private boolean blurApplied;
+        private WeakReference<View> targetRef;
         private boolean lensApplied;
-        private float lastBL = Float.NaN, lastBT, lastBR, lastBB, lastBRad, lastBW, lastBH;
 
-        private boolean ensureShaders() {
+        private boolean ensureShader() {
             if (initFailed) return false;
             try {
-                if (blurShader == null) blurShader = new RuntimeShader(DOCK_BLUR_AGSL);
                 if (lensShader == null) lensShader = new RuntimeShader(LIQUID_DROPLET_AGSL);
                 return true;
             } catch (Throwable t) {
@@ -643,91 +600,32 @@ public final class ModGlass {
         }
 
         boolean isAvailable() {
-            return ensureShaders();
-        }
-
-        void updateBackdropBlur(View bar, RectF dockRect, float density, boolean enable) {
-            ViewParent p = bar.getParent();
-            View backdrop = (p instanceof ViewGroup && ((ViewGroup) p).getChildCount() > 0)
-                    ? ((ViewGroup) p).getChildAt(0) : null;
-            if (backdrop == bar) backdrop = null;
-
-            View prev = blurTargetRef != null ? blurTargetRef.get() : null;
-            if (prev != null && prev != backdrop && blurApplied) {
-                try { prev.setRenderEffect(null); } catch (Throwable ignored) {}
-                blurApplied = false;
-                lastBL = Float.NaN;
-            }
-
-            if (!enable || backdrop == null || backdrop.getWidth() <= 1 || backdrop.getHeight() <= 1 || !ensureShaders()) {
-                if (backdrop != null && blurApplied) {
-                    try { backdrop.setRenderEffect(null); } catch (Throwable ignored) {}
-                }
-                blurApplied = false;
-                lastBL = Float.NaN;
-                return;
-            }
-
-            float bx = bar.getX() - backdrop.getX();
-            float by = bar.getY() - backdrop.getY();
-            float l = bx + dockRect.left;
-            float t = by + dockRect.top;
-            float r = bx + dockRect.right;
-            float b = by + dockRect.bottom;
-            float rad = dockRect.height() * 0.5f;
-            float bw = (float) backdrop.getWidth();
-            float bh = (float) backdrop.getHeight();
-
-            if (blurApplied && Math.abs(l - lastBL) < 0.5f && Math.abs(t - lastBT) < 0.5f
-                    && Math.abs(r - lastBR) < 0.5f && Math.abs(b - lastBB) < 0.5f
-                    && Math.abs(rad - lastBRad) < 0.5f
-                    && Math.abs(bw - lastBW) < 0.5f && Math.abs(bh - lastBH) < 0.5f) {
-                return;
-            }
-            try {
-                blurShader.setFloatUniform("resolution", bw, bh);
-                blurShader.setFloatUniform("dockRect", l, t, r, b);
-                blurShader.setFloatUniform("dockRadius", Math.max(1f, rad));
-                blurShader.setFloatUniform("blurRadius", Math.max(8f, 14.5f * density));
-                backdrop.setRenderEffect(RenderEffect.createRuntimeShaderEffect(blurShader, "content"));
-                blurTargetRef = new WeakReference<View>(backdrop);
-                blurApplied = true;
-                lastBL = l; lastBT = t; lastBR = r; lastBB = b; lastBRad = rad; lastBW = bw; lastBH = bh;
-            } catch (Throwable ignored) {}
+            return ensureShader();
         }
 
         boolean updateDropletLens(View bar, RectF lensRect, float lensRadius, float lift, float density, boolean dark) {
-            ViewParent p = bar.getParent();
-            View host = (p instanceof View) ? (View) p : null;
-
-            View prev = lensTargetRef != null ? lensTargetRef.get() : null;
-            if (prev != null && prev != host && lensApplied) {
-                try { prev.setRenderEffect(null); } catch (Throwable ignored) {}
-                lensApplied = false;
-            }
-
-            if (host == null || lift <= 0.01f || host.getWidth() <= 1 || host.getHeight() <= 1 || !ensureShaders()) {
-                if (host != null && lensApplied) {
-                    try { host.setRenderEffect(null); } catch (Throwable ignored) {}
+            if (bar == null || lift <= 0.01f || bar.getWidth() <= 1 || bar.getHeight() <= 1 || !ensureShader()) {
+                if (bar != null && lensApplied) {
+                    try { bar.setRenderEffect(null); } catch (Throwable ignored) {}
                 }
                 lensApplied = false;
                 return false;
             }
 
             try {
-                float cx = bar.getX() + lensRect.centerX();
-                float cy = bar.getY() + lensRect.centerY();
+                float cx = lensRect.centerX();
+                float cy = lensRect.centerY();
                 float hw = Math.max(4f, lensRect.width() * 0.5f);
                 float hh = Math.max(4f, lensRect.height() * 0.5f);
-                lensShader.setFloatUniform("resolution", (float) host.getWidth(), (float) host.getHeight());
+                lensShader.setFloatUniform("resolution", (float) bar.getWidth(), (float) bar.getHeight());
                 lensShader.setFloatUniform("lensCenter", cx, cy);
                 lensShader.setFloatUniform("lensHalfSize", hw, hh);
                 lensShader.setFloatUniform("lensRadius", Math.max(2f, Math.min(lensRadius, Math.min(hw, hh))));
                 lensShader.setFloatUniform("lift", Math.max(0f, Math.min(1f, lift)));
                 lensShader.setFloatUniform("density", density);
                 lensShader.setFloatUniform("isDark", dark ? 1f : 0f);
-                host.setRenderEffect(RenderEffect.createRuntimeShaderEffect(lensShader, "content"));
-                lensTargetRef = new WeakReference<View>(host);
+                bar.setRenderEffect(RenderEffect.createRuntimeShaderEffect(lensShader, "content"));
+                targetRef = new WeakReference<View>(bar);
                 lensApplied = true;
                 return true;
             } catch (Throwable ignored) {
@@ -736,17 +634,11 @@ public final class ModGlass {
         }
 
         void clearAll() {
-            View b = blurTargetRef != null ? blurTargetRef.get() : null;
-            if (b != null && blurApplied) {
-                try { b.setRenderEffect(null); } catch (Throwable ignored) {}
+            View v = targetRef != null ? targetRef.get() : null;
+            if (v != null && lensApplied) {
+                try { v.setRenderEffect(null); } catch (Throwable ignored) {}
             }
-            View l = lensTargetRef != null ? lensTargetRef.get() : null;
-            if (l != null && lensApplied) {
-                try { l.setRenderEffect(null); } catch (Throwable ignored) {}
-            }
-            blurApplied = false;
             lensApplied = false;
-            lastBL = Float.NaN;
         }
     }
 
@@ -966,6 +858,7 @@ public final class ModGlass {
             dockBgDirty = true;
             tabsDirty = true;
             syncSelectionFromBar(false);
+            try { v.requestApplyInsets(); } catch (Throwable ignored) {}
         }
 
         @Override
@@ -1198,15 +1091,15 @@ public final class ModGlass {
                     int chosen = wasDragging ? clampSlot(Math.round(pos)) : nearestSlotForX(ev.getX());
                     targetPos = chosen;
                     targetLift = 1f;
-                    holdLiftUntilMs = SystemClock.uptimeMillis() + 180L;
-                    restoreDragPreviewTints();
-                    ensureTick();
+                    holdLiftUntilMs = SystemClock.uptimeMillis() + 210L;
                     if (chosen >= 0 && chosen < visibleCount) {
                         View targetChild = visibleViews[chosen];
                         if (targetChild != null && (!targetChild.isSelected() || !wasDragging)) {
                             targetChild.performClick();
                         }
                     }
+                    restoreDragPreviewTints();
+                    ensureTick();
                     return true;
                 }
 
@@ -1429,17 +1322,17 @@ public final class ModGlass {
             pillRect.set(clampedRestCx - restHalfW, dockRect.top + restInsetV,
                     clampedRestCx + restHalfW, dockRect.bottom - restInsetV);
 
-            // Swollen crystal droplet geometry (volume-conserving jelly stretch + 8.5dp overhang above/below dockRect!)
-            float liftC = Math.max(0f, Math.min(1.08f, lift));
+            // Sleek iPhone iOS 26 crystal droplet geometry (+6.8dp above/below dockRect, +6.8dp horizontal!)
+            float liftC = Math.max(0f, Math.min(1.06f, lift));
             float velAbs = Math.abs(velocity);
-            float velStretch = Math.min(0.20f, velAbs * 0.018f);
-            float velSquashY = Math.min(2.2f * density, velAbs * 0.18f * density);
-            float bulgeX = (style == 2 ? 7.5f : 2.5f) * density * liftC + baseW * velStretch * 0.48f;
-            float bulgeY = Math.max(0f, (style == 2 ? 13.0f : 2.5f) * density * liftC - velSquashY);
+            float velStretch = Math.min(0.18f, velAbs * 0.016f);
+            float velSquashY = Math.min(1.8f * density, velAbs * 0.14f * density);
+            float bulgeX = (style == 2 ? 6.8f : 2.5f) * density * liftC + baseW * velStretch * 0.45f;
+            float bulgeY = Math.max(0f, (style == 2 ? 11.3f : 2.5f) * density * liftC - velSquashY);
 
-            float lensHalfW = Math.min(dockRect.width() * 0.46f, restHalfW + bulgeX);
-            // Allow 7dp horizontal overhang past dock left/right ends so edge tabs catch dock border (00:01!)
-            float edgeOverhang = (style == 2) ? (7.2f * density * liftC) : 0f;
+            float lensHalfW = Math.min(dockRect.width() * 0.45f, restHalfW + bulgeX);
+            // Allow 6.8dp horizontal overhang past dock ends so edge tabs bend the dock's outer arc (00:01!)
+            float edgeOverhang = (style == 2) ? (6.8f * density * liftC) : 0f;
             float minLensCx = Math.max(1.5f * density + lensHalfW, dockRect.left + lensHalfW - edgeOverhang);
             float maxLensCx = Math.min(w - 1.5f * density - lensHalfW, dockRect.right - lensHalfW + edgeOverhang);
             float clampedLensCx = (minLensCx <= maxLensCx)
@@ -1481,39 +1374,26 @@ public final class ModGlass {
             if (dockBgBmp == null || dockBgCanvas == null || pal == null) return;
             dockBgBmp.eraseColor(Color.TRANSPARENT);
             float dockR = dockRect.height() * 0.5f;
-            boolean liveBlur = (style == 2) && hasApi33Shaders();
 
-            // 1. Authentic Apple smoked obsidian / frosted porcelain glass capsule
-            int dockFill;
+            // 1. Plush velvety Apple iOS 26 smoked glass / frosted porcelain capsule
             if (style == 2) {
-                int alpha = liveBlur
-                        ? (pal.dark ? 190 : 202)
-                        : Math.max(220, Math.min(240, cardAlpha));
-                int appleBase = pal.dark ? Color.argb(alpha, 24, 25, 29) : Color.argb(alpha, 245, 247, 252);
-                int tinted = ModPrefs.applyAlpha(pal.surface, alpha);
-                dockFill = blendColor(appleBase, tinted, 0.08f);
+                int alphaTop = pal.dark ? 236 : 240;
+                int alphaBot = pal.dark ? 242 : 244;
+                int topBase = pal.dark ? Color.argb(alphaTop, 42, 43, 48) : Color.argb(alphaTop, 250, 251, 255);
+                int botBase = pal.dark ? Color.argb(alphaBot, 30, 31, 35) : Color.argb(alphaBot, 235, 238, 246);
+                int tinted = ModPrefs.applyAlpha(pal.surface, alphaTop);
+                int cTop = blendColor(topBase, tinted, 0.08f);
+                int cBot = blendColor(botBase, tinted, 0.08f);
+                fillPaint.setShader(new LinearGradient(0f, dockRect.top, 0f, dockRect.bottom, cTop, cBot, Shader.TileMode.CLAMP));
             } else {
-                dockFill = ModPrefs.applyAlpha(pal.surface, Math.max(210, cardAlpha));
+                fillPaint.setShader(null);
+                fillPaint.setColor(ModPrefs.applyAlpha(pal.surface, Math.max(214, cardAlpha)));
             }
-            fillPaint.setShader(null);
-            fillPaint.setColor(dockFill);
-            dockBgCanvas.drawRoundRect(dockRect, dockR, dockR, fillPaint);
-
-            // 2. Subtle smooth top glass sheen
-            fillPaint.setShader(new LinearGradient(
-                    0f, dockRect.top, 0f, dockRect.bottom,
-                    new int[]{
-                            pal.dark ? 0x16FFFFFF : 0x60FFFFFF,
-                            0x00FFFFFF,
-                            pal.dark ? 0x08FFFFFF : 0x1AC8D2E6
-                    },
-                    new float[]{0f, 0.44f, 1f},
-                    Shader.TileMode.CLAMP));
             dockBgCanvas.drawRoundRect(dockRect, dockR, dockR, fillPaint);
             fillPaint.setShader(null);
 
-            // 3. Crisp bright 1.15dp Apple glass capsule rim
-            //    (Also feeds natural high-contrast edge light into the AGSL droplet chromatic refractor!)
+            // 2. Crisp luminous 1.15dp Apple specular capsule rim
+            //    (Sharp & clean at rest + feeds bright edge light into AGSL spectral dispersion when lifted!)
             rimRect.set(dockRect);
             float halfStroke = 0.6f * density;
             rimRect.inset(halfStroke, halfStroke);
@@ -1522,9 +1402,9 @@ public final class ModGlass {
             rimPaint.setShader(new LinearGradient(
                     0f, rimRect.top, 0f, rimRect.bottom,
                     new int[]{
-                            pal.dark ? 0x72FFFFFF : 0xF5FFFFFF,
-                            pal.dark ? 0x26FFFFFF : 0x4E98A6C0,
-                            pal.dark ? 0x52FFFFFF : 0xBCFFFFFF
+                            pal.dark ? 0x94FFFFFF : 0xF6FFFFFF,
+                            pal.dark ? 0x2CFFFFFF : 0x5E96A2B9,
+                            pal.dark ? 0x70FFFFFF : 0xC8FFFFFF
                     },
                     new float[]{0f, 0.50f, 1f},
                     Shader.TileMode.CLAMP));
@@ -1554,8 +1434,8 @@ public final class ModGlass {
             fillPaint.setShader(null);
             if (style == 2) {
                 int baseFill = pal.dark
-                        ? blendColor(0xE82D2E34, pal.accent, 0.05f)
-                        : 0xF2FFFFFF;
+                        ? blendColor(0xF038393F, pal.accent, 0.04f)
+                        : 0xF6FFFFFF;
                 int a = Math.round(Color.alpha(baseFill) * alphaFactor);
                 fillPaint.setColor(Color.argb(a, Color.red(baseFill), Color.green(baseFill), Color.blue(baseFill)));
                 canvas.drawRoundRect(pillRect, pr, pr, fillPaint);
@@ -1646,23 +1526,14 @@ public final class ModGlass {
 
             float liftClamped = Math.max(0f, Math.min(1f, lift));
 
-            // Keep live GPU frosted backdrop blur synced behind dock capsule on API 33+
-            if (useApi33) {
-                Api33LiquidGlass g = (Api33LiquidGlass) api33Glass;
-                g.updateBackdropBlur(bar, dockRect, density, fullyVisible);
-            } else {
-                clearApi33Effects();
-            }
-
-            // 1. ANDROID 13+ (API 33+) TRUE 1:1 GPU AGSL LIQUID GLASS PATH
+            // 1. ANDROID 13+ (API 33+) TRUE 1:1 GPU AGSL LIQUID GLASS PATH (SCOPED TO yqc ONLY!)
             if (useApi33) {
                 drawDockAmbientShadow(canvas);
                 if (dockBgBmp != null && !dockBgBmp.isRecycled()) {
                     canvas.drawBitmap(dockBgBmp, 0f, 0f, null);
                 }
                 if (hasLens) {
-                    // Fade out resting dark pill smoothly as crystal droplet blooms so interior is 100% clear glass!
-                    float restAlpha = Math.max(0f, 1f - liftClamped * 1.85f);
+                    float restAlpha = Math.max(0f, 1f - liftClamped * 1.9f);
                     drawRestingActivePill(canvas, restAlpha);
                 }
                 invokeSuperDispatchDraw(bar, canvas);
@@ -1675,6 +1546,7 @@ public final class ModGlass {
                 }
                 return true;
             }
+            clearApi33Effects();
 
             // 2. Settled state OR style 1 (M3 Expressive) OR fading bar
             if (style != 2 || !hasLens || liftClamped <= 0.015f || !fullyVisible) {

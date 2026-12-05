@@ -25,7 +25,7 @@
     .end annotation
 .end field
 
-.field private static final DOCK_HEIGHT_DP:F = 60.0f
+.field private static final DOCK_HEIGHT_DP:F = 64.0f
 
 .field private static final ID_TAB_ICON:I = 0x7f09042d
 
@@ -35,9 +35,9 @@
 
 .field public static final KEY_HIDE_CONTACTS_TAB:Ljava/lang/String; = "hide_contacts_tab"
 
-.field private static final RUNWAY_H_DP:F = 10.0f
+.field private static final RUNWAY_H_DP:F = 9.0f
 
-.field private static final RUNWAY_V_DP:F = 14.0f
+.field private static final RUNWAY_V_DP:F = 11.0f
 
 .field private static final SCREEN_MARGIN_H_DP:F = 10.0f
 
@@ -2068,44 +2068,48 @@
 
     iget v1, v1, Landroid/util/DisplayMetrics;->density:F
 
-    const/high16 v2, 0x41600000    # 14.0f
+    const/high16 v2, 0x41300000    # 11.0f
 
     mul-float/2addr v2, v1
 
     invoke-static {v2}, Ljava/lang/Math;->round(F)I
 
-    move-result v3
-
-    invoke-static {v2}, Ljava/lang/Math;->round(F)I
-
     move-result v2
+
+    const/high16 v3, 0x41500000    # 13.0f
+
+    mul-float/2addr v3, v1
+
+    invoke-static {v3}, Ljava/lang/Math;->round(F)I
+
+    move-result v3
 
     invoke-virtual {p0}, Landroid/view/View;->getPaddingLeft()I
 
     move-result v4
 
-    if-ne v4, v2, :cond_3
+    if-ne v4, v3, :cond_3
 
     invoke-virtual {p0}, Landroid/view/View;->getPaddingTop()I
 
     move-result v4
 
-    if-ne v4, v3, :cond_3
+    if-ne v4, v2, :cond_3
 
     invoke-virtual {p0}, Landroid/view/View;->getPaddingRight()I
 
     move-result v4
 
-    if-ne v4, v2, :cond_3
+    if-ne v4, v3, :cond_3
 
     invoke-virtual {p0}, Landroid/view/View;->getPaddingBottom()I
 
     move-result v4
 
-    if-eq v4, v3, :cond_4
+    if-eq v4, v2, :cond_4
 
     :cond_3
-    invoke-virtual {p0, v2, v3, v2, v3}, Landroid/view/View;->setPadding(IIII)V
+    invoke-virtual {p0, v3, v2, v3, v2}, Landroid/view/View;->setPadding(IIII)V
 
     :cond_4
     instance-of v2, p0, Landroid/view/ViewGroup;
@@ -2117,7 +2121,7 @@
     invoke-static {p0, v1}, Lher/mod/ModGlass;->normalizeDockChildrenLayout(Landroid/view/ViewGroup;F)V
 
     :cond_5
-    const/high16 p0, 0x42b00000    # 88.0f
+    const/high16 p0, 0x42ac0000    # 86.0f
 
     mul-float/2addr v1, p0
 
@@ -2144,7 +2148,7 @@
 
     nop
 
-    const/high16 v1, 0x40a00000    # 5.0f
+    const/high16 v1, 0x40800000    # 4.0f
 
     mul-float/2addr p1, v1
 
@@ -2699,7 +2703,7 @@
 .end method
 
 .method public static styleBottomBar(Landroid/view/View;)V
-    .locals 13
+    .locals 14
 
     const-string v0, ":"
 
@@ -2913,12 +2917,12 @@
     invoke-virtual {p0, v1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     :cond_8
-    goto/16 :goto_3
+    goto/16 :goto_5
 
     :cond_9
     invoke-virtual {p0, v8, v10}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
 
-    goto/16 :goto_3
+    goto/16 :goto_5
 
     :cond_a
     :goto_0
@@ -2950,7 +2954,7 @@
     invoke-virtual {p0, v10}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
     :cond_c
-    const/high16 v4, 0x41600000    # 14.0f
+    const/high16 v4, 0x41300000    # 11.0f
 
     mul-float/2addr v4, v1
 
@@ -2958,83 +2962,7 @@
 
     move-result v7
 
-    invoke-static {v4}, Ljava/lang/Math;->round(F)I
-
-    move-result v4
-
-    invoke-virtual {p0}, Landroid/view/View;->getPaddingLeft()I
-
-    move-result v10
-
-    if-ne v10, v4, :cond_d
-
-    invoke-virtual {p0}, Landroid/view/View;->getPaddingTop()I
-
-    move-result v10
-
-    if-ne v10, v7, :cond_d
-
-    invoke-virtual {p0}, Landroid/view/View;->getPaddingRight()I
-
-    move-result v10
-
-    if-ne v10, v4, :cond_d
-
-    invoke-virtual {p0}, Landroid/view/View;->getPaddingBottom()I
-
-    move-result v10
-
-    if-eq v10, v7, :cond_e
-
-    :cond_d
-    invoke-virtual {p0, v4, v7, v4, v7}, Landroid/view/View;->setPadding(IIII)V
-
-    :cond_e
-    instance-of v4, p0, Landroid/view/ViewGroup;
-
-    if-eqz v4, :cond_f
-
-    move-object v4, p0
-
-    check-cast v4, Landroid/view/ViewGroup;
-
-    invoke-static {v4, v1}, Lher/mod/ModGlass;->normalizeDockChildrenLayout(Landroid/view/ViewGroup;F)V
-
-    move-object v4, p0
-
-    check-cast v4, Landroid/view/ViewGroup;
-
-    invoke-static {v4, v1}, Lher/mod/ModGlass;->fixDockLabelsRecursively(Landroid/view/ViewGroup;F)V
-
-    :cond_f
-    const/high16 v4, 0x42b00000    # 88.0f
-
-    mul-float/2addr v4, v1
-
-    invoke-static {v4}, Ljava/lang/Math;->round(F)I
-
-    move-result v4
-
-    invoke-virtual {p0}, Landroid/view/View;->getMinimumHeight()I
-
-    move-result v7
-
-    if-eq v7, v4, :cond_10
-
-    invoke-virtual {p0, v4}, Landroid/view/View;->setMinimumHeight(I)V
-
-    :cond_10
-    invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v7
-
-    instance-of v10, v7, Landroid/view/ViewGroup$MarginLayoutParams;
-
-    if-eqz v10, :cond_15
-
-    check-cast v7, Landroid/view/ViewGroup$MarginLayoutParams;
-
-    const/high16 v10, 0x41200000    # 10.0f
+    const/high16 v10, 0x41500000    # 13.0f
 
     mul-float/2addr v10, v1
 
@@ -3042,15 +2970,131 @@
 
     move-result v10
 
-    const/high16 v12, 0x40400000    # 3.0f
+    invoke-virtual {p0}, Landroid/view/View;->getPaddingLeft()I
 
-    mul-float/2addr v1, v12
+    move-result v12
 
-    invoke-static {v1}, Ljava/lang/Math;->round(F)I
+    if-ne v12, v10, :cond_d
+
+    invoke-virtual {p0}, Landroid/view/View;->getPaddingTop()I
+
+    move-result v12
+
+    if-ne v12, v7, :cond_d
+
+    invoke-virtual {p0}, Landroid/view/View;->getPaddingRight()I
+
+    move-result v12
+
+    if-ne v12, v10, :cond_d
+
+    invoke-virtual {p0}, Landroid/view/View;->getPaddingBottom()I
+
+    move-result v12
+
+    if-eq v12, v7, :cond_e
+
+    :cond_d
+    invoke-virtual {p0, v10, v7, v10, v7}, Landroid/view/View;->setPadding(IIII)V
+
+    :cond_e
+    instance-of v7, p0, Landroid/view/ViewGroup;
+
+    if-eqz v7, :cond_f
+
+    move-object v7, p0
+
+    check-cast v7, Landroid/view/ViewGroup;
+
+    invoke-static {v7, v1}, Lher/mod/ModGlass;->normalizeDockChildrenLayout(Landroid/view/ViewGroup;F)V
+
+    move-object v7, p0
+
+    check-cast v7, Landroid/view/ViewGroup;
+
+    invoke-static {v7, v1}, Lher/mod/ModGlass;->fixDockLabelsRecursively(Landroid/view/ViewGroup;F)V
+
+    :cond_f
+    const/high16 v7, 0x42ac0000    # 86.0f
+
+    mul-float/2addr v7, v1
+
+    invoke-static {v7}, Ljava/lang/Math;->round(F)I
+
+    move-result v7
+
+    invoke-virtual {p0}, Landroid/view/View;->getMinimumHeight()I
+
+    move-result v10
+
+    if-eq v10, v7, :cond_10
+
+    invoke-virtual {p0, v7}, Landroid/view/View;->setMinimumHeight(I)V
+
+    :cond_10
+    invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v10
+
+    instance-of v12, v10, Landroid/view/ViewGroup$MarginLayoutParams;
+
+    if-eqz v12, :cond_17
+
+    check-cast v10, Landroid/view/ViewGroup$MarginLayoutParams;
+
+    const/high16 v12, 0x41200000    # 10.0f
+
+    mul-float/2addr v12, v1
+
+    invoke-static {v12}, Ljava/lang/Math;->round(F)I
+
+    move-result v12
+
+    invoke-static {v4}, Ljava/lang/Math;->round(F)I
+
+    move-result v4
+
+    if-lez v6, :cond_12
+
+    const/high16 v13, 0x42000000    # 32.0f
+
+    mul-float/2addr v13, v1
+
+    invoke-static {v13}, Ljava/lang/Math;->round(F)I
+
+    move-result v13
+
+    if-le v6, v13, :cond_11
+
+    const/high16 v13, 0x40c00000    # 6.0f
+
+    goto :goto_1
+
+    :cond_11
+    const/high16 v13, 0x40000000    # 2.0f
+
+    :goto_1
+    mul-float/2addr v13, v1
+
+    invoke-static {v13}, Ljava/lang/Math;->round(F)I
 
     move-result v1
 
-    sub-int/2addr v6, v1
+    add-int/2addr v6, v1
+
+    goto :goto_2
+
+    :cond_12
+    const/high16 v6, 0x41400000    # 12.0f
+
+    mul-float/2addr v1, v6
+
+    invoke-static {v1}, Ljava/lang/Math;->round(F)I
+
+    move-result v6
+
+    :goto_2
+    sub-int/2addr v6, v4
 
     invoke-static {v11, v6}, Ljava/lang/Math;->max(II)I
 
@@ -3058,59 +3102,59 @@
 
     nop
 
-    iget v6, v7, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
+    iget v4, v10, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
 
-    if-eq v6, v10, :cond_11
+    if-eq v4, v12, :cond_13
 
-    iput v10, v7, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
+    iput v12, v10, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
 
-    move v6, v9
+    move v4, v9
 
-    goto :goto_1
-
-    :cond_11
-    move v6, v11
-
-    :goto_1
-    iget v12, v7, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
-
-    if-eq v12, v10, :cond_12
-
-    iput v10, v7, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
-
-    move v6, v9
-
-    :cond_12
-    iget v10, v7, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
-
-    if-eq v10, v1, :cond_13
-
-    iput v1, v7, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
-
-    move v6, v9
+    goto :goto_3
 
     :cond_13
-    iget v1, v7, Landroid/view/ViewGroup$MarginLayoutParams;->height:I
+    move v4, v11
 
-    if-lez v1, :cond_14
+    :goto_3
+    iget v6, v10, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
 
-    iget v1, v7, Landroid/view/ViewGroup$MarginLayoutParams;->height:I
+    if-eq v6, v12, :cond_14
 
-    if-eq v1, v4, :cond_14
+    iput v12, v10, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
 
-    iput v4, v7, Landroid/view/ViewGroup$MarginLayoutParams;->height:I
-
-    goto :goto_2
+    move v4, v9
 
     :cond_14
-    move v9, v6
+    iget v6, v10, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
 
-    :goto_2
-    if-eqz v9, :cond_15
+    if-eq v6, v1, :cond_15
 
-    invoke-virtual {p0, v7}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    iput v1, v10, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
+
+    move v4, v9
 
     :cond_15
+    iget v1, v10, Landroid/view/ViewGroup$MarginLayoutParams;->height:I
+
+    if-lez v1, :cond_16
+
+    iget v1, v10, Landroid/view/ViewGroup$MarginLayoutParams;->height:I
+
+    if-eq v1, v7, :cond_16
+
+    iput v7, v10, Landroid/view/ViewGroup$MarginLayoutParams;->height:I
+
+    goto :goto_4
+
+    :cond_16
+    move v9, v4
+
+    :goto_4
+    if-eqz v9, :cond_17
+
+    invoke-virtual {p0, v10}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_17
     invoke-static {p0}, Lher/mod/ModGlass;->getOrCreateController(Landroid/view/View;)Lher/mod/ModGlass$DockController;
 
     move-result-object v1
@@ -3175,25 +3219,25 @@
 
     move-result v2
 
-    if-nez v2, :cond_16
+    if-nez v2, :cond_18
 
     invoke-virtual {p0, v8, v0}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
 
     invoke-virtual {v1}, Lher/mod/ModGlass$DockController;->markSurfacesDirty()V
 
-    :cond_16
+    :cond_18
     invoke-virtual {v1, v11}, Lher/mod/ModGlass$DockController;->syncSelectionFromBar(Z)V
 
     invoke-virtual {p0}, Landroid/view/View;->invalidate()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    goto :goto_3
+    goto :goto_5
 
     :catchall_0
     move-exception p0
 
-    :goto_3
+    :goto_5
     nop
 
     return-void
