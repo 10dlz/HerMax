@@ -41,4 +41,4 @@
 | **База клиента** | MAX `26.34.1` (`ru.oneme.app`) |
 | **Размер APK** | `74.8 МБ` (`78 404 423` байт) |
 | **Android** | `8.0+` (`minSdk 26`) |
-| **SHA-256** | `b75f8dcc621b4fdf194ee1b45343320091ea9137cb3b8aac20deb9abc6ce189a` |
+| **SHA-256** | `631e8c969dc77b20fa5dbad73de93abb25f2ae882e332dec0376abba36e035c6` |
