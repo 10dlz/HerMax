@@ -565,7 +565,7 @@
 
     iput v3, v0, Lher/mod/ModGlass$DockController;->density:F
 
-    const/high16 v3, 0x41600000    # 14.0f
+    const/high16 v3, 0x41300000    # 11.0f
 
     iget v4, v0, Lher/mod/ModGlass$DockController;->density:F
 
@@ -573,7 +573,7 @@
 
     iput v4, v0, Lher/mod/ModGlass$DockController;->runwayV:F
 
-    const/high16 v3, 0x41200000    # 10.0f
+    const/high16 v3, 0x41100000    # 9.0f
 
     iget v4, v0, Lher/mod/ModGlass$DockController;->density:F
 
@@ -1306,9 +1306,9 @@
 
     iget v2, v2, Lher/mod/ModPrefs$Palette;->accent:I
 
-    const v4, 0x3d4ccccd    # 0.05f
+    const v4, 0x3d23d70a    # 0.04f
 
-    const v5, -0x17d2d1cc
+    const v5, -0xfc7c6c1
 
     invoke-static {v5, v2, v4}, Lher/mod/ModGlass;->access$500(IIF)I
 
@@ -1317,7 +1317,7 @@
     goto :goto_0
 
     :cond_1
-    const v2, -0xd000001
+    const v2, -0x9000001
 
     :goto_0
     invoke-static {v2}, Landroid/graphics/Color;->alpha(I)I
@@ -1912,400 +1912,356 @@
 .end method
 
 .method private renderDockSurfaceToBitmap()V
-    .locals 14
+    .locals 17
 
-    iget-object v0, p0, Lher/mod/ModGlass$DockController;->dockBgBmp:Landroid/graphics/Bitmap;
+    move-object/from16 v0, p0
 
-    if-eqz v0, :cond_b
+    iget-object v1, v0, Lher/mod/ModGlass$DockController;->dockBgBmp:Landroid/graphics/Bitmap;
 
-    iget-object v0, p0, Lher/mod/ModGlass$DockController;->dockBgCanvas:Landroid/graphics/Canvas;
+    if-eqz v1, :cond_9
 
-    if-eqz v0, :cond_b
+    iget-object v1, v0, Lher/mod/ModGlass$DockController;->dockBgCanvas:Landroid/graphics/Canvas;
 
-    iget-object v0, p0, Lher/mod/ModGlass$DockController;->pal:Lher/mod/ModPrefs$Palette;
+    if-eqz v1, :cond_9
 
-    if-nez v0, :cond_0
+    iget-object v1, v0, Lher/mod/ModGlass$DockController;->pal:Lher/mod/ModPrefs$Palette;
 
-    goto/16 :goto_9
+    if-nez v1, :cond_0
+
+    goto/16 :goto_8
 
     :cond_0
-    iget-object v0, p0, Lher/mod/ModGlass$DockController;->dockBgBmp:Landroid/graphics/Bitmap;
+    iget-object v1, v0, Lher/mod/ModGlass$DockController;->dockBgBmp:Landroid/graphics/Bitmap;
 
-    const/4 v1, 0x0
+    const/4 v2, 0x0
 
-    invoke-virtual {v0, v1}, Landroid/graphics/Bitmap;->eraseColor(I)V
+    invoke-virtual {v1, v2}, Landroid/graphics/Bitmap;->eraseColor(I)V
 
-    iget-object v0, p0, Lher/mod/ModGlass$DockController;->dockRect:Landroid/graphics/RectF;
+    iget-object v1, v0, Lher/mod/ModGlass$DockController;->dockRect:Landroid/graphics/RectF;
 
-    invoke-virtual {v0}, Landroid/graphics/RectF;->height()F
+    invoke-virtual {v1}, Landroid/graphics/RectF;->height()F
 
-    move-result v0
+    move-result v1
 
-    const/high16 v2, 0x3f000000    # 0.5f
+    const/high16 v3, 0x3f000000    # 0.5f
 
-    mul-float/2addr v0, v2
+    mul-float/2addr v1, v3
 
-    iget v2, p0, Lher/mod/ModGlass$DockController;->style:I
+    iget v3, v0, Lher/mod/ModGlass$DockController;->style:I
 
-    const/4 v3, 0x2
+    const/4 v4, 0x2
 
-    if-ne v2, v3, :cond_1
+    const/16 v5, 0xff
 
-    invoke-direct {p0}, Lher/mod/ModGlass$DockController;->hasApi33Shaders()Z
+    const/4 v6, 0x0
 
-    move-result v2
+    if-ne v3, v4, :cond_5
 
-    if-eqz v2, :cond_1
+    iget-object v3, v0, Lher/mod/ModGlass$DockController;->pal:Lher/mod/ModPrefs$Palette;
 
-    const/4 v2, 0x1
+    iget-boolean v3, v3, Lher/mod/ModPrefs$Palette;->dark:Z
+
+    if-eqz v3, :cond_1
+
+    const/16 v3, 0xec
 
     goto :goto_0
 
     :cond_1
-    move v2, v1
+    const/16 v3, 0xf0
 
     :goto_0
-    iget v4, p0, Lher/mod/ModGlass$DockController;->style:I
+    iget-object v4, v0, Lher/mod/ModGlass$DockController;->pal:Lher/mod/ModPrefs$Palette;
 
-    if-ne v4, v3, :cond_5
+    iget-boolean v4, v4, Lher/mod/ModPrefs$Palette;->dark:Z
 
-    if-eqz v2, :cond_3
+    if-eqz v4, :cond_2
 
-    iget-object v2, p0, Lher/mod/ModGlass$DockController;->pal:Lher/mod/ModPrefs$Palette;
-
-    iget-boolean v2, v2, Lher/mod/ModPrefs$Palette;->dark:Z
-
-    if-eqz v2, :cond_2
-
-    const/16 v2, 0xbe
+    const/16 v4, 0xf2
 
     goto :goto_1
 
     :cond_2
-    const/16 v2, 0xca
-
-    goto :goto_1
-
-    :cond_3
-    const/16 v2, 0xf0
-
-    iget v3, p0, Lher/mod/ModGlass$DockController;->cardAlpha:I
-
-    invoke-static {v2, v3}, Ljava/lang/Math;->min(II)I
-
-    move-result v2
-
-    const/16 v3, 0xdc
-
-    invoke-static {v3, v2}, Ljava/lang/Math;->max(II)I
-
-    move-result v2
+    const/16 v4, 0xf4
 
     :goto_1
-    iget-object v3, p0, Lher/mod/ModGlass$DockController;->pal:Lher/mod/ModPrefs$Palette;
+    iget-object v7, v0, Lher/mod/ModGlass$DockController;->pal:Lher/mod/ModPrefs$Palette;
 
-    iget-boolean v3, v3, Lher/mod/ModPrefs$Palette;->dark:Z
+    iget-boolean v7, v7, Lher/mod/ModPrefs$Palette;->dark:Z
 
-    if-eqz v3, :cond_4
+    if-eqz v7, :cond_3
 
-    const/16 v3, 0x19
+    const/16 v7, 0x2b
 
-    const/16 v4, 0x1d
+    const/16 v8, 0x30
 
-    const/16 v5, 0x18
+    const/16 v9, 0x2a
+
+    invoke-static {v3, v9, v7, v8}, Landroid/graphics/Color;->argb(IIII)I
+
+    move-result v7
 
     goto :goto_2
 
-    :cond_4
-    const/16 v3, 0xf7
+    :cond_3
+    const/16 v7, 0xfa
 
-    const/16 v4, 0xfc
+    const/16 v8, 0xfb
 
-    const/16 v5, 0xf5
+    invoke-static {v3, v7, v8, v5}, Landroid/graphics/Color;->argb(IIII)I
+
+    move-result v7
 
     :goto_2
-    invoke-static {v2, v5, v3, v4}, Landroid/graphics/Color;->argb(IIII)I
-
-    move-result v3
-
-    iget-object v4, p0, Lher/mod/ModGlass$DockController;->pal:Lher/mod/ModPrefs$Palette;
-
-    iget v4, v4, Lher/mod/ModPrefs$Palette;->surface:I
-
-    invoke-static {v4, v2}, Lher/mod/ModPrefs;->applyAlpha(II)I
-
-    move-result v2
-
-    const v4, 0x3da3d70a    # 0.08f
-
-    invoke-static {v3, v2, v4}, Lher/mod/ModGlass;->access$500(IIF)I
-
-    move-result v2
-
-    goto :goto_3
-
-    :cond_5
-    iget-object v2, p0, Lher/mod/ModGlass$DockController;->pal:Lher/mod/ModPrefs$Palette;
-
-    iget v2, v2, Lher/mod/ModPrefs$Palette;->surface:I
-
-    const/16 v3, 0xd2
-
-    iget v4, p0, Lher/mod/ModGlass$DockController;->cardAlpha:I
-
-    invoke-static {v3, v4}, Ljava/lang/Math;->max(II)I
-
-    move-result v3
-
-    invoke-static {v2, v3}, Lher/mod/ModPrefs;->applyAlpha(II)I
-
-    move-result v2
-
-    :goto_3
-    iget-object v3, p0, Lher/mod/ModGlass$DockController;->fillPaint:Landroid/graphics/Paint;
-
-    const/4 v4, 0x0
-
-    invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
-
-    iget-object v3, p0, Lher/mod/ModGlass$DockController;->fillPaint:Landroid/graphics/Paint;
-
-    invoke-virtual {v3, v2}, Landroid/graphics/Paint;->setColor(I)V
-
-    iget-object v2, p0, Lher/mod/ModGlass$DockController;->dockBgCanvas:Landroid/graphics/Canvas;
-
-    iget-object v3, p0, Lher/mod/ModGlass$DockController;->dockRect:Landroid/graphics/RectF;
-
-    iget-object v5, p0, Lher/mod/ModGlass$DockController;->fillPaint:Landroid/graphics/Paint;
-
-    invoke-virtual {v2, v3, v0, v0, v5}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
-
-    iget-object v2, p0, Lher/mod/ModGlass$DockController;->fillPaint:Landroid/graphics/Paint;
-
-    new-instance v3, Landroid/graphics/LinearGradient;
-
-    iget-object v5, p0, Lher/mod/ModGlass$DockController;->dockRect:Landroid/graphics/RectF;
-
-    iget v7, v5, Landroid/graphics/RectF;->top:F
-
-    iget-object v5, p0, Lher/mod/ModGlass$DockController;->dockRect:Landroid/graphics/RectF;
-
-    iget v9, v5, Landroid/graphics/RectF;->bottom:F
-
-    iget-object v5, p0, Lher/mod/ModGlass$DockController;->pal:Lher/mod/ModPrefs$Palette;
-
-    iget-boolean v5, v5, Lher/mod/ModPrefs$Palette;->dark:Z
-
-    if-eqz v5, :cond_6
-
-    const v5, 0x16ffffff
-
-    goto :goto_4
-
-    :cond_6
-    const v5, 0x60ffffff
-
-    :goto_4
-    iget-object v6, p0, Lher/mod/ModGlass$DockController;->pal:Lher/mod/ModPrefs$Palette;
-
-    iget-boolean v6, v6, Lher/mod/ModPrefs$Palette;->dark:Z
-
-    if-eqz v6, :cond_7
-
-    const v6, 0x8ffffff
-
-    goto :goto_5
-
-    :cond_7
-    const v6, 0x1ac8d2e6
-
-    :goto_5
-    const v8, 0xffffff
-
-    filled-new-array {v5, v8, v6}, [I
-
-    move-result-object v10
-
-    const/4 v13, 0x3
-
-    new-array v11, v13, [F
-
-    fill-array-data v11, :array_0
-
-    sget-object v12, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
-
-    const/4 v6, 0x0
-
-    const/4 v8, 0x0
-
-    move-object v5, v3
-
-    invoke-direct/range {v5 .. v12}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
-
-    invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
-
-    iget-object v2, p0, Lher/mod/ModGlass$DockController;->dockBgCanvas:Landroid/graphics/Canvas;
-
-    iget-object v3, p0, Lher/mod/ModGlass$DockController;->dockRect:Landroid/graphics/RectF;
-
-    iget-object v5, p0, Lher/mod/ModGlass$DockController;->fillPaint:Landroid/graphics/Paint;
-
-    invoke-virtual {v2, v3, v0, v0, v5}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
-
-    iget-object v2, p0, Lher/mod/ModGlass$DockController;->fillPaint:Landroid/graphics/Paint;
-
-    invoke-virtual {v2, v4}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
-
-    iget-object v2, p0, Lher/mod/ModGlass$DockController;->rimRect:Landroid/graphics/RectF;
-
-    iget-object v3, p0, Lher/mod/ModGlass$DockController;->dockRect:Landroid/graphics/RectF;
-
-    invoke-virtual {v2, v3}, Landroid/graphics/RectF;->set(Landroid/graphics/RectF;)V
-
-    const v2, 0x3f19999a    # 0.6f
-
-    iget v3, p0, Lher/mod/ModGlass$DockController;->density:F
-
-    mul-float/2addr v3, v2
-
-    iget-object v2, p0, Lher/mod/ModGlass$DockController;->rimRect:Landroid/graphics/RectF;
-
-    invoke-virtual {v2, v3, v3}, Landroid/graphics/RectF;->inset(FF)V
-
-    sub-float/2addr v0, v3
-
-    const/high16 v2, 0x3f800000    # 1.0f
-
-    invoke-static {v2, v0}, Ljava/lang/Math;->max(FF)F
-
-    move-result v0
-
-    iget-object v2, p0, Lher/mod/ModGlass$DockController;->rimPaint:Landroid/graphics/Paint;
-
-    const v3, 0x3f933333    # 1.15f
-
-    iget v5, p0, Lher/mod/ModGlass$DockController;->density:F
-
-    mul-float/2addr v5, v3
-
-    const v3, 0x3fa66666    # 1.3f
-
-    invoke-static {v3, v5}, Ljava/lang/Math;->max(FF)F
-
-    move-result v3
-
-    invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setStrokeWidth(F)V
-
-    iget-object v2, p0, Lher/mod/ModGlass$DockController;->rimPaint:Landroid/graphics/Paint;
-
-    new-instance v3, Landroid/graphics/LinearGradient;
-
-    iget-object v5, p0, Lher/mod/ModGlass$DockController;->rimRect:Landroid/graphics/RectF;
-
-    iget v7, v5, Landroid/graphics/RectF;->top:F
-
-    iget-object v5, p0, Lher/mod/ModGlass$DockController;->rimRect:Landroid/graphics/RectF;
-
-    iget v9, v5, Landroid/graphics/RectF;->bottom:F
-
-    iget-object v5, p0, Lher/mod/ModGlass$DockController;->pal:Lher/mod/ModPrefs$Palette;
-
-    iget-boolean v5, v5, Lher/mod/ModPrefs$Palette;->dark:Z
-
-    if-eqz v5, :cond_8
-
-    const v5, 0x72ffffff
-
-    goto :goto_6
-
-    :cond_8
-    const v5, -0xa000001
-
-    :goto_6
-    iget-object v6, p0, Lher/mod/ModGlass$DockController;->pal:Lher/mod/ModPrefs$Palette;
-
-    iget-boolean v6, v6, Lher/mod/ModPrefs$Palette;->dark:Z
-
-    if-eqz v6, :cond_9
-
-    const v6, 0x26ffffff
-
-    goto :goto_7
-
-    :cond_9
-    const v6, 0x4e98a6c0    # 1.2805325E9f
-
-    :goto_7
-    iget-object v8, p0, Lher/mod/ModGlass$DockController;->pal:Lher/mod/ModPrefs$Palette;
+    iget-object v8, v0, Lher/mod/ModGlass$DockController;->pal:Lher/mod/ModPrefs$Palette;
 
     iget-boolean v8, v8, Lher/mod/ModPrefs$Palette;->dark:Z
 
-    if-eqz v8, :cond_a
+    if-eqz v8, :cond_4
 
-    const v8, 0x52ffffff
+    const/16 v8, 0x1f
 
-    goto :goto_8
+    const/16 v9, 0x23
 
-    :cond_a
-    const v8, -0x43000001    # -0.031249998f
+    const/16 v10, 0x1e
 
-    :goto_8
-    filled-new-array {v5, v6, v8}, [I
+    goto :goto_3
 
-    move-result-object v10
+    :cond_4
+    const/16 v8, 0xee
 
-    new-array v11, v13, [F
+    const/16 v9, 0xf6
 
-    fill-array-data v11, :array_1
+    const/16 v10, 0xeb
 
-    sget-object v12, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+    :goto_3
+    invoke-static {v4, v10, v8, v9}, Landroid/graphics/Color;->argb(IIII)I
 
-    const/4 v6, 0x0
+    move-result v4
+
+    iget-object v8, v0, Lher/mod/ModGlass$DockController;->pal:Lher/mod/ModPrefs$Palette;
+
+    iget v8, v8, Lher/mod/ModPrefs$Palette;->surface:I
+
+    invoke-static {v8, v3}, Lher/mod/ModPrefs;->applyAlpha(II)I
+
+    move-result v3
+
+    const v8, 0x3da3d70a    # 0.08f
+
+    invoke-static {v7, v3, v8}, Lher/mod/ModGlass;->access$500(IIF)I
+
+    move-result v14
+
+    invoke-static {v4, v3, v8}, Lher/mod/ModGlass;->access$500(IIF)I
+
+    move-result v15
+
+    iget-object v3, v0, Lher/mod/ModGlass$DockController;->fillPaint:Landroid/graphics/Paint;
+
+    new-instance v4, Landroid/graphics/LinearGradient;
+
+    iget-object v7, v0, Lher/mod/ModGlass$DockController;->dockRect:Landroid/graphics/RectF;
+
+    iget v11, v7, Landroid/graphics/RectF;->top:F
+
+    iget-object v7, v0, Lher/mod/ModGlass$DockController;->dockRect:Landroid/graphics/RectF;
+
+    iget v13, v7, Landroid/graphics/RectF;->bottom:F
+
+    sget-object v16, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+
+    const/4 v10, 0x0
+
+    const/4 v12, 0x0
+
+    move-object v9, v4
+
+    invoke-direct/range {v9 .. v16}, Landroid/graphics/LinearGradient;-><init>(FFFFIILandroid/graphics/Shader$TileMode;)V
+
+    invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    goto :goto_4
+
+    :cond_5
+    iget-object v3, v0, Lher/mod/ModGlass$DockController;->fillPaint:Landroid/graphics/Paint;
+
+    invoke-virtual {v3, v6}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    iget-object v3, v0, Lher/mod/ModGlass$DockController;->fillPaint:Landroid/graphics/Paint;
+
+    iget-object v4, v0, Lher/mod/ModGlass$DockController;->pal:Lher/mod/ModPrefs$Palette;
+
+    iget v4, v4, Lher/mod/ModPrefs$Palette;->surface:I
+
+    const/16 v7, 0xd6
+
+    iget v8, v0, Lher/mod/ModGlass$DockController;->cardAlpha:I
+
+    invoke-static {v7, v8}, Ljava/lang/Math;->max(II)I
+
+    move-result v7
+
+    invoke-static {v4, v7}, Lher/mod/ModPrefs;->applyAlpha(II)I
+
+    move-result v4
+
+    invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setColor(I)V
+
+    :goto_4
+    iget-object v3, v0, Lher/mod/ModGlass$DockController;->dockBgCanvas:Landroid/graphics/Canvas;
+
+    iget-object v4, v0, Lher/mod/ModGlass$DockController;->dockRect:Landroid/graphics/RectF;
+
+    iget-object v7, v0, Lher/mod/ModGlass$DockController;->fillPaint:Landroid/graphics/Paint;
+
+    invoke-virtual {v3, v4, v1, v1, v7}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+
+    iget-object v3, v0, Lher/mod/ModGlass$DockController;->fillPaint:Landroid/graphics/Paint;
+
+    invoke-virtual {v3, v6}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    iget-object v3, v0, Lher/mod/ModGlass$DockController;->rimRect:Landroid/graphics/RectF;
+
+    iget-object v4, v0, Lher/mod/ModGlass$DockController;->dockRect:Landroid/graphics/RectF;
+
+    invoke-virtual {v3, v4}, Landroid/graphics/RectF;->set(Landroid/graphics/RectF;)V
+
+    const v3, 0x3f19999a    # 0.6f
+
+    iget v4, v0, Lher/mod/ModGlass$DockController;->density:F
+
+    mul-float/2addr v4, v3
+
+    iget-object v3, v0, Lher/mod/ModGlass$DockController;->rimRect:Landroid/graphics/RectF;
+
+    invoke-virtual {v3, v4, v4}, Landroid/graphics/RectF;->inset(FF)V
+
+    sub-float/2addr v1, v4
+
+    const/high16 v3, 0x3f800000    # 1.0f
+
+    invoke-static {v3, v1}, Ljava/lang/Math;->max(FF)F
+
+    move-result v1
+
+    iget-object v3, v0, Lher/mod/ModGlass$DockController;->rimPaint:Landroid/graphics/Paint;
+
+    const v4, 0x3f933333    # 1.15f
+
+    iget v7, v0, Lher/mod/ModGlass$DockController;->density:F
+
+    mul-float/2addr v7, v4
+
+    const v4, 0x3fa66666    # 1.3f
+
+    invoke-static {v4, v7}, Ljava/lang/Math;->max(FF)F
+
+    move-result v4
+
+    invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+
+    iget-object v3, v0, Lher/mod/ModGlass$DockController;->rimPaint:Landroid/graphics/Paint;
+
+    new-instance v4, Landroid/graphics/LinearGradient;
+
+    iget-object v7, v0, Lher/mod/ModGlass$DockController;->rimRect:Landroid/graphics/RectF;
+
+    iget v9, v7, Landroid/graphics/RectF;->top:F
+
+    iget-object v7, v0, Lher/mod/ModGlass$DockController;->rimRect:Landroid/graphics/RectF;
+
+    iget v11, v7, Landroid/graphics/RectF;->bottom:F
+
+    iget-object v7, v0, Lher/mod/ModGlass$DockController;->pal:Lher/mod/ModPrefs$Palette;
+
+    iget-boolean v7, v7, Lher/mod/ModPrefs$Palette;->dark:Z
+
+    if-eqz v7, :cond_6
+
+    const v7, -0x6b000001
+
+    goto :goto_5
+
+    :cond_6
+    const v7, -0x9000001
+
+    :goto_5
+    iget-object v8, v0, Lher/mod/ModGlass$DockController;->pal:Lher/mod/ModPrefs$Palette;
+
+    iget-boolean v8, v8, Lher/mod/ModPrefs$Palette;->dark:Z
+
+    if-eqz v8, :cond_7
+
+    const v8, 0x2cffffff
+
+    goto :goto_6
+
+    :cond_7
+    const v8, 0x5e96a2b9
+
+    :goto_6
+    iget-object v10, v0, Lher/mod/ModGlass$DockController;->pal:Lher/mod/ModPrefs$Palette;
+
+    iget-boolean v10, v10, Lher/mod/ModPrefs$Palette;->dark:Z
+
+    if-eqz v10, :cond_8
+
+    const v10, 0x70ffffff
+
+    goto :goto_7
+
+    :cond_8
+    const v10, -0x37000001
+
+    :goto_7
+    filled-new-array {v7, v8, v10}, [I
+
+    move-result-object v12
+
+    const/4 v7, 0x3
+
+    new-array v13, v7, [F
+
+    fill-array-data v13, :array_0
+
+    sget-object v14, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
     const/4 v8, 0x0
 
-    move-object v5, v3
+    const/4 v10, 0x0
 
-    invoke-direct/range {v5 .. v12}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
+    move-object v7, v4
 
-    invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    invoke-direct/range {v7 .. v14}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    iget-object v2, p0, Lher/mod/ModGlass$DockController;->rimPaint:Landroid/graphics/Paint;
+    invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    const/16 v3, 0xff
+    iget-object v3, v0, Lher/mod/ModGlass$DockController;->rimPaint:Landroid/graphics/Paint;
 
-    invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setAlpha(I)V
+    invoke-virtual {v3, v5}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    iget-object v2, p0, Lher/mod/ModGlass$DockController;->dockBgCanvas:Landroid/graphics/Canvas;
+    iget-object v3, v0, Lher/mod/ModGlass$DockController;->dockBgCanvas:Landroid/graphics/Canvas;
 
-    iget-object v3, p0, Lher/mod/ModGlass$DockController;->rimRect:Landroid/graphics/RectF;
+    iget-object v4, v0, Lher/mod/ModGlass$DockController;->rimRect:Landroid/graphics/RectF;
 
-    iget-object v5, p0, Lher/mod/ModGlass$DockController;->rimPaint:Landroid/graphics/Paint;
+    iget-object v5, v0, Lher/mod/ModGlass$DockController;->rimPaint:Landroid/graphics/Paint;
 
-    invoke-virtual {v2, v3, v0, v0, v5}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+    invoke-virtual {v3, v4, v1, v1, v5}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    iget-object v0, p0, Lher/mod/ModGlass$DockController;->rimPaint:Landroid/graphics/Paint;
+    iget-object v1, v0, Lher/mod/ModGlass$DockController;->rimPaint:Landroid/graphics/Paint;
 
-    invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    invoke-virtual {v1, v6}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    iput-boolean v1, p0, Lher/mod/ModGlass$DockController;->dockBgDirty:Z
+    iput-boolean v2, v0, Lher/mod/ModGlass$DockController;->dockBgDirty:Z
 
     return-void
 
-    :cond_b
-    :goto_9
+    :cond_9
+    :goto_8
     return-void
-
-    nop
 
     :array_0
-    .array-data 4
-        0x0
-        0x3ee147ae    # 0.44f
-        0x3f800000    # 1.0f
-    .end array-data
-
-    :array_1
     .array-data 4
         0x0
         0x3f000000    # 0.5f
@@ -3306,7 +3262,7 @@
 
     invoke-virtual {v13, v14, v15, v10, v5}, Landroid/graphics/RectF;->set(FFFF)V
 
-    const v5, 0x3f8a3d71    # 1.08f
+    const v5, 0x3f87ae14    # 1.06f
 
     iget v9, v0, Lher/mod/ModGlass$DockController;->lift:F
 
@@ -3324,92 +3280,92 @@
 
     move-result v9
 
-    const v10, 0x3c9374bc    # 0.018f
+    const v10, 0x3c83126f    # 0.016f
 
     mul-float/2addr v10, v9
 
-    const v13, 0x3e4ccccd    # 0.2f
-
-    invoke-static {v13, v10}, Ljava/lang/Math;->min(FF)F
-
-    move-result v10
-
-    const v13, 0x400ccccd    # 2.2f
-
-    iget v14, v0, Lher/mod/ModGlass$DockController;->density:F
-
-    mul-float/2addr v14, v13
-
-    mul-float/2addr v9, v6
-
-    iget v6, v0, Lher/mod/ModGlass$DockController;->density:F
-
-    mul-float/2addr v9, v6
-
-    invoke-static {v14, v9}, Ljava/lang/Math;->min(FF)F
+    invoke-static {v6, v10}, Ljava/lang/Math;->min(FF)F
 
     move-result v6
 
-    iget v9, v0, Lher/mod/ModGlass$DockController;->style:I
+    const v10, 0x3fe66666    # 1.8f
 
-    const/high16 v13, 0x40200000    # 2.5f
+    iget v13, v0, Lher/mod/ModGlass$DockController;->density:F
 
-    if-ne v9, v7, :cond_7
+    mul-float/2addr v13, v10
 
-    const/high16 v9, 0x40f00000    # 7.5f
+    const v10, 0x3e0f5c29    # 0.14f
+
+    mul-float/2addr v9, v10
+
+    iget v10, v0, Lher/mod/ModGlass$DockController;->density:F
+
+    mul-float/2addr v9, v10
+
+    invoke-static {v13, v9}, Ljava/lang/Math;->min(FF)F
+
+    move-result v9
+
+    iget v10, v0, Lher/mod/ModGlass$DockController;->style:I
+
+    const v13, 0x40d9999a    # 6.8f
+
+    const/high16 v14, 0x40200000    # 2.5f
+
+    if-ne v10, v7, :cond_7
+
+    move v10, v13
 
     goto :goto_3
 
     :cond_7
-    move v9, v13
+    move v10, v14
 
     :goto_3
-    iget v14, v0, Lher/mod/ModGlass$DockController;->density:F
+    iget v15, v0, Lher/mod/ModGlass$DockController;->density:F
 
-    mul-float/2addr v9, v14
+    mul-float/2addr v10, v15
 
-    mul-float/2addr v9, v5
+    mul-float/2addr v10, v5
 
-    mul-float/2addr v3, v10
+    mul-float/2addr v3, v6
 
-    const v10, 0x3ef5c28f    # 0.48f
+    const v6, 0x3ee66666    # 0.45f
 
-    mul-float/2addr v3, v10
+    mul-float/2addr v3, v6
 
-    add-float/2addr v9, v3
+    add-float/2addr v10, v3
 
     iget v3, v0, Lher/mod/ModGlass$DockController;->style:I
 
     if-ne v3, v7, :cond_8
 
-    const/high16 v13, 0x41500000    # 13.0f
+    const v14, 0x4134cccd    # 11.3f
 
     :cond_8
     iget v3, v0, Lher/mod/ModGlass$DockController;->density:F
 
-    mul-float/2addr v13, v3
+    mul-float/2addr v14, v3
 
-    mul-float/2addr v13, v5
+    mul-float/2addr v14, v5
 
-    sub-float/2addr v13, v6
+    sub-float/2addr v14, v9
 
-    invoke-static {v8, v13}, Ljava/lang/Math;->max(FF)F
+    invoke-static {v8, v14}, Ljava/lang/Math;->max(FF)F
 
     move-result v3
 
-    iget-object v6, v0, Lher/mod/ModGlass$DockController;->dockRect:Landroid/graphics/RectF;
+    iget-object v9, v0, Lher/mod/ModGlass$DockController;->dockRect:Landroid/graphics/RectF;
 
-    invoke-virtual {v6}, Landroid/graphics/RectF;->width()F
+    invoke-virtual {v9}, Landroid/graphics/RectF;->width()F
 
-    move-result v6
+    move-result v9
 
-    const v10, 0x3eeb851f    # 0.46f
+    mul-float/2addr v9, v6
 
-    mul-float/2addr v6, v10
+    add-float/2addr v12, v10
 
-    add-float/2addr v12, v9
-
-    invoke-static {v6, v12}, Ljava/lang/Math;->min(FF)F
+    invoke-static {v9, v12}, Ljava/lang/Math;->min(FF)F
 
     move-result v6
 
@@ -3417,13 +3373,11 @@
 
     if-ne v9, v7, :cond_9
 
-    const v7, 0x40e66666    # 7.2f
+    iget v7, v0, Lher/mod/ModGlass$DockController;->density:F
 
-    iget v8, v0, Lher/mod/ModGlass$DockController;->density:F
+    mul-float/2addr v7, v13
 
-    mul-float/2addr v8, v7
-
-    mul-float/2addr v8, v5
+    mul-float v8, v7, v5
 
     :cond_9
     iget v5, v0, Lher/mod/ModGlass$DockController;->density:F
@@ -3834,15 +3788,15 @@
 
     check-cast v3, Landroid/view/ViewGroup;
 
-    if-eqz v3, :cond_17
+    const/4 v1, 0x0
+
+    if-eqz v3, :cond_16
 
     iget-object v2, v0, Lher/mod/ModGlass$DockController;->pal:Lher/mod/ModPrefs$Palette;
 
     if-nez v2, :cond_0
 
-    const/4 v1, 0x0
-
-    goto/16 :goto_c
+    goto/16 :goto_a
 
     :cond_0
     invoke-virtual {v3}, Landroid/view/ViewGroup;->getWidth()I
@@ -3853,11 +3807,11 @@
 
     move-result v4
 
-    if-lez v2, :cond_16
+    if-lez v2, :cond_15
 
     if-gtz v4, :cond_1
 
-    goto/16 :goto_b
+    goto/16 :goto_9
 
     :cond_1
     invoke-direct {v0, v2, v4}, Lher/mod/ModGlass$DockController;->updateGeometry(II)Z
@@ -3889,7 +3843,7 @@
     goto :goto_0
 
     :cond_2
-    const/4 v6, 0x0
+    move v6, v1
 
     :goto_0
     invoke-virtual {v3}, Landroid/view/ViewGroup;->getVisibility()I
@@ -3927,7 +3881,7 @@
     goto :goto_1
 
     :cond_3
-    const/4 v8, 0x0
+    move v8, v1
 
     :goto_1
     if-nez v6, :cond_4
@@ -3941,7 +3895,7 @@
     goto :goto_2
 
     :cond_4
-    const/4 v12, 0x0
+    move v12, v1
 
     :goto_2
     invoke-direct {v0, v2, v4, v12}, Lher/mod/ModGlass$DockController;->ensureBitmaps(IIZ)V
@@ -3967,33 +3921,15 @@
 
     move-result v12
 
-    if-eqz v6, :cond_6
-
-    iget-object v15, v0, Lher/mod/ModGlass$DockController;->api33Glass:Ljava/lang/Object;
-
-    check-cast v15, Lher/mod/ModGlass$Api33LiquidGlass;
-
-    iget-object v9, v0, Lher/mod/ModGlass$DockController;->dockRect:Landroid/graphics/RectF;
-
-    iget v1, v0, Lher/mod/ModGlass$DockController;->density:F
-
-    invoke-virtual {v15, v3, v9, v1, v8}, Lher/mod/ModGlass$Api33LiquidGlass;->updateBackdropBlur(Landroid/view/View;Landroid/graphics/RectF;FZ)V
-
-    goto :goto_3
-
-    :cond_6
-    invoke-direct/range {p0 .. p0}, Lher/mod/ModGlass$DockController;->clearApi33Effects()V
-
-    :goto_3
     const/4 v15, 0x0
 
-    if-eqz v6, :cond_a
+    if-eqz v6, :cond_9
 
     invoke-direct/range {p0 .. p1}, Lher/mod/ModGlass$DockController;->drawDockAmbientShadow(Landroid/graphics/Canvas;)V
 
     iget-object v1, v0, Lher/mod/ModGlass$DockController;->dockBgBmp:Landroid/graphics/Bitmap;
 
-    if-eqz v1, :cond_7
+    if-eqz v1, :cond_6
 
     iget-object v1, v0, Lher/mod/ModGlass$DockController;->dockBgBmp:Landroid/graphics/Bitmap;
 
@@ -4001,16 +3937,16 @@
 
     move-result v1
 
-    if-nez v1, :cond_7
+    if-nez v1, :cond_6
 
     iget-object v1, v0, Lher/mod/ModGlass$DockController;->dockBgBmp:Landroid/graphics/Bitmap;
 
     invoke-virtual {v10, v1, v14, v14, v15}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;FFLandroid/graphics/Paint;)V
 
-    :cond_7
-    if-eqz v5, :cond_8
+    :cond_6
+    if-eqz v5, :cond_7
 
-    const v1, 0x3feccccd    # 1.85f
+    const v1, 0x3ff33333    # 1.9f
 
     mul-float/2addr v1, v12
 
@@ -4022,7 +3958,7 @@
 
     invoke-direct {v0, v10, v1}, Lher/mod/ModGlass$DockController;->drawRestingActivePill(Landroid/graphics/Canvas;F)V
 
-    :cond_8
+    :cond_7
     invoke-static {v3, v10}, Lher/mod/ModGlass;->access$600(Landroid/view/View;Landroid/graphics/Canvas;)V
 
     iget-object v1, v0, Lher/mod/ModGlass$DockController;->api33Glass:Ljava/lang/Object;
@@ -4031,15 +3967,15 @@
 
     check-cast v2, Lher/mod/ModGlass$Api33LiquidGlass;
 
-    if-eqz v5, :cond_9
+    if-eqz v5, :cond_8
 
-    if-eqz v8, :cond_9
+    if-eqz v8, :cond_8
 
     const v1, 0x3c23d70a    # 0.01f
 
     cmpl-float v1, v12, v1
 
-    if-lez v1, :cond_9
+    if-lez v1, :cond_8
 
     iget-object v4, v0, Lher/mod/ModGlass$DockController;->lensRect:Landroid/graphics/RectF;
 
@@ -4055,9 +3991,9 @@
 
     invoke-virtual/range {v2 .. v8}, Lher/mod/ModGlass$Api33LiquidGlass;->updateDropletLens(Landroid/view/View;Landroid/graphics/RectF;FFFZ)Z
 
-    goto :goto_4
+    goto :goto_3
 
-    :cond_9
+    :cond_8
     iget-object v4, v0, Lher/mod/ModGlass$DockController;->lensRect:Landroid/graphics/RectF;
 
     iget v5, v0, Lher/mod/ModGlass$DockController;->lensRadius:F
@@ -4072,186 +4008,173 @@
 
     invoke-virtual/range {v2 .. v8}, Lher/mod/ModGlass$Api33LiquidGlass;->updateDropletLens(Landroid/view/View;Landroid/graphics/RectF;FFFZ)Z
 
-    :goto_4
+    :goto_3
     return v11
 
+    :cond_9
+    invoke-direct/range {p0 .. p0}, Lher/mod/ModGlass$DockController;->clearApi33Effects()V
+
+    iget v6, v0, Lher/mod/ModGlass$DockController;->style:I
+
+    const/high16 v16, 0x41d00000    # 26.0f
+
+    const v17, 0x3c75c28f    # 0.015f
+
+    if-ne v6, v7, :cond_10
+
+    if-eqz v5, :cond_10
+
+    cmpg-float v6, v12, v17
+
+    if-lez v6, :cond_10
+
+    if-nez v8, :cond_a
+
+    goto/16 :goto_6
+
     :cond_a
-    iget v1, v0, Lher/mod/ModGlass$DockController;->style:I
-
-    const/high16 v6, 0x41d00000    # 26.0f
-
-    const v9, 0x3c75c28f    # 0.015f
-
-    if-ne v1, v7, :cond_11
-
-    if-eqz v5, :cond_11
-
-    cmpg-float v1, v12, v9
-
-    if-lez v1, :cond_11
-
-    if-nez v8, :cond_b
-
-    move v11, v12
-
-    goto/16 :goto_8
-
-    :cond_b
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
-    move-result-wide v7
+    move-result-wide v5
 
-    iget-boolean v1, v0, Lher/mod/ModGlass$DockController;->tabsDirty:Z
+    iget-boolean v7, v0, Lher/mod/ModGlass$DockController;->tabsDirty:Z
 
-    if-nez v1, :cond_c
+    if-nez v7, :cond_b
 
-    move/from16 v16, v12
+    iget-wide v7, v0, Lher/mod/ModGlass$DockController;->animBoostUntilMs:J
 
-    iget-wide v11, v0, Lher/mod/ModGlass$DockController;->animBoostUntilMs:J
+    cmp-long v7, v5, v7
 
-    cmp-long v1, v7, v11
+    if-gez v7, :cond_c
 
-    if-gez v1, :cond_d
+    iget-wide v7, v0, Lher/mod/ModGlass$DockController;->lastTabsCaptureMs:J
 
-    iget-wide v11, v0, Lher/mod/ModGlass$DockController;->lastTabsCaptureMs:J
-
-    sub-long v11, v7, v11
+    sub-long v7, v5, v7
 
     const-wide/16 v17, 0x1c
 
-    cmp-long v1, v11, v17
+    cmp-long v7, v7, v17
 
-    if-lez v1, :cond_d
+    if-lez v7, :cond_c
 
-    goto :goto_5
+    :cond_b
+    iget-object v7, v0, Lher/mod/ModGlass$DockController;->tabsBmp:Landroid/graphics/Bitmap;
+
+    invoke-virtual {v7, v1}, Landroid/graphics/Bitmap;->eraseColor(I)V
+
+    iget-object v7, v0, Lher/mod/ModGlass$DockController;->tabsCanvas:Landroid/graphics/Canvas;
+
+    invoke-static {v3, v7}, Lher/mod/ModGlass;->access$600(Landroid/view/View;Landroid/graphics/Canvas;)V
+
+    iput-boolean v1, v0, Lher/mod/ModGlass$DockController;->tabsDirty:Z
+
+    iput-wide v5, v0, Lher/mod/ModGlass$DockController;->lastTabsCaptureMs:J
+
+    iget-object v3, v0, Lher/mod/ModGlass$DockController;->compositeBmp:Landroid/graphics/Bitmap;
+
+    invoke-virtual {v3, v1}, Landroid/graphics/Bitmap;->eraseColor(I)V
+
+    iget-object v3, v0, Lher/mod/ModGlass$DockController;->compositeCanvas:Landroid/graphics/Canvas;
+
+    iget-object v5, v0, Lher/mod/ModGlass$DockController;->dockBgBmp:Landroid/graphics/Bitmap;
+
+    invoke-virtual {v3, v5, v14, v14, v15}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;FFLandroid/graphics/Paint;)V
+
+    iget-object v3, v0, Lher/mod/ModGlass$DockController;->compositeCanvas:Landroid/graphics/Canvas;
+
+    iget-object v5, v0, Lher/mod/ModGlass$DockController;->tabsBmp:Landroid/graphics/Bitmap;
+
+    invoke-virtual {v3, v5, v14, v14, v15}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;FFLandroid/graphics/Paint;)V
 
     :cond_c
-    move/from16 v16, v12
+    iget-object v3, v0, Lher/mod/ModGlass$DockController;->lensPath:Landroid/graphics/Path;
 
-    :goto_5
-    iget-object v1, v0, Lher/mod/ModGlass$DockController;->tabsBmp:Landroid/graphics/Bitmap;
+    invoke-virtual {v3}, Landroid/graphics/Path;->rewind()V
 
-    const/4 v5, 0x0
+    iget-object v3, v0, Lher/mod/ModGlass$DockController;->lensPath:Landroid/graphics/Path;
 
-    invoke-virtual {v1, v5}, Landroid/graphics/Bitmap;->eraseColor(I)V
+    iget-object v5, v0, Lher/mod/ModGlass$DockController;->lensRect:Landroid/graphics/RectF;
 
-    iget-object v1, v0, Lher/mod/ModGlass$DockController;->tabsCanvas:Landroid/graphics/Canvas;
-
-    invoke-static {v3, v1}, Lher/mod/ModGlass;->access$600(Landroid/view/View;Landroid/graphics/Canvas;)V
-
-    iput-boolean v5, v0, Lher/mod/ModGlass$DockController;->tabsDirty:Z
-
-    iput-wide v7, v0, Lher/mod/ModGlass$DockController;->lastTabsCaptureMs:J
-
-    iget-object v1, v0, Lher/mod/ModGlass$DockController;->compositeBmp:Landroid/graphics/Bitmap;
-
-    invoke-virtual {v1, v5}, Landroid/graphics/Bitmap;->eraseColor(I)V
-
-    iget-object v1, v0, Lher/mod/ModGlass$DockController;->compositeCanvas:Landroid/graphics/Canvas;
-
-    iget-object v3, v0, Lher/mod/ModGlass$DockController;->dockBgBmp:Landroid/graphics/Bitmap;
-
-    invoke-virtual {v1, v3, v14, v14, v15}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;FFLandroid/graphics/Paint;)V
-
-    iget-object v1, v0, Lher/mod/ModGlass$DockController;->compositeCanvas:Landroid/graphics/Canvas;
-
-    iget-object v3, v0, Lher/mod/ModGlass$DockController;->tabsBmp:Landroid/graphics/Bitmap;
-
-    invoke-virtual {v1, v3, v14, v14, v15}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;FFLandroid/graphics/Paint;)V
-
-    :cond_d
-    iget-object v1, v0, Lher/mod/ModGlass$DockController;->lensPath:Landroid/graphics/Path;
-
-    invoke-virtual {v1}, Landroid/graphics/Path;->rewind()V
-
-    iget-object v1, v0, Lher/mod/ModGlass$DockController;->lensPath:Landroid/graphics/Path;
-
-    iget-object v3, v0, Lher/mod/ModGlass$DockController;->lensRect:Landroid/graphics/RectF;
-
-    iget v5, v0, Lher/mod/ModGlass$DockController;->lensRadius:F
+    iget v6, v0, Lher/mod/ModGlass$DockController;->lensRadius:F
 
     iget v7, v0, Lher/mod/ModGlass$DockController;->lensRadius:F
 
     sget-object v8, Landroid/graphics/Path$Direction;->CW:Landroid/graphics/Path$Direction;
 
-    invoke-virtual {v1, v3, v5, v7, v8}, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Path$Direction;)V
+    invoke-virtual {v3, v5, v6, v7, v8}, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Path$Direction;)V
 
     invoke-direct/range {p0 .. p1}, Lher/mod/ModGlass$DockController;->drawDockAmbientShadow(Landroid/graphics/Canvas;)V
 
     invoke-virtual/range {p1 .. p1}, Landroid/graphics/Canvas;->save()I
 
-    iget-object v1, v0, Lher/mod/ModGlass$DockController;->lensPath:Landroid/graphics/Path;
+    iget-object v3, v0, Lher/mod/ModGlass$DockController;->lensPath:Landroid/graphics/Path;
 
-    invoke-static {v10, v1}, Lher/mod/ModGlass;->access$700(Landroid/graphics/Canvas;Landroid/graphics/Path;)V
+    invoke-static {v10, v3}, Lher/mod/ModGlass;->access$700(Landroid/graphics/Canvas;Landroid/graphics/Path;)V
 
-    iget-object v1, v0, Lher/mod/ModGlass$DockController;->compositeBmp:Landroid/graphics/Bitmap;
+    iget-object v3, v0, Lher/mod/ModGlass$DockController;->compositeBmp:Landroid/graphics/Bitmap;
 
-    invoke-virtual {v10, v1, v14, v14, v15}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;FFLandroid/graphics/Paint;)V
+    invoke-virtual {v10, v3, v14, v14, v15}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;FFLandroid/graphics/Paint;)V
 
     invoke-virtual/range {p1 .. p1}, Landroid/graphics/Canvas;->restore()V
 
-    iget-object v1, v0, Lher/mod/ModGlass$DockController;->shadowRect:Landroid/graphics/RectF;
+    iget-object v3, v0, Lher/mod/ModGlass$DockController;->shadowRect:Landroid/graphics/RectF;
 
-    iget-object v3, v0, Lher/mod/ModGlass$DockController;->lensRect:Landroid/graphics/RectF;
+    iget-object v5, v0, Lher/mod/ModGlass$DockController;->lensRect:Landroid/graphics/RectF;
 
-    invoke-virtual {v1, v3}, Landroid/graphics/RectF;->set(Landroid/graphics/RectF;)V
+    invoke-virtual {v3, v5}, Landroid/graphics/RectF;->set(Landroid/graphics/RectF;)V
 
-    iget-object v1, v0, Lher/mod/ModGlass$DockController;->shadowRect:Landroid/graphics/RectF;
+    iget-object v3, v0, Lher/mod/ModGlass$DockController;->shadowRect:Landroid/graphics/RectF;
 
-    const/high16 v3, -0x40000000    # -2.0f
+    const/high16 v5, -0x40000000    # -2.0f
 
-    iget v5, v0, Lher/mod/ModGlass$DockController;->density:F
+    iget v6, v0, Lher/mod/ModGlass$DockController;->density:F
 
-    mul-float/2addr v5, v3
+    mul-float/2addr v6, v5
 
-    mul-float v5, v5, v16
+    mul-float/2addr v6, v12
 
-    const/high16 v3, -0x40400000    # -1.5f
+    const/high16 v5, -0x40400000    # -1.5f
 
     iget v7, v0, Lher/mod/ModGlass$DockController;->density:F
 
-    mul-float/2addr v7, v3
+    mul-float/2addr v7, v5
 
-    mul-float v7, v7, v16
+    mul-float/2addr v7, v12
 
-    invoke-virtual {v1, v5, v7}, Landroid/graphics/RectF;->inset(FF)V
+    invoke-virtual {v3, v6, v7}, Landroid/graphics/RectF;->inset(FF)V
 
-    iget-object v1, v0, Lher/mod/ModGlass$DockController;->shadowRect:Landroid/graphics/RectF;
+    iget-object v3, v0, Lher/mod/ModGlass$DockController;->shadowRect:Landroid/graphics/RectF;
 
-    iget v3, v0, Lher/mod/ModGlass$DockController;->density:F
+    iget v5, v0, Lher/mod/ModGlass$DockController;->density:F
 
-    const/high16 v5, 0x40000000    # 2.0f
+    mul-float/2addr v5, v9
 
-    mul-float/2addr v3, v5
+    mul-float/2addr v5, v12
 
-    mul-float v3, v3, v16
+    invoke-virtual {v3, v14, v5}, Landroid/graphics/RectF;->offset(FF)V
 
-    invoke-virtual {v1, v14, v3}, Landroid/graphics/RectF;->offset(FF)V
+    iget-object v3, v0, Lher/mod/ModGlass$DockController;->shadowPaint:Landroid/graphics/Paint;
 
-    iget-object v1, v0, Lher/mod/ModGlass$DockController;->shadowPaint:Landroid/graphics/Paint;
+    iget-object v5, v0, Lher/mod/ModGlass$DockController;->pal:Lher/mod/ModPrefs$Palette;
 
-    iget-object v3, v0, Lher/mod/ModGlass$DockController;->pal:Lher/mod/ModPrefs$Palette;
+    iget-boolean v5, v5, Lher/mod/ModPrefs$Palette;->dark:Z
 
-    iget-boolean v3, v3, Lher/mod/ModPrefs$Palette;->dark:Z
+    if-eqz v5, :cond_d
 
-    if-eqz v3, :cond_e
+    const/high16 v16, 0x42600000    # 56.0f
 
-    const/high16 v6, 0x42600000    # 56.0f
+    :cond_d
+    mul-float v16, v16, v12
 
-    :cond_e
-    mul-float v6, v6, v16
+    invoke-static/range {v16 .. v16}, Ljava/lang/Math;->round(F)I
 
-    invoke-static {v6}, Ljava/lang/Math;->round(F)I
+    move-result v5
 
-    move-result v3
+    invoke-static {v5, v1, v1, v1}, Landroid/graphics/Color;->argb(IIII)I
 
-    const/4 v5, 0x0
+    move-result v1
 
-    invoke-static {v3, v5, v5, v5}, Landroid/graphics/Color;->argb(IIII)I
-
-    move-result v3
-
-    invoke-virtual {v1, v3}, Landroid/graphics/Paint;->setColor(I)V
+    invoke-virtual {v3, v1}, Landroid/graphics/Paint;->setColor(I)V
 
     iget-object v1, v0, Lher/mod/ModGlass$DockController;->shadowRect:Landroid/graphics/RectF;
 
@@ -4259,27 +4182,23 @@
 
     iget v5, v0, Lher/mod/ModGlass$DockController;->density:F
 
-    const/high16 v6, 0x40000000    # 2.0f
-
-    mul-float/2addr v5, v6
+    mul-float/2addr v5, v9
 
     add-float/2addr v3, v5
 
     iget v5, v0, Lher/mod/ModGlass$DockController;->lensRadius:F
 
-    iget v7, v0, Lher/mod/ModGlass$DockController;->density:F
+    iget v6, v0, Lher/mod/ModGlass$DockController;->density:F
 
-    mul-float/2addr v7, v6
+    mul-float/2addr v6, v9
 
-    add-float/2addr v5, v7
+    add-float/2addr v5, v6
 
     iget-object v6, v0, Lher/mod/ModGlass$DockController;->shadowPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v10, v1, v3, v5, v6}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    move/from16 v11, v16
-
-    invoke-direct {v0, v2, v4, v11}, Lher/mod/ModGlass$DockController;->buildFallbackRefractionMesh(IIF)V
+    invoke-direct {v0, v2, v4, v12}, Lher/mod/ModGlass$DockController;->buildFallbackRefractionMesh(IIF)V
 
     invoke-virtual/range {p1 .. p1}, Landroid/graphics/Canvas;->save()I
 
@@ -4289,9 +4208,9 @@
 
     iget-object v1, v0, Lher/mod/ModGlass$DockController;->meshPaint:Landroid/graphics/Paint;
 
-    const/16 v12, 0xff
+    const/16 v14, 0xff
 
-    invoke-virtual {v1, v12}, Landroid/graphics/Paint;->setAlpha(I)V
+    invoke-virtual {v1, v14}, Landroid/graphics/Paint;->setAlpha(I)V
 
     iget-object v2, v0, Lher/mod/ModGlass$DockController;->compositeBmp:Landroid/graphics/Bitmap;
 
@@ -4363,16 +4282,16 @@
 
     iget-boolean v1, v1, Lher/mod/ModPrefs$Palette;->dark:Z
 
-    if-eqz v1, :cond_f
+    if-eqz v1, :cond_e
 
     iget-object v1, v0, Lher/mod/ModGlass$DockController;->domeDarkRadial:Landroid/graphics/RadialGradient;
 
-    goto :goto_6
+    goto :goto_4
 
-    :cond_f
+    :cond_e
     iget-object v1, v0, Lher/mod/ModGlass$DockController;->domeLightRadial:Landroid/graphics/RadialGradient;
 
-    :goto_6
+    :goto_4
     iget-object v2, v0, Lher/mod/ModGlass$DockController;->shaderMatrix:Landroid/graphics/Matrix;
 
     invoke-virtual {v1, v2}, Landroid/graphics/RadialGradient;->setLocalMatrix(Landroid/graphics/Matrix;)V
@@ -4385,7 +4304,7 @@
 
     const/high16 v2, 0x43340000    # 180.0f
 
-    mul-float/2addr v2, v11
+    mul-float/2addr v2, v12
 
     invoke-static {v2}, Ljava/lang/Math;->round(F)I
 
@@ -4451,7 +4370,7 @@
 
     const/high16 v2, 0x432a0000    # 170.0f
 
-    mul-float/2addr v2, v11
+    mul-float/2addr v2, v12
 
     invoke-static {v2}, Ljava/lang/Math;->round(F)I
 
@@ -4475,7 +4394,7 @@
 
     iget-object v1, v0, Lher/mod/ModGlass$DockController;->domePaint:Landroid/graphics/Paint;
 
-    invoke-virtual {v1, v12}, Landroid/graphics/Paint;->setAlpha(I)V
+    invoke-virtual {v1, v14}, Landroid/graphics/Paint;->setAlpha(I)V
 
     invoke-virtual/range {p1 .. p1}, Landroid/graphics/Canvas;->restore()V
 
@@ -4539,16 +4458,16 @@
 
     iget-boolean v2, v2, Lher/mod/ModPrefs$Palette;->dark:Z
 
-    if-eqz v2, :cond_10
+    if-eqz v2, :cond_f
 
     iget-object v2, v0, Lher/mod/ModGlass$DockController;->fresnelRimDark:Landroid/graphics/LinearGradient;
 
-    goto :goto_7
+    goto :goto_5
 
-    :cond_10
+    :cond_f
     iget-object v2, v0, Lher/mod/ModGlass$DockController;->fresnelRimLight:Landroid/graphics/LinearGradient;
 
-    :goto_7
+    :goto_5
     iget-object v3, v0, Lher/mod/ModGlass$DockController;->shaderMatrix:Landroid/graphics/Matrix;
 
     invoke-virtual {v2, v3}, Landroid/graphics/LinearGradient;->setLocalMatrix(Landroid/graphics/Matrix;)V
@@ -4577,13 +4496,13 @@
 
     const/high16 v3, 0x436b0000    # 235.0f
 
-    mul-float/2addr v3, v11
+    mul-float/2addr v12, v3
 
-    invoke-static {v3}, Ljava/lang/Math;->round(F)I
+    invoke-static {v12}, Ljava/lang/Math;->round(F)I
 
     move-result v3
 
-    invoke-static {v12, v3}, Ljava/lang/Math;->min(II)I
+    invoke-static {v14, v3}, Ljava/lang/Math;->min(II)I
 
     move-result v3
 
@@ -4601,21 +4520,17 @@
 
     iget-object v1, v0, Lher/mod/ModGlass$DockController;->rimPaint:Landroid/graphics/Paint;
 
-    invoke-virtual {v1, v12}, Landroid/graphics/Paint;->setAlpha(I)V
+    invoke-virtual {v1, v14}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    const/4 v1, 0x1
+    return v11
 
-    return v1
-
-    :cond_11
-    move v11, v12
-
-    :goto_8
+    :cond_10
+    :goto_6
     invoke-direct/range {p0 .. p1}, Lher/mod/ModGlass$DockController;->drawDockAmbientShadow(Landroid/graphics/Canvas;)V
 
     iget-object v1, v0, Lher/mod/ModGlass$DockController;->dockBgBmp:Landroid/graphics/Bitmap;
 
-    if-eqz v1, :cond_12
+    if-eqz v1, :cond_11
 
     iget-object v1, v0, Lher/mod/ModGlass$DockController;->dockBgBmp:Landroid/graphics/Bitmap;
 
@@ -4623,24 +4538,22 @@
 
     move-result v1
 
-    if-nez v1, :cond_12
+    if-nez v1, :cond_11
 
     iget-object v1, v0, Lher/mod/ModGlass$DockController;->dockBgBmp:Landroid/graphics/Bitmap;
 
     invoke-virtual {v10, v1, v14, v14, v15}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;FFLandroid/graphics/Paint;)V
 
-    :cond_12
-    if-eqz v5, :cond_15
+    :cond_11
+    if-eqz v5, :cond_14
 
     iget v1, v0, Lher/mod/ModGlass$DockController;->style:I
 
-    const/4 v2, 0x1
+    if-ne v1, v11, :cond_13
 
-    if-ne v1, v2, :cond_14
+    cmpl-float v1, v12, v17
 
-    cmpl-float v1, v11, v9
-
-    if-lez v1, :cond_14
+    if-lez v1, :cond_13
 
     iget-object v1, v0, Lher/mod/ModGlass$DockController;->fillPaint:Landroid/graphics/Paint;
 
@@ -4656,17 +4569,17 @@
 
     iget-boolean v4, v4, Lher/mod/ModPrefs$Palette;->dark:Z
 
-    if-eqz v4, :cond_13
+    if-eqz v4, :cond_12
 
     const/high16 v4, 0x42580000    # 54.0f
 
-    goto :goto_9
+    goto :goto_7
 
-    :cond_13
+    :cond_12
     const/high16 v4, 0x42180000    # 38.0f
 
-    :goto_9
-    mul-float v12, v11, v6
+    :goto_7
+    mul-float v12, v12, v16
 
     add-float/2addr v4, v12
 
@@ -4690,29 +4603,23 @@
 
     invoke-virtual {v10, v1, v2, v4, v5}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    goto :goto_a
+    goto :goto_8
 
-    :cond_14
+    :cond_13
     invoke-direct {v0, v10, v13}, Lher/mod/ModGlass$DockController;->drawRestingActivePill(Landroid/graphics/Canvas;F)V
 
-    :cond_15
-    :goto_a
+    :cond_14
+    :goto_8
     invoke-static {v3, v10}, Lher/mod/ModGlass;->access$600(Landroid/view/View;Landroid/graphics/Canvas;)V
 
-    const/4 v1, 0x1
+    return v11
 
+    :cond_15
+    :goto_9
     return v1
 
     :cond_16
-    :goto_b
-    const/4 v1, 0x0
-
-    return v1
-
-    :cond_17
-    const/4 v1, 0x0
-
-    :goto_c
+    :goto_a
     return v1
 .end method
 
@@ -5051,7 +4958,7 @@
 .end method
 
 .method handleTouchEvent(Landroid/view/MotionEvent;)Z
-    .locals 6
+    .locals 8
 
     iget-object v0, p0, Lher/mod/ModGlass$DockController;->barRef:Ljava/lang/ref/WeakReference;
 
@@ -5087,9 +4994,11 @@
 
     move-result v0
 
-    const/high16 v2, 0x3f800000    # 1.0f
+    const-wide/16 v2, 0xd2
 
-    const/4 v3, 0x1
+    const/high16 v4, 0x3f800000    # 1.0f
+
+    const/4 v5, 0x1
 
     packed-switch v0, :pswitch_data_0
 
@@ -5119,7 +5028,7 @@
     :cond_2
     invoke-direct {p0}, Lher/mod/ModGlass$DockController;->ensureTick()V
 
-    return v3
+    return v5
 
     :pswitch_1
     iget-boolean v0, p0, Lher/mod/ModGlass$DockController;->dragging:Z
@@ -5144,14 +5053,14 @@
 
     if-lez v0, :cond_3
 
-    iput-boolean v3, p0, Lher/mod/ModGlass$DockController;->dragging:Z
+    iput-boolean v5, p0, Lher/mod/ModGlass$DockController;->dragging:Z
 
     :cond_3
     iget-boolean v0, p0, Lher/mod/ModGlass$DockController;->dragging:Z
 
     if-eqz v0, :cond_4
 
-    iput v2, p0, Lher/mod/ModGlass$DockController;->targetLift:F
+    iput v4, p0, Lher/mod/ModGlass$DockController;->targetLift:F
 
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
@@ -5160,7 +5069,7 @@
     invoke-direct {p0, p1}, Lher/mod/ModGlass$DockController;->updateDragTo(F)V
 
     :cond_4
-    return v3
+    return v5
 
     :pswitch_2
     iget-boolean v0, p0, Lher/mod/ModGlass$DockController;->dragging:Z
@@ -5197,21 +5106,15 @@
 
     iput v1, p0, Lher/mod/ModGlass$DockController;->targetPos:F
 
-    iput v2, p0, Lher/mod/ModGlass$DockController;->targetLift:F
+    iput v4, p0, Lher/mod/ModGlass$DockController;->targetLift:F
 
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
-    move-result-wide v1
+    move-result-wide v6
 
-    const-wide/16 v4, 0xb4
+    add-long/2addr v6, v2
 
-    add-long/2addr v1, v4
-
-    iput-wide v1, p0, Lher/mod/ModGlass$DockController;->holdLiftUntilMs:J
-
-    invoke-direct {p0}, Lher/mod/ModGlass$DockController;->restoreDragPreviewTints()V
-
-    invoke-direct {p0}, Lher/mod/ModGlass$DockController;->ensureTick()V
+    iput-wide v6, p0, Lher/mod/ModGlass$DockController;->holdLiftUntilMs:J
 
     if-ltz p1, :cond_7
 
@@ -5237,10 +5140,14 @@
     invoke-virtual {p1}, Landroid/view/View;->performClick()Z
 
     :cond_7
-    return v3
+    invoke-direct {p0}, Lher/mod/ModGlass$DockController;->restoreDragPreviewTints()V
+
+    invoke-direct {p0}, Lher/mod/ModGlass$DockController;->ensureTick()V
+
+    return v5
 
     :pswitch_3
-    iput-boolean v3, p0, Lher/mod/ModGlass$DockController;->touchDown:Z
+    iput-boolean v5, p0, Lher/mod/ModGlass$DockController;->touchDown:Z
 
     iput-boolean v1, p0, Lher/mod/ModGlass$DockController;->dragging:Z
 
@@ -5271,26 +5178,24 @@
     goto :goto_1
 
     :cond_8
-    const v2, 0x3f19999a    # 0.6f
+    const v4, 0x3f19999a    # 0.6f
 
     :goto_1
-    iput v2, p0, Lher/mod/ModGlass$DockController;->targetLift:F
+    iput v4, p0, Lher/mod/ModGlass$DockController;->targetLift:F
 
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
-    const-wide/16 v4, 0xd2
-
-    add-long/2addr v0, v4
+    add-long/2addr v0, v2
 
     iput-wide v0, p0, Lher/mod/ModGlass$DockController;->holdLiftUntilMs:J
 
-    iput-boolean v3, p0, Lher/mod/ModGlass$DockController;->tabsDirty:Z
+    iput-boolean v5, p0, Lher/mod/ModGlass$DockController;->tabsDirty:Z
 
     invoke-direct {p0}, Lher/mod/ModGlass$DockController;->ensureTick()V
 
-    return v3
+    return v5
 
     :cond_9
     :goto_2
@@ -5537,10 +5442,21 @@
 
     iput-boolean v0, p0, Lher/mod/ModGlass$DockController;->tabsDirty:Z
 
-    const/4 p1, 0x0
+    const/4 v0, 0x0
 
-    invoke-virtual {p0, p1}, Lher/mod/ModGlass$DockController;->syncSelectionFromBar(Z)V
+    invoke-virtual {p0, v0}, Lher/mod/ModGlass$DockController;->syncSelectionFromBar(Z)V
 
+    :try_start_0
+    invoke-virtual {p1}, Landroid/view/View;->requestApplyInsets()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p1
+
+    :goto_0
     return-void
 .end method
 

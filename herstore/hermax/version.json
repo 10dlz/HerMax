@@ -14,7 +14,7 @@
   "pageUrl": "https://herstore.pages.dev/#app=hermax",
   "repoUrl": "https://github.com/10dlz/HerMax",
   "telegramUrl": "https://t.me/HerMaxs",
-  "sha256": "6d47732073aa34e7dfd5523d0143bce8f5270d101f5acdaea6530430f12dfbcc",
+  "sha256": "b75f8dcc621b4fdf194ee1b45343320091ea9137cb3b8aac20deb9abc6ce189a",
   "changelog": [
     "Интерфейс Material 3 Expressive: пружинная физика 60–120 Гц, сцепленные карточки настроек, 3D-осмотр значков и плавный скролл чатов без фризов",
     "Профили без багов: музыка и значки работают при любом открытии профиля, а свайп вниз раскрывает полноразмерную аватарку прямо в шапке как в Telegram",
