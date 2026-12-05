@@ -1196,6 +1196,32 @@ public final class ModGlass {
             ensureTick();
         }
 
+        private static boolean isTintableVectorTab(View tab, ImageView iconV) {
+            if (tab == null || iconV == null) return false;
+            try {
+                // In MAX y51: monochrome vector tabs (Luqc;) ALWAYS bind y51.x = Lqqc;.
+                // Custom drawable tabs (Ltqc;, e.g. Profile photo avatar) bind a different handler — NEVER tint SRC_IN!
+                java.lang.reflect.Field fX = tab.getClass().getField("x");
+                Object handler = fX.get(tab);
+                if (handler != null) {
+                    return "qqc".equals(handler.getClass().getSimpleName());
+                }
+            } catch (Throwable ignored) {}
+            try {
+                Object wqc = tab.getTag(0x7f090a66);
+                if (wqc != null) {
+                    java.lang.reflect.Field fB = wqc.getClass().getField("b");
+                    Object iconSpec = fB.get(wqc);
+                    if (iconSpec != null) {
+                        return "uqc".equals(iconSpec.getClass().getSimpleName());
+                    }
+                }
+            } catch (Throwable ignored) {}
+            Drawable dr = iconV.getDrawable();
+            return dr instanceof android.graphics.drawable.VectorDrawable
+                    || (dr != null && dr.getClass().getName().contains("Vector"));
+        }
+
         private void applyDragPreviewTints(int activeSlot) {
             if (pal == null || visibleCount <= 0) return;
             int activeCol = pal.accent;
@@ -1206,7 +1232,7 @@ public final class ModGlass {
                 if (tab == null) continue;
                 int col = (i == activeSlot) ? activeCol : idleCol;
                 View iconV = tab.findViewById(ID_TAB_ICON);
-                if (iconV instanceof ImageView) {
+                if (iconV instanceof ImageView && isTintableVectorTab(tab, (ImageView) iconV)) {
                     ((ImageView) iconV).setColorFilter(col, PorterDuff.Mode.SRC_IN);
                 }
                 View lblV = tab.findViewById(ID_TAB_LABEL);
@@ -1225,7 +1251,7 @@ public final class ModGlass {
                 View tab = visibleViews[i];
                 if (tab == null) continue;
                 View iconV = tab.findViewById(ID_TAB_ICON);
-                if (iconV instanceof ImageView) {
+                if (iconV instanceof ImageView && isTintableVectorTab(tab, (ImageView) iconV)) {
                     ((ImageView) iconV).clearColorFilter();
                 }
                 invokeTabRefresh(tab);
