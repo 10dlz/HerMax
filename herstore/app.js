@@ -200,10 +200,11 @@
         { title: "Анти-удаление в чате, сейф и огоньки", text: "Удалённые сообщения остаются в диалоге полупрозрачными с плашкой «удалено», медиа-сейф сохраняет фото, ГС и кружки, плюс скрытые чаты по отпечатку/PIN, фильтры диалогов и виджет огоньков." }
       ],
       screens: [
-        { src: "assets/screens/mockup_settings_studio_1080x1920.png", title: "HerMax Studio" },
-        { src: "assets/screens/mockup_profile_music_badges_1080x1920.png", title: "Профиль, музыка и значки" },
-        { src: "assets/screens/mockup_chats_streaks_1080x1920.png", title: "Личные чаты и огоньки" },
-        { src: "assets/screens/mockup_welcome_banner_1080x1920.png", title: "Приветственная плашка" }
+        { src: "assets/screens/mockup_chats_streaks_1080x1920.png?v=251", title: "Liquid Glass iOS 26 и чаты" },
+        { src: "assets/screens/mockup_profile_music_badges_1080x1920.png?v=251", title: "Профиль, музыка и значки" },
+        { src: "assets/screens/mockup_settings_studio_1080x1920.png?v=251", title: "HerMax Studio 2.5" },
+        { src: "assets/screens/hermax_privacy_1080x1920.png?v=251", title: "Анти-удаление Pro и приватка" },
+        { src: "assets/screens/mockup_welcome_banner_1080x1920.png?v=251", title: "Огоньки 1-на-1 и фильтры" }
       ],
       changelog: [
         {
