@@ -296,24 +296,24 @@
       ],
       "screens": [
         {
-          "src": "assets/screens/hertok_studio.png?v=2",
-          "title": "HerTok Studio и Hero-карточка"
+          "src": "assets/screens/hertok_studio.png?v=3",
+          "title": "HerTok Studio v2.4 и Bento 2×2"
         },
         {
-          "src": "assets/screens/hertok_themes.png?v=2",
-          "title": "Темы System You и контраст"
+          "src": "assets/screens/hertok_streaks.png?v=3",
+          "title": "Расписание Авто-огоньков и dlz10.xyz"
         },
         {
-          "src": "assets/screens/hertok_wellbeing.png?v=2",
-          "title": "Цифровое благополучие (7 дней)"
+          "src": "assets/screens/hertok_timepicker.png?v=3",
+          "title": "Выбор времени HH:MM и пресеты"
         },
         {
-          "src": "assets/screens/hertok_editor.png?v=2",
-          "title": "Визуальный редактор UI v2"
+          "src": "assets/screens/hertok_themes.png?v=3",
+          "title": "Material You 3, спектр и аватары"
         },
         {
-          "src": "assets/screens/hertok_profiles.png?v=2",
-          "title": "Профиль, шрифты и значки"
+          "src": "assets/screens/hertok_dock.png?v=3",
+          "title": "Нижняя панель iPhone Liquid Glass"
         }
       ],
       "changelog": [
