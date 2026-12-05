@@ -310,7 +310,7 @@
       repoUrl: "https://github.com/10dlz/HerGram",
       telegramUrl: "https://t.me/HerGramMod",
       telegramLabel: "@HerGramMod",
-      sha256: "ea3e1991d13c60bfa27753372af4319b02a367b98b13af1b23990c0fec6fb655",
+      sha256: "8522f7ceff5c6708ce5cf8596808d32bb0083b7a18b86ea6b07005ffc436ad11",
       shortDesc: "Мод Telegram 13.1.1 (xyz.dlz10.hergram): настоящий Google Material You 3 Expressive, панель iPhone iOS 26 Liquid Glass 1-в-1, все цвета + Белая/Тёмная/AMOLED, 12 форм аватарок, Невидимка и AyuGram 2.1.",
       tags: ["Telegram", "37.9 МБ", "xyz.dlz10.hergram"],
       features: [
