@@ -191,7 +191,7 @@
       repoUrl: "https://github.com/10dlz/HerMax",
       telegramUrl: "https://t.me/HerMaxs",
       telegramLabel: "@HerMaxs",
-      sha256: "631e8c969dc77b20fa5dbad73de93abb25f2ae882e332dec0376abba36e035c6",
+      sha256: "46280a0e626cc9c4faba4378acc3b29932f353054a6cf715f9b340f225877fd8",
       shortDesc: "Мод MAX 26.34.1: M3 Expressive и Bubble Studio, раскрытие аватарки как в Telegram, музыка во всех профилях, удалённые сообщения в чате, сейф по биометрии и виджет огоньков.",
       tags: ["MAX 26.34.1", "74.8 МБ", "ru.oneme.app"],
       features: [

@@ -798,6 +798,12 @@
 
     check-cast v5, Landroid/widget/ImageView;
 
+    invoke-static {v3, v5}, Lher/mod/ModGlass$DockController;->isTintableVectorTab(Landroid/view/View;Landroid/widget/ImageView;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_4
+
     sget-object v6, Landroid/graphics/PorterDuff$Mode;->SRC_IN:Landroid/graphics/PorterDuff$Mode;
 
     invoke-virtual {v5, v4, v6}, Landroid/widget/ImageView;->setColorFilter(ILandroid/graphics/PorterDuff$Mode;)V
@@ -1932,6 +1938,151 @@
     return v0
 .end method
 
+.method private static isTintableVectorTab(Landroid/view/View;Landroid/widget/ImageView;)Z
+    .locals 3
+
+    const/4 v0, 0x0
+
+    if-eqz p0, :cond_5
+
+    if-nez p1, :cond_0
+
+    goto :goto_2
+
+    :cond_0
+    :try_start_0
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v1
+
+    const-string v2, "x"
+
+    invoke-virtual {v1, v2}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_1
+
+    const-string v2, "qqc"
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return p0
+
+    :catchall_0
+    move-exception v1
+
+    :cond_1
+    nop
+
+    const v1, 0x7f090a66
+
+    :try_start_1
+    invoke-virtual {p0, v1}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_2
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v1
+
+    const-string v2, "b"
+
+    invoke-virtual {v1, v2}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_2
+
+    const-string v1, "uqc"
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    return p0
+
+    :catchall_1
+    move-exception p0
+
+    :cond_2
+    nop
+
+    invoke-virtual {p1}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
+
+    move-result-object p0
+
+    instance-of p1, p0, Landroid/graphics/drawable/VectorDrawable;
+
+    if-nez p1, :cond_4
+
+    if-eqz p0, :cond_3
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string p1, "Vector"
+
+    invoke-virtual {p0, p1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_3
+
+    goto :goto_0
+
+    :cond_3
+    goto :goto_1
+
+    :cond_4
+    :goto_0
+    const/4 v0, 0x1
+
+    :goto_1
+    return v0
+
+    :cond_5
+    :goto_2
+    return v0
+.end method
+
 .method private nearestSlotForX(F)I
     .locals 5
 
@@ -2572,6 +2723,12 @@
     if-eqz v3, :cond_2
 
     check-cast v2, Landroid/widget/ImageView;
+
+    invoke-static {v1, v2}, Lher/mod/ModGlass$DockController;->isTintableVectorTab(Landroid/view/View;Landroid/widget/ImageView;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_2
 
     invoke-virtual {v2}, Landroid/widget/ImageView;->clearColorFilter()V
 
