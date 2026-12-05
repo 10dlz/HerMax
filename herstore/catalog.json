@@ -143,21 +143,21 @@
       "name": "HerGram",
       "base": "Telegram Android",
       "baseVersion": "13.1.1",
-      "version": "2.3",
+      "version": "2.3.1",
       "packageName": "xyz.dlz10.hergram",
       "minAndroid": "Android 6.0+ · arm64",
       "sizeMb": "37.9 МБ",
-      "publishedAt": "2026-12-04",
+      "publishedAt": "2026-12-05",
       "available": true,
       "statusType": "available",
-      "statusLabel": "v2.3 · Скачать",
+      "statusLabel": "v2.3.1 · Скачать",
       "icon": "assets/icons/icon_hergram.svg",
-      "apkUrl": "https://github.com/10dlz/HerGram/releases/download/v2.3/HerGram-2.3-arm64.apk",
+      "apkUrl": "https://github.com/10dlz/HerGram/releases/download/v2.3.1/HerGram-2.3.1-arm64.apk",
       "mirrorUrl": "",
       "repoUrl": "https://github.com/10dlz/HerGram",
       "telegramUrl": "https://t.me/HerGramMod",
       "telegramLabel": "@HerGramMod",
-      "sha256": "cb5f6f5b2951fb84a007dcdf227d88d51f5f665f4d64d27d7b7810973c299a45",
+      "sha256": "ea3e1991d13c60bfa27753372af4319b02a367b98b13af1b23990c0fec6fb655",
       "shortDesc": "Мод Telegram 13.1.1 (xyz.dlz10.hergram): настоящий Google Material You 3 Expressive, панель iPhone iOS 26 Liquid Glass 1-в-1, все цвета + Белая/Тёмная/AMOLED, 12 форм аватарок, Невидимка и AyuGram 2.1.",
       "tags": [
         "Telegram",
@@ -171,7 +171,7 @@
         },
         {
           "title": "Панель iPhone iOS 26 Liquid Glass 1-в-1",
-          "text": "Чистая матовая капсула в покое, физическая капля с преломлением при тапе, свайпе и драге пальцем, исправлены все баги переключения, 4 стиля панели (iOS 26 / M3 Pill / Без плашки / Сток) и компактные вкладки."
+          "text": "Настоящая 3-проходная оптическая капля-линза (увеличивает до 1.28× прямо внутри контура, глянцевый купол и каустика), починены все баги тапа/свайпа и клиппинга, 4 стиля панели и компактные вкладки."
         },
         {
           "title": "Невидимка, AyuGram 2.1 и 28 значков",
@@ -197,6 +197,14 @@
         }
       ],
       "changelog": [
+        {
+          "tag": "v2.3.1",
+          "date": "2026-12-05",
+          "items": [
+            "Новая 3-проходная оптическая капля Liquid Glass на нижней панели: выпуклая линза выпирает за границы дока, в реальном времени увеличивает (до 1.28×) и преломляет контент прямо внутри контура капли, с глянцевым куполом, нижней каустикой и хрустальным бликом",
+            "Исправлены все баги нижней панели: починена пружинная анимация при тапе (selectTab -> onHerTabSelected), убран аппаратный обрез капли (LAYER_TYPE_HARDWARE), починен скраббинг пальцем и синхронизация с ViewPager"
+          ]
+        },
         {
           "tag": "v2.3",
           "date": "2026-12-04",
@@ -241,7 +249,7 @@
       ],
       "installSteps": [
         "У HerGram отдельный пакет xyz.dlz10.hergram — удалять официальный Telegram не нужно, клиенты работают параллельно (arm64).",
-        "Скачайте HerGram-2.3-arm64.apk напрямую с GitHub Releases и разрешите установку из этого источника.",
+        "Скачайте HerGram-2.3.1-arm64.apk напрямую с GitHub Releases и разрешите установку из этого источника.",
         "Откройте Настройки → HerGram Studio, чтобы настроить тему Material You 3, панель iOS 26 и 12 форм аватарок."
       ]
     },
