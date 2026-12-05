@@ -319,10 +319,10 @@
         { title: "Невидимка, AyuGram 2.1 и 28 значков", text: "Нечиталка, Архив удалённых (500 сообщений) с копированием, Word-Diff правок, скрытие историй, отключение следующего канала, секунды в сообщениях и 28 векторных значков." }
       ],
       screens: [
-        { src: "assets/screens/hergram_glass_tabs.png?v=2", title: "Панель iOS 26 Liquid Glass 1-в-1" },
-        { src: "assets/screens/hergram_badges_codes.png?v=2", title: "28 значков и коды @HerGramMod" },
-        { src: "assets/screens/hergram_ayugram.png?v=2", title: "Невидимка и Архив удалённых" },
-        { src: "assets/screens/hergram_themes_shapes.png?v=2", title: "Material You 3, все цвета и 12 форм" }
+        { src: "assets/screens/hergram_glass_tabs.png?v=3", title: "HerGram Studio · Material You 3" },
+        { src: "assets/screens/hergram_themes_shapes.png?v=3", title: "Редактор темы, все цвета и превью" },
+        { src: "assets/screens/hergram_badges_codes.png?v=3", title: "360° спектр и 12 форм аватарок" },
+        { src: "assets/screens/hergram_ayugram.png?v=3", title: "Чаты и AyuGram 2.1" }
       ],
       changelog: [
         {
