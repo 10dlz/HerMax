@@ -381,23 +381,23 @@
       name: "HerTok",
       base: "TikTok 48.0.3",
       baseVersion: "48.0.3",
-      version: "2.4.0",
+      version: "2.4.1",
       packageName: "com.zhiliaoapp.musically",
       minAndroid: "Android 6.0+ · arm64",
-      sizeMb: "486.9 МБ",
-      publishedAt: "2026-12-04",
+      sizeMb: "486.6 МБ",
+      publishedAt: "2026-12-05",
       available: true,
       statusType: "available",
-      statusLabel: "v2.4.0 · Скачать",
+      statusLabel: "v2.4.1 · Скачать",
       icon: "assets/icons/icon_hertok.svg",
-      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v2.4.0/HerTok.apk",
+      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v2.4.1/HerTok.apk",
       mirrorUrl: "",
       repoUrl: "https://github.com/10dlz/HerTok",
       telegramUrl: "https://t.me/HerT0k",
       telegramLabel: "@HerT0k",
-      sha256: "bced8aa9f9bd5aa8a8c41df9dd3db70ee008b4445ba0e19d92e66418ced0dda4",
+      sha256: "92e1bfbd8739a56897d8bec69ea87e77f82377e0ca584141879662d053cc521f",
       shortDesc: "Мод TikTok 48.0.3: флагманский Material You 3 Expressive (Bento 2×2, слайдеры Android 16, все цвета и 10 форм аватарок), панель iPhone Liquid Glass и Авто-огоньки по точному расписанию HH:MM со стикерами.",
-      tags: ["TikTok 48.0.3", "486.9 МБ", "com.zhiliaoapp.musically"],
+      tags: ["TikTok 48.0.3", "486.6 МБ", "com.zhiliaoapp.musically"],
       features: [
         { title: "Material You 3 Expressive, Bento и 10 форм", text: "Hero-карточка с радиальным свечением и статус-плитками, Bento-сетка 2×2, Android 16 ExpressiveSlider, 14 палитр + спектр + быстрая смена Светлая/Тёмная/AMOLED в шапке и 10 форм аватарок." },
         { title: "Авто-огоньки по расписанию HH:MM", text: "Точный выбор времени через плавное 24ч колесо и пресеты, выбор дней недели Пн–Вс, режимы По времени / До сгорания / Оба, фоновый AlarmManager, фильтры твоих стикеров и превью чата dlz10.xyz («АГАНЕК!!»)." },
@@ -411,6 +411,15 @@
         { src: "assets/screens/hertok_dock.png?v=3", title: "Нижняя панель iPhone Liquid Glass" }
       ],
       changelog: [
+        {
+          "tag": "v2.4.1",
+          "date": "2026-12-05",
+          "items": [
+            "Исправлена нижняя панель HerNavStyler: устранено проступание стандартных вкладок TikTok, текста и бейджа «30» при возврате с «Профиля»/«Входящих», скрыта разделительная линия cv1",
+            "Исправлен чёрный экран на вкладках «Входящие» и «Профиль» и убран остаток ползунка перемотки на не-видео экранах",
+            "Нижняя полоса прогресса и перемотки видео (HerSeekBar) поднята над плавающим доком, видна и перетаскивается на всех видео; блок подписей, музыки и диска сдвинут выше полоски без наезда"
+          ]
+        },
         {
           tag: "v2.4.0",
           date: "2026-12-04",
@@ -523,7 +532,7 @@
       ],
       installSteps: [
         "У HerTok сохранён пакет com.zhiliaoapp.musically (arm64, без root). Перед установкой полностью удалите официальный TikTok.",
-        "Скачайте HerTok.apk (v2.4.0) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт включён браузерный OAuth-обход.",
+        "Скачайте HerTok.apk (v2.4.1) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт включён браузерный OAuth-обход.",
         "Откройте настройки TikTok и переключитесь на встроенную вкладку «Настройки HerTok»."
       ]
     },
