@@ -267,21 +267,21 @@
       "name": "HerTok",
       "base": "TikTok 48.0.3",
       "baseVersion": "48.0.3",
-      "version": "2.4.4",
+      "version": "2.4.5",
       "packageName": "com.zhiliaoapp.musically",
       "minAndroid": "Android 6.0+ · arm64",
       "sizeMb": "486.6 МБ",
       "publishedAt": "2026-12-06",
       "available": true,
       "statusType": "available",
-      "statusLabel": "v2.4.4 · Скачать",
+      "statusLabel": "v2.4.5 · Скачать",
       "icon": "assets/icons/icon_hertok.svg",
-      "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.4.4/HerTok.apk",
+      "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.4.5/HerTok.apk",
       "mirrorUrl": "",
       "repoUrl": "https://github.com/10dlz/HerTok",
       "telegramUrl": "https://t.me/HerT0k",
       "telegramLabel": "@HerT0k",
-      "sha256": "5fdddbde766cea6bfa43e78f7e99c1df2aba996854205cb4dfb851abb0dddd63",
+      "sha256": "2e4ef692474b2a85c51ca4765bf5c4ad9f62c9879101153c679bcf336f35afc7",
       "shortDesc": "Мод TikTok 48.0.3: флагманский Material You 3 Expressive (Bento 2×2, слайдеры Android 16, все цвета и 10 форм аватарок), панель iPhone Liquid Glass и Авто-огоньки по точному расписанию HH:MM со стикерами.",
       "tags": [
         "TikTok 48.0.3",
@@ -325,6 +325,14 @@
         }
       ],
       "changelog": [
+        {
+          "tag": "v2.4.5",
+          "date": "2026-12-06",
+          "items": [
+            "Исправлена лишняя цифра 1 в нике профиля и пропажа стрелки выбора аккаунта ▾ после перезагрузки/обновления профиля: при обработке текста сохраняются оригинальные ReplacementSpan-иконки TikTok (ProfileInfoNicknameProtocol / LX/0EDc) и стили шапки (LX/0AXV), служебные символы под спанами исключаются из чистого ника и кэша, а вставка облачных значков не цепляет SPAN_INCLUSIVE_EXCLUSIVE",
+            "Исправлен баг выделения и копирования комментариев: убран конфликтный setTextIsSelectable(true) с текста комментария (LLJLLL), из-за которого при долгом нажатии появлялись ползунки выделения и лупа поверх соседних строк, скроллился блок текста, ломалось раскрытие «показать все», не открывалось меню HerTok и копировался обрезанный текст"
+          ]
+        },
         {
           "tag": "v2.4.4",
           "date": "2026-12-06",
@@ -473,7 +481,7 @@
       ],
       "installSteps": [
         "У HerTok сохранён пакет com.zhiliaoapp.musically (arm64, без root). Перед установкой полностью удалите официальный TikTok.",
-        "Скачайте HerTok.apk (v2.4.4) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт включён браузерный OAuth-обход.",
+        "Скачайте HerTok.apk (v2.4.5) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт включён браузерный OAuth-обход.",
         "Откройте настройки TikTok и переключитесь на встроенную вкладку «Настройки HerTok»."
       ]
     },
