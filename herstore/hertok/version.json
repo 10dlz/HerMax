@@ -1,16 +1,17 @@
 {
-  "version": "2.4.2",
+  "version": "2.4.3",
   "baseVersion": "48.0.3",
   "publishedAt": "2026-12-06",
   "sizeMb": "486.6 МБ",
-  "url": "https://github.com/10dlz/HerTok/releases/download/v2.4.2/HerTok.apk",
-  "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.4.2/HerTok.apk",
+  "url": "https://github.com/10dlz/HerTok/releases/download/v2.4.3/HerTok.apk",
+  "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.4.3/HerTok.apk",
   "repoUrl": "https://github.com/10dlz/HerTok",
-  "sha256": "bc9684d69305d9eb896ba7891057e3f40d0cf5b1cb471161bfd2c018537c8daa",
-  "notes": "HerTok 2.4.2 (TikTok 48.0.3): исправлены облачные значки в профиле, ленте и комментариях, возвращено отображение даты видео (tv_post_time), починен двойной тап перемотки на 10 секунд без ложного лайка, расширен акцент Material You по всему приложению и приподнята полоса плейлиста над скраббером.",
+  "sha256": "21c133b78419252005c8b99b4dd1acfc96a94b9fd6d65ff2d57543a6de252b0f",
+  "notes": "HerTok 2.4.3 (TikTok 48.0.3): исправлены автор/дата в ленте, 10с перемотка, акцент Lottie, синхронизация и отображение облачных значков и разблокированы звонки, голосовые и группы для всех регионов.",
   "items": [
-    "Облачные значки: подключены ProfileInfoNicknameProtocol и ProfileInfoOtherNicknameProtocol, привязка UID в ленте и комментариях, мгновенный запуск синхронизации без 28-секундной блокировки после сетевой ошибки и рендер на совместимых View",
-    "Дата загрузки видео: обновлён ID tv_post_time (0x7f0a9592) под TikTok 48.0.3, добавлены хуки VideoAuthorInfoRelationAssem (T1/Kr/es) и резервный вывод даты на ConstraintLayout",
-    "Двойной тап на 10 секунд и плейлисты: перехват двойного тапа в левой и правой 28% зонах до нативного лайка (включено по умолчанию), приподнятая полоса плейлиста (lkj/f4n) над HerSeekBar и глубокий акцент Material You (02xP, TuxIconDrawable, TuxTag, сердце 08uT)"
+    "Лента и дата публикации: убран дубль даты и обрезка ника автора (tv_post_time от корня ячейки, отступ полоски плейлиста)",
+    "Двойной тап 10 сек и акцент Material You: перехват в DiggPanelComponent и LX/1NGR, тонирование Lottie-анимаций Follow+ и сердца (#FE2C55)",
+    "Облачные значки и профиль: сохранён кэш при таймауте RTDB, расширены хуки IM-контактов (IMUser/BaseContact) и профиля (LJLI, LX/0Oyk, AccountUserNameProtocol), обновлён экран Профиля в Studio",
+    "Звонки, голосовые и группы для всех регионов: переключатель в «Приватность и регион» и перехват клиентских проверок (AB/Settings, IMPrivacySettingsImpl, IMUserBizInfo, 0GEh, 0GTj, 0IA4)"
   ]
 }
