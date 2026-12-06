@@ -381,21 +381,21 @@
       name: "HerTok",
       base: "TikTok 48.0.3",
       baseVersion: "48.0.3",
-      version: "2.4.3",
+      version: "2.4.4",
       packageName: "com.zhiliaoapp.musically",
       minAndroid: "Android 6.0+ · arm64",
       sizeMb: "486.6 МБ",
       publishedAt: "2026-12-06",
       available: true,
       statusType: "available",
-      statusLabel: "v2.4.3 · Скачать",
+      statusLabel: "v2.4.4 · Скачать",
       icon: "assets/icons/icon_hertok.svg",
-      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v2.4.3/HerTok.apk",
+      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v2.4.4/HerTok.apk",
       mirrorUrl: "",
       repoUrl: "https://github.com/10dlz/HerTok",
       telegramUrl: "https://t.me/HerT0k",
       telegramLabel: "@HerT0k",
-      sha256: "21c133b78419252005c8b99b4dd1acfc96a94b9fd6d65ff2d57543a6de252b0f",
+      sha256: "5fdddbde766cea6bfa43e78f7e99c1df2aba996854205cb4dfb851abb0dddd63",
       shortDesc: "Мод TikTok 48.0.3: флагманский Material You 3 Expressive (Bento 2×2, слайдеры Android 16, все цвета и 10 форм аватарок), панель iPhone Liquid Glass и Авто-огоньки по точному расписанию HH:MM со стикерами.",
       tags: ["TikTok 48.0.3", "486.6 МБ", "com.zhiliaoapp.musically"],
       features: [
@@ -411,6 +411,14 @@
         { src: "assets/screens/hertok_dock.png?v=3", title: "Нижняя панель iPhone Liquid Glass" }
       ],
       changelog: [
+        {
+          "tag": "v2.4.4",
+          "date": "2026-12-06",
+          "items": [
+            "Исправлено сползание даты публикации и нижнего блока информации: принудительное выравнивание tv_post_time по центру строки (отключение autoSizeText и maxWidth-урезания TikTok) и точный расчёт подъёма нижних контейнеров (top_widget_container, lkj, lkq, f4n) по реальным координатам при свайпах, раскрытии «ещё» и в профильных роликах",
+            "Пасхалка с котиками с физикой: 5 нажатий на значок версии в шапке HerTok Studio призывают 1–8 котиков поверх роликов и в Studio; котиков можно таскать, кидать (с вращением, столкновениями и отскоком от дока/стенок/потолка), гладить тапом, менять размер и включать лунную гравитацию"
+          ]
+        },
         {
           "tag": "v2.4.3",
           "date": "2026-12-06",
@@ -551,7 +559,7 @@
       ],
       installSteps: [
         "У HerTok сохранён пакет com.zhiliaoapp.musically (arm64, без root). Перед установкой полностью удалите официальный TikTok.",
-        "Скачайте HerTok.apk (v2.4.3) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт включён браузерный OAuth-обход.",
+        "Скачайте HerTok.apk (v2.4.4) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт включён браузерный OAuth-обход.",
         "Откройте настройки TikTok и переключитесь на встроенную вкладку «Настройки HerTok»."
       ]
     },

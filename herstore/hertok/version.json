@@ -1,17 +1,15 @@
 {
-  "version": "2.4.3",
+  "version": "2.4.4",
   "baseVersion": "48.0.3",
   "publishedAt": "2026-12-06",
   "sizeMb": "486.6 МБ",
-  "url": "https://github.com/10dlz/HerTok/releases/download/v2.4.3/HerTok.apk",
-  "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.4.3/HerTok.apk",
+  "url": "https://github.com/10dlz/HerTok/releases/download/v2.4.4/HerTok.apk",
+  "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.4.4/HerTok.apk",
   "repoUrl": "https://github.com/10dlz/HerTok",
-  "sha256": "21c133b78419252005c8b99b4dd1acfc96a94b9fd6d65ff2d57543a6de252b0f",
-  "notes": "HerTok 2.4.3 (TikTok 48.0.3): исправлены автор/дата в ленте, 10с перемотка, акцент Lottie, синхронизация и отображение облачных значков и разблокированы звонки, голосовые и группы для всех регионов.",
+  "sha256": "5fdddbde766cea6bfa43e78f7e99c1df2aba996854205cb4dfb851abb0dddd63",
+  "notes": "HerTok 2.4.4 (TikTok 48.0.3): исправлено сползание даты и нижнего блока информации, добавлена пасхалка с интерактивными котиками с физикой поверх роликов.",
   "items": [
-    "Лента и дата публикации: убран дубль даты и обрезка ника автора (tv_post_time от корня ячейки, отступ полоски плейлиста)",
-    "Двойной тап 10 сек и акцент Material You: перехват в DiggPanelComponent и LX/1NGR, тонирование Lottie-анимаций Follow+ и сердца (#FE2C55)",
-    "Облачные значки и профиль: сохранён кэш при таймауте RTDB, расширены хуки IM-контактов (IMUser/BaseContact) и профиля (LJLI, LX/0Oyk, AccountUserNameProtocol), обновлён экран Профиля в Studio",
-    "Звонки, голосовые и группы для всех регионов: переключатель в «Приватность и регион» и перехват клиентских проверок (AB/Settings, IMPrivacySettingsImpl, IMUserBizInfo, 0GEh, 0GTj, 0IA4)"
+    "Дата и полная инфа под роликом: выравнивание tv_post_time по центру строки без сжатия/сползания и геометрический контроль подъёма нижнего блока (при свайпах, раскрытии «ещё» и в профильных роликах)",
+    "Пасхалка: котики с физикой поверх роликов — 5 нажатий по значку версии в шапке HerTok Studio призывают 1–8 котиков, которых можно таскать, кидать, гладить и переключать на лунную гравитацию"
   ]
 }
