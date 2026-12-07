@@ -1,15 +1,17 @@
 {
-  "version": "2.4.5",
+  "version": "2.4.3",
   "baseVersion": "48.0.3",
   "publishedAt": "2026-12-06",
   "sizeMb": "486.6 МБ",
-  "url": "https://github.com/10dlz/HerTok/releases/download/v2.4.5/HerTok.apk",
-  "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.4.5/HerTok.apk",
+  "url": "https://github.com/10dlz/HerTok/releases/download/v2.4.3/HerTok.apk",
+  "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.4.3/HerTok.apk",
   "repoUrl": "https://github.com/10dlz/HerTok",
-  "sha256": "2e4ef692474b2a85c51ca4765bf5c4ad9f62c9879101153c679bcf336f35afc7",
-  "notes": "HerTok 2.4.5 (TikTok 48.0.3): исправлено появление лишней цифры 1 и пропажа ▾ в нике профиля после перезагрузки, а также поломка выделения, перекрытия и обрезанного копирования длинных комментариев.",
+  "sha256": "21c133b78419252005c8b99b4dd1acfc96a94b9fd6d65ff2d57543a6de252b0f",
+  "notes": "HerTok 2.4.3 (TikTok 48.0.3): исправлены автор/дата в ленте, 10с перемотка, акцент Lottie, синхронизация и отображение облачных значков и разблокированы звонки, голосовые и группы для всех регионов.",
   "items": [
-    "Профиль и значки: убрана лишняя цифра 1 в нике и восстановлена стрелка выбора аккаунта ▾ после обновления профиля — сохраняются оригинальные ReplacementSpan-иконки TikTok (LX/0EDc) и стили шапки (LX/0AXV), а вставка облачных значков не цепляет SPAN_INCLUSIVE_EXCLUSIVE",
-    "Комментарии: отключён конфликтный setTextIsSelectable(true) на теле комментария — больше не вылезают маркеры выделения и лупа поверх соседних строк, корректно раскрывается «показать все», а долгое нажатие сразу открывает Material You-меню HerTok с полным копированием текста"
+    "Лента и дата публикации: убран дубль даты и обрезка ника автора (tv_post_time от корня ячейки, отступ полоски плейлиста)",
+    "Двойной тап 10 сек и акцент Material You: перехват в DiggPanelComponent и LX/1NGR, тонирование Lottie-анимаций Follow+ и сердца (#FE2C55)",
+    "Облачные значки и профиль: сохранён кэш при таймауте RTDB, расширены хуки IM-контактов (IMUser/BaseContact) и профиля (LJLI, LX/0Oyk, AccountUserNameProtocol), обновлён экран Профиля в Studio",
+    "Звонки, голосовые и группы для всех регионов: переключатель в «Приватность и регион» и перехват клиентских проверок (AB/Settings, IMPrivacySettingsImpl, IMUserBizInfo, 0GEh, 0GTj, 0IA4)"
   ]
 }
