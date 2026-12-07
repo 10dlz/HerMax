@@ -191,9 +191,13 @@
       repoUrl: "https://github.com/10dlz/HerMax",
       telegramUrl: "https://t.me/HerMaxs",
       telegramLabel: "@HerMaxs",
-      sha256: "46280a0e626cc9c4faba4378acc3b29932f353054a6cf715f9b340f225877fd8",
+      sha256: "f0affc58b200956252140f8a49074dd291626a83bc09aa56194c1b0c1ed19df8",
+      variants: [
+        { label: "64-bit (arm64-v8a) · 38.3 МБ", apkUrl: "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax-arm64-v8a.apk" },
+        { label: "32-bit (armeabi-v7a) · 37.3 МБ", apkUrl: "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax-armeabi-v7a.apk" }
+      ],
       shortDesc: "Мод MAX 26.34.1: M3 Expressive и Bubble Studio, раскрытие аватарки как в Telegram, музыка во всех профилях, удалённые сообщения в чате, сейф по биометрии и виджет огоньков.",
-      tags: ["MAX 26.34.1", "74.8 МБ", "ru.oneme.app"],
+      tags: ["MAX 26.34.1", "64+32 bit", "74.8 МБ", "ru.oneme.app"],
       features: [
         { title: "M3 Expressive, Liquid Glass и Bubble Studio", text: "Пружинные анимации 120 Гц, стеклянная капсула ввода, 4 шейдера пузырей с живым превью, 8 палитр + RGB, каталог тем и .ttf шрифтов прямо в настройках и ссылки hermax://theme." },
         { title: "Профили, музыка и 3D-значки", text: "Свайп вниз в профиле плавно раскрывает аватарку на весь экран как в Telegram, музыка и 34 значка стабильно отображаются во всех профилях, группах и каналах." },
@@ -926,9 +930,13 @@
     const repoBtnHtml = app.repoUrl
       ? `<a class="m3-btn m3-btn-outlined m3-btn-source" href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 18-6-6 6-6" /><path d="m16 6 6 6-6 6" /></svg><span>Открытый код</span></a>`
       : "";
+    const variantsHtml = Array.isArray(app.variants)
+      ? app.variants.map((v) => `<a class="m3-btn m3-btn-tonal" href="${escapeHtml(v.apkUrl)}">${svgIcon("download", 16)}<span>${escapeHtml(v.label)}</span></a>`).join("\n        ")
+      : "";
     const actionsHtml = app.apkUrl
       ? `
-        <a class="m3-btn m3-btn-filled m3-btn-lg" href="${escapeHtml(app.apkUrl)}">${svgIcon("download", 18)}<span>Скачать APK (${escapeHtml(app.sizeMb)})</span></a>
+        <a class="m3-btn m3-btn-filled m3-btn-lg" href="${escapeHtml(app.apkUrl)}">${svgIcon("download", 18)}<span>Скачать APK — для всех (64+32 bit · ${escapeHtml(app.sizeMb)})</span></a>
+        ${variantsHtml}
         ${(app.id === "hergram" || app.id === "hertok") ? `<a class="m3-btn m3-btn-tonal" href="#${escapeHtml(app.id)}-badges">Активировать код значка</a>` : ""}
         ${app.mirrorUrl ? `<a class="m3-btn m3-btn-tonal" href="${escapeHtml(app.mirrorUrl)}" target="_blank" rel="noopener noreferrer">Зеркало Firebase</a>` : ""}
         ${repoBtnHtml}
