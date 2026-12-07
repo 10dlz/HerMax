@@ -329,6 +329,9 @@
       ],
       screens: [
         { src: "assets/screens/hergram_plugins.png?v=5", title: "Плагины и макросы v2.4" },
+        { src: "assets/screens/hergram_plugins_chat.png?v=5", title: "Плагины в чате" },
+        { src: "assets/screens/hergram_plugins_builder.png?v=5", title: "Конструктор плагинов" },
+        { src: "assets/screens/hergram_plugins_inspector.png?v=5", title: "Декодер и Призрак" },
         { src: "assets/screens/hergram_glass_tabs.png?v=4", title: "HerGram Studio" },
         { src: "assets/screens/hergram_themes_shapes.png?v=4", title: "Темы и живое превью" },
         { src: "assets/screens/hergram_badges_codes.png?v=4", title: "Спектр и 12 форм аватарок" },
