@@ -29,16 +29,16 @@ SEO_META = {
         ],
     },
     "hergram": {
-        "title": "Скачать HerGram 2.2 APK — мод Telegram Liquid Glass для Android | HerStore",
-        "h1": "HerGram 2.2 — скачать APK",
-        "meta_desc": "Скачать HerGram 2.2 APK (xyz.dlz10.hergram) для Android arm64: iOS 26 Liquid Glass вкладки, Невидимка, Архив удалённых, 10 палитр с превью и 28 значков.",
-        "keywords": "HerGram, скачать HerGram, HerGram 2.2 APK, мод Telegram Liquid Glass, xyz.dlz10.hergram, Невидимка, AyuGram, Telegram Material You, dlz10",
+        "title": "Скачать HerGram 2.4 APK (32/64-bit и Universal) — мод Telegram с плагинами | HerStore",
+        "h1": "HerGram 2.4 — скачать APK",
+        "meta_desc": "Скачать HerGram 2.4 APK (xyz.dlz10.hergram) для 32-bit, 64-bit и Universal: система плагинов и макросов, блокировка рекламы в каналах, полный режим Призрака, iOS 26 Liquid Glass и Material You 3.",
+        "keywords": "HerGram, скачать HerGram, HerGram 2.4 APK, HerGram 32 bit, HerGram arm64, плагины Telegram Android, xyz.dlz10.hergram, Невидимка, AyuGram, Material You, dlz10",
         "category_schema": "CommunicationApplication",
-        "lead": "Мод Telegram Android в отдельном пакете xyz.dlz10.hergram: ставится рядом с официальным клиентом, поддерживает вкладки iOS 26 Liquid Glass, Невидимку, Архив удалённых и 28 значков.",
+        "lead": "Мод Telegram Android в отдельном пакете xyz.dlz10.hergram для любых устройств (Universal, 64-bit arm64 и 32-bit armeabi-v7a): система плагинов и макросов, блокировка рекламы, полный режим Призрака, Liquid Glass и 28 значков.",
         "faq": [
+            ("Какой APK выбрать: Universal, 64-bit или 32-bit?", "Для большинства современных Android берите 64-bit (arm64-v8a · 38.0 МБ), для старых или бюджетных телефонов — 32-bit (armeabi-v7a · 36.8 МБ), а Universal (67.8 МБ) подойдёт гарантированно на любое устройство и эмулятор."),
             ("Нужно ли удалять официальный Telegram?", "Нет. У HerGram отдельный идентификатор пакета xyz.dlz10.hergram — оба клиента работают одновременно."),
-            ("Где активировать код значка HerGram?", "Перейдите в Настройки → HerGram Studio → Облачные значки или откройте страницу активации в HerStore."),
-            ("Где посмотреть исходный код?", "Открытые модули и патчи доступны в репозитории github.com/10dlz/HerGram.")
+            ("Как работают плагины в HerGram?", "Откройте Настройки → HerGram Studio → Плагины и макросы (или меню чата → «Плагины в чате»). Доступны калькулятор /calc, шифры /b64 /rot13 /hex, макросы ;;shrug, эффекты текста, 8 шрифтов и конструктор своих правил с обменом кодами HERPLUGIN:.")
         ],
     },
     "hertok": {
@@ -179,6 +179,16 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
         ],
     }
 
+    variants_html = "\n".join(
+        f'<a class="m3-btn m3-btn-tonal" href="{esc(v["apkUrl"])}">{esc(v["label"])}</a>'
+        for v in (app.get("variants") or [])
+    )
+    primary_dl_label = (
+        f'Скачать APK — для всех ({esc(app["sizeMb"])})'
+        if (app.get("variants") or [])
+        else f'Скачать APK ({esc(app["sizeMb"])})'
+    )
+
     return f"""<!DOCTYPE html>
 <html lang="ru" data-seed="violet" data-mode="light">
 <head>
@@ -289,7 +299,8 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
         </div>
       </div>
       <div class="seo-actions">
-        <a class="m3-btn m3-btn-filled m3-btn-lg" href="{esc(app['apkUrl'])}">Скачать APK ({esc(app['sizeMb'])})</a>
+        <a class="m3-btn m3-btn-filled m3-btn-lg" href="{esc(app['apkUrl'])}">{primary_dl_label}</a>
+        {variants_html}
         <a class="m3-btn m3-btn-tonal" href="{esc(app_url_js)}">Открыть отзывы в каталоге</a>
         {badge_btn}
         {mirror_btn}

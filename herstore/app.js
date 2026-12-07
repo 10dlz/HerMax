@@ -301,36 +301,59 @@
       name: "HerGram",
       base: "Telegram Android",
       baseVersion: "13.1.1",
-      version: "2.3.1",
+      version: "2.4",
       packageName: "xyz.dlz10.hergram",
-      minAndroid: "Android 6.0+ · arm64",
-      sizeMb: "37.9 МБ",
-      publishedAt: "2026-12-05",
+      minAndroid: "Android 6.0+ · 32 & 64-bit",
+      sizeMb: "67.8 МБ",
+      publishedAt: "2026-12-07",
       available: true,
       statusType: "available",
-      statusLabel: "v2.3.1 · Скачать",
+      statusLabel: "v2.4 · Скачать",
       icon: "assets/icons/icon_hergram.svg",
-      apkUrl: "https://github.com/10dlz/HerGram/releases/download/v2.3.1/HerGram-2.3.1-arm64.apk",
+      apkUrl: "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-universal.apk",
+      variants: [
+        { label: "64-bit (arm64-v8a) · 38.0 МБ", apkUrl: "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-arm64.apk" },
+        { label: "32-bit (armeabi-v7a) · 36.8 МБ", apkUrl: "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-arm32.apk" }
+      ],
       mirrorUrl: "",
       repoUrl: "https://github.com/10dlz/HerGram",
       telegramUrl: "https://t.me/HerGramMod",
       telegramLabel: "@HerGramMod",
-      sha256: "b09923bfb624a8ace155f65382831afe8eda14267b4f68cc432438350a28c8be",
-      shortDesc: "Мод Telegram 13.1.1 (xyz.dlz10.hergram): настоящий Google Material You 3 Expressive, панель iPhone iOS 26 Liquid Glass 1-в-1, все цвета + Белая/Тёмная/AMOLED, 12 форм аватарок, Невидимка и AyuGram 2.1.",
-      tags: ["Telegram", "37.9 МБ", "xyz.dlz10.hergram"],
+      sha256: "f19be9c5a520c6415ca93513f097e2282af65e3aff59df659114474faffee563",
+      shortDesc: "Мод Telegram 13.1.1 (xyz.dlz10.hergram): система плагинов (8 модулей + свои правила/макросы + HERPLUGIN:), блокировка рекламы в каналах, полный режим Призрака, Material You 3 Expressive, iOS 26 Liquid Glass и сборки 32-bit, 64-bit и Universal.",
+      tags: ["Telegram", "32 & 64-bit", "Плагины", "xyz.dlz10.hergram"],
       features: [
-        { title: "Material You 3 Expressive и все цвета", text: "Все 6 экранов переписаны с нуля без эмодзи и нижней плашки: Белая / Тёмная / AMOLED (#000000), 14 палитр, 360° HSV-спектр, HEX, Monet, 12 форм аватарок, живое превью и пресеты HGTHEME." },
-        { title: "Панель iPhone iOS 26 Liquid Glass 1-в-1", text: "Чистая матовая капсула в покое, физическая капля с преломлением при тапе, свайпе и драге пальцем, исправлены все баги переключения, 4 стиля панели (iOS 26 / M3 Pill / Без плашки / Сток) и компактные вкладки." },
-        { title: "Невидимка, AyuGram 2.1 и 28 значков", text: "Нечиталка, Архив удалённых (500 сообщений) с копированием, Word-Diff правок, скрытие историй, отключение следующего канала, секунды в сообщениях и 28 векторных значков." }
+        { title: "Система плагинов HerPlugins и макросы", text: "8 встроенных модулей (/calc, /b64 /rot13 /hex, макросы ;;shrug и %date%/%rand%, эффекты /mock /vapor /zalgo, 8 Unicode-шрифтов, Чистые ссылки+), конструктор своих плагинов без кода и обмен кодами HERPLUGIN:." },
+        { title: "Уникальные фишки + Полный режим Призрака", text: "Блокировка рекламы в каналах (Sponsored Telegram), анти-датчик приближения ГС, выбор двойного тапа (Реакция / Ответ / Копия), HD-фото 95%, тихая отправка, в начало чата, инспектор шифров и режим Призрака (+ истории)." },
+        { title: "Material You 3 Expressive + iOS 26 Liquid Glass", text: "Настоящий Material You 3 (Авто/Белая/Тёмная/AMOLED, 14 палитр, 360° HSV-спектр, 12 форм аватарок), 3-проходная оптическая капля iOS 26 на панели, AyuGram 2.1, 28 значков и сборки 32-bit / 64-bit / Universal." }
       ],
       screens: [
-        { src: "assets/screens/hergram_glass_tabs.png?v=4", title: "HerGram Studio 2.3" },
+        { src: "assets/screens/hergram_plugins.png?v=5", title: "Плагины и макросы v2.4" },
+        { src: "assets/screens/hergram_glass_tabs.png?v=4", title: "HerGram Studio" },
         { src: "assets/screens/hergram_themes_shapes.png?v=4", title: "Темы и живое превью" },
         { src: "assets/screens/hergram_badges_codes.png?v=4", title: "Спектр и 12 форм аватарок" },
         { src: "assets/screens/hergram_nav_glass.png?v=4", title: "Панель iPhone Glass" },
         { src: "assets/screens/hergram_ayugram.png?v=4", title: "Чаты и AyuGram 2.1" }
       ],
       changelog: [
+        {
+          tag: "v2.4",
+          date: "2026-12-07",
+          items: [
+            "Полная система плагинов HerPlugins (8 встроенных модулей + конструктор своих правил/regex//команд и редактор макросов ;;ключ) с кодами HERPLUGIN:, ссылками hergram://plugin и быстрой кнопкой в чате",
+            "Мульти-архитектурный релиз для всех Android-устройств: Universal (64+32 bit + x86), 64-bit (arm64-v8a) и 32-bit (armeabi-v7a) с автоопределением CPU в HerUpdater",
+            "Блокировка рекламы в каналах и ботах, защита датчика приближения (ГС/кружки), выбор двойного тапа (Реакция / Ответ / Копия), HD-фото 95% и тихая отправка по умолчанию",
+            "Полный режим Призрака в 1 тап (+ скрытный просмотр историй), инспектор сообщений с декодером шифров, прыжок в начало чата, аналитика Studio, тост при удалении и полный бэкап профиля HERBACKUP:"
+          ]
+        },
+        {
+          tag: "v2.3.1",
+          date: "2026-12-05",
+          items: [
+            "Новая 3-проходная оптическая капля Liquid Glass на нижней панели и личный ключ подписи @dlz10",
+            "Исправлены все баги нижней панели и синхронизация с ViewPager"
+          ]
+        },
         {
           tag: "v2.3",
           date: "2026-12-04",
@@ -374,9 +397,9 @@
         }
       ],
       installSteps: [
-        "У HerGram отдельный пакет xyz.dlz10.hergram — удалять официальный Telegram не нужно, клиенты работают параллельно (arm64).",
-        "Скачайте HerGram-2.3.1-arm64.apk напрямую с GitHub Releases и разрешите установку из этого источника.",
-        "Откройте Настройки → HerGram Studio, чтобы настроить тему Material You 3, панель iOS 26 и 12 форм аватарок."
+        "У HerGram отдельный пакет xyz.dlz10.hergram — удалять официальный Telegram не нужно, оба клиента работают параллельно.",
+        "Выберите сборку: Universal (подходит для всех Android — 64-bit, 32-bit и эмуляторов), 64-bit (arm64-v8a) для современных телефонов или 32-bit (armeabi-v7a) для старых устройств.",
+        "Откройте Настройки → HerGram Studio → Плагины и макросы, чтобы включить модули или создать свои правила."
       ]
     },
     hertok: {
@@ -2526,9 +2549,17 @@
       if (data.publishedAt) hg.publishedAt = String(data.publishedAt);
       if (data.telegramUrl) hg.telegramUrl = String(data.telegramUrl);
       if (data.telegramLabel) hg.telegramLabel = String(data.telegramLabel);
-      const liveApk = data.apk || data.url || data.apkUrl || "";
+      const liveApk = data.apkUniversal || data.apk || data.url || data.apkUrl || "";
       if (liveApk || hg.apkUrl) {
         if (typeof liveApk === "string" && /^https?:\/\//i.test(liveApk)) hg.apkUrl = liveApk;
+        const vList = [];
+        if (data.apkArm64 && /^https?:\/\//i.test(data.apkArm64)) {
+          vList.push({ label: `64-bit (arm64-v8a)${data.sizeArm64Mb ? " · " + data.sizeArm64Mb : ""}`, apkUrl: data.apkArm64 });
+        }
+        if (data.apkArm32 && /^https?:\/\//i.test(data.apkArm32)) {
+          vList.push({ label: `32-bit (armeabi-v7a)${data.sizeArm32Mb ? " · " + data.sizeArm32Mb : ""}`, apkUrl: data.apkArm32 });
+        }
+        if (vList.length) hg.variants = vList;
         hg.statusType = "available";
         hg.statusLabel = `v${hg.version} · Скачать`;
         hg.uploadNotice = "";
@@ -2554,7 +2585,8 @@
       const tag = String(rel.tag_name || "").replace(/^v/i, "");
       if (!tag) return;
       hg.version = tag;
-      const apkAsset = (rel.assets || []).find((a) => String(a.name || "").toLowerCase().endsWith(".apk"));
+      const apks = (rel.assets || []).filter((a) => String(a.name || "").toLowerCase().endsWith(".apk"));
+      const apkAsset = apks.find((a) => a.name.toLowerCase().includes("universal")) || apks[0];
       if (apkAsset) {
         hg.apkUrl = apkAsset.browser_download_url || hg.apkUrl;
         if (apkAsset.size) hg.sizeMb = `${(apkAsset.size / (1024 * 1024)).toFixed(1)} МБ`;
