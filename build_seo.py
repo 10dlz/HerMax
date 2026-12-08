@@ -42,12 +42,12 @@ SEO_META = {
         ],
     },
     "hertok": {
-        "title": "Скачать HerTok 2.2.1 APK — мод TikTok 47.2.41 без водяного знака | HerStore",
-        "h1": "HerTok 2.2.1 — скачать APK",
-        "meta_desc": "Скачать HerTok 2.2.1 APK на базе TikTok 47.2.41. Темы System You, редактор UI v2, 24 значка Material You 3, скачивание видео и аудио без водяного знака.",
-        "keywords": "HerTok, скачать HerTok, HerTok APK, мод TikTok, TikTok без водяного знака, TikTok Material You, com.zhiliaoapp.musically, dlz10",
+        "title": "Скачать HerTok 2.4.6 APK — мод TikTok 48.0.3 без водяного знака | HerStore",
+        "h1": "HerTok 2.4.6 — скачать APK",
+        "meta_desc": "Скачать HerTok 2.4.6 APK на базе TikTok 48.0.3. Стили Material You, iOS 26 и Минимал, векторные иконки, OTA-центр, живой ambilight, рамки аватара, 24 значка, точные даты на видео и скачивание без водяного знака.",
+        "keywords": "HerTok, скачать HerTok, HerTok 2.4.6, HerTok APK, мод TikTok, TikTok 48.0.3 мод, TikTok без водяного знака, TikTok Material You, com.zhiliaoapp.musically, dlz10",
         "category_schema": "MultimediaApplication",
-        "lead": "Мод TikTok 47.2.41 для Android arm64: динамические цвета System You, визуальный редактор UI v2, загрузка видео/аудио/слайдов без водяного знака и смена региона.",
+        "lead": "Мод TikTok 48.0.3 для Android arm64: стили Material You 3 Expressive, iOS 26 Liquid Glass и Минимал, точные даты видео и X-Ray, OTA-центр с SHA-256, живой ambilight, рамки аватара, 24 значка, история с обложками и загрузка без водяного знака.",
         "faq": [
             ("Как установить HerTok?", "Удалите официальный TikTok перед установкой, скачайте HerTok.apk и установите его на устройство arm64."),
             ("Как войти в Google-аккаунт в HerTok?", "В настройках HerTok Studio предусмотрен встроенный браузерный обход OAuth для входа в Google."),

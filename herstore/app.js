@@ -411,23 +411,23 @@
       name: "HerTok",
       base: "TikTok 48.0.3",
       baseVersion: "48.0.3",
-      version: "2.4.3",
+      version: "2.4.6",
       packageName: "com.zhiliaoapp.musically",
       minAndroid: "Android 6.0+ · arm64",
-      sizeMb: "486.6 МБ",
-      publishedAt: "2026-12-06",
+      sizeMb: "486.7 МБ",
+      publishedAt: "2026-12-08",
       available: true,
       statusType: "available",
-      statusLabel: "v2.4.3 · Скачать",
+      statusLabel: "v2.4.6 · Скачать",
       icon: "assets/icons/icon_hertok.svg",
-      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v2.4.3/HerTok.apk",
+      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v2.4.6/HerTok.apk",
       mirrorUrl: "",
       repoUrl: "https://github.com/10dlz/HerTok",
       telegramUrl: "https://t.me/HerT0k",
       telegramLabel: "@HerT0k",
-      sha256: "21c133b78419252005c8b99b4dd1acfc96a94b9fd6d65ff2d57543a6de252b0f",
-      shortDesc: "Мод TikTok 48.0.3: флагманский Material You 3 Expressive (Bento 2×2, слайдеры Android 16, все цвета и 10 форм аватарок), панель iPhone Liquid Glass и Авто-огоньки по точному расписанию HH:MM со стикерами.",
-      tags: ["TikTok 48.0.3", "486.6 МБ", "com.zhiliaoapp.musically"],
+      sha256: "cc0926f74a0814f32e1b79a5ebf0e683d560562f9d5cb5da663f00b563cbe62b",
+      shortDesc: "Мод TikTok 48.0.3: единый дизайн в 3 стилях (Material You 3 Expressive, iOS 26 Liquid Glass и Минимал), точные даты видео и X-Ray, OTA-центр с SHA-256, живой ambilight, рамки аватара, 24 значка, история с обложками и Авто-огоньки.",
+      tags: ["TikTok 48.0.3", "486.7 МБ", "com.zhiliaoapp.musically"],
       features: [
         { title: "Material You 3 Expressive, Bento и 10 форм", text: "Hero-карточка с радиальным свечением и статус-плитками, Bento-сетка 2×2, Android 16 ExpressiveSlider, 14 палитр + спектр + быстрая смена Светлая/Тёмная/AMOLED в шапке и 10 форм аватарок." },
         { title: "Авто-огоньки по расписанию HH:MM", text: "Точный выбор времени через плавное 24ч колесо и пресеты, выбор дней недели Пн–Вс, режимы По времени / До сгорания / Оба, фоновый AlarmManager, фильтры твоих стикеров и превью чата dlz10.xyz («АГАНЕК!!»)." },
@@ -441,6 +441,17 @@
         { src: "assets/screens/hertok_dock.png?v=3", title: "Нижняя панель iPhone Liquid Glass" }
       ],
       changelog: [
+        {
+          "tag": "v2.4.6",
+          "date": "2026-12-08",
+          "items": [
+            "Точные даты на видео и X-Ray: прямая передача VideoItemParams/Aweme из хуков VideoAuthorInfoRelationAssem (T1/Kr/a7/s4) и VideoDescAssem.f4, синхронная привязка без гонки MAIN.post и CELL_BY_AID, очистка старых тегов при переиспользовании ViewHolder, прямой доступ к tv_post_time (LLJLL), резерв Snowflake из aid и запрет fallback на getLatest() в X-Ray",
+            "Флагманский UI в 3 стилях (Material You / iOS 26 / Минимал): новые векторные иконки (0 эмодзи), живой статус-баннер с прогрессом (HerMaxSheet), интерактивный OTA-центр обновлений с проверкой SHA-256 и обновлённые стрики (StreakChatPreview)",
+            "Профиль и значки: новые рамки аватара (neon, prism, crown) и цвета (rose, emerald, ice), наложение рамки на профиль, живой предпросмотр профиля в Studio, поиск/группировка в диалогах значков и каталог всех 24 значков",
+            "Плеер, лента и история: удержание скорости текущего ролика (HerSpeedControl), живой двусторонний ambilight (HerTokPlayer + HerGlassEngine), история до 350 роликов с обложками, фильтрами (Все/Сегодня/Фото/>30с) и быстрым HD-скачиванием, 7-дневный график экранного времени и скрытые настройки ленты/плеера",
+            "Живые коты (HerCatPlayground): правильный разворот, поглаживание с мурлыканьем и свечением, сон (zZz), сальто по двойному тапу и кормление рыбкой"
+          ]
+        },
         {
           "tag": "v2.4.3",
           "date": "2026-12-06",
@@ -581,7 +592,7 @@
       ],
       installSteps: [
         "У HerTok сохранён пакет com.zhiliaoapp.musically (arm64, без root). Перед установкой полностью удалите официальный TikTok.",
-        "Скачайте HerTok.apk (v2.4.3) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт включён браузерный OAuth-обход.",
+        "Скачайте HerTok.apk (v2.4.6) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт включён браузерный OAuth-обход.",
         "Откройте настройки TikTok и переключитесь на встроенную вкладку «Настройки HerTok»."
       ]
     },
