@@ -1,6 +1,18 @@
-/* Streaming edge proxy for HerGram release APKs directly from herstore.pages.dev (bypasses GitHub/CDN blocks without VPN). */
+/* Streaming edge proxy for HerGram & HerMax release APKs directly from herstore.pages.dev (bypasses GitHub/CDN blocks without VPN). */
 
 const TARGETS = {
+  'HerMax.apk': {
+    url: 'https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax.apk',
+    filename: 'HerMax.apk',
+  },
+  'HerMax-arm64-v8a.apk': {
+    url: 'https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax-arm64-v8a.apk',
+    filename: 'HerMax-arm64-v8a.apk',
+  },
+  'HerMax-armeabi-v7a.apk': {
+    url: 'https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax-armeabi-v7a.apk',
+    filename: 'HerMax-armeabi-v7a.apk',
+  },
   'HerGram.apk': {
     url: 'https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-universal.apk',
     filename: 'HerGram-2.4-universal.apk',
@@ -70,8 +82,28 @@ export async function onRequest({ request, params, next }) {
     if (rangeHeader) {
       reqHeaders.set('Range', rangeHeader);
     }
+    const ifRange = request.headers.get('If-Range');
+    if (ifRange) {
+      reqHeaders.set('If-Range', ifRange);
+    }
 
-    const upstream = await fetch(target.url, {
+    let resolvedUrl = target.url;
+    for (let i = 0; i < 4; i++) {
+      const hop = await fetch(resolvedUrl, {
+        method: 'HEAD',
+        redirect: 'manual',
+        headers: { 'User-Agent': 'Mozilla/5.0 (Linux; Android 14) HerStoreProxy/1.0' },
+      });
+      if (hop.status >= 300 && hop.status < 400) {
+        const loc = hop.headers.get('Location');
+        if (!loc) break;
+        resolvedUrl = new URL(loc, resolvedUrl).toString();
+        continue;
+      }
+      break;
+    }
+
+    const upstream = await fetch(resolvedUrl, {
       method,
       headers: reqHeaders,
       redirect: 'follow',
