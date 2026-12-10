@@ -310,12 +310,12 @@
       statusType: "available",
       statusLabel: "v2.4 · Скачать",
       icon: "assets/icons/icon_hergram.svg",
-      apkUrl: "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-universal.apk",
+      apkUrl: "https://herstore.pages.dev/download/HerGram-2.4-universal.apk",
       variants: [
-        { label: "64-bit (arm64-v8a) · 38.0 МБ", apkUrl: "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-arm64.apk" },
-        { label: "32-bit (armeabi-v7a) · 36.8 МБ", apkUrl: "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-arm32.apk" }
+        { label: "64-bit (arm64-v8a) · 38.0 МБ", apkUrl: "https://herstore.pages.dev/download/HerGram-2.4-arm64.apk" },
+        { label: "32-bit (armeabi-v7a) · 36.8 МБ", apkUrl: "https://herstore.pages.dev/download/HerGram-2.4-arm32.apk" }
       ],
-      mirrorUrl: "",
+      mirrorUrl: "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-universal.apk",
       repoUrl: "https://github.com/10dlz/HerGram",
       telegramUrl: "https://t.me/HerGramMod",
       telegramLabel: "@HerGramMod",
@@ -855,7 +855,7 @@
 
       const actionButtons = app.apkUrl
         ? `
-          <a class="m3-btn m3-btn-filled grow" href="${escapeHtml(app.apkUrl)}" data-stop-card>
+          <a class="m3-btn m3-btn-filled grow" href="${escapeHtml(app.apkUrl)}" download data-stop-card>
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11" /><path d="m7 10 5 5 5-5" /><path d="M5 20h14" /></svg>
             <span>Скачать APK</span>
           </a>
@@ -968,11 +968,11 @@
       ? `<a class="m3-btn m3-btn-outlined m3-btn-source" href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 18-6-6 6-6" /><path d="m16 6 6 6-6 6" /></svg><span>Открытый код</span></a>`
       : "";
     const variantsHtml = Array.isArray(app.variants)
-      ? app.variants.map((v) => `<a class="m3-btn m3-btn-tonal" href="${escapeHtml(v.apkUrl)}">${svgIcon("download", 16)}<span>${escapeHtml(v.label)}</span></a>`).join("\n        ")
+      ? app.variants.map((v) => `<a class="m3-btn m3-btn-tonal" href="${escapeHtml(v.apkUrl)}" download>${svgIcon("download", 16)}<span>${escapeHtml(v.label)}</span></a>`).join("\n        ")
       : "";
     const actionsHtml = app.apkUrl
       ? `
-        <a class="m3-btn m3-btn-filled m3-btn-lg" href="${escapeHtml(app.apkUrl)}">${svgIcon("download", 18)}<span>Скачать APK — для всех (64+32 bit · ${escapeHtml(app.sizeMb)})</span></a>
+        <a class="m3-btn m3-btn-filled m3-btn-lg" href="${escapeHtml(app.apkUrl)}" download>${svgIcon("download", 18)}<span>Скачать APK — для всех (64+32 bit · ${escapeHtml(app.sizeMb)})</span></a>
         ${variantsHtml}
         ${(app.id === "hergram" || app.id === "hertok") ? `<a class="m3-btn m3-btn-tonal" href="#${escapeHtml(app.id)}-badges">Активировать код значка</a>` : ""}
         ${app.mirrorUrl ? `<a class="m3-btn m3-btn-tonal" href="${escapeHtml(app.mirrorUrl)}" target="_blank" rel="noopener noreferrer">Зеркало Firebase</a>` : ""}
@@ -1109,7 +1109,7 @@
       ${app.apkUrl?`<aside class="download-dock" aria-label="Скачать ${escapeHtml(app.name)}" inert>
         <span class="hs-icon" data-icon="${escapeHtml(app.id)}" aria-hidden="true"></span>
         <span class="download-dock-copy"><strong>${escapeHtml(app.name)}</strong><small>v${escapeHtml(app.version)} · ${escapeHtml(app.sizeMb)}</small></span>
-        <a href="${escapeHtml(app.apkUrl)}" class="m3-btn m3-btn-filled">${svgIcon('download',18)}<span>Скачать APK</span></a>
+        <a href="${escapeHtml(app.apkUrl)}" download class="m3-btn m3-btn-filled">${svgIcon('download',18)}<span>Скачать APK</span></a>
       </aside>`:''}
     `;
     if(window.HSUI?.syncDownload)window.HSUI.syncDownload();
@@ -2574,6 +2574,7 @@
           vList.push({ label: `32-bit (armeabi-v7a)${data.sizeArm32Mb ? " · " + data.sizeArm32Mb : ""}`, apkUrl: data.apkArm32 });
         }
         if (vList.length) hg.variants = vList;
+        if (data.mirrorUrl && /^https?:\/\//i.test(data.mirrorUrl)) hg.mirrorUrl = data.mirrorUrl;
         hg.statusType = "available";
         hg.statusLabel = `v${hg.version} · Скачать`;
         hg.uploadNotice = "";

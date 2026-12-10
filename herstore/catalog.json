@@ -16,8 +16,8 @@
       "statusType": "available",
       "statusLabel": "v2.5.0 · Скачать",
       "icon": "assets/icons/icon_hermax.svg",
-      "apkUrl": "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax.apk",
-      "mirrorUrl": "https://hermax-app.web.app/download/HerMax.apk",
+      "apkUrl": "https://herstore.pages.dev/download/HerMax.apk",
+      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax.apk",
       "repoUrl": "https://github.com/10dlz/HerMax",
       "telegramUrl": "https://t.me/HerMaxs",
       "telegramLabel": "@HerMaxs",
@@ -25,11 +25,11 @@
       "variants": [
         {
           "label": "64-bit (arm64-v8a) · 38.3 МБ",
-          "apkUrl": "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax-arm64-v8a.apk"
+          "apkUrl": "https://herstore.pages.dev/download/HerMax-arm64-v8a.apk"
         },
         {
           "label": "32-bit (armeabi-v7a) · 37.3 МБ",
-          "apkUrl": "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax-armeabi-v7a.apk"
+          "apkUrl": "https://herstore.pages.dev/download/HerMax-armeabi-v7a.apk"
         }
       ],
       "shortDesc": "Мод MAX 26.34.1: M3 Expressive и Bubble Studio, раскрытие аватарки как в Telegram, музыка во всех профилях, удалённые сообщения в чате, сейф по биометрии и виджет огоньков.",
@@ -167,18 +167,18 @@
       "statusType": "available",
       "statusLabel": "v2.4 · Скачать",
       "icon": "assets/icons/icon_hergram.svg",
-      "apkUrl": "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-universal.apk",
+      "apkUrl": "https://herstore.pages.dev/download/HerGram-2.4-universal.apk",
       "variants": [
         {
           "label": "64-bit (arm64-v8a) · 38.0 МБ",
-          "apkUrl": "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-arm64.apk"
+          "apkUrl": "https://herstore.pages.dev/download/HerGram-2.4-arm64.apk"
         },
         {
           "label": "32-bit (armeabi-v7a) · 36.8 МБ",
-          "apkUrl": "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-arm32.apk"
+          "apkUrl": "https://herstore.pages.dev/download/HerGram-2.4-arm32.apk"
         }
       ],
-      "mirrorUrl": "",
+      "mirrorUrl": "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-universal.apk",
       "repoUrl": "https://github.com/10dlz/HerGram",
       "telegramUrl": "https://t.me/HerGramMod",
       "telegramLabel": "@HerGramMod",
