@@ -1220,7 +1220,7 @@
 
   function wireDetail(app, appId) {
     detailView.querySelector('[data-share-app]')?.addEventListener('click',async()=>{
-      const url='https://herstore.pages.dev/#app='+appId;
+      const url = window.location.origin + "/#app=" + appId;
       try {
         if(navigator.share)await navigator.share({title:app.name+' — HerStore',url});
         else {await copyText(url);showSnackbar('Ссылка на '+app.name+' скопирована');}
