@@ -186,15 +186,15 @@
       statusType: "available",
       statusLabel: "v2.5.0 · Скачать",
       icon: "assets/icons/icon_hermax.svg",
-      apkUrl: "https://herstore.pages.dev/download/HerMax.apk",
+      apkUrl: "https://store.hercraft.fun/download/HerMax.apk",
       mirrorUrl: "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax.apk",
       repoUrl: "https://github.com/10dlz/HerMax",
       telegramUrl: "https://t.me/HerMaxs",
       telegramLabel: "@HerMaxs",
       sha256: "f0affc58b200956252140f8a49074dd291626a83bc09aa56194c1b0c1ed19df8",
       variants: [
-        { label: "64-bit (arm64-v8a) · 38.3 МБ", apkUrl: "https://herstore.pages.dev/download/HerMax-arm64-v8a.apk" },
-        { label: "32-bit (armeabi-v7a) · 37.3 МБ", apkUrl: "https://herstore.pages.dev/download/HerMax-armeabi-v7a.apk" }
+        { label: "64-bit (arm64-v8a) · 38.3 МБ", apkUrl: "https://store.hercraft.fun/download/HerMax-arm64-v8a.apk" },
+        { label: "32-bit (armeabi-v7a) · 37.3 МБ", apkUrl: "https://store.hercraft.fun/download/HerMax-armeabi-v7a.apk" }
       ],
       shortDesc: "Мод MAX 26.34.1: M3 Expressive и Bubble Studio, раскрытие аватарки как в Telegram, музыка во всех профилях, удалённые сообщения в чате, сейф по биометрии и виджет огоньков.",
       tags: ["MAX 26.34.1", "64+32 bit", "74.8 МБ", "ru.oneme.app"],
