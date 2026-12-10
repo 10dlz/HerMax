@@ -186,15 +186,15 @@
       statusType: "available",
       statusLabel: "v2.5.0 · Скачать",
       icon: "assets/icons/icon_hermax.svg",
-      apkUrl: "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax.apk",
-      mirrorUrl: "https://hermax-app.web.app/download/HerMax.apk",
+      apkUrl: "https://herstore.pages.dev/download/HerMax.apk",
+      mirrorUrl: "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax.apk",
       repoUrl: "https://github.com/10dlz/HerMax",
       telegramUrl: "https://t.me/HerMaxs",
       telegramLabel: "@HerMaxs",
       sha256: "f0affc58b200956252140f8a49074dd291626a83bc09aa56194c1b0c1ed19df8",
       variants: [
-        { label: "64-bit (arm64-v8a) · 38.3 МБ", apkUrl: "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax-arm64-v8a.apk" },
-        { label: "32-bit (armeabi-v7a) · 37.3 МБ", apkUrl: "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax-armeabi-v7a.apk" }
+        { label: "64-bit (arm64-v8a) · 38.3 МБ", apkUrl: "https://herstore.pages.dev/download/HerMax-arm64-v8a.apk" },
+        { label: "32-bit (armeabi-v7a) · 37.3 МБ", apkUrl: "https://herstore.pages.dev/download/HerMax-armeabi-v7a.apk" }
       ],
       shortDesc: "Мод MAX 26.34.1: M3 Expressive и Bubble Studio, раскрытие аватарки как в Telegram, музыка во всех профилях, удалённые сообщения в чате, сейф по биометрии и виджет огоньков.",
       tags: ["MAX 26.34.1", "64+32 bit", "74.8 МБ", "ru.oneme.app"],
@@ -970,12 +970,13 @@
     const variantsHtml = Array.isArray(app.variants)
       ? app.variants.map((v) => `<a class="m3-btn m3-btn-tonal" href="${escapeHtml(v.apkUrl)}" download>${svgIcon("download", 16)}<span>${escapeHtml(v.label)}</span></a>`).join("\n        ")
       : "";
+    const mirrorLabel = (app.mirrorUrl || "").includes("github.com") ? "Зеркало GitHub" : "Зеркало Firebase";
     const actionsHtml = app.apkUrl
       ? `
         <a class="m3-btn m3-btn-filled m3-btn-lg" href="${escapeHtml(app.apkUrl)}" download>${svgIcon("download", 18)}<span>Скачать APK — для всех (64+32 bit · ${escapeHtml(app.sizeMb)})</span></a>
         ${variantsHtml}
         ${(app.id === "hergram" || app.id === "hertok") ? `<a class="m3-btn m3-btn-tonal" href="#${escapeHtml(app.id)}-badges">Активировать код значка</a>` : ""}
-        ${app.mirrorUrl ? `<a class="m3-btn m3-btn-tonal" href="${escapeHtml(app.mirrorUrl)}" target="_blank" rel="noopener noreferrer">Зеркало Firebase</a>` : ""}
+        ${app.mirrorUrl ? `<a class="m3-btn m3-btn-tonal" href="${escapeHtml(app.mirrorUrl)}" target="_blank" rel="noopener noreferrer" download>${mirrorLabel}</a>` : ""}
         ${repoBtnHtml}
         <a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.telegramUrl)}" target="_blank" rel="noopener noreferrer">Telegram ${escapeHtml(app.telegramLabel || "")}</a>
       `
@@ -2517,6 +2518,13 @@
         }
         if (data.sizeMb) hm.sizeMb = data.sizeMb;
         if (data.apkUrl && /^https?:\/\//i.test(data.apkUrl)) hm.apkUrl = data.apkUrl;
+        if (data.mirrorUrl && /^https?:\/\//i.test(data.mirrorUrl)) hm.mirrorUrl = data.mirrorUrl;
+        if (Array.isArray(data.variants)) {
+          const splitVars = data.variants.filter((v) => v && v.id !== "universal" && /^https?:\/\//i.test(v.apkUrl || ""));
+          if (splitVars.length) {
+            hm.variants = splitVars.map((v) => ({ label: `${v.label}${v.sizeMb ? " · " + v.sizeMb : ""}`, apkUrl: v.apkUrl }));
+          }
+        }
         if (data.sha256) hm.sha256 = data.sha256;
         if (data.publishedAt) hm.publishedAt = data.publishedAt;
         if (data.telegramUrl) hm.telegramUrl = data.telegramUrl;
