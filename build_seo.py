@@ -10,7 +10,7 @@ HERSTORE = ROOT / "herstore"
 CATALOG_PATH = HERSTORE / "catalog.json"
 INDEX_PATH = HERSTORE / "index.html"
 SITEMAP_PATH = HERSTORE / "sitemap.xml"
-BASE_URL = "https://herstore.pages.dev"
+BASE_URL = "https://store.hercraft.fun"
 TODAY = datetime.date.today().isoformat()
 ASSET_VER = "29"
 
@@ -266,7 +266,7 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
         <span class="brand-icon hs-icon"><img src="../assets/icons/icon_herstore.svg" alt="" width="40" height="40" /></span>
         <span class="brand-meta">
           <span class="brand-name">HerStore</span>
-          <span class="brand-domain">herstore.pages.dev</span>
+          <span class="brand-domain">store.hercraft.fun</span>
         </span>
       </a>
       <nav class="desktop-nav" aria-label="Приложения">

@@ -310,10 +310,10 @@
       statusType: "available",
       statusLabel: "v2.4 · Скачать",
       icon: "assets/icons/icon_hergram.svg",
-      apkUrl: "https://herstore.pages.dev/download/HerGram-2.4-universal.apk",
+      apkUrl: "https://store.hercraft.fun/download/HerGram-2.4-universal.apk",
       variants: [
-        { label: "64-bit (arm64-v8a) · 38.0 МБ", apkUrl: "https://herstore.pages.dev/download/HerGram-2.4-arm64.apk" },
-        { label: "32-bit (armeabi-v7a) · 36.8 МБ", apkUrl: "https://herstore.pages.dev/download/HerGram-2.4-arm32.apk" }
+        { label: "64-bit (arm64-v8a) · 38.0 МБ", apkUrl: "https://store.hercraft.fun/download/HerGram-2.4-arm64.apk" },
+        { label: "32-bit (armeabi-v7a) · 36.8 МБ", apkUrl: "https://store.hercraft.fun/download/HerGram-2.4-arm32.apk" }
       ],
       mirrorUrl: "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-universal.apk",
       repoUrl: "https://github.com/10dlz/HerGram",
@@ -611,7 +611,7 @@
       statusType: "available",
       statusLabel: "v1.3.0 · Скачать",
       icon: "assets/icons/icon_herlauncher.svg",
-      apkUrl: "https://herstore.pages.dev/download/HerLauncher.apk",
+      apkUrl: "https://store.hercraft.fun/download/HerLauncher.apk",
       mirrorUrl: "",
       repoUrl: "https://github.com/10dlz/HerLauncher",
       telegramUrl: "https://t.me/HerDlz10",
@@ -2353,7 +2353,7 @@
                 </div>
               </div>
               <ol class="plain-list">
-                <li>Откройте <strong>herstore.pages.dev</strong> в браузере <strong>Safari</strong> на iPhone или iPad.</li>
+                <li>Откройте <strong>store.hercraft.fun</strong> в браузере <strong>Safari</strong> на iPhone или iPad.</li>
                 <li>Нажмите кнопку <strong>«Поделиться»</strong> (квадрат со стрелкой вверх внизу экрана).</li>
                 <li>Пролистайте вниз и выберите <strong>«На экран «Домой»»</strong> (Add to Home Screen).</li>
                 <li>Нажмите <strong>«Добавить»</strong> — иконка HerStore появится на рабочем столе!</li>
