@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="violet" data-mode="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HerMax 2.5.0 — Твой MAX без ограничений</title>
+  <meta name="description" content="HerMax 2.5.0 — мод мессенджера MAX 26.34.1: Material 3 Expressive, Bubble Studio, раскрытие аватарки как в Telegram, музыка во всех профилях, полупрозрачные удалённые сообщения в чате, сейф по биометрии и виджет огоньков." />
+  <meta name="theme-color" content="#110E19" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon_hermax.svg" />
+  <link rel="apple-touch-icon" href="assets/icons/icon_hermax_1024.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <header class="topbar-wrap">
+    <nav class="topbar container" aria-label="Навигация">
+      <a href="#top" class="brand">
+        <span class="scallop brand-emblem" aria-hidden="true">
+          <img src="assets/icons/icon_hermax_foreground_1024.png" alt="" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">HerMax</span>
+          <span class="brand-sub">Studio 2.5</span>
+        </span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#features" class="nav-pill">Фичи</a>
+        <a href="#studio" class="nav-pill">Студия</a>
+        <a href="#changelog" class="nav-pill">Версии</a>
+        <a href="#install" class="nav-pill">Установка</a>
+      </div>
+
+      <div class="nav-controls">
+        <div class="theme-dots" role="group" aria-label="Палитра темы">
+          <button class="theme-dot active" data-set-theme="violet" title="Фиалка" aria-label="Фиалка"></button>
+          <button class="theme-dot" data-set-theme="ocean" title="Океан" aria-label="Океан"></button>
+          <button class="theme-dot" data-set-theme="lavender" title="Лаванда" aria-label="Лаванда"></button>
+          <button class="theme-dot" data-set-theme="mono" title="Моно" aria-label="Моно"></button>
+        </div>
+
+        <button id="modeToggle" class="gear-btn" type="button" title="Сменить тёмную / светлую тему" aria-label="Сменить тему и покрутить шестерёнку">
+          <img id="gearIcon" src="assets/icons/gear_spinner_512.png" alt="" />
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="hero-grid">
+        <div class="hero-copy card reveal">
+          <div class="hero-pills">
+            <span class="chip chip-accent" id="heroVersionBadge">v2.5.0 • Base MAX 26.34.1</span>
+            <span class="chip chip-soft">Android 8.0+ (minSdk 26)</span>
+            <span class="chip chip-soft">Firebase Cloud Sync</span>
+          </div>
+
+          <h1 class="hero-title">Твой MAX без ограничений</h1>
+          <p class="hero-desc">
+            Кастомный клиент в эстетике <strong>Material You 3 & Liquid Glass</strong>:
+            облачная синхронизация значков и 30-сек превью музыки, обрезка аватара под рамки, UI Zoom,
+            полный AyuGram с анти-удалением и архивом, а также огоньки-серии с заморозкой.
+          </p>
+
+          <div class="hero-actions">
+            <a id="downloadBtnMain" class="btn btn-primary" href="https://store.hercraft.fun/download/HerMax.apk" download="HerMax.apk">
+              <span class="btn-icon-wrap">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42L11 13.59V4a1 1 0 0 1 1-1Zm-7 15a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/>
+                </svg>
+              </span>
+              <span class="btn-labels">
+                <span class="btn-main-text">Скачать HerMax.apk (64 + 32-bit)</span>
+                <span class="btn-sub-text" id="apkMetaText">Универсальный • Версия 2.5.0 • 74.8 МБ</span>
+              </span>
+            </a>
+
+            <a id="downloadBtnArm64" class="btn btn-tonal" href="https://store.hercraft.fun/download/HerMax-arm64-v8a.apk" download="HerMax-arm64-v8a.apk">
+              <span class="btn-labels">
+                <span class="btn-main-text">64-bit (arm64-v8a)</span>
+                <span class="btn-sub-text" id="apkArm64MetaText">Новые телефоны • 38.3 МБ</span>
+              </span>
+            </a>
+
+            <a id="downloadBtnArm32" class="btn btn-tonal" href="https://store.hercraft.fun/download/HerMax-armeabi-v7a.apk" download="HerMax-armeabi-v7a.apk">
+              <span class="btn-labels">
+                <span class="btn-main-text">32-bit (armeabi-v7a)</span>
+                <span class="btn-sub-text" id="apkArm32MetaText">Старые телефоны • 37.3 МБ</span>
+              </span>
+            </a>
+
+            <a id="downloadBtnMirror" class="btn btn-tonal" href="https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax.apk" target="_blank" rel="noopener noreferrer" download="HerMax.apk">
+              <span class="btn-labels">
+                <span class="btn-main-text">Зеркало GitHub</span>
+                <span class="btn-sub-text">Релиз v2.5.0</span>
+              </span>
+            </a>
+
+            <a class="btn btn-tonal" href="https://t.me/HerMaxs" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M9.78 18.65 10.06 14l8.48-7.66c.37-.33-.08-.5-.57-.19L7.48 12.74 2.95 11.3c-.98-.3-.99-.97.22-1.45L20.86 3c.82-.3 1.54.2 1.27 1.45l-3.01 14.18c-.21.99-.81 1.23-1.64.77l-4.54-3.35-2.19 2.11c-.24.24-.45.45-.97.49Z"/>
+              </svg>
+              <span>Канал @HerMaxs</span>
+            </a>
+          </div>
+
+          <div class="hero-badges-strip">
+            <div class="mini-badge">
+              <img src="assets/icons/badge_hermax.svg" alt="HerMax" />
+              <span>HerMax Badge</span>
+            </div>
+            <div class="mini-badge">
+              <img src="assets/icons/badge_verified.svg" alt="Галочка" />
+              <span>Галочка автора</span>
+            </div>
+            <div class="mini-badge">
+              <img src="assets/icons/badge_friend.svg" alt="Друг разработчика" />
+              <span>Корона друга</span>
+            </div>
+            <div class="mini-badge">
+              <img src="assets/icons/badge_music.svg" alt="Музыка" />
+              <span>Трек в профиле</span>
+            </div>
+            <div class="mini-badge">
+              <img src="assets/icons/badge_flame.svg" alt="Огонёк" />
+              <span>Серии 3+ дн.</span>
+            </div>
+          </div>
+
+          <div class="hash-bar">
+            <span class="hash-label">SHA-256:</span>
+            <code id="shaShort" class="hash-code">f0affc58b20095...0c1ed19df8</code>
+            <button id="copyShaBtn" type="button" class="mini-pill-btn">Копировать</button>
+          </div>
+        </div>
+
+        <!-- Interactive Phone Stage -->
+        <div class="hero-stage card reveal">
+          <div class="stage-tabs" role="tablist" aria-label="Экраны приложения">
+            <button class="stage-tab active" data-screen="studio" type="button">Studio</button>
+            <button class="stage-tab" data-screen="profile" type="button">Профиль</button>
+            <button class="stage-tab" data-screen="chats" type="button">Liquid Glass</button>
+            <button class="stage-tab" data-screen="welcome" type="button">Огоньки</button>
+          </div>
+
+          <div class="phone-frame">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <img id="stageImg" src="assets/screens/mockup_settings_studio_1080x1920.png?v=251" alt="Скриншот HerMax Studio 2.5" />
+          </div>
+
+          <p id="stageCaption" class="stage-caption">
+            <strong>HerMax Studio 2.5:</strong> Material 3 Expressive, быстрый поиск, палитры и настройка тем.
+          </p>
+        </div>
+      </div>
+
+      <!-- Wide Hero Artwork -->
+      <div class="banner-showcase card reveal">
+        <div class="banner-meta">
+          <span class="chip chip-accent">Material You 3 Duotone</span>
+          <h2>Плоская геометрия, ноль мусора в интерфейсе</h2>
+          <p>
+            Единый дизайн-код для настроек, профилей и чатов: мягкие «кубики», волнистые бейджи и плавная физика без тяжёлых теней.
+          </p>
+        </div>
+        <div class="banner-img-wrap">
+          <img src="assets/screens/hero_banner_1920x1080.png" alt="Баннер HerMax 2.0" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Preview Lab (Frames + Music + Badges) -->
+    <section id="studio" class="section container">
+      <div class="section-head">
+        <span class="chip chip-soft">Живое превью в браузере</span>
+        <h2>Попробуй рамки аватара и музыкальную визитку</h2>
+        <p>
+          Всё, что вы выбираете в <strong>HerMax Studio</strong> — стиль рамки, активный трек и верифицированные значки — автоматически видят другие пользователи HerMax.
+        </p>
+      </div>
+
+      <div class="lab-grid">
+        <!-- Frame Interactive Card -->
+        <div class="card lab-card reveal">
+          <div class="lab-header">
+            <h3>Рамки аватаров</h3>
+            <span class="chip chip-accent" id="frameLabelChip">Кольцо</span>
+          </div>
+
+          <div class="avatar-stage">
+            <div class="avatar-preview frame-style-1" id="avatarPreviewBox">
+              <div class="avatar-frame-ring"></div>
+              <div class="avatar-core">
+                <img src="assets/icons/icon_hermax_foreground_1024.png" alt="Аватар" />
+              </div>
+              <span class="online-dot" aria-hidden="true"></span>
+            </div>
+
+            <div class="avatar-user-info">
+              <div class="user-name-line">
+                <span class="user-name">Алан</span>
+                <img src="assets/icons/badge_hermax.svg" alt="" class="inline-badge" />
+                <img src="assets/icons/badge_verified.svg" alt="" class="inline-badge" />
+                <img src="assets/icons/badge_friend.svg" alt="" class="inline-badge" />
+              </div>
+              <p class="user-sub">В чатах, группах и списке диалогов рамка рисуется прямо поверх холста.</p>
+            </div>
+          </div>
+
+          <div class="segmented-row" id="frameButtons" role="group" aria-label="Стиль рамки">
+            <button class="seg-btn" data-frame="0" type="button">Нет</button>
+            <button class="seg-btn active" data-frame="1" type="button">Кольцо</button>
+            <button class="seg-btn" data-frame="2" type="button">Волна</button>
+            <button class="seg-btn" data-frame="3" type="button">Двойная</button>
+            <button class="seg-btn" data-frame="4" type="button">Кубики</button>
+            <button class="seg-btn" data-frame="5" type="button">Пульс</button>
+          </div>
+        </div>
+
+        <!-- Profile Music Interactive Card -->
+        <div class="card lab-card reveal">
+          <div class="lab-header">
+            <h3>Музыка и вайб в профиле</h3>
+            <span class="chip chip-accent">Облако + P2P</span>
+          </div>
+
+          <div class="music-widget">
+            <div class="music-disc" id="musicDisc">
+              <img src="assets/icons/badge_music.svg" alt="Музыка" />
+            </div>
+            <div class="music-meta">
+              <div class="music-title" id="demoTrackTitle">Группа крови — Виктор Цой</div>
+              <div class="music-artist" id="demoTrackArtist">У каждого пользователя в профиле играет свой трек</div>
+              <div class="eq-bars" id="demoEq" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <button class="play-pill" id="demoPlayBtn" type="button" aria-label="Переключить эквалайзер">
+              Играет
+            </button>
+          </div>
+
+          <div class="track-switch-row" id="trackButtons">
+            <button class="seg-btn active" data-title="Группа крови" data-artist="Виктор Цой • Профиль владельца" type="button">Цой</button>
+            <button class="seg-btn" data-title="Cadillac" data-artist="MORGENSHTERN • Профиль друга" type="button">Морген</button>
+            <button class="seg-btn" data-title="Night Lavender" data-artist="HerMax Ambient • Свой MP3" type="button">Свой трек</button>
+          </div>
+
+          <div class="geo-blocks" aria-hidden="true">
+            <div class="geo-bar w-70"></div>
+            <div class="geo-bar w-45 accent"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Features Bento Grid -->
+    <section id="features" class="section container">
+      <div class="section-head">
+        <span class="chip chip-soft">Полный список возможностей</span>
+        <h2>Что умеет HerMax 2.5</h2>
+        <p>Облачная синхронизация в реальном времени, стеклянный интерфейс и полноценный AyuGram без компромиссов.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="card feature-card reveal">
+          <div class="feature-top">
+            <span class="scallop f-icon"><img src="assets/icons/badge_hermax.svg" alt="" /></span>
+            <span class="chip chip-soft">Облако + P2P</span>
+          </div>
+          <h3>Синхронизация значков и цветов</h3>
+          <p>
+            Значки HerMax, галочки, статусы-вайбы, цвета ника и рамок теперь синхронизируются мгновенно через облако — их видят все пользователи мода без пересылки сообщений.
+          </p>
+        </article>
+
+        <article class="card feature-card reveal">
+          <div class="feature-top">
+            <span class="scallop f-icon"><img src="assets/icons/badge_music.svg" alt="" /></span>
+            <span class="chip chip-soft">Музыка онлайн</span>
+          </div>
+          <h3>Поиск треков и 30-сек превью</h3>
+          <p>
+            Ищите любой трек через онлайн-каталог прямо в настройках и слушайте 30-секундное превью в профилях друзей одним нажатием.
+          </p>
+        </article>
+
+        <article class="card feature-card reveal">
+          <div class="feature-top">
+            <span class="scallop f-icon"><img src="assets/icons/icon_hermax_foreground_1024.png" alt="" /></span>
+            <span class="chip chip-soft">9 форм рамок</span>
+          </div>
+          <h3>Плавные рамки с обрезкой аватара</h3>
+          <p>
+            Аватар теперь идеально подстраивается под выбранную форму: плавная Волна Безье, Сквиркл, Соты, Неон, Кольцо и Пульс с настраиваемым цветом.
+          </p>
+        </article>
+
+        <article class="card feature-card reveal">
+          <div class="feature-top">
+            <span class="scallop f-icon"><img src="assets/icons/badge_flame.svg" alt="" /></span>
+            <span class="chip chip-soft">1 на 1 + Заморозка</span>
+          </div>
+          <h3>Огоньки-серии и баннер в чатах</h3>
+          <p>
+            Удобная плашка «Огоньки в HerMax» на главном экране, счётчик прогресса (0/3 → огонь 🔥) в каждом личном диалоге и щит заморозки на 24 часа.
+          </p>
+        </article>
+
+        <article class="card feature-card reveal">
+          <div class="feature-top">
+            <span class="scallop f-icon"><img src="assets/icons/gear_spinner_512.png" alt="" /></span>
+            <span class="chip chip-soft">Liquid Glass + Zoom</span>
+          </div>
+          <h3>Стеклянная панель и UI Zoom</h3>
+          <p>
+            Нижняя панель в стиле Liquid Glass с плавной капсулой и скрытием лишних вкладок, свой Monet-акцент и масштабирование интерфейса (85%–130%).
+          </p>
+        </article>
+
+        <article class="card feature-card reveal">
+          <div class="feature-top">
+            <span class="scallop f-icon"><img src="assets/icons/badge_verified.svg" alt="" /></span>
+            <span class="chip chip-soft">AyuGram</span>
+          </div>
+          <h3>Анти-удаление, Архив и Приватность</h3>
+          <p>
+            Реальное сохранение удалённых и изменённых сообщений с журналом правок, архив удалённых, невидимка чтения, скрытие прослушивания голосовых и оригинал фото 98%.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Changelog Section -->
+    <section id="changelog" class="section container">
+      <div class="section-head">
+        <span class="chip chip-soft">История обновлений</span>
+        <h2>Что нового в релизах</h2>
+        <p>Список изменений подтягивается напрямую из <code>/version.json</code>, который читает автообновление внутри HerMax.</p>
+      </div>
+
+      <div class="changelog-grid">
+        <article class="card changelog-card active-release reveal">
+          <div class="changelog-head">
+            <div>
+              <span class="chip chip-accent" id="changelogVersionTag">v2.5.0 • Актуальный</span>
+              <h3 id="changelogTitle">HerMax 2.5.0</h3>
+            </div>
+            <span class="release-date" id="changelogDate">2026-12-04</span>
+          </div>
+          <ul class="release-list" id="changelogList">
+            <li>Интерфейс Material 3 Expressive: пружинная физика 60–120 Гц, сцепленные карточки настроек, 3D-осмотр значков и плавный скролл чатов</li>
+            <li>Профили без багов: музыка и значки работают при любом открытии профиля, а свайп вниз раскрывает аватарку как в Telegram</li>
+            <li>Анти-удаление в переписке: удалённые сообщения остаются полупрозрачными с пометкой «удалено», история правок и сейф медиа</li>
+            <li>Liquid Glass 2.0 и Bubble Studio: стеклянная капсула ввода, 4 стиля пузырей с живым превью и быстрые фильтры чатов</li>
+            <li>Скрытый сейф чатов по отпечатку/PIN, белый список невидимки, виджет огоньков, ссылки тем hermax://theme и каталог HerStore</li>
+          </ul>
+        </article>
+
+        <article class="card changelog-card reveal">
+          <div class="changelog-head">
+            <div>
+              <span class="chip chip-soft">v2.0</span>
+              <h3>Обновление значков и музыки</h3>
+            </div>
+            <span class="release-date">База 26.34.1</span>
+          </div>
+          <ul class="release-list">
+            <li>Новый интерфейс настроек Material You 3 с крутилкой и категориями</li>
+            <li>Живые обои внутри чатов и анти-удаление / история изменений</li>
+            <li>Обход детекта VPN для звонков и сообщений</li>
+            <li>Очистка кэша MAX в один тап и полный «Откат» настроек мода</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Install Guide -->
+    <section id="install" class="section container">
+      <div class="section-head">
+        <span class="chip chip-soft">Гайд по установке</span>
+        <h2>Как установить и обновлять HerMax</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="card step-card reveal">
+          <div class="step-num">01</div>
+          <h3>Удали оригинальный MAX полностью</h3>
+          <p>
+            У HerMax своя подпись пакета <code>ru.oneme.app</code> (подходит для Android 8.0+). Удали стоковый MAX без галочки «Сохранить данные» и проверь <em>Клонирование приложений / Второе пространство / Защищённую папку</em>, чтобы там не остался дубликат.
+          </p>
+        </div>
+        <div class="card step-card reveal">
+          <div class="step-num">02</div>
+          <h3>Скачай и установи APK</h3>
+          <p>
+            Нажми <strong>«Скачать HerMax.apk»</strong> выше, разреши браузеру или системе установку из неизвестных источников и подтверди установку.
+          </p>
+        </div>
+        <div class="card step-card reveal">
+          <div class="step-num">03</div>
+          <h3>Автообновление внутри мода</h3>
+          <p>
+            Когда выйдет новая версия, HerMax сам покажет плашку обновления при входе — достаточно нажать <strong>«Обновить»</strong>. Также проверить версию вручную можно в <em>HerMax Studio → Система</em>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Community / Telegram CTA -->
+      <div class="card cta-card reveal">
+        <div class="cta-text">
+          <span class="chip chip-accent">Сообщество и поддержка</span>
+          <h2>Подпишись на официальный Telegram-канал HerMax</h2>
+          <p>
+            Анонсы обновлений, выдача значков «Галочка» и «Друг разработчика», баг-репорты и свежие сборки — в <strong>@HerMaxs</strong>.
+          </p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://t.me/HerMaxs" target="_blank" rel="noopener noreferrer">
+              <span>Открыть t.me/HerMaxs</span>
+            </a>
+            <button class="btn btn-tonal" id="copyManifestBtn" type="button">
+              <span>Скопировать ссылку автообновления</span>
+            </button>
+          </div>
+        </div>
+        <div class="cta-emblem">
+          <img src="assets/icons/icon_hermax_1024.png" alt="Логотип HerMax" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-card card">
+      <span>HerMax 2.5.0 • Base 26.34.1 • Material 3 Expressive &amp; Liquid Glass</span>
+      <div class="footer-links">
+        <a href="/version.json" target="_blank">version.json</a>
+        <a href="/badges.json" target="_blank">badges.json</a>
+        <a href="https://t.me/HerMaxs" target="_blank" rel="noopener noreferrer">Telegram @HerMaxs</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=31"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "modVersionCode": 250,
+  "modVersionName": "2.5.0",
+  "version": "2.5.0",
+  "baseVersion": "26.34.1",
+  "publishedAt": "2026-12-04",
+  "sizeMb": "74.8 МБ",
+  "force": false,
+  "minSupportedCode": 240,
+  "title": "HerMax 2.5.0",
+  "subtitle": "Material 3 Expressive, аватарки как в Telegram, музыка во всех профилях, удалённые сообщения в чате и Bubble Studio",
+  "url": "https://store.hercraft.fun/download/HerMax.apk",
+  "apkUrl": "https://store.hercraft.fun/download/HerMax.apk",
+  "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax.apk",
+  "pageUrl": "https://store.hercraft.fun/#app=hermax",
+  "repoUrl": "https://github.com/10dlz/HerMax",
+  "telegramUrl": "https://t.me/HerMaxs",
+  "sha256": "f0affc58b200956252140f8a49074dd291626a83bc09aa56194c1b0c1ed19df8",
+  "variants": [
+    {
+      "id": "universal",
+      "label": "Универсальный (64 + 32-bit)",
+      "abi": "arm64-v8a, armeabi-v7a, x86, x86_64",
+      "fileName": "HerMax.apk",
+      "sizeMb": "74.8 МБ",
+      "sizeBytes": 78408519,
+      "apkUrl": "https://store.hercraft.fun/download/HerMax.apk",
+      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax.apk",
+      "sha256": "f0affc58b200956252140f8a49074dd291626a83bc09aa56194c1b0c1ed19df8"
+    },
+    {
+      "id": "arm64-v8a",
+      "label": "64-bit (arm64-v8a)",
+      "abi": "arm64-v8a",
+      "fileName": "HerMax-arm64-v8a.apk",
+      "sizeMb": "38.3 МБ",
+      "sizeBytes": 40139846,
+      "apkUrl": "https://store.hercraft.fun/download/HerMax-arm64-v8a.apk",
+      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax-arm64-v8a.apk",
+      "sha256": "1f329fd0367bff8be3a729b836b1c9de59b7f268b466ca47af1edc1d9d0827d8"
+    },
+    {
+      "id": "armeabi-v7a",
+      "label": "32-bit (armeabi-v7a)",
+      "abi": "armeabi-v7a",
+      "fileName": "HerMax-armeabi-v7a.apk",
+      "sizeMb": "37.3 МБ",
+      "sizeBytes": 39091304,
+      "apkUrl": "https://store.hercraft.fun/download/HerMax-armeabi-v7a.apk",
+      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax-armeabi-v7a.apk",
+      "sha256": "e77bda71eff63346c6bdcbd431ad422492b978990083f623e147265d6ee8e257"
+    }
+  ],
+  "changelog": [
+    "Интерфейс Material 3 Expressive: пружинная физика 60–120 Гц, сцепленные карточки настроек, 3D-осмотр значков и плавный скролл чатов без фризов",
+    "Профили без багов: музыка и значки работают при любом открытии профиля, а свайп вниз раскрывает полноразмерную аватарку прямо в шапке как в Telegram",
+    "Анти-удаление прямо в переписке: удалённые сообщения остаются полупрозрачными с пометкой «удалено», добавлены полная история правок и сейф удалённых фото, ГС и кружков",
+    "Liquid Glass 2.0 и Bubble Studio: парящая капсула ввода, 4 стиля пузырей сообщений с живым превью и быстрые фильтры диалогов над списком чатов",
+    "Скрытый сейф чатов по отпечатку/PIN, белый список невидимки, виджет огоньков на рабочий стол, ссылки тем hermax://theme и встроенный каталог шрифтов и тем HerStore"
+  ]
+}
