@@ -1,7 +1,52 @@
 const FILES = {
-  "HerMax.apk": "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax.apk",
-  "HerMax-arm64-v8a.apk": "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax-arm64-v8a.apk",
-  "HerMax-armeabi-v7a.apk": "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax-armeabi-v7a.apk",
+  "HerMax.apk": {
+    url: "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax.apk",
+    filename: "HerMax.apk",
+  },
+  "HerMax-arm64-v8a.apk": {
+    url: "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax-arm64-v8a.apk",
+    filename: "HerMax-arm64-v8a.apk",
+  },
+  "HerMax-armeabi-v7a.apk": {
+    url: "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax-armeabi-v7a.apk",
+    filename: "HerMax-armeabi-v7a.apk",
+  },
+  "HerGram.apk": {
+    url: "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-universal.apk",
+    filename: "HerGram-2.4-universal.apk",
+  },
+  "HerGram-universal.apk": {
+    url: "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-universal.apk",
+    filename: "HerGram-2.4-universal.apk",
+  },
+  "HerGram-2.4-universal.apk": {
+    url: "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-universal.apk",
+    filename: "HerGram-2.4-universal.apk",
+  },
+  "HerGram-arm64.apk": {
+    url: "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-arm64.apk",
+    filename: "HerGram-2.4-arm64.apk",
+  },
+  "HerGram-arm64-v8a.apk": {
+    url: "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-arm64.apk",
+    filename: "HerGram-2.4-arm64.apk",
+  },
+  "HerGram-2.4-arm64.apk": {
+    url: "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-arm64.apk",
+    filename: "HerGram-2.4-arm64.apk",
+  },
+  "HerGram-arm32.apk": {
+    url: "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-arm32.apk",
+    filename: "HerGram-2.4-arm32.apk",
+  },
+  "HerGram-armeabi-v7a.apk": {
+    url: "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-arm32.apk",
+    filename: "HerGram-2.4-arm32.apk",
+  },
+  "HerGram-2.4-arm32.apk": {
+    url: "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-arm32.apk",
+    filename: "HerGram-2.4-arm32.apk",
+  },
 };
 
 const CORS_HEADERS = {
@@ -46,7 +91,8 @@ export async function onRequest(context) {
     return new Response("Method Not Allowed", { status: 405, headers: CORS_HEADERS });
   }
 
-  const target = await resolveAssetUrl(FILES[name]);
+  const entry = FILES[name];
+  const target = await resolveAssetUrl(entry.url);
   const reqHeaders = new Headers();
   reqHeaders.set("User-Agent", "HerStore-Proxy/1.0");
   const range = request.headers.get("Range");
@@ -66,7 +112,7 @@ export async function onRequest(context) {
 
   const headers = new Headers(CORS_HEADERS);
   headers.set("Content-Type", "application/vnd.android.package-archive");
-  headers.set("Content-Disposition", `attachment; filename="${name}"`);
+  headers.set("Content-Disposition", `attachment; filename="${entry.filename}"`);
   headers.set("Accept-Ranges", upstream.headers.get("Accept-Ranges") || "bytes");
   headers.set("Cache-Control", "public, max-age=3600");
 
