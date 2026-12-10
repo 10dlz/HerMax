@@ -141,8 +141,9 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
         if aid in ("hermax", "hergram", "hertok")
         else ""
     )
+    mirror_label = "Зеркало GitHub" if "github.com" in (app.get("mirrorUrl") or "") else "Зеркало Firebase"
     mirror_btn = (
-        f'<a class="m3-btn m3-btn-tonal" href="{esc(app["mirrorUrl"])}" target="_blank" rel="noopener noreferrer">Зеркало Firebase</a>'
+        f'<a class="m3-btn m3-btn-tonal" href="{esc(app["mirrorUrl"])}" target="_blank" rel="noopener noreferrer">{mirror_label}</a>'
         if app.get("mirrorUrl")
         else ""
     )
@@ -180,7 +181,7 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
     }
 
     variants_html = "\n".join(
-        f'<a class="m3-btn m3-btn-tonal" href="{esc(v["apkUrl"])}">{esc(v["label"])}</a>'
+        f'<a class="m3-btn m3-btn-tonal" href="{esc(v["apkUrl"])}" download>{esc(v["label"])}</a>'
         for v in (app.get("variants") or [])
     )
     primary_dl_label = (
@@ -299,7 +300,7 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
         </div>
       </div>
       <div class="seo-actions">
-        <a class="m3-btn m3-btn-filled m3-btn-lg" href="{esc(app['apkUrl'])}">{primary_dl_label}</a>
+        <a class="m3-btn m3-btn-filled m3-btn-lg" href="{esc(app['apkUrl'])}" download>{primary_dl_label}</a>
         {variants_html}
         <a class="m3-btn m3-btn-tonal" href="{esc(app_url_js)}">Открыть отзывы в каталоге</a>
         {badge_btn}
