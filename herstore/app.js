@@ -186,15 +186,15 @@
       statusType: "available",
       statusLabel: "v2.5.0 · Скачать",
       icon: "assets/icons/icon_hermax.svg",
-      apkUrl: "https://store.hercraft.fun/download/HerMax.apk",
+      apkUrl: "https://herstore.pages.dev/download/HerMax.apk",
       mirrorUrl: "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax.apk",
       repoUrl: "https://github.com/10dlz/HerMax",
       telegramUrl: "https://t.me/HerMaxs",
       telegramLabel: "@HerMaxs",
       sha256: "f0affc58b200956252140f8a49074dd291626a83bc09aa56194c1b0c1ed19df8",
       variants: [
-        { label: "64-bit (arm64-v8a) · 38.3 МБ", apkUrl: "https://store.hercraft.fun/download/HerMax-arm64-v8a.apk" },
-        { label: "32-bit (armeabi-v7a) · 37.3 МБ", apkUrl: "https://store.hercraft.fun/download/HerMax-armeabi-v7a.apk" }
+        { label: "64-bit (arm64-v8a) · 38.3 МБ", apkUrl: "https://herstore.pages.dev/download/HerMax-arm64-v8a.apk" },
+        { label: "32-bit (armeabi-v7a) · 37.3 МБ", apkUrl: "https://herstore.pages.dev/download/HerMax-armeabi-v7a.apk" }
       ],
       shortDesc: "Мод MAX 26.34.1: M3 Expressive и Bubble Studio, раскрытие аватарки как в Telegram, музыка во всех профилях, удалённые сообщения в чате, сейф по биометрии и виджет огоньков.",
       tags: ["MAX 26.34.1", "64+32 bit", "74.8 МБ", "ru.oneme.app"],
@@ -310,10 +310,10 @@
       statusType: "available",
       statusLabel: "v2.4 · Скачать",
       icon: "assets/icons/icon_hergram.svg",
-      apkUrl: "https://store.hercraft.fun/download/HerGram-2.4-universal.apk",
+      apkUrl: "https://herstore.pages.dev/download/HerGram-2.4-universal.apk",
       variants: [
-        { label: "64-bit (arm64-v8a) · 38.0 МБ", apkUrl: "https://store.hercraft.fun/download/HerGram-2.4-arm64.apk" },
-        { label: "32-bit (armeabi-v7a) · 36.8 МБ", apkUrl: "https://store.hercraft.fun/download/HerGram-2.4-arm32.apk" }
+        { label: "64-bit (arm64-v8a) · 38.0 МБ", apkUrl: "https://herstore.pages.dev/download/HerGram-2.4-arm64.apk" },
+        { label: "32-bit (armeabi-v7a) · 36.8 МБ", apkUrl: "https://herstore.pages.dev/download/HerGram-2.4-arm32.apk" }
       ],
       mirrorUrl: "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-universal.apk",
       repoUrl: "https://github.com/10dlz/HerGram",
@@ -611,7 +611,7 @@
       statusType: "available",
       statusLabel: "v1.3.0 · Скачать",
       icon: "assets/icons/icon_herlauncher.svg",
-      apkUrl: "https://store.hercraft.fun/download/HerLauncher.apk",
+      apkUrl: "https://herstore.pages.dev/download/HerLauncher.apk",
       mirrorUrl: "",
       repoUrl: "https://github.com/10dlz/HerLauncher",
       telegramUrl: "https://t.me/HerDlz10",
@@ -1220,7 +1220,7 @@
 
   function wireDetail(app, appId) {
     detailView.querySelector('[data-share-app]')?.addEventListener('click',async()=>{
-      const url = window.location.origin + "/#app=" + appId;
+      const url='https://herstore.pages.dev/#app='+appId;
       try {
         if(navigator.share)await navigator.share({title:app.name+' — HerStore',url});
         else {await copyText(url);showSnackbar('Ссылка на '+app.name+' скопирована');}
@@ -2353,7 +2353,7 @@
                 </div>
               </div>
               <ol class="plain-list">
-                <li>Откройте <strong>store.hercraft.fun</strong> в браузере <strong>Safari</strong> на iPhone или iPad.</li>
+                <li>Откройте <strong>herstore.pages.dev</strong> в браузере <strong>Safari</strong> на iPhone или iPad.</li>
                 <li>Нажмите кнопку <strong>«Поделиться»</strong> (квадрат со стрелкой вверх внизу экрана).</li>
                 <li>Пролистайте вниз и выберите <strong>«На экран «Домой»»</strong> (Add to Home Screen).</li>
                 <li>Нажмите <strong>«Добавить»</strong> — иконка HerStore появится на рабочем столе!</li>
