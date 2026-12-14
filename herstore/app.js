@@ -177,21 +177,21 @@
       name: "HerMax",
       base: "MAX 26.34.1",
       baseVersion: "26.34.1",
-      version: "2.5.0",
+      version: "2.6.0",
       packageName: "ru.oneme.app",
       minAndroid: "Android 8.0+",
       sizeMb: "74.8 МБ",
-      publishedAt: "2026-12-04",
+      publishedAt: "2026-12-14",
       available: true,
       statusType: "available",
-      statusLabel: "v2.5.0 · Скачать",
+      statusLabel: "v2.6.0 · Скачать",
       icon: "assets/icons/icon_hermax.svg",
       apkUrl: "https://herstore.pages.dev/download/HerMax.apk",
-      mirrorUrl: "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax.apk",
+      mirrorUrl: "https://github.com/10dlz/HerMax/releases/download/v2.6.0/HerMax.apk",
       repoUrl: "https://github.com/10dlz/HerMax",
       telegramUrl: "https://t.me/HerMaxs",
       telegramLabel: "@HerMaxs",
-      sha256: "f0affc58b200956252140f8a49074dd291626a83bc09aa56194c1b0c1ed19df8",
+      sha256: "865b98bd9466234bc3b89a3f1523925cd3f18a6844598a4424ca19f632c26d24",
       variants: [
         { label: "64-bit (arm64-v8a) · 38.3 МБ", apkUrl: "https://herstore.pages.dev/download/HerMax-arm64-v8a.apk" },
         { label: "32-bit (armeabi-v7a) · 37.3 МБ", apkUrl: "https://herstore.pages.dev/download/HerMax-armeabi-v7a.apk" }
@@ -211,6 +211,16 @@
         { src: "assets/screens/mockup_welcome_banner_1080x1920.png?v=251", title: "Огоньки 1-на-1 и фильтры" }
       ],
       changelog: [
+        {
+          tag: "v2.6.0",
+          date: "2026-12-14",
+          items: [
+            "Умный OTA-обновлятор с ABI и докачкой: автоматически подбирает лёгкий APK под процессор устройства (arm64-v8a ~38.3 МБ / armeabi-v7a ~37.3 МБ), проверяет SHA-256 и поддерживает докачку по HTTP Range",
+            "Интерактивный 3D-обзор значков в профилях: нажимайте на любой значок в ленте «Все значки профиля» для мгновенного переключения 3D-карточки, свечения и описания прямо в шторке",
+            "Быстрый «Обзор непрочитанных» без прочтения: долгое нажатие на чип «Непрочитанные» открывает превью всех непрочитанных диалогов с копированием текста и переходом без отправки отметки прочтения + живой счётчик на чипе «Огоньки»",
+            "Очистка Сейфа медиа и полный бэкап настроек: удаление старых вложений (>14 дн.) или полная очистка Сейфа прямо в Анти-удалении Pro, а экспорт/импорт JSON теперь сохраняет все параметры тем, пузырей, шрифтов и приватности"
+          ]
+        },
         {
           tag: "v2.5.0",
           date: "2026-12-04",
