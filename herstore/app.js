@@ -311,25 +311,25 @@
       name: "HerGram",
       base: "Telegram Android",
       baseVersion: "13.1.1",
-      version: "2.4",
+      version: "2.4.1",
       packageName: "xyz.dlz10.hergram",
       minAndroid: "Android 6.0+ · 32 & 64-bit",
       sizeMb: "67.8 МБ",
-      publishedAt: "2026-12-07",
+      publishedAt: "2026-12-14",
       available: true,
       statusType: "available",
-      statusLabel: "v2.4 · Скачать",
+      statusLabel: "v2.4.1 · Скачать",
       icon: "assets/icons/icon_hergram.svg",
-      apkUrl: "https://herstore.pages.dev/download/HerGram-2.4-universal.apk",
+      apkUrl: "https://herstore.pages.dev/download/HerGram-2.4.1-universal.apk",
       variants: [
-        { label: "64-bit (arm64-v8a) · 38.0 МБ", apkUrl: "https://herstore.pages.dev/download/HerGram-2.4-arm64.apk" },
-        { label: "32-bit (armeabi-v7a) · 36.8 МБ", apkUrl: "https://herstore.pages.dev/download/HerGram-2.4-arm32.apk" }
+        { label: "64-bit (arm64-v8a) · 38.0 МБ", apkUrl: "https://herstore.pages.dev/download/HerGram-2.4.1-arm64.apk" },
+        { label: "32-bit (armeabi-v7a) · 36.8 МБ", apkUrl: "https://herstore.pages.dev/download/HerGram-2.4.1-arm32.apk" }
       ],
-      mirrorUrl: "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-universal.apk",
+      mirrorUrl: "https://github.com/10dlz/HerGram/releases/download/v2.4.1/HerGram-2.4.1-universal.apk",
       repoUrl: "https://github.com/10dlz/HerGram",
       telegramUrl: "https://t.me/HerGramMod",
       telegramLabel: "@HerGramMod",
-      sha256: "f19be9c5a520c6415ca93513f097e2282af65e3aff59df659114474faffee563",
+      sha256: "e2be99d16182aa3cafa3c089aedbf57f3760b2856eaea248662c35c528ae8dbd",
       shortDesc: "Мод Telegram 13.1.1 (xyz.dlz10.hergram): система плагинов (8 модулей + свои правила/макросы + HERPLUGIN:), блокировка рекламы в каналах, полный режим Призрака, Material You 3 Expressive, iOS 26 Liquid Glass и сборки 32-bit, 64-bit и Universal.",
       tags: ["Telegram", "32 & 64-bit", "Плагины", "xyz.dlz10.hergram"],
       features: [
@@ -349,6 +349,15 @@
         { src: "assets/screens/hergram_ayugram.png?v=4", title: "Чаты и AyuGram 2.1" }
       ],
       changelog: [
+        {
+          tag: "v2.4.1",
+          date: "2026-12-14",
+          items: [
+            "Стеклянные кнопки в Профиле и Настройках (вместо ярких белых прямоугольников): полупрозрачное дымчатое стекло с тонким 1dp ободком и белыми иконками",
+            "Исправлена светло-серая шапка Настроек (белый текст больше не сливается с фоном), улучшен дымчато-графитовый стиль для моно/светлого акцента и читаемость счётчика вкладок (52) + нижней полосы навигации",
+            "Исправлен контакт разработчика на актуальный @HerDlz (вместо старого @dlz10)"
+          ]
+        },
         {
           tag: "v2.4",
           date: "2026-12-07",
