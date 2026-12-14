@@ -2530,7 +2530,7 @@
 
   async function syncHerMaxManifest() {
     const endpoints = [
-      "https://hermax-dihz.vercel.app/version.json",
+      "/hermax/version.json",
       "https://hermax-app.web.app/version.json"
     ];
 
