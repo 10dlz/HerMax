@@ -105,7 +105,7 @@ public final class HerDialogs {
         clp.rightMargin = Math.round(10 * d);
 
         TextView title = new TextView(ctx);
-        title.setText("HerMax 2.5");
+        title.setText("HerMax 2.6");
         title.setTextColor(theme.textPrimary);
         title.setTextSize(17.5f);
         title.setSingleLine(true);

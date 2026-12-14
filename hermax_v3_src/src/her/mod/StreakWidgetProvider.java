@@ -164,7 +164,7 @@ public class StreakWidgetProvider extends AppWidgetProvider {
         drawMiniPill(c, embLeft, pillTop, pillH, d,
                 "Заморозок: " + freezes, theme.primaryContainer, theme.primaryAccent);
         drawMiniPill(c, embLeft + 118f * d, pillTop, pillH, d,
-                "HerMax 2.5", theme.surfaceElevated, theme.textSecondary);
+                "HerMax 2.6", theme.surfaceElevated, theme.textSecondary);
 
         return bmp;
     }

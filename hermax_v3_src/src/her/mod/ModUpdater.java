@@ -42,8 +42,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public final class ModUpdater {
     public static final String BASE_APP_VERSION = "26.34.1";
-    public static final int MOD_VERSION_CODE = 250;
-    public static final String MOD_VERSION_NAME = "2.5.0";
+    public static final int MOD_VERSION_CODE = 260;
+    public static final String MOD_VERSION_NAME = "2.6.0";
 
     public static final String MANIFEST_URL = "https://herstore.pages.dev/hermax/version.json";
     public static final String CATALOG_URL = "https://herstore.pages.dev/catalog.json";
@@ -53,11 +53,13 @@ public final class ModUpdater {
     public static final String TELEGRAM_URL = "https://t.me/HerDlz10";
 
     public static final class UpdateInfo {
+        public String abiLabel = "";
         public String apkUrl = "";
         public String baseVersion = BASE_APP_VERSION;
         public final List<String> changelog = new ArrayList<>();
         public boolean force;
         public int minSupportedCode;
+        public String mirrorUrl = "";
         public int modVersionCode;
         public String modVersionName = "";
         public String pageUrl = SITE_URL;
@@ -67,6 +69,72 @@ public final class ModUpdater {
         public String subtitle = "";
         public String telegramUrl = TELEGRAM_URL;
         public String title = "";
+    }
+
+    public static String getDevicePrimaryAbi() {
+        try {
+            if (Build.VERSION.SDK_INT >= 21 && Build.SUPPORTED_ABIS != null) {
+                for (String abi : Build.SUPPORTED_ABIS) {
+                    if ("arm64-v8a".equalsIgnoreCase(abi)) return "arm64-v8a";
+                    if ("armeabi-v7a".equalsIgnoreCase(abi)) return "armeabi-v7a";
+                }
+            }
+            @SuppressWarnings("deprecation")
+            String cpuAbi = Build.CPU_ABI;
+            if ("arm64-v8a".equalsIgnoreCase(cpuAbi)) return "arm64-v8a";
+            if ("armeabi-v7a".equalsIgnoreCase(cpuAbi) || "armeabi".equalsIgnoreCase(cpuAbi)) return "armeabi-v7a";
+        } catch (Throwable ignored) {}
+        return "universal";
+    }
+
+    private static void applyBestVariant(JSONObject root, UpdateInfo info) {
+        if (root == null || info == null) return;
+        String rootMirror = root.optString("mirrorUrl", "").trim();
+        if (!rootMirror.isEmpty()) info.mirrorUrl = rootMirror;
+        String abi = getDevicePrimaryAbi();
+        info.abiLabel = "universal";
+
+        JSONObject vObj = null;
+        JSONObject variantsObj = root.optJSONObject("variants");
+        if (variantsObj != null) {
+            vObj = variantsObj.optJSONObject(abi);
+            if (vObj == null && !"universal".equals(abi)) {
+                vObj = variantsObj.optJSONObject("universal");
+            }
+        }
+        if (vObj == null) {
+            JSONArray variantsArr = root.optJSONArray("variants");
+            if (variantsArr != null) {
+                for (int i = 0; i < variantsArr.length(); i++) {
+                    JSONObject item = variantsArr.optJSONObject(i);
+                    if (item != null && abi.equalsIgnoreCase(item.optString("abi", "").trim())) {
+                        vObj = item;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (vObj != null) {
+            String vUrl = vObj.optString("apkUrl", vObj.optString("url", "")).trim();
+            if (!vUrl.isEmpty()) {
+                if (!vUrl.equals(info.apkUrl) && info.mirrorUrl.isEmpty() && !info.apkUrl.isEmpty()) {
+                    info.mirrorUrl = info.apkUrl;
+                }
+                info.apkUrl = vUrl;
+                info.abiLabel = vObj.optString("abi", abi).trim();
+                String vSha = vObj.optString("sha256", "").trim();
+                info.sha256 = vSha.length() == 64 ? vSha : "";
+                String vSize = vObj.optString("sizeMb", "").trim();
+                if (!vSize.isEmpty()) info.sizeMb = vSize;
+                else {
+                    long bytes = vObj.optLong("size", 0L);
+                    if (bytes > 0L) info.sizeMb = String.format(Locale.US, "%.1f МБ", bytes / 1048576.0f);
+                }
+            }
+            String vm = vObj.optString("mirrorUrl", "").trim();
+            if (!vm.isEmpty()) info.mirrorUrl = vm;
+        }
     }
 
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
@@ -213,6 +281,7 @@ public final class ModUpdater {
                     info.apkUrl = a.optString("apkUrl", DEFAULT_APK_URL);
                     info.sha256 = a.optString("sha256", "");
                     info.sizeMb = a.optString("sizeMb", "");
+                    applyBestVariant(a, info);
                     info.title = "Доступен HerMax " + info.modVersionName;
                     info.subtitle = "База " + info.baseVersion + " · " + a.optString("publishedAt", "");
                     JSONArray ch = a.optJSONArray("changelog");
@@ -245,6 +314,7 @@ public final class ModUpdater {
             info.apkUrl = obj.optString("apkUrl", obj.optString("url", DEFAULT_APK_URL));
             info.sha256 = obj.optString("sha256", "");
             info.sizeMb = obj.optString("sizeMb", "");
+            applyBestVariant(obj, info);
             info.force = obj.optBoolean("force", false);
             info.title = obj.optString("title", "HerMax " + info.modVersionName);
             info.subtitle = obj.optString("subtitle", "Сборка от HerStore");
@@ -271,17 +341,38 @@ public final class ModUpdater {
             info.modVersionCode = versionNameToCode(tag);
             info.title = "Доступен HerMax " + tag;
             info.subtitle = "Релиз GitHub";
+            String targetAbi = getDevicePrimaryAbi();
+            info.abiLabel = "universal";
             info.apkUrl = DEFAULT_APK_URL;
             JSONArray assets = obj.optJSONArray("assets");
             if (assets != null) {
+                String fallbackUrl = "";
+                String fallbackSize = "";
                 for (int i = 0; i < assets.length(); i++) {
                     JSONObject as = assets.optJSONObject(i);
-                    if (as != null && as.optString("name", "").endsWith(".apk")) {
-                        info.apkUrl = as.optString("browser_download_url", DEFAULT_APK_URL);
-                        long sz = as.optLong("size", 0L);
-                        if (sz > 0L) info.sizeMb = String.format(Locale.US, "%.1f МБ", sz / 1048576.0f);
-                        break;
+                    if (as == null) continue;
+                    String aname = as.optString("name", "");
+                    if (!aname.endsWith(".apk")) continue;
+                    String aurl = as.optString("browser_download_url", "");
+                    long sz = as.optLong("size", 0L);
+                    String szStr = sz > 0L ? String.format(Locale.US, "%.1f МБ", sz / 1048576.0f) : "";
+                    if (!"universal".equals(targetAbi) && aname.contains(targetAbi) && !aurl.isEmpty()) {
+                        info.apkUrl = aurl;
+                        info.abiLabel = targetAbi;
+                        if (!szStr.isEmpty()) info.sizeMb = szStr;
+                    } else if (!aname.contains("arm64-v8a") && !aname.contains("armeabi-v7a") && fallbackUrl.isEmpty() && !aurl.isEmpty()) {
+                        fallbackUrl = aurl;
+                        fallbackSize = szStr;
+                    } else if (fallbackUrl.isEmpty() && !aurl.isEmpty()) {
+                        fallbackUrl = aurl;
+                        fallbackSize = szStr;
                     }
+                }
+                if ("universal".equals(info.abiLabel) && !fallbackUrl.isEmpty()) {
+                    info.apkUrl = fallbackUrl;
+                    if (info.sizeMb.isEmpty()) info.sizeMb = fallbackSize;
+                } else if (!fallbackUrl.isEmpty() && !fallbackUrl.equals(info.apkUrl)) {
+                    info.mirrorUrl = fallbackUrl;
                 }
             }
             String body = obj.optString("body", "");
@@ -317,9 +408,12 @@ public final class ModUpdater {
         });
 
         LinearLayout sheet = HerSheet.makeSheetSurface(act, theme, true);
+        String metaLine = (!info.subtitle.isEmpty() ? info.subtitle + " · " : "")
+                + (!info.abiLabel.isEmpty() ? info.abiLabel + " · " : "")
+                + (!info.sizeMb.isEmpty() ? info.sizeMb : "APK");
         HerSheet.addHeader(sheet, theme,
                 !info.title.isEmpty() ? info.title : ("Доступен HerMax " + info.modVersionName),
-                (!info.subtitle.isEmpty() ? info.subtitle + " · " : "") + (!info.sizeMb.isEmpty() ? info.sizeMb : "APK"));
+                metaLine);
 
         if (!info.changelog.isEmpty()) {
             StringBuilder sb = new StringBuilder();
@@ -398,83 +492,153 @@ public final class ModUpdater {
                 File dir = updatesDir(ctx);
                 if (dir == null) dir = act.getCacheDir();
                 if (!dir.exists()) dir.mkdirs();
-                File tmp = new File(dir, "HerMax-update.apk.tmp");
+                String abiTag = (info.abiLabel == null || info.abiLabel.isEmpty()) ? "uni" : info.abiLabel.replaceAll("[^a-zA-Z0-9_-]", "");
+                String tmpName = "HerMax-" + info.modVersionCode + "-" + abiTag + ".apk.tmp";
+                File[] oldFiles = dir.listFiles();
+                if (oldFiles != null) {
+                    for (File old : oldFiles) {
+                        if (old != null && old.getName().endsWith(".apk.tmp") && !old.getName().equals(tmpName)) {
+                            old.delete();
+                        }
+                    }
+                }
+                File tmp = new File(dir, tmpName);
                 final File out = new File(dir, "HerMax-update.apk");
 
-                HttpURLConnection conn = null;
-                try {
-                    String targetUrl = (info.apkUrl == null || info.apkUrl.isEmpty()) ? DEFAULT_APK_URL : info.apkUrl;
-                    conn = (HttpURLConnection) new URL(targetUrl).openConnection();
-                    conn.setConnectTimeout(10000);
-                    conn.setReadTimeout(20000);
-                    conn.setInstanceFollowRedirects(true);
-                    conn.setRequestProperty("User-Agent", "HerMax-Updater/2.4");
-                    if (conn.getResponseCode() >= 400) throw new IllegalStateException("HTTP " + conn.getResponseCode());
+                List<String> urls = new ArrayList<>();
+                if (info.apkUrl != null && !info.apkUrl.trim().isEmpty()) urls.add(info.apkUrl.trim());
+                if (info.mirrorUrl != null && !info.mirrorUrl.trim().isEmpty() && !urls.contains(info.mirrorUrl.trim())) {
+                    urls.add(info.mirrorUrl.trim());
+                }
+                if (!urls.contains(DEFAULT_APK_URL)) urls.add(DEFAULT_APK_URL);
 
-                    final long total = conn.getContentLengthLong();
-                    try (InputStream is = conn.getInputStream(); FileOutputStream fos = new FileOutputStream(tmp)) {
-                        byte[] buf = new byte[16384];
-                        long read = 0L;
-                        long lastUi = 0L;
-                        int n;
-                        while ((n = is.read(buf)) != -1) {
-                            fos.write(buf, 0, n);
-                            read += n;
-                            long now = System.currentTimeMillis();
-                            if (now - lastUi > 120L) {
-                                lastUi = now;
-                                final long rNow = read;
-                                MAIN.post(new Runnable() {
-                                    @Override
-                                    public void run() {
-                                        if (total > 0L) {
-                                            int pct = (int) Math.min(100L, (rNow * 100L) / total);
-                                            pb.setIndeterminate(false);
-                                            pb.setProgress(pct);
-                                            statusTv.setText(String.format(Locale.US, "Скачано %.1f / %.1f МБ (%d%%)",
-                                                    rNow / 1048576.0f, total / 1048576.0f, pct));
-                                        } else {
-                                            pb.setIndeterminate(true);
-                                            statusTv.setText(String.format(Locale.US, "Скачано %.1f МБ", rNow / 1048576.0f));
-                                        }
-                                    }
-                                });
+                Throwable lastErr = null;
+                boolean ok = false;
+                for (int uIdx = 0; uIdx < urls.size() && !ok; uIdx++) {
+                    String targetUrl = urls.get(uIdx);
+                    boolean checkSha = (uIdx == 0 && info.sha256 != null && info.sha256.length() == 64);
+                    HttpURLConnection conn = null;
+                    try {
+                        long existing = tmp.exists() ? tmp.length() : 0L;
+                        conn = (HttpURLConnection) new URL(targetUrl).openConnection();
+                        conn.setConnectTimeout(12000);
+                        conn.setReadTimeout(25000);
+                        conn.setInstanceFollowRedirects(true);
+                        conn.setRequestProperty("User-Agent", "HerMax-Updater/" + MOD_VERSION_NAME);
+                        if (existing > 0L) {
+                            conn.setRequestProperty("Range", "bytes=" + existing + "-");
+                        }
+                        int code = conn.getResponseCode();
+                        if (code == 416 && existing > 0L) {
+                            conn.disconnect();
+                            tmp.delete();
+                            existing = 0L;
+                            conn = (HttpURLConnection) new URL(targetUrl).openConnection();
+                            conn.setConnectTimeout(12000);
+                            conn.setReadTimeout(25000);
+                            conn.setInstanceFollowRedirects(true);
+                            conn.setRequestProperty("User-Agent", "HerMax-Updater/" + MOD_VERSION_NAME);
+                            code = conn.getResponseCode();
+                        }
+                        if (code >= 400) throw new IllegalStateException("HTTP " + code);
+
+                        boolean append = (code == HttpURLConnection.HTTP_PARTIAL && existing > 0L);
+                        long baseRead = append ? existing : 0L;
+                        long totalGuess = -1L;
+                        if (append) {
+                            String cr = conn.getHeaderField("Content-Range");
+                            if (cr != null) {
+                                int slash = cr.lastIndexOf('/');
+                                if (slash > 0 && slash + 1 < cr.length()) {
+                                    try { totalGuess = Long.parseLong(cr.substring(slash + 1).trim()); } catch (Throwable ignored) {}
+                                }
                             }
                         }
-                    }
+                        if (totalGuess <= 0L) {
+                            long contentLen = conn.getContentLengthLong();
+                            if (contentLen > 0L) totalGuess = baseRead + contentLen;
+                        }
+                        final long total = totalGuess;
 
-                    if (info.sha256 != null && info.sha256.length() == 64) {
-                        String got = sha256File(tmp);
-                        if (!info.sha256.equalsIgnoreCase(got)) {
+                        try (InputStream is = conn.getInputStream(); FileOutputStream fos = new FileOutputStream(tmp, append)) {
+                            byte[] buf = new byte[32768];
+                            long read = baseRead;
+                            long lastUi = 0L;
+                            int n;
+                            while ((n = is.read(buf)) != -1) {
+                                fos.write(buf, 0, n);
+                                read += n;
+                                long now = System.currentTimeMillis();
+                                if (now - lastUi > 120L) {
+                                    lastUi = now;
+                                    final long rNow = read;
+                                    MAIN.post(new Runnable() {
+                                        @Override
+                                        public void run() {
+                                            if (total > 0L) {
+                                                int pct = (int) Math.min(100L, (rNow * 100L) / total);
+                                                pb.setIndeterminate(false);
+                                                pb.setProgress(pct);
+                                                statusTv.setText(String.format(Locale.US, "Скачано %.1f / %.1f МБ (%d%%)",
+                                                        rNow / 1048576.0f, total / 1048576.0f, pct));
+                                            } else {
+                                                pb.setIndeterminate(true);
+                                                statusTv.setText(String.format(Locale.US, "Скачано %.1f МБ", rNow / 1048576.0f));
+                                            }
+                                        }
+                                    });
+                                }
+                            }
+                        }
+
+                        if (checkSha) {
+                            String got = sha256File(tmp);
+                            if (!info.sha256.equalsIgnoreCase(got)) {
+                                tmp.delete();
+                                throw new SecurityException("SHA-256 mismatch");
+                            }
+                        }
+                        if (out.exists()) out.delete();
+                        if (!tmp.renameTo(out)) throw new IllegalStateException("Rename failed");
+                        ok = true;
+
+                        MAIN.post(new Runnable() {
+                            @Override
+                            public void run() {
+                                downloading.set(false);
+                                pb.setProgress(100);
+                                statusTv.setText("Загрузка завершена, запускаем установку...");
+                                if (dlg != null && dlg.isShowing()) dlg.dismiss();
+                                launchApkInstaller(act, out);
+                            }
+                        });
+                    } catch (Throwable t) {
+                        lastErr = t;
+                        if (uIdx + 1 < urls.size()) {
+                            // Keep partial only for same URL; reset tmp when switching mirrors
                             tmp.delete();
-                            throw new SecurityException("SHA-256 mismatch");
+                            MAIN.post(new Runnable() {
+                                @Override
+                                public void run() {
+                                    statusTv.setText("Переключаемся на резервное зеркало...");
+                                }
+                            });
                         }
+                    } finally {
+                        if (conn != null) try { conn.disconnect(); } catch (Throwable ignored) {}
                     }
-                    if (out.exists()) out.delete();
-                    if (!tmp.renameTo(out)) throw new IllegalStateException("Rename failed");
-
-                    MAIN.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            downloading.set(false);
-                            pb.setProgress(100);
-                            statusTv.setText("Загрузка завершена, запускаем установку...");
-                            if (dlg != null && dlg.isShowing()) dlg.dismiss();
-                            launchApkInstaller(act, out);
-                        }
-                    });
-                } catch (Throwable t) {
+                }
+                if (!ok) {
+                    final Throwable finalErr = lastErr;
                     MAIN.post(new Runnable() {
                         @Override
                         public void run() {
                             downloading.set(false);
                             btn.setEnabled(true);
                             btn.setText("Повторить");
-                            statusTv.setText("Ошибка загрузки. Можно скачать напрямую в HerStore.");
+                            statusTv.setText("Ошибка загрузки: " + (finalErr != null ? finalErr.getMessage() : "неизвестно") + ". Можно скачать в HerStore.");
                         }
                     });
-                } finally {
-                    if (conn != null) try { conn.disconnect(); } catch (Throwable ignored) {}
                 }
             }
         });

@@ -169,15 +169,28 @@ public final class HerBadgesUI {
     public static void showHolderSheet(final Activity act, final long peerId, final String title, final String focusBadgeId) {
         if (act == null || act.isFinishing()) return;
         final HerTheme theme = HerTheme.resolve(act);
-        float d = act.getResources().getDisplayMetrics().density;
+        final float d = act.getResources().getDisplayMetrics().density;
 
-        HerBadgesCatalog.BadgeDef focus = HerBadgesCatalog.get(focusBadgeId);
+        HerBadgesCatalog.BadgeDef initFocus = HerBadgesCatalog.get(focusBadgeId);
         List<String> owned = HerBadgesV3.getOrderedBadgeIds(act, peerId, peerId == ModBadges.getSelfUserId(act), 0);
+        if (initFocus == null && owned != null && !owned.isEmpty()) {
+            initFocus = HerBadgesCatalog.get(owned.get(0));
+        }
+        final HerBadgesCatalog.BadgeDef[] activeFocus = new HerBadgesCatalog.BadgeDef[]{initFocus};
 
         LinearLayout body = new LinearLayout(act);
         body.setOrientation(LinearLayout.VERTICAL);
 
-        if (focus != null) {
+        final TextView[] tierPillRef = new TextView[1];
+        final ImageView[] iconRef = new ImageView[1];
+        final TextView[] titleRef = new TextView[1];
+        final TextView[] descRef = new TextView[1];
+        final Drawable[] holoBgRef = new Drawable[1];
+        final LinearLayout[] heroRef = new LinearLayout[1];
+        final int heroIconSz = Math.round(68 * d);
+        final int hairline = Math.max(2, Math.round(1f * d));
+
+        if (activeFocus[0] != null) {
             final float[] shimmerXY = new float[]{0f, 0f};
             final FrameLayout tiltWrap = new FrameLayout(act);
             tiltWrap.setClipChildren(false);
@@ -187,7 +200,6 @@ public final class HerBadgesUI {
             hero.setOrientation(LinearLayout.VERTICAL);
             hero.setGravity(Gravity.CENTER_HORIZONTAL);
             hero.setPadding(Math.round(18 * d), Math.round(18 * d), Math.round(18 * d), Math.round(16 * d));
-            final int hairline = Math.max(2, Math.round(1f * d));
             final Drawable holoBg = new Drawable() {
                 private final android.graphics.Paint bgP = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
                 private final android.graphics.Paint glowP = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
@@ -195,6 +207,8 @@ public final class HerBadgesUI {
                 private final android.graphics.RectF rect = new android.graphics.RectF();
                 @Override
                 public void draw(android.graphics.Canvas c) {
+                    HerBadgesCatalog.BadgeDef focus = activeFocus[0];
+                    if (focus == null) return;
                     android.graphics.Rect b = getBounds();
                     if (b.width() <= 0 || b.height() <= 0) return;
                     rect.set(b.left + hairline, b.top + hairline, b.right - hairline, b.bottom - hairline);
@@ -233,7 +247,7 @@ public final class HerBadgesUI {
             hero.setBackground(holoBg);
 
             TextView tierPill = new TextView(act);
-            tierPill.setText(focus.tierLabelRu() + " · " + focus.category);
+            tierPill.setText(activeFocus[0].tierLabelRu() + " · " + activeFocus[0].category);
             tierPill.setTextColor(theme.primaryAccent);
             tierPill.setTextSize(11f);
             tierPill.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
@@ -243,15 +257,14 @@ public final class HerBadgesUI {
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
             ImageView iv = new ImageView(act);
-            int sz = Math.round(68 * d);
-            iv.setImageDrawable(HerBadgesV3.createBadgeDrawable(focus.id, sz));
-            LinearLayout.LayoutParams ivLp = new LinearLayout.LayoutParams(sz, sz);
+            iv.setImageDrawable(HerBadgesV3.createBadgeDrawable(activeFocus[0].id, heroIconSz));
+            LinearLayout.LayoutParams ivLp = new LinearLayout.LayoutParams(heroIconSz, heroIconSz);
             ivLp.topMargin = Math.round(12 * d);
             ivLp.bottomMargin = Math.round(10 * d);
             hero.addView(iv, ivLp);
 
             TextView t = new TextView(act);
-            t.setText(focus.nameRu);
+            t.setText(activeFocus[0].nameRu);
             t.setTextColor(theme.textPrimary);
             t.setTextSize(18f);
             t.setGravity(Gravity.CENTER);
@@ -259,12 +272,19 @@ public final class HerBadgesUI {
             hero.addView(t);
 
             TextView cat = new TextView(act);
-            cat.setText(focus.descRu);
+            cat.setText(activeFocus[0].descRu);
             cat.setTextColor(theme.textSecondary);
             cat.setTextSize(13f);
             cat.setGravity(Gravity.CENTER);
             cat.setPadding(Math.round(8 * d), Math.round(4 * d), Math.round(8 * d), 0);
             hero.addView(cat);
+
+            tierPillRef[0] = tierPill;
+            iconRef[0] = iv;
+            titleRef[0] = t;
+            descRef[0] = cat;
+            holoBgRef[0] = holoBg;
+            heroRef[0] = hero;
 
             HerMotion.attach3DTilt(hero, new HerMotion.TiltListener() {
                 @Override
@@ -285,7 +305,9 @@ public final class HerBadgesUI {
 
         if (owned != null && !owned.isEmpty()) {
             TextView lbl = new TextView(act);
-            lbl.setText("Все значки профиля (" + owned.size() + ")");
+            lbl.setText(owned.size() > 1
+                    ? ("Все значки профиля (" + owned.size() + ") · нажмите для обзора")
+                    : ("Все значки профиля (" + owned.size() + ")"));
             lbl.setTextColor(theme.primaryAccent);
             lbl.setTextSize(12.5f);
             lbl.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
@@ -296,14 +318,33 @@ public final class HerBadgesUI {
             hsv.setHorizontalScrollBarEnabled(false);
             LinearLayout row = new LinearLayout(act);
             row.setOrientation(LinearLayout.HORIZONTAL);
+            final List<LinearLayout> chipViews = new ArrayList<>();
+            final List<TextView> chipTexts = new ArrayList<>();
+            final List<String> chipIds = new ArrayList<>();
+
+            final Runnable syncChips = new Runnable() {
+                @Override
+                public void run() {
+                    String curId = activeFocus[0] != null ? activeFocus[0].id : "";
+                    for (int i = 0; i < chipViews.size(); i++) {
+                        boolean sel = chipIds.get(i).equals(curId);
+                        chipViews.get(i).setBackground(HerShapes.rippleSquircle(
+                                sel ? theme.primaryContainer : theme.surfaceElevated,
+                                theme.primaryContainer,
+                                sel ? theme.primaryAccent : theme.strokeSubtle,
+                                hairline, 14 * d));
+                        chipTexts.get(i).setTextColor(sel ? theme.primaryAccent : theme.textPrimary);
+                    }
+                }
+            };
+
             for (String bid : owned) {
-                HerBadgesCatalog.BadgeDef def = HerBadgesCatalog.get(bid);
+                final HerBadgesCatalog.BadgeDef def = HerBadgesCatalog.get(bid);
                 if (def == null) continue;
                 LinearLayout chip = new LinearLayout(act);
                 chip.setOrientation(LinearLayout.HORIZONTAL);
                 chip.setGravity(Gravity.CENTER_VERTICAL);
                 chip.setPadding(Math.round(9 * d), Math.round(6 * d), Math.round(10 * d), Math.round(6 * d));
-                chip.setBackground(HerShapes.squircleCard(theme.surfaceElevated, 0, 14 * d));
                 ImageView biv = new ImageView(act);
                 int bsz = Math.round(18 * d);
                 biv.setImageDrawable(HerBadgesV3.createBadgeDrawable(bid, bsz));
@@ -314,11 +355,30 @@ public final class HerBadgesUI {
                 bn.setTextSize(12f);
                 bn.setPadding(Math.round(6 * d), 0, 0, 0);
                 chip.addView(bn);
+                HerMotion.touch(chip);
+                chip.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        HerMotion.hapticTick(v);
+                        activeFocus[0] = def;
+                        if (tierPillRef[0] != null) tierPillRef[0].setText(def.tierLabelRu() + " · " + def.category);
+                        if (iconRef[0] != null) iconRef[0].setImageDrawable(HerBadgesV3.createBadgeDrawable(def.id, heroIconSz));
+                        if (titleRef[0] != null) titleRef[0].setText(def.nameRu);
+                        if (descRef[0] != null) descRef[0].setText(def.descRu);
+                        if (holoBgRef[0] != null) holoBgRef[0].invalidateSelf();
+                        if (heroRef[0] != null) HerMotion.pop(heroRef[0]);
+                        syncChips.run();
+                    }
+                });
+                chipViews.add(chip);
+                chipTexts.add(bn);
+                chipIds.add(def.id);
                 LinearLayout.LayoutParams chlp = new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                 chlp.rightMargin = Math.round(6 * d);
                 row.addView(chip, chlp);
             }
+            syncChips.run();
             hsv.addView(row);
             body.addView(hsv);
         }

@@ -436,12 +436,12 @@ public final class SettingsActivity extends Activity {
 
         if (currentSection == null) {
             headerTitle.setText("HerMax");
-            headerSub.setText("Версия 2.5.0 · " + theme.name);
+            headerSub.setText("Версия 2.6.0 · " + theme.name);
             renderHomeHub();
             HerMotion.staggerChildren(stageHost);
         } else {
             headerTitle.setText(sectionTitle(currentSection));
-            headerSub.setText("HerMax 2.5 · " + theme.name);
+            headerSub.setText("HerMax 2.6 · " + theme.name);
             renderSectionDetail(currentSection);
             HerMotion.staggerChildren(stageHost);
         }
@@ -527,7 +527,7 @@ public final class SettingsActivity extends Activity {
         eyeRow.addView(spEye, new LinearLayout.LayoutParams(0, 1, 1f));
 
         TextView verPill = new TextView(this);
-        verPill.setText("2.5.0");
+        verPill.setText("2.6.0");
         verPill.setTextColor(theme.textSecondary);
         verPill.setTextSize(10.5f);
         verPill.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
@@ -1677,6 +1677,48 @@ public final class SettingsActivity extends Activity {
                     renderStageImmediate(false);
                 }
             });
+            addGroupDivider(card);
+
+            addActionRow(card, HerShapes.GlyphDrawable.ICON_HISTORY,
+                    "Очистить старые медиа (>14 дн.)",
+                    "Удаляет вложения старше 14 дней, оставляя свежие · Занято: " + vaultMb,
+                    new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            long freed = HerAyuPro.cleanOldVaultMedia(SettingsActivity.this, 14);
+                            Toast.makeText(SettingsActivity.this,
+                                    freed > 0L
+                                            ? String.format(Locale.US, "Удалено старых медиа: %.1f МБ", freed / 1048576.0f)
+                                            : "Нет файлов старше 14 дней",
+                                    Toast.LENGTH_SHORT).show();
+                            renderStageImmediate(false);
+                        }
+                    });
+            addGroupDivider(card);
+
+            addActionRow(card, HerShapes.GlyphDrawable.ICON_TRASH,
+                    "Очистить весь Сейф медиа",
+                    vaultBytes > 0L ? ("Освободить " + vaultMb + " сохранённых фото, ГС и кружков") : "Хранилище удалённых медиа пусто",
+                    new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            HerSheet.showConfirm(SettingsActivity.this, theme,
+                                    "Очистить Сейф медиа?",
+                                    "Сохранённые удалённые фото, голосовые и видеосообщения будут удалены с устройства.",
+                                    "Очистить",
+                                    new Runnable() {
+                                        @Override
+                                        public void run() {
+                                            long freed = HerAyuPro.clearAllVaultMedia(SettingsActivity.this);
+                                            Toast.makeText(SettingsActivity.this,
+                                                    String.format(Locale.US, "Сейф очищен: %.1f МБ", freed / 1048576.0f),
+                                                    Toast.LENGTH_SHORT).show();
+                                            renderStageImmediate(false);
+                                        }
+                                    },
+                                    "Отмена", null);
+                        }
+                    });
             stageHost.addView(card);
 
             LinearLayout vaultCard = makeGroupCard("Сейф скрытых чатов", "Вход из чатов: долгое нажатие на чип фильтра «Все»");
@@ -1818,7 +1860,7 @@ public final class SettingsActivity extends Activity {
 
             addActionRow(sysCard, HerShapes.GlyphDrawable.ICON_DOWNLOAD,
                     "Проверить обновления сейчас",
-                    "Текущая сборка: HerMax v2.5.0",
+                    "Текущая сборка: HerMax v2.6.0 · " + ModUpdater.getDevicePrimaryAbi(),
                     new View.OnClickListener() {
                         @Override public void onClick(View v) { ModUpdater.checkManual(SettingsActivity.this); }
                     });
@@ -1932,7 +1974,7 @@ public final class SettingsActivity extends Activity {
 
         String primaryLbl = idx < steps.length - 1 ? "Далее" : "Готово";
         String secLbl = idx > 0 ? "Назад" : "Закрыть";
-        HerSheet.showBottomSheet(this, theme, steps[idx][0], "Короткий гид по HerMax v2.5", tv,
+        HerSheet.showBottomSheet(this, theme, steps[idx][0], "Короткий гид по HerMax v2.6", tv,
                 primaryLbl, new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -1983,20 +2025,54 @@ public final class SettingsActivity extends Activity {
     private String exportConfigJson() {
         try {
             JSONObject obj = new JSONObject();
+            obj.put("cfg_version", 260);
             obj.put("theme_mode", ModPrefs.getStr(this, "theme_mode", "violet"));
             obj.put("theme_polarity", HerTheme.getPolarityMode(this));
             obj.put("total_glass", HerTheme.isTotalGlass(this));
+            obj.put("custom_accent_color", ModPrefs.getInt(this, "custom_accent_color", 0));
+            obj.put("monet_seed", ModPrefs.getInt(this, "monet_seed", 0));
             obj.put("bar_style", ModPrefs.getBarStyle(this));
             obj.put("card_alpha", ModPrefs.getCardAlpha(this));
+            obj.put("padding_mode", ModPrefs.getInt(this, "padding_mode", 0));
             obj.put("bubble_radius_dp", ModPrefs.getBubbleRadiusDp(this));
+            obj.put("bubble_style", ModPrefs.getInt(this, "bubble_style", 0));
+            obj.put("bubble_tails", ModPrefs.getBool(this, "bubble_tails", true));
+            obj.put("chat_liquid_header", ModPrefs.getBool(this, "chat_liquid_header", true));
+            obj.put("chat_liquid_input", ModPrefs.getBool(this, "chat_liquid_input", true));
+            obj.put("chat_filter_chips", ModPrefs.getBool(this, "chat_filter_chips", true));
             obj.put("font_preset", ModPrefs.getFontPreset(this));
             obj.put("font_scale", ModPrefs.getFontScale(this));
+            obj.put("font_weight", ModPrefs.getInt(this, "font_weight", 400));
+            obj.put("nick_style", ModPrefs.getInt(this, "nick_style", 0));
+            obj.put("nick_bold", ModPrefs.getBool(this, "nick_bold", false));
             obj.put("frame_style", ModPrefs.getFrameStyle(this));
             obj.put("frames_enabled", ModPrefs.isFramesEnabled(this));
+            obj.put("frame_color", ModPrefs.getInt(this, "frame_color", 0));
             obj.put("streaks_enabled", ModPrefs.getBool(this, "streaks_enabled", true));
+            obj.put("show_streak_banner", ModPrefs.getBool(this, "show_streak_banner", true));
+            obj.put("music_enabled", ModPrefs.getBool(this, "music_enabled", true));
+            obj.put("music_icon", ModPrefs.getInt(this, "music_icon", 0));
+            obj.put("self_vibe", ModPrefs.getStr(this, "self_vibe", ""));
+            obj.put("badge_show_hermax", ModPrefs.getBool(this, "badge_show_hermax", true));
+            obj.put("badge_show_v3", ModPrefs.getBool(this, "badge_show_v3", true));
+            obj.put("tg_expand_avatar", ModPrefs.getBool(this, "tg_expand_avatar", true));
+            obj.put("tg_avatar_start_expanded", ModPrefs.getBool(this, "tg_avatar_start_expanded", false));
             obj.put("anti_delete", ModPrefs.getBool(this, "anti_delete", true));
+            obj.put("ayu_ghost_bubbles", ModPrefs.getBool(this, "ayu_ghost_bubbles", true));
             obj.put("anti_edit", ModPrefs.getBool(this, "anti_edit", true));
+            obj.put("ayu_save_media", ModPrefs.getBool(this, "ayu_save_media", true));
+            obj.put("ayu_vault_quota_mb", ModPrefs.getInt(this, "ayu_vault_quota_mb", 250));
+            obj.put("vault_use_biometric", ModPrefs.getBool(this, "vault_use_biometric", true));
+            obj.put("hide_typing", ModPrefs.getBool(this, "hide_typing", false));
+            obj.put("nolisten", ModPrefs.getBool(this, "nolisten", false));
+            obj.put("orig_media", ModPrefs.getBool(this, "orig_media", true));
+            obj.put("hide_phone", ModPrefs.getBool(this, "hide_phone", false));
+            obj.put("hide_calls_tab", ModPrefs.getBool(this, "hide_calls_tab", false));
+            obj.put("hide_contacts_tab", ModPrefs.getBool(this, "hide_contacts_tab", false));
+            obj.put("confirm_call", ModPrefs.getBool(this, "confirm_call", false));
+            obj.put("hide_calls", ModPrefs.getBool(this, "hide_calls", false));
             obj.put("bypass_vpn", ModPrefs.getBool(this, "bypass_vpn", true));
+            obj.put("auto_update", ModPrefs.getBool(this, "auto_update", true));
             return obj.toString();
         } catch (Throwable t) {
             return "{}";
@@ -2009,21 +2085,60 @@ public final class SettingsActivity extends Activity {
             if (obj.has("theme_mode")) ModPrefs.putStr(this, "theme_mode", obj.optString("theme_mode", "violet"));
             if (obj.has("theme_polarity")) ModPrefs.putStr(this, "theme_polarity", obj.optString("theme_polarity", "auto"));
             if (obj.has("total_glass")) ModPrefs.putBool(this, "total_glass", obj.optBoolean("total_glass", false));
+            if (obj.has("custom_accent_color")) ModPrefs.putInt(this, "custom_accent_color", obj.optInt("custom_accent_color", 0));
+            if (obj.has("monet_seed")) ModPrefs.putInt(this, "monet_seed", obj.optInt("monet_seed", 0));
             if (obj.has("bar_style")) ModPrefs.putInt(this, "bar_style", obj.optInt("bar_style", 2));
             if (obj.has("card_alpha")) ModPrefs.putInt(this, "card_alpha", obj.optInt("card_alpha", 255));
+            if (obj.has("padding_mode")) ModPrefs.putInt(this, "padding_mode", obj.optInt("padding_mode", 0));
             if (obj.has("bubble_radius_dp")) ModPrefs.putInt(this, "bubble_radius_dp", obj.optInt("bubble_radius_dp", 20));
+            if (obj.has("bubble_style")) ModPrefs.putInt(this, "bubble_style", obj.optInt("bubble_style", 0));
+            if (obj.has("bubble_tails")) ModPrefs.putBool(this, "bubble_tails", obj.optBoolean("bubble_tails", true));
+            if (obj.has("chat_liquid_header")) ModPrefs.putBool(this, "chat_liquid_header", obj.optBoolean("chat_liquid_header", true));
+            if (obj.has("chat_liquid_input")) ModPrefs.putBool(this, "chat_liquid_input", obj.optBoolean("chat_liquid_input", true));
+            if (obj.has("chat_filter_chips")) ModPrefs.putBool(this, "chat_filter_chips", obj.optBoolean("chat_filter_chips", true));
             if (obj.has("font_preset")) ModPrefs.putInt(this, "font_preset", obj.optInt("font_preset", 0));
             if (obj.has("font_scale")) ModPrefs.putInt(this, "font_scale", obj.optInt("font_scale", 100));
+            if (obj.has("font_weight")) ModPrefs.putInt(this, "font_weight", obj.optInt("font_weight", 400));
+            if (obj.has("nick_style")) ModPrefs.putInt(this, "nick_style", obj.optInt("nick_style", 0));
+            if (obj.has("nick_bold")) ModPrefs.putBool(this, "nick_bold", obj.optBoolean("nick_bold", false));
             if (obj.has("frame_style")) ModPrefs.putInt(this, "frame_style", obj.optInt("frame_style", 1));
             if (obj.has("frames_enabled")) ModPrefs.putBool(this, "frames_enabled", obj.optBoolean("frames_enabled", true));
+            if (obj.has("frame_color")) ModPrefs.putInt(this, "frame_color", obj.optInt("frame_color", 0));
             if (obj.has("streaks_enabled")) ModPrefs.putBool(this, "streaks_enabled", obj.optBoolean("streaks_enabled", true));
+            if (obj.has("show_streak_banner")) {
+                boolean b = obj.optBoolean("show_streak_banner", true);
+                ModPrefs.putBool(this, "show_streak_banner", b);
+                ModPrefs.putBool(this, "streak_banner_dismissed_v2", !b);
+            }
+            if (obj.has("music_enabled")) ModPrefs.putBool(this, "music_enabled", obj.optBoolean("music_enabled", true));
+            if (obj.has("music_icon")) ModPrefs.putInt(this, "music_icon", obj.optInt("music_icon", 0));
+            if (obj.has("self_vibe")) ModPrefs.putStr(this, "self_vibe", obj.optString("self_vibe", ""));
+            if (obj.has("badge_show_hermax")) ModPrefs.putBool(this, "badge_show_hermax", obj.optBoolean("badge_show_hermax", true));
+            if (obj.has("badge_show_v3")) ModPrefs.putBool(this, "badge_show_v3", obj.optBoolean("badge_show_v3", true));
+            if (obj.has("tg_expand_avatar")) ModPrefs.putBool(this, "tg_expand_avatar", obj.optBoolean("tg_expand_avatar", true));
+            if (obj.has("tg_avatar_start_expanded")) ModPrefs.putBool(this, "tg_avatar_start_expanded", obj.optBoolean("tg_avatar_start_expanded", false));
             if (obj.has("anti_delete")) ModPrefs.putBool(this, "anti_delete", obj.optBoolean("anti_delete", true));
+            if (obj.has("ayu_ghost_bubbles")) ModPrefs.putBool(this, "ayu_ghost_bubbles", obj.optBoolean("ayu_ghost_bubbles", true));
             if (obj.has("anti_edit")) ModPrefs.putBool(this, "anti_edit", obj.optBoolean("anti_edit", true));
+            if (obj.has("ayu_save_media")) ModPrefs.putBool(this, "ayu_save_media", obj.optBoolean("ayu_save_media", true));
+            if (obj.has("ayu_vault_quota_mb")) ModPrefs.putInt(this, "ayu_vault_quota_mb", obj.optInt("ayu_vault_quota_mb", 250));
+            if (obj.has("vault_use_biometric")) ModPrefs.putBool(this, "vault_use_biometric", obj.optBoolean("vault_use_biometric", true));
+            if (obj.has("hide_typing")) ModPrefs.putBool(this, "hide_typing", obj.optBoolean("hide_typing", false));
+            if (obj.has("nolisten")) ModPrefs.putBool(this, "nolisten", obj.optBoolean("nolisten", false));
+            if (obj.has("orig_media")) ModPrefs.putBool(this, "orig_media", obj.optBoolean("orig_media", true));
+            if (obj.has("hide_phone")) ModPrefs.putBool(this, "hide_phone", obj.optBoolean("hide_phone", false));
+            if (obj.has("hide_calls_tab")) ModPrefs.putBool(this, "hide_calls_tab", obj.optBoolean("hide_calls_tab", false));
+            if (obj.has("hide_contacts_tab")) ModPrefs.putBool(this, "hide_contacts_tab", obj.optBoolean("hide_contacts_tab", false));
+            if (obj.has("confirm_call")) ModPrefs.putBool(this, "confirm_call", obj.optBoolean("confirm_call", false));
+            if (obj.has("hide_calls")) ModPrefs.putBool(this, "hide_calls", obj.optBoolean("hide_calls", false));
             if (obj.has("bypass_vpn")) ModPrefs.putBool(this, "bypass_vpn", obj.optBoolean("bypass_vpn", true));
+            if (obj.has("auto_update")) ModPrefs.putBool(this, "auto_update", obj.optBoolean("auto_update", true));
+            ModFonts.invalidateCache();
+            ModCore.invalidateTitleCache();
             ModTheme.invalidateThemeCache();
             ModTheme.notifyAppThemeRefresh(this);
             markNeedsRestart();
-            Toast.makeText(this, "Настройки восстановлены", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Настройки восстановлены (" + obj.length() + " ключей)", Toast.LENGTH_SHORT).show();
             restyleKeepingScroll();
         } catch (Throwable t) {
             Toast.makeText(this, "Некорректный JSON конфигурации", Toast.LENGTH_SHORT).show();

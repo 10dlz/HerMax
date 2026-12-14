@@ -550,7 +550,7 @@ public final class HerAyuPro {
         return total;
     }
 
-    public static void clearMediaVault(Context ctx) {
+    public static synchronized void clearMediaVault(Context ctx) {
         stopActiveVoice();
         MEDIA_VAULT.clear();
         File[] files = vaultDir(ctx).listFiles();
@@ -560,6 +560,55 @@ public final class HerAyuPro {
             }
         }
         try { vaultMetaFile(ctx).delete(); } catch (Throwable ignored) {}
+    }
+
+    public static synchronized long clearAllVaultMedia(Context ctx) {
+        ctx = ModPrefs.ctx(ctx);
+        if (ctx == null) return 0L;
+        long before = measureVaultBytes(ctx);
+        clearMediaVault(ctx);
+        return before;
+    }
+
+    public static synchronized long cleanOldVaultMedia(Context ctx, int maxAgeDays) {
+        ctx = ModPrefs.ctx(ctx);
+        if (ctx == null) return 0L;
+        ensureLoaded(ctx);
+        long cutoffMs = System.currentTimeMillis() - (long) Math.max(1, maxAgeDays) * 86400000L;
+        long freed = 0L;
+        java.util.HashSet<String> removedPaths = new java.util.HashSet<>();
+        File[] files = vaultDir(ctx).listFiles();
+        if (files != null) {
+            for (File f : files) {
+                if (f != null && f.isFile() && f.lastModified() > 0L && f.lastModified() < cutoffMs) {
+                    long len = f.length();
+                    String abs = f.getAbsolutePath();
+                    if (f.delete()) {
+                        freed += len;
+                        removedPaths.add(abs);
+                    }
+                }
+            }
+        }
+        if (!removedPaths.isEmpty()) {
+            java.util.Iterator<java.util.Map.Entry<String, MediaVaultItem>> it = MEDIA_VAULT.entrySet().iterator();
+            while (it.hasNext()) {
+                java.util.Map.Entry<String, MediaVaultItem> e = it.next();
+                MediaVaultItem item = e.getValue();
+                if (item == null) {
+                    it.remove();
+                    continue;
+                }
+                if (item.localFilePath != null && removedPaths.contains(item.localFilePath)) {
+                    item.localFilePath = "";
+                    if (item.sourceUrl == null || item.sourceUrl.isEmpty()) {
+                        it.remove();
+                    }
+                }
+            }
+            saveVaultMetaLocked(ctx);
+        }
+        return freed;
     }
 
     private static void enforceVaultQuota(Context ctx) {
