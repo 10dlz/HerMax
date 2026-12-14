@@ -430,23 +430,23 @@
       name: "HerTok",
       base: "TikTok 48.0.3",
       baseVersion: "48.0.3",
-      version: "2.4.7",
+      version: "2.4.8",
       packageName: "com.zhiliaoapp.musically",
       minAndroid: "Android 6.0+ · arm64",
-      sizeMb: "486.7 МБ",
+      sizeMb: "486.8 МБ",
       publishedAt: "2026-12-14",
       available: true,
       statusType: "available",
-      statusLabel: "v2.4.7 · Скачать",
+      statusLabel: "v2.4.8 · Скачать",
       icon: "assets/icons/icon_hertok.svg",
-      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v2.4.7/HerTok.apk",
+      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v2.4.8/HerTok.apk",
       mirrorUrl: "",
       repoUrl: "https://github.com/10dlz/HerTok",
       telegramUrl: "https://t.me/HerT0k",
       telegramLabel: "@HerT0k",
-      sha256: "a38c9f153e7838050f9b821ab5937014c0598c66fd75f968030dfb86cf6440a0",
+      sha256: "4abee8e5f31ca56273b9458f3a30e96efc8e7722383f26220513bf8f8412bde2",
       shortDesc: "Мод TikTok 48.0.3: единый дизайн в 3 стилях (Material You 3 Expressive, iOS 26 Liquid Glass и Минимал), точные даты видео и X-Ray, OTA-центр с SHA-256, живой ambilight, рамки аватара, 24 значка, история с обложками и Авто-огоньки.",
-      tags: ["TikTok 48.0.3", "486.7 МБ", "com.zhiliaoapp.musically"],
+      tags: ["TikTok 48.0.3", "486.8 МБ", "com.zhiliaoapp.musically"],
       features: [
         { title: "Material You 3 Expressive, Bento и 10 форм", text: "Hero-карточка с радиальным свечением и статус-плитками, Bento-сетка 2×2, Android 16 ExpressiveSlider, 14 палитр + спектр + быстрая смена Светлая/Тёмная/AMOLED в шапке и 10 форм аватарок." },
         { title: "Авто-огоньки по расписанию HH:MM", text: "Точный выбор времени через плавное 24ч колесо и пресеты, выбор дней недели Пн–Вс, режимы По времени / До сгорания / Оба, фоновый AlarmManager, фильтры твоих стикеров и превью чата dlz10.xyz («АГАНЕК!!»)." },
@@ -460,6 +460,13 @@
         { src: "assets/screens/hertok_dock.png?v=3", title: "Нижняя панель iPhone Liquid Glass" }
       ],
       changelog: [
+        {
+          "tag": "v2.4.8",
+          "date": "2026-12-14",
+          "items": [
+            "Исправлено ложное окрашивание нелайкнутого сердца цветом акцента: выделенное состояние обёрнуто в AccentHeartDrawable, при StateListDrawable / .json Lottie / !liked фильтр на ImageView очищается перед кадром (OnPreDrawListener), а syncDiggHeartAweme читает Aweme.getUserDigg() в первую очередь"
+          ]
+        },
         {
           "tag": "v2.4.7",
           "date": "2026-12-14",
@@ -621,7 +628,7 @@
       ],
       installSteps: [
         "У HerTok сохранён пакет com.zhiliaoapp.musically (arm64, без root). Перед установкой полностью удалите официальный TikTok.",
-        "Скачайте HerTok.apk (v2.4.7) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт включён браузерный OAuth-обход.",
+        "Скачайте HerTok.apk (v2.4.8) с GitHub Releases и разрешите установку из этого источника. Для входа в Google-аккаунт включён браузерный OAuth-обход.",
         "Откройте настройки TikTok и переключитесь на встроенную вкладку «Настройки HerTok»."
       ]
     },

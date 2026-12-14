@@ -42,10 +42,10 @@ SEO_META = {
         ],
     },
     "hertok": {
-        "title": "Скачать HerTok 2.4.7 APK — мод TikTok 48.0.3 без водяного знака | HerStore",
-        "h1": "HerTok 2.4.7 — скачать APK",
-        "meta_desc": "Скачать HerTok 2.4.7 APK на базе TikTok 48.0.3. Точные даты видео в ленте, исправленный двойной тап лайка, системные отступы дока и Studio, стили Material You, iOS 26 и Минимал.",
-        "keywords": "HerTok, скачать HerTok, HerTok 2.4.7, HerTok APK, мод TikTok, TikTok 48.0.3 мод, TikTok без водяного знака, TikTok Material You, com.zhiliaoapp.musically, dlz10",
+        "title": "Скачать HerTok 2.4.8 APK — мод TikTok 48.0.3 без водяного знака | HerStore",
+        "h1": "HerTok 2.4.8 — скачать APK",
+        "meta_desc": "Скачать HerTok 2.4.8 APK на базе TikTok 48.0.3. Исправлен цвет кнопки лайка, точные даты видео в ленте, рабочий двойной тап лайка, системные отступы дока и Studio, стили Material You, iOS 26 и Минимал.",
+        "keywords": "HerTok, скачать HerTok, HerTok 2.4.8, HerTok APK, мод TikTok, TikTok 48.0.3 мод, TikTok без водяного знака, TikTok Material You, com.zhiliaoapp.musically, dlz10",
         "category_schema": "MultimediaApplication",
         "lead": "Мод TikTok 48.0.3 для Android arm64: стили Material You 3 Expressive, iOS 26 Liquid Glass и Минимал, точные даты видео и X-Ray, OTA-центр с SHA-256, живой ambilight, рамки аватара, 24 значка, история с обложками и загрузка без водяного знака.",
         "faq": [
