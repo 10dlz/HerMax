@@ -95,7 +95,7 @@ async function releases(env) {
   if (cachedReleases && cachedReleases.expires > Date.now()) return cachedReleases.apps;
   const apps = structuredClone(catalog.apps);
   const sources = [
-    ['hermax', 'https://hermax-app.web.app/version.json'],
+    ['hermax', 'https://herstore.pages.dev/hermax/version.json'],
     ['hergram', 'https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/hergram/version.json']
   ];
   await Promise.all([

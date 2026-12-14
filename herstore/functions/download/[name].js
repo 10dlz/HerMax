@@ -1,14 +1,14 @@
 const FILES = {
   "HerMax.apk": {
-    url: "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax.apk",
+    url: "https://github.com/10dlz/HerMax/releases/download/v2.6.0/HerMax.apk",
     filename: "HerMax.apk",
   },
   "HerMax-arm64-v8a.apk": {
-    url: "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax-arm64-v8a.apk",
+    url: "https://github.com/10dlz/HerMax/releases/download/v2.6.0/HerMax-arm64-v8a.apk",
     filename: "HerMax-arm64-v8a.apk",
   },
   "HerMax-armeabi-v7a.apk": {
-    url: "https://github.com/10dlz/HerMax/releases/download/v2.5.0/HerMax-armeabi-v7a.apk",
+    url: "https://github.com/10dlz/HerMax/releases/download/v2.6.0/HerMax-armeabi-v7a.apk",
     filename: "HerMax-armeabi-v7a.apk",
   },
   "HerGram.apk": {
