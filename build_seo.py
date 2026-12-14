@@ -12,7 +12,7 @@ INDEX_PATH = HERSTORE / "index.html"
 SITEMAP_PATH = HERSTORE / "sitemap.xml"
 BASE_URL = "https://herstore.pages.dev"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "29"
+ASSET_VER = "31"
 
 SEO_META = {
     "hermax": {
@@ -54,6 +54,19 @@ SEO_META = {
             ("Как открыть HerTok Studio?", "Откройте настройки TikTok и нажмите на пункт HerTok Studio либо удерживайте вкладку профиля.")
         ],
     },
+    "hertube": {
+        "title": "Скачать HerTube 2.0.0 APK — YouTube клиент без VPN и рекламы | HerStore",
+        "h1": "HerTube 2.0.0 — скачать APK",
+        "meta_desc": "Скачать HerTube 2.0.0 APK (xyz.dlz10.hertube): нативный YouTube на Jetpack Compose + Media3, встроенные ByeDPI/Tor/VLESS/Cloudflare Worker без VPN, вход в Google, выбор региона ленты, Material You 3, котики HerTok и Плеер+.",
+        "keywords": "HerTube, скачать HerTube, HerTube 2.0.0 APK, YouTube без VPN Android, ByeDPI YouTube, xyz.dlz10.hertube, Material You YouTube, dlz10",
+        "category_schema": "MultimediaApplication",
+        "lead": "100% нативный клиент YouTube (xyz.dlz10.hertube) для Android 7.0+ на Jetpack Compose и Media3: встроенный обход блокировок без VPN (ByeDPI, Tor + мосты, VLESS, Cloudflare Worker, Smart DoH), вход в Google, регион РФ по умолчанию, 8 тем Material You 3, опциональные котики HerTok и Плеер+ с LRCLIB.",
+        "faq": [
+            ("Как работает YouTube в HerTube без VPN?", "В HerTube встроен нативный ByeDPI (libciadpi.so с авто-каскадом под РФ), Tor с мостами obfs4/webtunnel, клиент VLESS/Trojan, Cloudflare Worker и умный DoH DNS. Открыть диагностику и сменить движок можно по кнопке Studio в шапке."),
+            ("Нужно ли удалять официальный YouTube?", "Нет. HerTube использует отдельный пакет xyz.dlz10.hertube и устанавливается параллельно с обычным YouTube."),
+            ("Как убрать чужие рекомендации и включить котиков?", "Лента по умолчанию настроена на RU, а страну можно переключить в HerTube Studio → Темы и Стиль или войти в свой Google-аккаунт кнопкой «Войти» в шапке. Котики по умолчанию выключены и включаются в HerTube Studio → Котики.")
+        ],
+    },
     "herlauncher": {
         "title": "Скачать HerLauncher 1.1.0 APK — Pixel лаунчер Material You | HerStore",
         "h1": "HerLauncher 1.1.0 — скачать APK",
@@ -72,6 +85,7 @@ ICONS_FILE = {
     "hermax": "../assets/icons/icon_hermax.svg",
     "hergram": "../assets/icons/icon_hergram.svg",
     "hertok": "../assets/icons/icon_hertok.svg",
+    "hertube": "../assets/icons/icon_hertube.svg",
     "herlauncher": "../assets/icons/icon_herlauncher.svg",
 }
 
@@ -273,6 +287,7 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
         <a href="../hermax/"{' aria-current="page"' if aid == 'hermax' else ''}>HerMax</a>
         <a href="../hergram/"{' aria-current="page"' if aid == 'hergram' else ''}>HerGram</a>
         <a href="../hertok/"{' aria-current="page"' if aid == 'hertok' else ''}>HerTok</a>
+        <a href="../hertube/"{' aria-current="page"' if aid == 'hertube' else ''}>HerTube</a>
         <a href="../herlauncher/"{' aria-current="page"' if aid == 'herlauncher' else ''}>HerLauncher</a>
       </nav>
       <div class="bar-actions">
@@ -415,7 +430,7 @@ def main() -> None:
         (out_dir / "index.html").write_text(render_app_page(app, apps), encoding="utf-8", newline="\n")
         print("Wrote", out_dir / "index.html")
 
-    # Update sitemap.xml with all 5 indexable pages
+    # Update sitemap.xml with all 6 indexable pages
     urls = [f"{BASE_URL}/"] + [f"{BASE_URL}/{a['id']}/" for a in apps]
     url_nodes = "\n".join(
         f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>{'1.0' if i == 0 else '0.9'}</priority>\n  </url>"

@@ -59,6 +59,14 @@ const FILES = {
     url: "https://github.com/10dlz/HerGram/releases/download/v2.4/HerGram-2.4-arm32.apk",
     filename: "HerGram-2.4-arm32.apk",
   },
+  "HerTube.apk": {
+    url: "https://github.com/10dlz/HerTube/releases/download/v2.0.0/HerTube-2.0.0.apk",
+    filename: "HerTube-2.0.0.apk",
+  },
+  "HerTube-2.0.0.apk": {
+    url: "https://github.com/10dlz/HerTube/releases/download/v2.0.0/HerTube-2.0.0.apk",
+    filename: "HerTube-2.0.0.apk",
+  },
 };
 
 const CORS_HEADERS = {
