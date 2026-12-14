@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "baseVersion": "Native Compose + Media3",
+  "publishedAt": "2026-12-14",
+  "sizeMb": "44.9 МБ",
+  "url": "https://herstore.pages.dev/download/HerTube.apk",
+  "apkUrl": "https://herstore.pages.dev/download/HerTube.apk",
+  "repoUrl": "https://github.com/10dlz/HerTube",
+  "sha256": "8fd9c2c206ba8c1bd244100c9ac799160d0c8b0a16e7b8bb918da6405a73962a",
+  "notes": "HerTube 2.0.0 (xyz.dlz10.hertube): 100% нативный YouTube на Compose + Media3, вход в Google, встроенные ByeDPI + Tor + VLESS + CF Worker + DoH без VPN, выбор региона ленты (RU по умолчанию), 8 тем Material You 3 Expressive + Glass Dock, опциональные котики HerTok и Плеер+ (тексты LRCLIB, таймкод-заметки, эквалайзер, SponsorBlock и RYD)."
+}

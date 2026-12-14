@@ -632,6 +632,59 @@
         "Откройте настройки TikTok и переключитесь на встроенную вкладку «Настройки HerTok»."
       ]
     },
+    hertube: {
+      id: "hertube",
+      category: "media",
+      name: "HerTube",
+      base: "YouTube Натив · Media3",
+      baseVersion: "Native Compose + Media3",
+      version: "2.0.0",
+      packageName: "xyz.dlz10.hertube",
+      minAndroid: "Android 7.0+",
+      sizeMb: "44.9 МБ",
+      publishedAt: "2026-12-14",
+      available: true,
+      statusType: "available",
+      statusLabel: "v2.0.0 · Скачать",
+      icon: "assets/icons/icon_hertube.svg",
+      apkUrl: "https://herstore.pages.dev/download/HerTube.apk",
+      mirrorUrl: "https://github.com/10dlz/HerTube/releases/download/v2.0.0/HerTube-2.0.0.apk",
+      repoUrl: "https://github.com/10dlz/HerTube",
+      telegramUrl: "https://t.me/HerDlz10",
+      telegramLabel: "@HerDlz10",
+      sha256: "8fd9c2c206ba8c1bd244100c9ac799160d0c8b0a16e7b8bb918da6405a73962a",
+      shortDesc: "100% нативный YouTube на Compose + Media3 без VPN: встроенные ByeDPI, Tor + мосты, VLESS WS+TLS, Cloudflare Worker и DoH, вход в Google, выбор региона ленты, 8 палитр M3 Expressive, опциональные котики HerTok и Плеер+ с LRCLIB.",
+      tags: ["YouTube Натив", "Без VPN", "44.9 МБ", "xyz.dlz10.hertube"],
+      features: [
+        { title: "Без VPN — 5 встроенных движков обхода", text: "Встроенный нативный ByeDPI (libciadpi.so под все 4 ABI), встроенный Tor с поддержкой obfs4/webtunnel мостов, туннель VLESS/Trojan, персональный Cloudflare Worker и Smart DoH DNS с живой диагностикой задержек." },
+        { title: "Нативный UI, вход в Google и регион ленты", text: "Чистый Jetpack Compose + Media3 без тормозов WebView, быстрый вход в аккаунт Google прямо с главной, автоподбор региона (РФ по умолчанию) и ручной выбор страны (RU/BY/KZ/UA/DE/NL/US) без чужих подборок." },
+        { title: "Material You 3, котики HerTok и Плеер+", text: "8 палитр + 360° HSV-спектр + AMOLED и Glass Dock, опциональные котики HerTok (не мешают скроллу), SponsorBlock, дизлайки RYD, тексты LRCLIB, таймкод-заметки, AudioFX EQ + Bass Boost и бэкап HTBACKUP:." }
+      ],
+      screens: [
+        { src: "assets/screens/hertube_home.png?v=1", title: "Главная, регион РФ и Glass Dock" },
+        { src: "assets/screens/hertube_novpn.png?v=1", title: "HerTube Studio · Без VPN" },
+        { src: "assets/screens/hertube_themes_cats.png?v=1", title: "Material You 3 и котики HerTok" },
+        { src: "assets/screens/hertube_player_plus.png?v=1", title: "Плеер+, тексты LRCLIB и AudioFX" }
+      ],
+      changelog: [
+        {
+          tag: "v2.0.0",
+          date: "2026-12-14",
+          items: [
+            "Полностью нативный клиент YouTube на Jetpack Compose и Media3 в отдельном пакете xyz.dlz10.hertube — работает параллельно с официальным клиентом",
+            "5 встроенных движков обхода блокировок без VPN: нативный ByeDPI (libciadpi.so, авто-каскад RU), встроенный Tor + мосты, VLESS (WS+TLS) & Trojan, персональный Cloudflare Worker и Smart DoH DNS",
+            "Умный регион ленты и быстрый вход: автоопределение локали (RU по умолчанию), переключатель региона в Studio и кнопка «Войти» прямо в шапке главной",
+            "Опциональные котики как в HerTok: выключены по умолчанию, включаются в Studio → Котики, с изолированными хитбоксами без перехвата скролла экрана",
+            "Material You 3 Expressive (8 палитр, 360° HSV, AMOLED, Glass Dock) и Плеер+ (тексты LRCLIB, заметки к таймкодам, AudioFX EQ/Bass Boost, SponsorBlock, RYD и Focus Stats)"
+          ]
+        }
+      ],
+      installSteps: [
+        "У HerTube собственный пакет xyz.dlz10.hertube (Android 7.0+) — удалять официальный YouTube не требуется.",
+        "Скачайте HerTube.apk (44.9 МБ) с HerStore или GitHub Releases и разрешите установку из этого источника.",
+        "Откройте HerTube и при необходимости нажмите «Studio» в шапке для проверки ByeDPI / выбора региона / входа в Google."
+      ]
+    },
     herlauncher: {
       id: "herlauncher",
       category: "system",
@@ -847,6 +900,7 @@
     hermax: { category: 'Мессенджер', caption: 'MAX 26.34.1 · Темы, значки и AyuGram', motif: 'spark' },
     hergram: { category: 'Мессенджер', caption: 'Telegram 13.1.1 · Отдельный пакет', motif: 'send' },
     hertok: { category: 'Видео', caption: 'TikTok 48.0.3 · Выбор качества и HerStore UI', motif: 'play' },
+    hertube: { category: 'Видео', caption: 'YouTube Натив · Без VPN и рекламы', motif: 'play' },
     herlauncher: { category: 'Система', caption: 'Лаунчер Pixel · Monet и Icon Packs', motif: 'home' }
   };
 
@@ -2258,7 +2312,7 @@
           ` : `
             <p class="info-text" style="margin-top:0;"><strong>Условия использования HerStore и сборок @HerDlz:</strong></p>
             <ul class="plain-list">
-              <li>Исходный код фирменных модулей <strong>HerMax</strong>, <strong>HerGram</strong>, <strong>HerTok</strong> и <strong>HerLauncher</strong> открыт для просмотра и аудита безопасности в репозиториях <a href="https://github.com/10dlz" target="_blank" rel="noopener noreferrer">github.com/10dlz</a> (All Rights Reserved — View &amp; Audit Only).</li>
+              <li>Исходный код фирменных модулей <strong>HerMax</strong>, <strong>HerGram</strong>, <strong>HerTok</strong>, <strong>HerTube</strong> и <strong>HerLauncher</strong> открыт для просмотра и аудита безопасности в репозиториях <a href="https://github.com/10dlz" target="_blank" rel="noopener noreferrer">github.com/10dlz</a> (All Rights Reserved — View &amp; Audit Only).</li>
               <li>При использовании или публикации сборок на основе открытого кода сохраняйте ссылку на первоисточник <code>@HerDlz</code> и оригинальный репозиторий.</li>
               <li>Отзывы должны быть корректными; спам и автоматическая накрутка блокируются.</li>
             </ul>
@@ -2280,7 +2334,7 @@
     let hash = window.location.hash || "";
     const isFirstRoute = lastRoutedHash === null;
     if (!hash && isFirstRoute) {
-      const pathMatch = window.location.pathname.match(/^\/(hermax|hergram|hertok|herlauncher)\/?$/i);
+      const pathMatch = window.location.pathname.match(/^\/(hermax|hergram|hertok|hertube|herlauncher)\/?$/i);
       const codeParam = new URLSearchParams(window.location.search).get("code");
       if (pathMatch) {
         const appId = pathMatch[1].toLowerCase();
@@ -2446,7 +2500,7 @@
       scrollTopOnRoute();
       return;
     }
-    const match = hash.match(/^#app=(hermax|hergram|hertok|herlauncher)$/i);
+    const match = hash.match(/^#app=(hermax|hergram|hertok|hertube|herlauncher)$/i);
     if (match) {
       const appId = match[1].toLowerCase();
       if (detailView.getAttribute("data-rendered") !== appId) currentDetailTab = "overview";
@@ -2720,6 +2774,28 @@
     } catch (_) {}
   }
 
+  async function syncHerTubeManifest() {
+    try {
+      const res = await fetchWithTimeout("/hertube/version.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || !data.version) return;
+
+      const ht = APPS.hertube;
+      ht.version = data.version;
+      if (data.sizeMb) ht.sizeMb = data.sizeMb;
+      if (data.publishedAt) ht.publishedAt = data.publishedAt;
+      if (data.sha256) ht.sha256 = data.sha256;
+      const liveApk = data.apkUrl || data.url || "";
+      if (typeof liveApk === "string" && /^https?:\/\//i.test(liveApk)) ht.apkUrl = liveApk;
+      if (typeof data.repoUrl === "string" && /^https?:\/\//i.test(data.repoUrl)) ht.repoUrl = data.repoUrl;
+      ht.statusType = "available";
+      ht.statusLabel = `v${ht.version} · Скачать`;
+      ht.tags = ["YouTube Натив", "Без VPN", ht.sizeMb, ht.packageName];
+      refreshAppData("hertube");
+    } catch (_) {}
+  }
+
   function initKittyEasterEggs() {
     const peek = document.createElement("button");
     peek.className = "kitty-peek";
@@ -2780,5 +2856,6 @@
   syncHerMaxManifest();
   syncHerGramManifest();
   syncHerTokManifest();
+  syncHerTubeManifest();
   syncHerLauncherManifest();
 })();
