@@ -29,8 +29,8 @@ SEO_META = {
         ],
     },
     "hergram": {
-        "title": "Скачать HerGram 2.4 APK (32/64-bit и Universal) — мод Telegram с плагинами | HerStore",
-        "h1": "HerGram 2.4 — скачать APK",
+        "title": "Скачать HerGram 2.4.1 APK (32/64-bit и Universal) — мод Telegram с плагинами | HerStore",
+        "h1": "HerGram 2.4.1 — скачать APK",
         "meta_desc": "Скачать HerGram 2.4 APK (xyz.dlz10.hergram) для 32-bit, 64-bit и Universal: система плагинов и макросов, блокировка рекламы в каналах, полный режим Призрака, iOS 26 Liquid Glass и Material You 3.",
         "keywords": "HerGram, скачать HerGram, HerGram 2.4 APK, HerGram 32 bit, HerGram arm64, плагины Telegram Android, xyz.dlz10.hergram, Невидимка, AyuGram, Material You, dlz10",
         "category_schema": "CommunicationApplication",
