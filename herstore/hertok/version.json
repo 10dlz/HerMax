@@ -1,17 +1,15 @@
 {
-  "version": "2.4.7",
+  "version": "2.4.8",
   "baseVersion": "48.0.3",
   "publishedAt": "2026-12-14",
-  "sizeMb": "486.7 МБ",
-  "url": "https://github.com/10dlz/HerTok/releases/download/v2.4.7/HerTok.apk",
-  "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.4.7/HerTok.apk",
+  "sizeMb": "486.8 МБ",
+  "url": "https://github.com/10dlz/HerTok/releases/download/v2.4.8/HerTok.apk",
+  "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.4.8/HerTok.apk",
   "repoUrl": "https://github.com/10dlz/HerTok",
-  "sha256": "a38c9f153e7838050f9b821ab5937014c0598c66fd75f968030dfb86cf6440a0",
-  "notes": "HerTok 2.4.7 (TikTok 48.0.3): исправлены даты видео в ленте (убран приоритет устаревшего p2 и T1/Kr в VideoDescAssem, добавлена защита tv_post_time от асинхронного сброса и чтение унаследованного cellProxy), восстановлен двойной тап для лайка, док и Studio учитывают системные WindowInsets, убраны двойные заголовки во встроенных настройках и поправлена геометрия карточек.",
+  "sha256": "4abee8e5f31ca56273b9458f3a30e96efc8e7722383f26220513bf8f8412bde2",
+  "notes": "HerTok 2.4.8 (TikTok 48.0.3): исправлено ложное окрашивание нелайкнутого сердца акцентом (AccentHeartDrawable только для выбранного состояния, приоритет Aweme.getUserDigg(), очистка ColorFilter перед кадром), а также все исправления v2.4.7 (даты видео, двойной тап лайка, отступы дока/Studio).",
   "items": [
-    "Точные даты видео в ленте: убран приоритет устаревшего аргумента p2 и offscreen-хуки T1/Kr в VideoDescAssem, VideoDescAssem.f4 передаёт актуальный Aweme (v5) первым, добавлен TextWatcher на tv_post_time против сброса LX/08VF, ограничен поиск корня ячейки и исправлено чтение cellProxy",
-    "Двойной тап для лайка в ленте снова работает по умолчанию (зоны перемотки по краям выключены по умолчанию)",
-    "Нижний док (HerNavStyler) учитывает системные WindowInsets / 3-кнопочную и жестовную панели навигации, не перекрывая кнопки",
-    "Исправлено наложение элементов в ленте (HerSeekBar), убран двойной заголовок во встроенных настройках TikTok -> HerTok, добавлены корректные отступы statusBars/navigationBars в HerTokStudioActivity и шторках HerMaxSheet, ровный контур карточек (HerMaxShapes)"
+    "Исправлено окрашивание нелайкнутого сердца цветом акцента: выделенное состояние [selected] защищено в AccentHeartDrawable, для StateListDrawable / .json Lottie / !liked принудительно очищается ImageView ColorFilter перед отрисовкой, а syncDiggHeartAweme проверяет Aweme.getUserDigg() в первую очередь",
+    "Включает исправления v2.4.7: точные даты видео в ленте, рабочий двойной тап лайка, системные WindowInsets для дока, Studio и шторок, выровненный контур карточек"
   ]
 }
