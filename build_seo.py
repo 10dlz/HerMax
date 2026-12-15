@@ -12,7 +12,7 @@ INDEX_PATH = HERSTORE / "index.html"
 SITEMAP_PATH = HERSTORE / "sitemap.xml"
 BASE_URL = "https://herstore.pages.dev"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "31"
+ASSET_VER = "32"
 
 SEO_META = {
     "hermax": {
@@ -55,12 +55,12 @@ SEO_META = {
         ],
     },
     "hertube": {
-        "title": "Скачать HerTube 2.0.0 APK — YouTube клиент без VPN и рекламы | HerStore",
-        "h1": "HerTube 2.0.0 — скачать APK",
-        "meta_desc": "Скачать HerTube 2.0.0 APK (xyz.dlz10.hertube): нативный YouTube на Jetpack Compose + Media3, встроенные ByeDPI/Tor/VLESS/Cloudflare Worker без VPN, вход в Google, выбор региона ленты, Material You 3, котики HerTok и Плеер+.",
-        "keywords": "HerTube, скачать HerTube, HerTube 2.0.0 APK, YouTube без VPN Android, ByeDPI YouTube, xyz.dlz10.hertube, Material You YouTube, dlz10",
+        "title": "Скачать HerTube 2.1.0 APK — YouTube с Liquid Glass 120 Гц и Без VPN | HerStore",
+        "h1": "HerTube 2.1.0 — скачать APK",
+        "meta_desc": "Скачать HerTube 2.1.0 APK (xyz.dlz10.hertube): нативный YouTube с 120 Гц AGSL Liquid Glass, Ambilight, сверхстабильным ByeDPI/Tor/VLESS/Cloudflare Worker без VPN, входом в Google, таймером сна, котиками HerTok и Плеером+.",
+        "keywords": "HerTube, скачать HerTube, HerTube 2.1.0 APK, YouTube Liquid Glass, YouTube без VPN Android, ByeDPI YouTube, xyz.dlz10.hertube, dlz10",
         "category_schema": "MultimediaApplication",
-        "lead": "100% нативный клиент YouTube (xyz.dlz10.hertube) для Android 7.0+ на Jetpack Compose и Media3: встроенный обход блокировок без VPN (ByeDPI, Tor + мосты, VLESS, Cloudflare Worker, Smart DoH), вход в Google, регион РФ по умолчанию, 8 тем Material You 3, опциональные котики HerTok и Плеер+ с LRCLIB.",
+        "lead": "100% нативный клиент YouTube (xyz.dlz10.hertube) для Android 7.0+ на Jetpack Compose и Media3: 120 Гц AGSL Liquid Glass док со скольжением пальцем, Ambilight, стабильный обход без VPN (ByeDPI авто-сортировка, Tor, VLESS, Cloudflare Worker, Smart DoH), вход в Google, таймер сна, котики HerTok и Плеер+.",
         "faq": [
             ("Как работает YouTube в HerTube без VPN?", "В HerTube встроен нативный ByeDPI (libciadpi.so с авто-каскадом под РФ), Tor с мостами obfs4/webtunnel, клиент VLESS/Trojan, Cloudflare Worker и умный DoH DNS. Открыть диагностику и сменить движок можно по кнопке Studio в шапке."),
             ("Нужно ли удалять официальный YouTube?", "Нет. HerTube использует отдельный пакет xyz.dlz10.hertube и устанавливается параллельно с обычным YouTube."),
