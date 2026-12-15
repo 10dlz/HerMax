@@ -638,23 +638,23 @@
       name: "HerTube",
       base: "YouTube Натив · Media3",
       baseVersion: "Native Compose + Media3",
-      version: "2.0.0",
+      version: "2.1.0",
       packageName: "xyz.dlz10.hertube",
       minAndroid: "Android 7.0+",
-      sizeMb: "44.9 МБ",
-      publishedAt: "2026-12-14",
+      sizeMb: "44.8 МБ",
+      publishedAt: "2026-12-15",
       available: true,
       statusType: "available",
-      statusLabel: "v2.0.0 · Скачать",
+      statusLabel: "v2.1.0 · Скачать",
       icon: "assets/icons/icon_hertube.svg",
       apkUrl: "https://herstore.pages.dev/download/HerTube.apk",
-      mirrorUrl: "https://github.com/10dlz/HerTube/releases/download/v2.0.0/HerTube-2.0.0.apk",
+      mirrorUrl: "https://github.com/10dlz/HerTube/releases/download/v2.1.0/HerTube-2.1.0.apk",
       repoUrl: "https://github.com/10dlz/HerTube",
       telegramUrl: "https://t.me/HerDlz10",
       telegramLabel: "@HerDlz10",
-      sha256: "8fd9c2c206ba8c1bd244100c9ac799160d0c8b0a16e7b8bb918da6405a73962a",
-      shortDesc: "100% нативный YouTube на Compose + Media3 без VPN: встроенные ByeDPI, Tor + мосты, VLESS WS+TLS, Cloudflare Worker и DoH, вход в Google, выбор региона ленты, 8 палитр M3 Expressive, опциональные котики HerTok и Плеер+ с LRCLIB.",
-      tags: ["YouTube Натив", "Без VPN", "44.9 МБ", "xyz.dlz10.hertube"],
+      sha256: "b26667c3d4ce464eda5fb917532cece3b2fdd1b381ab4faa7e1125b3b3a4cc3a",
+      shortDesc: "100% нативный YouTube на Compose + Media3 с 120 Гц AGSL Liquid Glass, Ambilight и сверхстабильным обходом без VPN (ByeDPI авто-сортировка, Tor, VLESS, CF Worker, Smart DoH), входом в Google, таймером сна, котиками HerTok и Плеером+.",
+      tags: ["Liquid Glass 120Hz", "Без VPN", "44.8 МБ", "xyz.dlz10.hertube"],
       features: [
         { title: "Без VPN — 5 встроенных движков обхода", text: "Встроенный нативный ByeDPI (libciadpi.so под все 4 ABI), встроенный Tor с поддержкой obfs4/webtunnel мостов, туннель VLESS/Trojan, персональный Cloudflare Worker и Smart DoH DNS с живой диагностикой задержек." },
         { title: "Нативный UI, вход в Google и регион ленты", text: "Чистый Jetpack Compose + Media3 без тормозов WebView, быстрый вход в аккаунт Google прямо с главной, автоподбор региона (РФ по умолчанию) и ручной выбор страны (RU/BY/KZ/UA/DE/NL/US) без чужих подборок." },
@@ -667,6 +667,16 @@
         { src: "assets/screens/hertube_player_plus.png?v=1", title: "Плеер+, тексты LRCLIB и AudioFX" }
       ],
       changelog: [
+        {
+          tag: "v2.1.0",
+          date: "2026-12-15",
+          items: [
+            "Настоящий 120 Гц AGSL Liquid Glass: оптическая линза с преломлением, хроматическим бликом и скольжением пальцем по вкладкам дока (Android 13+ AGSL + кристаллический фоллбэк на Android 7–12), стеклянные карточки Studio, стеклянные кнопки Плеера+ и настройка силы оптики",
+            "Ambilight под видеоплеером, Таймер сна (10–90 мин с обратным отсчётом), быстрая скорость 0.75×–3× и встроенная проверка обновлений HerStore OTA",
+            "Исправлены перебои сети и обрывы: в ByeDPI включены авто-сортировка (-L s,o) и кэш рабочей стратегии на 30 мин (-u 1800), буфер 64 КБ, lock-free прокси без задержек, DoH singleflight + фоновое обновление и мгновенный сброс мёртвых сокетов при переключении Wi-Fi ↔ 4G/5G",
+            "Убраны все микрофризы и баги: Focus Stats больше не рекомпозирует весь UI каждую секунду, AudioFX подключается лениво без щелчков, скриншот кадра сохраняется в фоне, починен сброс отчёта самодиагностики в Studio"
+          ]
+        },
         {
           tag: "v2.0.0",
           date: "2026-12-14",
@@ -900,7 +910,7 @@
     hermax: { category: 'Мессенджер', caption: 'MAX 26.34.1 · Темы, значки и AyuGram', motif: 'spark' },
     hergram: { category: 'Мессенджер', caption: 'Telegram 13.1.1 · Отдельный пакет', motif: 'send' },
     hertok: { category: 'Видео', caption: 'TikTok 48.0.3 · Выбор качества и HerStore UI', motif: 'play' },
-    hertube: { category: 'Видео', caption: 'YouTube Натив · Без VPN и рекламы', motif: 'play' },
+    hertube: { category: 'Видео', caption: 'YouTube Натив · Liquid Glass и Без VPN', motif: 'play' },
     herlauncher: { category: 'Система', caption: 'Лаунчер Pixel · Monet и Icon Packs', motif: 'home' }
   };
 
