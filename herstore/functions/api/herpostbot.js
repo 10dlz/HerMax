@@ -23,6 +23,40 @@ const KINDS = [
 const APP_MAP = Object.fromEntries(APPS.map((a) => [a.id, a.label]));
 const KIND_MAP = Object.fromEntries(KINDS.map((k) => [k.id, k.label]));
 
+const CUSTOM_EMOJI_MAP = {
+  hermax: ['5213329856204418124', '💜'],
+  hergram: ['5213132283413837068', '✈️'],
+  herstore: ['5213035212857981386', '🛍️'],
+  rocket: ['5213305525214688565', '🚀'],
+  sparkles: ['5213372896071691812', '✨'],
+  flame: ['5213151194154842077', '🔥'],
+  shield: ['5212933220269599624', '🛡️'],
+  download: ['5213341078953964365', '⬇️'],
+  check: ['5212986194396230541', '✅'],
+  bug: ['5212936746437753002', '🐞'],
+  bolt: ['5213310464427077385', '⚡'],
+  crown: ['5213143145386127324', '👑'],
+  heart: ['5213325922014376056', '💜'],
+  kitty: ['5213366195922710262', '🐱'],
+  music: ['5213440408662616766', '🎵'],
+  star: ['5213257249782278479', '⭐'],
+  code: ['5213329276383835527', '💻'],
+  bell: ['5213399975840494252', '🔔'],
+  thumb_up: ['5213295092739126558', '👍'],
+};
+
+function formatPostHtml(raw) {
+  let out = esc(raw);
+  out = out.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
+  out = out.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+  out = out.replace(/:([a-z_]+):/gi, (m, key) => {
+    const entry = CUSTOM_EMOJI_MAP[String(key).toLowerCase()];
+    if (!entry) return m;
+    return `<tg-emoji emoji-id="${entry[0]}">${entry[1]}</tg-emoji>`;
+  });
+  return out;
+}
+
 const STATE_ROOT = 'herstorePrivate/herpostbot';
 
 function esc(str) {
@@ -212,8 +246,8 @@ async function handleAdminMessage(env, msg, adminId) {
     const cfg = await getSettings(env);
     const channel = cfg.channel || '@HerMaxs';
     const draftId = `d_${msg.message_id}_${Date.now().toString(36)}`;
-    const cleanText = text.startsWith('/post ') ? text.slice(6).trim() : '';
-    const cleanCaption = caption.startsWith('/post ') ? caption.slice(6).trim() : (caption === '/post' ? '' : caption);
+    const cleanText = text.startsWith('/post ') ? formatPostHtml(text.slice(6).trim()) : (st.mode === null && !hasMedia && text && !isPostCmd ? formatPostHtml(text) : '');
+    const cleanCaption = caption.startsWith('/post ') ? formatPostHtml(caption.slice(6).trim()) : (caption === '/post' ? '' : (caption ? formatPostHtml(caption) : ''));
 
     await write(env, `${STATE_ROOT}/drafts/${draftId}`, {
       fromChatId: chatId,
@@ -224,17 +258,23 @@ async function handleAdminMessage(env, msg, adminId) {
       channel,
     });
 
+    const preview = cleanText || cleanCaption || 'Медиа-пост';
     await sendText(
       env,
       chatId,
-      `Подготовлен пост для <code>${esc(channel)}</code>. Опубликовать?`,
+      `<b>Предпросмотр поста:</b>\n\n${preview}`,
       {
-        reply_to_message_id: msg.message_id,
         reply_markup: {
-          inline_keyboard: [[
-            { text: `Опубликовать в ${channel}`, callback_data: `pub:${draftId}` },
-            { text: 'Отмена', callback_data: `pubcancel:${draftId}` },
-          ]],
+          inline_keyboard: [
+            [
+              { text: `В @HerMaxs`, callback_data: `pubch:${draftId}:@HerMaxs` },
+              { text: `В @HerDlz10`, callback_data: `pubch:${draftId}:@HerDlz10` },
+            ],
+            [
+              { text: `В ${channel}`, callback_data: `pub:${draftId}` },
+              { text: 'Отмена', callback_data: `pubcancel:${draftId}` },
+            ],
+          ],
         },
       },
     );
@@ -455,23 +495,29 @@ async function handleCallback(env, cq, adminId) {
   // Admin-only callbacks
   if (fromId !== adminId) return;
 
-  if (data.startsWith('pub:')) {
-    const draftId = data.slice(4);
+  if (data.startsWith('pub:') || data.startsWith('pubch:')) {
+    const parts = data.split(':');
+    const draftId = parts[1];
+    const overrideChannel = parts[2] || '';
     const draft = await read(env, `${STATE_ROOT}/drafts/${draftId}`);
     if (!draft) {
       await tg(env, 'editMessageText', { chat_id: chatId, message_id: msgId, text: 'Черновик уже использован или удалён.' });
       return;
     }
+    const targetChannel = overrideChannel || draft.channel;
     let pubRes;
     if (!draft.hasMedia && draft.cleanText) {
-      pubRes = await sendText(env, draft.channel, draft.cleanText);
+      pubRes = await sendText(env, targetChannel, draft.cleanText);
     } else {
       const cpPayload = {
-        chat_id: draft.channel,
+        chat_id: targetChannel,
         from_chat_id: draft.fromChatId,
         message_id: draft.messageId,
       };
-      if (draft.cleanCaption) cpPayload.caption = draft.cleanCaption;
+      if (draft.cleanCaption) {
+        cpPayload.caption = draft.cleanCaption;
+        cpPayload.parse_mode = 'HTML';
+      }
       pubRes = await tg(env, 'copyMessage', cpPayload);
     }
     await write(env, `${STATE_ROOT}/drafts/${draftId}`, null);
@@ -479,8 +525,8 @@ async function handleCallback(env, cq, adminId) {
       chat_id: chatId,
       message_id: msgId,
       text: pubRes.ok
-        ? `Опубликовано в <code>${esc(draft.channel)}</code>!`
-        : `Ошибка публикации в <code>${esc(draft.channel)}</code>: ${esc(pubRes.description || 'нет прав администратора в канале')}`,
+        ? `Опубликовано в <code>${esc(targetChannel)}</code>!`
+        : `Ошибка публикации в <code>${esc(targetChannel)}</code>: ${esc(pubRes.description || 'нет прав администратора в канале')}`,
       parse_mode: 'HTML',
     });
     return;
