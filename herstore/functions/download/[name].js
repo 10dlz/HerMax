@@ -1,14 +1,14 @@
 const FILES = {
   "HerMax.apk": {
-    url: "https://github.com/10dlz/HerMax/releases/download/v2.6.0/HerMax.apk",
+    url: "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax.apk",
     filename: "HerMax.apk",
   },
   "HerMax-arm64-v8a.apk": {
-    url: "https://github.com/10dlz/HerMax/releases/download/v2.6.0/HerMax-arm64-v8a.apk",
+    url: "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax-arm64-v8a.apk",
     filename: "HerMax-arm64-v8a.apk",
   },
   "HerMax-armeabi-v7a.apk": {
-    url: "https://github.com/10dlz/HerMax/releases/download/v2.6.0/HerMax-armeabi-v7a.apk",
+    url: "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax-armeabi-v7a.apk",
     filename: "HerMax-armeabi-v7a.apk",
   },
   "HerGram.apk": {
@@ -138,7 +138,7 @@ export async function onRequest(context) {
   headers.set("Content-Type", "application/vnd.android.package-archive");
   headers.set("Content-Disposition", `attachment; filename="${entry.filename}"`);
   headers.set("Accept-Ranges", upstream.headers.get("Accept-Ranges") || "bytes");
-  headers.set("Cache-Control", "public, max-age=3600");
+  headers.set("Cache-Control", "public, max-age=60");
 
   for (const h of ["Content-Length", "Content-Range", "ETag", "Last-Modified"]) {
     const val = upstream.headers.get(h);

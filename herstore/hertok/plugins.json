@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-12-21",
+  "plugins": [
+    {
+      "id": "hertok.example.hello",
+      "name_ru": "Hello HerPlugin (пример SDK)",
+      "version": "1.0.0",
+      "author": "dlz10",
+      "description_ru": "Демонстрационный скомпилированный DEX-плагин (.htp) для разработчиков HerPlugin SDK.",
+      "format": "htp",
+      "category": "utility",
+      "url": "https://herstore.pages.dev/hertok/plugins/hertok.example.hello.htp"
+    },
+    {
+      "id": "hertok.style.liquid_aero",
+      "name_ru": "Liquid Aero (стиль .htui)",
+      "version": "1.0.0",
+      "author": "dlz10",
+      "description_ru": "Готовый пакет оформления Liquid Aero с прозрачными панелями и мягкими бликами.",
+      "format": "htui",
+      "category": "visual",
+      "url": "https://herstore.pages.dev/hertok/plugins/liquid_aero.htui"
+    }
+  ]
+}

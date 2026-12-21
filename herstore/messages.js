@@ -36,9 +36,17 @@
     const reqSig=timedSignal(signal,15000);
     try {
       response=await fetch('/api/'+endpoint+query,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined,credentials:'same-origin',cache:'no-store',signal:reqSig.signal});
+      const ct=(response.headers.get('content-type')||'').toLowerCase();
+      if(!ct.includes('application/json')) {
+        if(!/\.pages\.dev$/i.test(location.hostname||'')) {
+          throw new Error('Личные сообщения и публикация работают через основной сервер herstore.pages.dev.');
+        }
+        throw new Error('Не удалось связаться с сервером.');
+      }
       data=await response.json();
     } catch(error) {
       if(error.name==='AbortError'&&signal?.aborted) throw error;
+      if(error.message&&error.message.includes('herstore.pages.dev')) throw error;
       throw new Error(endpoint==='messages'?'Нет связи с сервером. Текст сохранён — можно повторить отправку.':'Нет связи с сервером. Попробуйте ещё раз.');
     } finally {
       reqSig.cleanup();

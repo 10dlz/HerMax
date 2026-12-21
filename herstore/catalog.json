@@ -3,40 +3,43 @@
   "apps": [
     {
       "id": "hermax",
+      "official": true,
+      "trust": "official",
+      "authorHandle": "dlz10",
       "category": "messenger",
       "name": "HerMax",
       "base": "MAX 26.34.1",
       "baseVersion": "26.34.1",
-      "version": "2.6.0",
+      "version": "2.7.0",
       "packageName": "ru.oneme.app",
       "minAndroid": "Android 8.0+",
-      "sizeMb": "74.8 МБ",
-      "publishedAt": "2026-12-14",
+      "sizeMb": "75.5 МБ",
+      "publishedAt": "2026-12-21",
       "available": true,
       "statusType": "available",
-      "statusLabel": "v2.6.0 · Скачать",
+      "statusLabel": "v2.7.0 · Скачать",
       "icon": "assets/icons/icon_hermax.svg",
-      "apkUrl": "https://herstore.pages.dev/download/HerMax.apk",
-      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.6.0/HerMax.apk",
+      "apkUrl": "https://herstore.pages.dev/download/HerMax.apk?v=270r2",
+      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax.apk",
       "repoUrl": "https://github.com/10dlz/HerMax",
       "telegramUrl": "https://t.me/HerMaxs",
       "telegramLabel": "@HerMaxs",
-      "sha256": "865b98bd9466234bc3b89a3f1523925cd3f18a6844598a4424ca19f632c26d24",
+      "sha256": "7ddbb27a7646a71db8752a44e5abe28a8ce5ae175247e2868edea64c81b72c00",
       "variants": [
         {
-          "label": "64-bit (arm64-v8a) · 38.3 МБ",
-          "apkUrl": "https://herstore.pages.dev/download/HerMax-arm64-v8a.apk"
+          "label": "64-bit (arm64-v8a) · 39.0 МБ",
+          "apkUrl": "https://herstore.pages.dev/download/HerMax-arm64-v8a.apk?v=270r2"
         },
         {
-          "label": "32-bit (armeabi-v7a) · 37.3 МБ",
-          "apkUrl": "https://herstore.pages.dev/download/HerMax-armeabi-v7a.apk"
+          "label": "32-bit (armeabi-v7a) · 38.0 МБ",
+          "apkUrl": "https://herstore.pages.dev/download/HerMax-armeabi-v7a.apk?v=270r2"
         }
       ],
-      "shortDesc": "Мод MAX 26.34.1: M3 Expressive и Bubble Studio, раскрытие аватарки как в Telegram, музыка во всех профилях, удалённые сообщения в чате, сейф по биометрии и виджет огоньков.",
+      "shortDesc": "Мод MAX 26.34.1: обои чатов и интерактивная гирлянда, снег/угольки/иней, Котики Her 2.0, 7 форм аватарок и лоадер M3 Expressive, 8 иконок, островок музыки, редактор раскладки и Анти-удаление Pro.",
       "tags": [
         "MAX 26.34.1",
         "64+32 bit",
-        "74.8 МБ",
+        "75.5 МБ",
         "ru.oneme.app"
       ],
       "features": [
@@ -76,6 +79,18 @@
         }
       ],
       "changelog": [
+        {
+          "tag": "v2.7.0",
+          "date": "2026-12-21",
+          "items": [
+            "Обои чатов: готовые пресеты (включая «Камин»), свои фото из галереи, параллакс, узор, затемнение и размытие",
+            "Интерактивная гирлянда (4 стиля: Эдисон / Роса / Сканди / Лаванда): наклон телефона, реакция на музыку, тап с искрами и волной, свайп по проводу, удержание для смены стиля и ультратонкий режим внутри чатов",
+            "Принудительный снег (кристаллы за редкий значок), цветная подсветка чатов под фильтрами, морозный иней по углам и тёплые угольки",
+            "Котики Her 2.0 (9 оригинальных спрайтов Her, прогулки, сон zZz, XP/уровни Lv.1–99, 6 аксессуаров, рыбка и меню)",
+            "Material 3 Expressive: 7 форм аватарок с рамками по контуру, морфинг-лоадер, 8 адаптивных иконок приложения, островок «Сейчас играет», шрифты 60–120%, 5 наборов (HMX2:), редактор раскладки и оформление экрана входа",
+            "Исправления: бар фильтров больше не перекрывает чаты, подсветка не заливает чипы и текст, убраны лишние кольца на «Избранном»/группах, исправлена смена обоев, наложения в настройках и своя музыка в профиле"
+          ]
+        },
         {
           "tag": "v2.6.0",
           "date": "2026-12-14",
@@ -164,6 +179,9 @@
     },
     {
       "id": "hergram",
+      "official": true,
+      "trust": "official",
+      "authorHandle": "dlz10",
       "category": "messenger",
       "name": "HerGram",
       "base": "Telegram Android",
@@ -331,43 +349,47 @@
     },
     {
       "id": "hertok",
+      "official": true,
+      "trust": "official",
+      "authorHandle": "dlz10",
       "category": "media",
       "name": "HerTok",
       "base": "TikTok 48.0.3",
       "baseVersion": "48.0.3",
-      "version": "2.4.8",
+      "version": "3.0.0",
       "packageName": "com.zhiliaoapp.musically",
       "minAndroid": "Android 6.0+ · arm64",
-      "sizeMb": "486.8 МБ",
-      "publishedAt": "2026-12-14",
+      "sizeMb": "487.3 МБ",
+      "publishedAt": "2026-12-21",
       "available": true,
       "statusType": "available",
-      "statusLabel": "v2.4.8 · Скачать",
+      "statusLabel": "v3.0.0 · Скачать",
       "icon": "assets/icons/icon_hertok.svg",
-      "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.4.8/HerTok.apk",
+      "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v3.0.0/HerTok.apk",
       "mirrorUrl": "",
       "repoUrl": "https://github.com/10dlz/HerTok",
       "telegramUrl": "https://t.me/HerT0k",
       "telegramLabel": "@HerT0k",
-      "sha256": "4abee8e5f31ca56273b9458f3a30e96efc8e7722383f26220513bf8f8412bde2",
-      "shortDesc": "Мод TikTok 48.0.3: единый дизайн в 3 стилях (Material You 3 Expressive, iOS 26 Liquid Glass и Минимал), точные даты видео и X-Ray, OTA-центр с SHA-256, живой ambilight, рамки аватара, 24 значка, история с обложками и Авто-огоньки.",
+      "sha256": "d004548d716169aa2268396af62d604e349cf75c651bcf4a77ff8f69d24f70e9",
+      "shortDesc": "Крупное обновление TikTok 48.0.3: система плагинов HerPlugin (.htp/.htjs/.htui + 7 встроенных модулей), живой iOS 26 Liquid Glass и статичный Material You, 8 иконок, сброс «Как оригинальный TikTok», мгновенный профиль, защита входа и надёжные удалённые ЛС.",
       "tags": [
         "TikTok 48.0.3",
-        "486.8 МБ",
+        "487.3 МБ",
+        "Плагины",
         "com.zhiliaoapp.musically"
       ],
       "features": [
         {
-          "title": "Material You 3 Expressive, Bento и 10 форм",
-          "text": "Hero-карточка с радиальным свечением и статус-плитками, Bento-сетка 2×2, Android 16 ExpressiveSlider, 14 палитр + спектр + быстрая смена Светлая/Тёмная/AMOLED в шапке и 10 форм аватарок."
+          "title": "Платформа плагинов HerPlugin (.htp / .htjs / .htui)",
+          "text": "Компилируемые DEX-плагины (.htp), скрипты прямо на телефоне (.htjs), пакеты стилей (.htui), онлайн-каталог и 7 рабочих встроенных модулей: снятие запрета скриншотов, массовое скачивание профиля, сохранение медиа/ГС ЛС, Motion Blur, чистый экран, стиль удалённых ЛС и фиксер 48.0.3."
         },
         {
-          "title": "Авто-огоньки по расписанию HH:MM",
-          "text": "Точный выбор времени через плавное 24ч колесо и пресеты, выбор дней недели Пн–Вс, режимы По времени / До сгорания / Оба, фоновый AlarmManager, фильтры твоих стикеров и превью чата dlz10.xyz («АГАНЕК!!»)."
+          "title": "iOS 26 Liquid Glass vs Pixel Material You + 8 иконок",
+          "text": "Асинхронный PixelCopy и скролл-перелив в Liquid Glass, статичный скруглённый док Monet Material You, сброс «Как оригинальный TikTok» в 1 клик и 8 вариаций фирменной иконки в Studio."
         },
         {
-          "title": "Панель iPhone Liquid Glass и без знака",
-          "text": "Стеклянная капсула iOS 26 (+ Split, Material 3 и Компакт) с живым превью, скачивание 1080p/MP3 без водяного знака, Ghost-невидимка и редактор экрана v3."
+          "title": "Мгновенный профиль, защита входа и удалённые ЛС",
+          "text": "Асинхронная индексация профиля без лагов, «Безопасный вход» без сброса аккаунта и перехват удалённых сообщений из локальной IM-базы (серый цвет + векторная корзинка)."
         }
       ],
       "screens": [
@@ -393,6 +415,17 @@
         }
       ],
       "changelog": [
+        {
+          "tag": "v3.0.0",
+          "date": "2026-12-21",
+          "items": [
+            "Clean-room платформа плагинов HerPlugin (0% чужого кода): форматы .htp (DexClassLoader + CLI SDK), .htjs (скрипты с редактором прямо в приложении) и .htui (пакеты стилей), изоляция сбоев, живой журнал и онлайн-каталог herstore.pages.dev/hertok/plugins.json",
+            "7 рабочих встроенных модулей: обход запрета скриншотов, массовое скачивание профиля, сохранение медиа и голосовых из ЛС, Motion Blur ленты, чистый экран и шрифты, стиль удалённых ЛС (серый + корзинка) и фиксер TikTok 48.0.3",
+            "Настоящий iOS 26 Liquid Glass (асинхронный PixelCopy для SurfaceView и перелив капсулы при скролле) vs статичный скруглённый Pixel Material You (Monet от обоев Android 12+) + кнопка «Как оригинальный TikTok» в 1 клик",
+            "Обновлённая основная иконка и 8 вариаций в Studio (Classic Violet, Liquid Sapphire, Titanium Matte, Crimson Velvet, Sunset Bronze, Arctic Ceramic, Cyber Azure, Obsidian Gold)",
+            "Мгновенное открытие профиля (асинхронная индексация, быстрый путь значков и ограниченный обход акцента), защита входа в Google/аккаунт («Безопасный вход» с автопаузой региона) и надёжные удалённые ЛС (перехват LX/0owE;->LIZJ с чтением реального текста из IM-базы)"
+          ]
+        },
         {
           "tag": "v2.4.8",
           "date": "2026-12-14",
@@ -567,6 +600,9 @@
     },
     {
       "id": "hertube",
+      "official": true,
+      "trust": "official",
+      "authorHandle": "dlz10",
       "category": "media",
       "name": "HerTube",
       "base": "YouTube Натив · Media3",
@@ -656,47 +692,60 @@
     },
     {
       "id": "herlauncher",
+      "official": true,
+      "trust": "official",
+      "authorHandle": "dlz10",
       "category": "system",
       "name": "HerLauncher",
       "base": "Pixel Style · Android 13",
       "baseVersion": "Android 13",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "packageName": "com.herlauncher.app",
       "minAndroid": "Android 8.0+",
-      "sizeMb": "1.62 МБ",
-      "publishedAt": "2026-12-10",
+      "sizeMb": "2.06 МБ",
+      "publishedAt": "2026-12-21",
       "available": true,
       "statusType": "available",
-      "statusLabel": "v1.3.0 · Скачать",
+      "statusLabel": "v1.4.0 · Скачать",
       "icon": "assets/icons/icon_herlauncher.svg",
       "apkUrl": "https://herstore.pages.dev/download/HerLauncher.apk",
       "mirrorUrl": "",
       "repoUrl": "https://github.com/10dlz/HerLauncher",
       "telegramUrl": "https://t.me/HerDlz10",
       "telegramLabel": "@HerDlz10",
-      "sha256": "86c909888effb8fcda30572539d4906550bd922d6262d1464760413c9a38a226",
-      "shortDesc": "Лаунчер в стиле Pixel: кастомная глава и левая смарт-страница с плеером, тумблерами и заметкой, Liquid Glass для панелей и папок, биометрия для скрытых приложений и GPU-параллакс.",
+      "sha256": "4a475e88d462de9d5064990214828614ed242f57aaced9dbd18cf8ab4a6c51d9",
+      "shortDesc": "Лаунчер в стиле Pixel: ИИ-ассистент Котик HerMax (Qwen 3.5, свой ключ и пробный режим), кастомная глава и левая смарт-страница с плеером, Liquid Glass для панелей и папок, биометрия и GPU-параллакс.",
       "tags": [
         "Android 13",
-        "1.62 МБ",
+        "2.06 МБ",
         "com.herlauncher.app"
       ],
       "features": [
+        {
+          "title": "ИИ-ассистент Котик HerMax (Qwen 3.5)",
+          "text": "Фирменный котик HerMax в стеклянной капсуле со светящейся рамкой открывает приложения по голосу и сленгу, включает фонарик, работает из коробки в пробном режиме и поддерживает свой ключ Qwen 3.5."
+        },
         {
           "title": "Кастомная глава и Смарт-хаб слева",
           "text": "4 стиля верхней главы Material You (включая Expressive и мини-плеер), а слева от рабочего стола — живой плеер, фонарик, быстрые панели, ОЗУ/хранилище и заметка."
         },
         {
-          "title": "Умный поиск, категории и биометрия",
-          "text": "Плавающие категории, поиск контактов и разделов настроек, конвертер единиц, защита скрытых приложений отпечатком/PIN и скрытый доступ по кодовому слову."
-        },
-        {
-          "title": "Liquid Glass 2.0, GPU-параллакс и OTA",
-          "text": "Жидкое стекло в доке, виджетах и папках, параллакс обоев 120 Гц, свайп вверх по любой иконке, закреплённые ярлыки, тема по расписанию и загрузка APK с SHA-256."
+          "title": "Liquid Glass 2.0, поиск и биометрия",
+          "text": "Жидкое стекло в доке, виджетах и папках, параллакс обоев 120 Гц, защита скрытых приложений отпечатком/PIN, свайп вверх по иконке, закреплённые ярлыки и OTA-загрузка с SHA-256."
         }
       ],
       "screens": [],
       "changelog": [
+        {
+          "tag": "v1.4.0",
+          "date": "2026-12-21",
+          "items": [
+            "ИИ-ассистент Котик HerMax: фирменный котик над стеклянной капсулой ввода, светящаяся Liquid Glass рамка экрана, реакции котика на голос/ожидание/открытие, звук «Мяу!» и пузыри сообщений с копированием, озвучкой TTS и разворачиванием",
+            "Запуск приложений и инструментов: понимает русский сленг и падежи («открой телегу», «открой хермакс», «открой камеру»), включает фонарик, панели Wi-Fi/Bluetooth/громкости и работает в офлайн-фоллбэке",
+            "Qwen 3.5 по умолчанию и свой API-ключ: пресеты Qwen 3.5 Flash / Plus / 35B / 27B / 9B для OpenRouter, Alibaba DashScope и своего OpenAI Base URL",
+            "Пробный период из коробки: 30 бесплатных запросов к Qwen через защищённый бэкенд HerStore без ввода ключа, плюс голосовой ввод речи (ru-RU) прямо внутри оверлея и быстрый свайп-триггер"
+          ]
+        },
         {
           "tag": "v1.3.0",
           "date": "2026-12-10",
@@ -741,9 +790,9 @@
         }
       ],
       "installSteps": [
-        "Скачайте HerLauncher.apk (1.62 МБ) с HerStore и разрешите установку из этого источника.",
+        "Скачайте HerLauncher.apk (2.06 МБ) с HerStore и разрешите установку из этого источника.",
         "Откройте HerLauncher и в настройках лаунчера нажмите на верхний баннер «Завершите настройку», чтобы выбрать HerLauncher главным экраном по умолчанию.",
-        "Откройте раздел «Обои и стиль» для настройки стеклянного дока, формы иконок и палитры Material You."
+        "Нажмите на котика HerMax или микрофон в нижней панели — ассистент сразу готов в пробном режиме (Qwen 3.5 / свой ключ настраиваются в разделе «Котик HerMax · ИИ»)."
       ]
     }
   ]

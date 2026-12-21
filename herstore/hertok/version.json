@@ -1,15 +1,17 @@
 {
-  "version": "2.4.8",
+  "version": "3.0.0",
   "baseVersion": "48.0.3",
-  "publishedAt": "2026-12-14",
-  "sizeMb": "486.8 МБ",
-  "url": "https://github.com/10dlz/HerTok/releases/download/v2.4.8/HerTok.apk",
-  "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v2.4.8/HerTok.apk",
+  "publishedAt": "2026-12-21",
+  "sizeMb": "487.3 МБ",
+  "url": "https://github.com/10dlz/HerTok/releases/download/v3.0.0/HerTok.apk",
+  "apkUrl": "https://github.com/10dlz/HerTok/releases/download/v3.0.0/HerTok.apk",
   "repoUrl": "https://github.com/10dlz/HerTok",
-  "sha256": "4abee8e5f31ca56273b9458f3a30e96efc8e7722383f26220513bf8f8412bde2",
-  "notes": "HerTok 2.4.8 (TikTok 48.0.3): исправлено ложное окрашивание нелайкнутого сердца акцентом (AccentHeartDrawable только для выбранного состояния, приоритет Aweme.getUserDigg(), очистка ColorFilter перед кадром), а также все исправления v2.4.7 (даты видео, двойной тап лайка, отступы дока/Studio).",
+  "sha256": "d004548d716169aa2268396af62d604e349cf75c651bcf4a77ff8f69d24f70e9",
+  "notes": "HerTok 3.0.0 (TikTok 48.0.3): платформа плагинов HerPlugin (.htp/.htjs/.htui + 7 встроенных модулей), живой iOS 26 Liquid Glass и статичный Pixel Material You, 8 вариаций иконки, сброс «Как оригинальный TikTok», мгновенный профиль, защита входа и надёжные удалённые ЛС (серый + корзинка).",
   "items": [
-    "Исправлено окрашивание нелайкнутого сердца цветом акцента: выделенное состояние [selected] защищено в AccentHeartDrawable, для StateListDrawable / .json Lottie / !liked принудительно очищается ImageView ColorFilter перед отрисовкой, а syncDiggHeartAweme проверяет Aweme.getUserDigg() в первую очередь",
-    "Включает исправления v2.4.7: точные даты видео в ленте, рабочий двойной тап лайка, системные WindowInsets для дока, Studio и шторок, выровненный контур карточек"
+    "Платформа плагинов HerPlugin (.htp, .htjs, .htui) с изоляцией сбоев, встроенным редактором скриптов, каталогом и 7 рабочими модулями",
+    "Живой iOS 26 Liquid Glass (PixelCopy + скролл-перелив), статичный Pixel Material You (Monet) и 1-клик сброс к стоковому TikTok",
+    "Обновлённая основная иконка и 8 вариаций в Studio",
+    "Мгновенный профиль, защита входа («Безопасный вход») и надёжное сохранение удалённых ЛС из IM-базы (серый цвет + векторная корзинка)"
   ]
 }

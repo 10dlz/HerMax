@@ -1,11 +1,11 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "baseVersion": "Android 13",
-  "publishedAt": "2026-12-10",
-  "sizeMb": "1.62 МБ",
+  "publishedAt": "2026-12-21",
+  "sizeMb": "2.06 МБ",
   "url": "https://herstore.pages.dev/download/HerLauncher.apk",
   "apkUrl": "https://herstore.pages.dev/download/HerLauncher.apk",
   "repoUrl": "https://github.com/10dlz/HerLauncher",
-  "sha256": "86c909888effb8fcda30572539d4906550bd922d6262d1464760413c9a38a226",
-  "notes": "HerLauncher 1.3.0: кастомная глава рабочего стола (4 стиля + плеер), левая смарт-страница с медиаплеером, фонариком, ОЗУ и заметкой, биометрия для скрытых приложений, умный поиск с категориями, контактами и конвертером, GPU-параллакс обоев, свайп вверх по иконке и OTA-обновление с проверкой SHA-256."
+  "sha256": "4a475e88d462de9d5064990214828614ed242f57aaced9dbd18cf8ab4a6c51d9",
+  "notes": "HerLauncher 1.4.0: ИИ-ассистент Котик HerMax в Liquid Glass оверлее (открытие приложений и тумблеров голосом и текстом, пресеты Qwen 3.5 по умолчанию, свой API-ключ и бесплатный пробный период из коробки)."
 }

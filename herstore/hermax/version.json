@@ -1,60 +1,62 @@
 {
-  "modVersionCode": 260,
-  "modVersionName": "2.6.0",
-  "version": "2.6.0",
+  "modVersionCode": 270,
+  "modVersionName": "2.7.0",
+  "version": "2.7.0",
   "baseVersion": "26.34.1",
-  "publishedAt": "2026-12-14",
-  "sizeMb": "74.8 МБ",
+  "publishedAt": "2026-12-21",
+  "sizeMb": "75.5 МБ",
   "force": false,
   "minSupportedCode": 240,
-  "title": "HerMax 2.6.0",
-  "subtitle": "Умный OTA-обновлятор с ABI и докачкой, интерактивный 3D-обзор значков, превью непрочитанных без галочек, очистка Сейфа медиа и полный бэкап",
-  "url": "https://herstore.pages.dev/download/HerMax.apk",
-  "apkUrl": "https://herstore.pages.dev/download/HerMax.apk",
-  "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.6.0/HerMax.apk",
+  "title": "HerMax 2.7.0",
+  "subtitle": "Обои чатов, интерактивная гирлянда, снег и угольки, Котики Her 2.0, 7 форм аватарок и лоадер M3 Expressive, 8 иконок, островок музыки и редактор раскладки",
+  "url": "https://herstore.pages.dev/download/HerMax.apk?v=270r2",
+  "apkUrl": "https://herstore.pages.dev/download/HerMax.apk?v=270r2",
+  "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax.apk",
   "pageUrl": "https://herstore.pages.dev/#app=hermax",
   "repoUrl": "https://github.com/10dlz/HerMax",
   "telegramUrl": "https://t.me/HerMaxs",
-  "sha256": "865b98bd9466234bc3b89a3f1523925cd3f18a6844598a4424ca19f632c26d24",
+  "sha256": "7ddbb27a7646a71db8752a44e5abe28a8ce5ae175247e2868edea64c81b72c00",
   "variants": [
     {
       "id": "universal",
       "label": "Универсальный (64 + 32-bit)",
       "abi": "arm64-v8a, armeabi-v7a, x86, x86_64",
       "fileName": "HerMax.apk",
-      "sizeMb": "74.8 МБ",
-      "sizeBytes": 78416711,
-      "apkUrl": "https://herstore.pages.dev/download/HerMax.apk",
-      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.6.0/HerMax.apk",
-      "sha256": "865b98bd9466234bc3b89a3f1523925cd3f18a6844598a4424ca19f632c26d24"
+      "sizeMb": "75.5 МБ",
+      "sizeBytes": 79172879,
+      "apkUrl": "https://herstore.pages.dev/download/HerMax.apk?v=270r2",
+      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax.apk",
+      "sha256": "7ddbb27a7646a71db8752a44e5abe28a8ce5ae175247e2868edea64c81b72c00"
     },
     {
       "id": "arm64-v8a",
       "label": "64-bit (arm64-v8a)",
       "abi": "arm64-v8a",
       "fileName": "HerMax-arm64-v8a.apk",
-      "sizeMb": "38.3 МБ",
-      "sizeBytes": 40148038,
-      "apkUrl": "https://herstore.pages.dev/download/HerMax-arm64-v8a.apk",
-      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.6.0/HerMax-arm64-v8a.apk",
-      "sha256": "b2c03a5c659f704fc58c50a22616a141a4fe2837d2670f3ee8a68bdecb39000b"
+      "sizeMb": "39.0 МБ",
+      "sizeBytes": 40904206,
+      "apkUrl": "https://herstore.pages.dev/download/HerMax-arm64-v8a.apk?v=270r2",
+      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax-arm64-v8a.apk",
+      "sha256": "372e34a595043a28f244419dc6ce1188b46f97e8b7dd79834fd06b82d2c011b6"
     },
     {
       "id": "armeabi-v7a",
       "label": "32-bit (armeabi-v7a)",
       "abi": "armeabi-v7a",
       "fileName": "HerMax-armeabi-v7a.apk",
-      "sizeMb": "37.3 МБ",
-      "sizeBytes": 39099496,
-      "apkUrl": "https://herstore.pages.dev/download/HerMax-armeabi-v7a.apk",
-      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.6.0/HerMax-armeabi-v7a.apk",
-      "sha256": "b2e2ea4a5bc3e5717a962daee82e31f66e0e3e1017828e4631e43bd769506b34"
+      "sizeMb": "38.0 МБ",
+      "sizeBytes": 39855664,
+      "apkUrl": "https://herstore.pages.dev/download/HerMax-armeabi-v7a.apk?v=270r2",
+      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax-armeabi-v7a.apk",
+      "sha256": "013829f811664ddfec1f29b481baab13454f8ec0a2f26b994f81da06b6cbc0a9"
     }
   ],
   "changelog": [
-    "Умный OTA-обновлятор с ABI и докачкой: автоматически подбирает лёгкий APK под процессор устройства (arm64-v8a ~38.3 МБ / armeabi-v7a ~37.3 МБ), проверяет SHA-256 и поддерживает докачку по HTTP Range",
-    "Интерактивный 3D-обзор значков в профилях: нажимайте на любой значок в ленте «Все значки профиля» для мгновенного переключения 3D-карточки, свечения и описания прямо в шторке",
-    "Быстрый «Обзор непрочитанных» без прочтения: долгое нажатие на чип «Непрочитанные» открывает превью всех непрочитанных диалогов с копированием текста и переходом без отправки отметки прочтения + живой счётчик на чипе «Огоньки»",
-    "Очистка Сейфа медиа и полный бэкап настроек: удаление старых вложений (>14 дн.) или полная очистка Сейфа прямо в Анти-удалении Pro, а экспорт/импорт JSON теперь сохраняет все параметры тем, пузырей, шрифтов и приватности"
+    "Обои чатов: готовые пресеты (включая «Камин»), свои фото из галереи, параллакс, узор, затемнение и размытие",
+    "Интерактивная гирлянда (4 стиля: Эдисон / Роса / Сканди / Лаванда): наклон телефона, реакция на музыку, тап с искрами и волной, свайп по проводу, удержание для смены стиля и ультратонкий режим внутри чатов",
+    "Принудительный снег (кристаллы за редкий значок), цветная подсветка чатов под фильтрами, морозный иней по углам и тёплые угольки",
+    "Котики Her 2.0 (9 оригинальных спрайтов Her, прогулки, сон zZz, XP/уровни Lv.1–99, 6 аксессуаров, рыбка и меню)",
+    "Material 3 Expressive: 7 форм аватарок с рамками по контуру, морфинг-лоадер, 8 адаптивных иконок приложения, островок «Сейчас играет», шрифты 60–120%, 5 наборов (HMX2:), редактор раскладки и оформление экрана входа",
+    "Исправления: бар фильтров больше не перекрывает чаты, подсветка не заливает чипы и текст, убраны лишние кольца на «Избранном»/группах, исправлена смена обоев, наложения в настройках и своя музыка в профиле"
   ]
 }

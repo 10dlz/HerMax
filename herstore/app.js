@@ -5,6 +5,12 @@
   const settingsView = document.getElementById("settingsView");
   const accountView = document.getElementById("accountView");
   const RTDB_STORE = "https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/herstore";
+  const IS_MIRROR_HOST = !/\.pages\.dev$/i.test(window.location.hostname || "") && !/^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname || "");
+  function mirrorizeUrl(url) {
+    if (!IS_MIRROR_HOST || typeof url !== "string") return url;
+    return url.replace(/^https:\/\/herstore\.pages\.dev\/download\//i, "/download/")
+              .replace(/^https:\/\/herstore\.pages\.dev\/hertok\/plugins\//i, "/hertok/plugins/");
+  }
   const reviewsCache = {};
   const reviewErrors = {};
   const reviewDrafts = {};
@@ -173,31 +179,35 @@
   const APPS = {
     hermax: {
       id: "hermax",
+      official: true,
+      trust: "official",
+      isCommunity: false,
+      authorHandle: "dlz10",
       category: "messenger",
       name: "HerMax",
       base: "MAX 26.34.1",
       baseVersion: "26.34.1",
-      version: "2.6.0",
+      version: "2.7.0",
       packageName: "ru.oneme.app",
       minAndroid: "Android 8.0+",
-      sizeMb: "74.8 МБ",
-      publishedAt: "2026-12-14",
+      sizeMb: "75.5 МБ",
+      publishedAt: "2026-12-21",
       available: true,
       statusType: "available",
-      statusLabel: "v2.6.0 · Скачать",
+      statusLabel: "v2.7.0 · Скачать",
       icon: "assets/icons/icon_hermax.svg",
-      apkUrl: "https://herstore.pages.dev/download/HerMax.apk",
-      mirrorUrl: "https://github.com/10dlz/HerMax/releases/download/v2.6.0/HerMax.apk",
+      apkUrl: "https://herstore.pages.dev/download/HerMax.apk?v=270r2",
+      mirrorUrl: "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax.apk",
       repoUrl: "https://github.com/10dlz/HerMax",
       telegramUrl: "https://t.me/HerMaxs",
       telegramLabel: "@HerMaxs",
-      sha256: "865b98bd9466234bc3b89a3f1523925cd3f18a6844598a4424ca19f632c26d24",
+      sha256: "7ddbb27a7646a71db8752a44e5abe28a8ce5ae175247e2868edea64c81b72c00",
       variants: [
-        { label: "64-bit (arm64-v8a) · 38.3 МБ", apkUrl: "https://herstore.pages.dev/download/HerMax-arm64-v8a.apk" },
-        { label: "32-bit (armeabi-v7a) · 37.3 МБ", apkUrl: "https://herstore.pages.dev/download/HerMax-armeabi-v7a.apk" }
+        { label: "64-bit (arm64-v8a) · 39.0 МБ", apkUrl: "https://herstore.pages.dev/download/HerMax-arm64-v8a.apk?v=270r2" },
+        { label: "32-bit (armeabi-v7a) · 38.0 МБ", apkUrl: "https://herstore.pages.dev/download/HerMax-armeabi-v7a.apk?v=270r2" }
       ],
       shortDesc: "Мод MAX 26.34.1: M3 Expressive и Bubble Studio, раскрытие аватарки как в Telegram, музыка во всех профилях, удалённые сообщения в чате, сейф по биометрии и виджет огоньков.",
-      tags: ["MAX 26.34.1", "64+32 bit", "74.8 МБ", "ru.oneme.app"],
+      tags: ["MAX 26.34.1", "64+32 bit", "75.5 МБ", "ru.oneme.app"],
       features: [
         { title: "M3 Expressive, Liquid Glass и Bubble Studio", text: "Пружинные анимации 120 Гц, стеклянная капсула ввода, 4 шейдера пузырей с живым превью, 8 палитр + RGB, каталог тем и .ttf шрифтов прямо в настройках и ссылки hermax://theme." },
         { title: "Профили, музыка и 3D-значки", text: "Свайп вниз в профиле плавно раскрывает аватарку на весь экран как в Telegram, музыка и 34 значка стабильно отображаются во всех профилях, группах и каналах." },
@@ -212,10 +222,10 @@
       ],
       changelog: [
         {
-          tag: "v2.6.0",
+          tag: "v2.7.0",
           date: "2026-12-14",
           items: [
-            "Умный OTA-обновлятор с ABI и докачкой: автоматически подбирает лёгкий APK под процессор устройства (arm64-v8a ~38.3 МБ / armeabi-v7a ~37.3 МБ), проверяет SHA-256 и поддерживает докачку по HTTP Range",
+            "Умный OTA-обновлятор с ABI и докачкой: автоматически подбирает лёгкий APK под процессор устройства (arm64-v8a ~39.0 МБ / armeabi-v7a ~38.0 МБ), проверяет SHA-256 и поддерживает докачку по HTTP Range",
             "Интерактивный 3D-обзор значков в профилях: нажимайте на любой значок в ленте «Все значки профиля» для мгновенного переключения 3D-карточки, свечения и описания прямо в шторке",
             "Быстрый «Обзор непрочитанных» без прочтения: долгое нажатие на чип «Непрочитанные» открывает превью всех непрочитанных диалогов с копированием текста и переходом без отправки отметки прочтения + живой счётчик на чипе «Огоньки»",
             "Очистка Сейфа медиа и полный бэкап настроек: удаление старых вложений (>14 дн.) или полная очистка Сейфа прямо в Анти-удалении Pro, а экспорт/импорт JSON теперь сохраняет все параметры тем, пузырей, шрифтов и приватности"
@@ -307,6 +317,10 @@
     },
     hergram: {
       id: "hergram",
+      official: true,
+      trust: "official",
+      isCommunity: false,
+      authorHandle: "dlz10",
       category: "messenger",
       name: "HerGram",
       base: "Telegram Android",
@@ -426,31 +440,35 @@
     },
     hertok: {
       id: "hertok",
+      official: true,
+      trust: "official",
+      isCommunity: false,
+      authorHandle: "dlz10",
       category: "media",
       name: "HerTok",
       base: "TikTok 48.0.3",
       baseVersion: "48.0.3",
-      version: "2.4.8",
+      version: "3.0.0",
       packageName: "com.zhiliaoapp.musically",
       minAndroid: "Android 6.0+ · arm64",
-      sizeMb: "486.8 МБ",
-      publishedAt: "2026-12-14",
+      sizeMb: "487.3 МБ",
+      publishedAt: "2026-12-21",
       available: true,
       statusType: "available",
-      statusLabel: "v2.4.8 · Скачать",
+      statusLabel: "v3.0.0 · Скачать",
       icon: "assets/icons/icon_hertok.svg",
-      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v2.4.8/HerTok.apk",
+      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v3.0.0/HerTok.apk",
       mirrorUrl: "",
       repoUrl: "https://github.com/10dlz/HerTok",
       telegramUrl: "https://t.me/HerT0k",
       telegramLabel: "@HerT0k",
-      sha256: "4abee8e5f31ca56273b9458f3a30e96efc8e7722383f26220513bf8f8412bde2",
-      shortDesc: "Мод TikTok 48.0.3: единый дизайн в 3 стилях (Material You 3 Expressive, iOS 26 Liquid Glass и Минимал), точные даты видео и X-Ray, OTA-центр с SHA-256, живой ambilight, рамки аватара, 24 значка, история с обложками и Авто-огоньки.",
-      tags: ["TikTok 48.0.3", "486.8 МБ", "com.zhiliaoapp.musically"],
+      sha256: "d004548d716169aa2268396af62d604e349cf75c651bcf4a77ff8f69d24f70e9",
+      shortDesc: "Крупное обновление TikTok 48.0.3: система плагинов HerPlugin (.htp/.htjs/.htui + 7 встроенных модулей), живой iOS 26 Liquid Glass и статичный Material You, 8 иконок, сброс «Как оригинальный TikTok», мгновенный профиль, защита входа и надёжные удалённые ЛС.",
+      tags: ["TikTok 48.0.3", "487.3 МБ", "Плагины", "com.zhiliaoapp.musically"],
       features: [
-        { title: "Material You 3 Expressive, Bento и 10 форм", text: "Hero-карточка с радиальным свечением и статус-плитками, Bento-сетка 2×2, Android 16 ExpressiveSlider, 14 палитр + спектр + быстрая смена Светлая/Тёмная/AMOLED в шапке и 10 форм аватарок." },
-        { title: "Авто-огоньки по расписанию HH:MM", text: "Точный выбор времени через плавное 24ч колесо и пресеты, выбор дней недели Пн–Вс, режимы По времени / До сгорания / Оба, фоновый AlarmManager, фильтры твоих стикеров и превью чата dlz10.xyz («АГАНЕК!!»)." },
-        { title: "Панель iPhone Liquid Glass и без знака", text: "Стеклянная капсула iOS 26 (+ Split, Material 3 и Компакт) с живым превью, скачивание 1080p/MP3 без водяного знака, Ghost-невидимка и редактор экрана v3." }
+        { title: "Платформа плагинов HerPlugin (.htp / .htjs / .htui)", text: "Компилируемые DEX-плагины (.htp), скрипты прямо на телефоне (.htjs), пакеты стилей (.htui), онлайн-каталог и 7 рабочих встроенных модулей: снятие запрета скриншотов, массовое скачивание профиля, сохранение медиа/ГС ЛС, Motion Blur, чистый экран, стиль удалённых ЛС и фиксер 48.0.3." },
+        { title: "iOS 26 Liquid Glass vs Pixel Material You + 8 иконок", text: "Асинхронный PixelCopy и скролл-перелив в Liquid Glass, статичный скруглённый док Monet Material You, сброс «Как оригинальный TikTok» в 1 клик и 8 вариаций фирменной иконки в Studio." },
+        { title: "Мгновенный профиль, защита входа и удалённые ЛС", text: "Асинхронная индексация профиля без лагов, «Безопасный вход» без сброса аккаунта и перехват удалённых сообщений из локальной IM-базы (серый цвет + векторная корзинка)." }
       ],
       screens: [
         { src: "assets/screens/hertok_studio.png?v=3", title: "HerTok Studio v2.4 и Bento 2×2" },
@@ -460,6 +478,17 @@
         { src: "assets/screens/hertok_dock.png?v=3", title: "Нижняя панель iPhone Liquid Glass" }
       ],
       changelog: [
+        {
+          "tag": "v3.0.0",
+          "date": "2026-12-21",
+          "items": [
+            "Clean-room платформа плагинов HerPlugin (0% чужого кода): форматы .htp (DexClassLoader + CLI SDK), .htjs (скрипты с редактором прямо в приложении) и .htui (пакеты стилей), изоляция сбоев, живой журнал и онлайн-каталог herstore.pages.dev/hertok/plugins.json",
+            "7 рабочих встроенных модулей: обход запрета скриншотов, массовое скачивание профиля, сохранение медиа и голосовых из ЛС, Motion Blur ленты, чистый экран и шрифты, стиль удалённых ЛС (серый + корзинка) и фиксер TikTok 48.0.3",
+            "Настоящий iOS 26 Liquid Glass (асинхронный PixelCopy для SurfaceView и перелив капсулы при скролле) vs статичный скруглённый Pixel Material You (Monet от обоев Android 12+) + кнопка «Как оригинальный TikTok» в 1 клик",
+            "Обновлённая основная иконка и 8 вариаций в Studio (Classic Violet, Liquid Sapphire, Titanium Matte, Crimson Velvet, Sunset Bronze, Arctic Ceramic, Cyber Azure, Obsidian Gold)",
+            "Мгновенное открытие профиля (асинхронная индексация, быстрый путь значков и ограниченный обход акцента), защита входа в Google/аккаунт («Безопасный вход» с автопаузой региона) и надёжные удалённые ЛС (перехват LX/0owE;->LIZJ с чтением реального текста из IM-базы)"
+          ]
+        },
         {
           "tag": "v2.4.8",
           "date": "2026-12-14",
@@ -634,6 +663,10 @@
     },
     hertube: {
       id: "hertube",
+      official: true,
+      trust: "official",
+      isCommunity: false,
+      authorHandle: "dlz10",
       category: "media",
       name: "HerTube",
       base: "YouTube Натив · Media3",
@@ -697,34 +730,48 @@
     },
     herlauncher: {
       id: "herlauncher",
+      official: true,
+      trust: "official",
+      isCommunity: false,
+      authorHandle: "dlz10",
       category: "system",
       name: "HerLauncher",
       base: "Pixel Style · Android 13",
       baseVersion: "Android 13",
-      version: "1.3.0",
+      version: "1.4.0",
       packageName: "com.herlauncher.app",
       minAndroid: "Android 8.0+",
-      sizeMb: "1.62 МБ",
-      publishedAt: "2026-12-10",
+      sizeMb: "2.06 МБ",
+      publishedAt: "2026-12-21",
       available: true,
       statusType: "available",
-      statusLabel: "v1.3.0 · Скачать",
+      statusLabel: "v1.4.0 · Скачать",
       icon: "assets/icons/icon_herlauncher.svg",
       apkUrl: "https://herstore.pages.dev/download/HerLauncher.apk",
       mirrorUrl: "",
       repoUrl: "https://github.com/10dlz/HerLauncher",
       telegramUrl: "https://t.me/HerDlz10",
       telegramLabel: "@HerDlz10",
-      sha256: "86c909888effb8fcda30572539d4906550bd922d6262d1464760413c9a38a226",
-      shortDesc: "Лаунчер в стиле Pixel: кастомная глава и левая смарт-страница с плеером, тумблерами и заметкой, Liquid Glass для панелей и папок, биометрия для скрытых приложений и GPU-параллакс.",
-      tags: ["Android 13", "1.62 МБ", "com.herlauncher.app"],
+      sha256: "4a475e88d462de9d5064990214828614ed242f57aaced9dbd18cf8ab4a6c51d9",
+      shortDesc: "Лаунчер в стиле Pixel: ИИ-ассистент Котик HerMax (Qwen 3.5, свой ключ и пробный режим), кастомная глава и левая смарт-страница с плеером, Liquid Glass для панелей и папок, биометрия и GPU-параллакс.",
+      tags: ["Android 13", "2.06 МБ", "com.herlauncher.app"],
       features: [
+        { title: "ИИ-ассистент Котик HerMax (Qwen 3.5)", text: "Фирменный котик HerMax в стеклянной капсуле со светящейся рамкой открывает приложения по голосу и сленгу, включает фонарик, работает из коробки в пробном режиме и поддерживает свой ключ Qwen 3.5." },
         { title: "Кастомная глава и Смарт-хаб слева", text: "4 стиля верхней главы Material You (включая Expressive и мини-плеер), а слева от рабочего стола — живой плеер, фонарик, быстрые панели, ОЗУ/хранилище и заметка." },
-        { title: "Умный поиск, категории и биометрия", text: "Плавающие категории, поиск контактов и разделов настроек, конвертер единиц, защита скрытых приложений отпечатком/PIN и скрытый доступ по кодовому слову." },
-        { title: "Liquid Glass 2.0, GPU-параллакс и OTA", text: "Жидкое стекло в доке, виджетах и папках, параллакс обоев 120 Гц, свайп вверх по любой иконке, закреплённые ярлыки, тема по расписанию и загрузка APK с SHA-256." }
+        { title: "Liquid Glass 2.0, поиск и биометрия", text: "Жидкое стекло в доке, виджетах и папках, параллакс обоев 120 Гц, защита скрытых приложений отпечатком/PIN, свайп вверх по иконке, закреплённые ярлыки и OTA-загрузка с SHA-256." }
       ],
       screens: [],
       changelog: [
+        {
+          tag: "v1.4.0",
+          date: "2026-12-21",
+          items: [
+            "ИИ-ассистент Котик HerMax: фирменный котик над стеклянной капсулой ввода, светящаяся Liquid Glass рамка экрана, реакции котика на голос/ожидание/открытие, звук «Мяу!» и пузыри сообщений с копированием, озвучкой TTS и разворачиванием",
+            "Запуск приложений и инструментов: понимает русский сленг и падежи («открой телегу», «открой хермакс», «открой камеру»), включает фонарик, панели Wi-Fi/Bluetooth/громкости и работает в офлайн-фоллбэке",
+            "Qwen 3.5 по умолчанию и свой API-ключ: пресеты Qwen 3.5 Flash / Plus / 35B / 27B / 9B для OpenRouter, Alibaba DashScope и своего OpenAI Base URL",
+            "Пробный период из коробки: 30 бесплатных запросов к Qwen через защищённый бэкенд HerStore без ввода ключа, плюс голосовой ввод речи (ru-RU) прямо внутри оверлея и быстрый свайп-триггер"
+          ]
+        },
         {
           tag: "v1.3.0",
           date: "2026-12-10",
@@ -769,9 +816,9 @@
         }
       ],
       installSteps: [
-        "Скачайте HerLauncher.apk (1.62 МБ) с HerStore и разрешите установку из этого источника.",
+        "Скачайте HerLauncher.apk (2.06 МБ) с HerStore и разрешите установку из этого источника.",
         "Откройте HerLauncher и в настройках лаунчера нажмите на верхний баннер «Завершите настройку», чтобы выбрать HerLauncher главным экраном по умолчанию.",
-        "Откройте раздел «Обои и стиль» для настройки стеклянного дока, формы иконок и палитры Material You."
+        "Нажмите на котика HerMax или микрофон в нижней панели — ассистент сразу готов в пробном режиме (Qwen 3.5 / свой ключ настраиваются в разделе «Котик HerMax · ИИ»)."
       ]
     }
   };
@@ -898,10 +945,34 @@
     }
   }
 
+  const OFFICIAL_IDS = new Set(["hermax", "hergram", "hertok", "hertube", "herlauncher"]);
+  let communityLoaded = false;
+  let communityLoading = true;
+  let pendingOpenModId = "";
+
+  function showUnverifiedMods() {
+    try { return localStorage.getItem("herstore_show_unverified") === "1"; } catch (_) { return false; }
+  }
+  function setShowUnverifiedMods(enabled) {
+    try { localStorage.setItem("herstore_show_unverified", enabled ? "1" : "0"); } catch (_) {}
+  }
+
+  function communityMonogramHtml(app) {
+    const ch = escapeHtml(String((app && app.name) || "M").trim().charAt(0).toUpperCase() || "M");
+    return `<span class="community-icon-fallback" aria-hidden="true">${ch}</span>`;
+  }
+
   function appIconHtml(app, cls, size) {
     const ui = window.HSUI;
-    const inner = ui ? ui.iconSvg(app.id) : `<img src="${escapeHtml(app.icon)}" alt="" width="${size}" height="${size}" />`;
-    return `<span class="${cls} hs-icon" role="img" aria-label="${escapeHtml(app.name)}" style="view-transition-name: icon-${escapeHtml(app.id)}">${inner}</span>`;
+    const isBuiltIn = app && OFFICIAL_IDS.has(app.id) && !app.isCommunity;
+    if (isBuiltIn && ui && ui.iconSvg) {
+      return `<span class="${cls} hs-icon" role="img" aria-label="${escapeHtml(app.name)}" style="view-transition-name: icon-${escapeHtml(app.id)}">${ui.iconSvg(app.id)}</span>`;
+    }
+    const safeSrc = app && typeof app.icon === "string" && (/^(assets\/|https:\/\/)/i.test(app.icon)) ? app.icon : "";
+    const inner = safeSrc
+      ? `${communityMonogramHtml(app)}<img src="${escapeHtml(safeSrc)}" alt="" width="${size}" height="${size}" data-fallback-icon />`
+      : communityMonogramHtml(app);
+    return `<span class="${cls} hs-icon hs-icon-community" role="img" aria-label="${escapeHtml((app && app.name) || "Мод")}" style="position:relative;overflow:hidden;">${inner}</span>`;
   }
 
   let lastCatalogIds = "";
@@ -914,28 +985,179 @@
     herlauncher: { category: 'Система', caption: 'Лаунчер Pixel · Monet и Icon Packs', motif: 'home' }
   };
 
+  function getAppPresentation(app) {
+    if (app && APP_PRESENTATION[app.id]) return APP_PRESENTATION[app.id];
+    const cats = {
+      messenger: { category: "Мессенджер", motif: "send" },
+      media: { category: "Медиа", motif: "play" },
+      system: { category: "Система", motif: "home" },
+      other: { category: "От автора", motif: "spark" }
+    };
+    const c = (app && cats[app.category]) || cats.other;
+    const handle = (app && app.authorHandle) ? `@${app.authorHandle}` : "автор";
+    return {
+      category: c.category,
+      caption: `${(app && app.base) || "Android"} · От ${handle}`,
+      motif: c.motif
+    };
+  }
+
+  function trustPillHtml(app) {
+    const trust = (app && app.trust) || (app && !app.isCommunity ? "official" : "unverified");
+    if (trust === "official") {
+      return `<span class="trust-pill is-official" title="Официальная сборка с галочкой">${svgIcon("verifiedCheck", 13)}<span>Официальный ✓</span></span>`;
+    }
+    if (trust === "community_verified") {
+      return `<span class="trust-pill is-community-verified" title="Сторонний мод проверен без вирусов">${svgIcon("shieldCheck", 13)}<span>Неофициальный · без вирусов</span></span>`;
+    }
+    return `<span class="trust-pill is-unverified" title="Не проверен — возможны вирусы">${svgIcon("alertTriangle", 13)}<span>Не проверен · риск вирусов</span></span>`;
+  }
+
+  function allCatalogItems() {
+    const rank = { official: 0, community_verified: 1, unverified: 2 };
+    return Object.values(APPS).sort((a, b) => {
+      const aOff = a.trust === "official" && OFFICIAL_IDS.has(a.id) ? 0 : 1;
+      const bOff = b.trust === "official" && OFFICIAL_IDS.has(b.id) ? 0 : 1;
+      if (aOff !== bOff) return aOff - bOff;
+      const ra = rank[a.trust] ?? 9;
+      const rb = rank[b.trust] ?? 9;
+      if (ra !== rb) return ra - rb;
+      if (a.isCommunity && b.isCommunity) return (b.updatedAt || 0) - (a.updatedAt || 0);
+      return 0;
+    });
+  }
+
+  function bindFallbackIcons(root) {
+    if (!root) return;
+    root.querySelectorAll("img[data-fallback-icon]").forEach((img) => {
+      img.style.position = "relative";
+      img.style.zIndex = "1";
+      img.addEventListener("error", () => { img.remove(); }, { once: true });
+    });
+  }
+
+  function syncCommunityBanner(allApps, showUnverified) {
+    const banner = document.getElementById("communityBanner");
+    if (!banner) return;
+    const unverifiedCount = allApps.filter((a) => a.trust === "unverified").length;
+    const communityCount = allApps.filter((a) => a.isCommunity || a.trust !== "official").length;
+
+    if (showUnverified) {
+      banner.className = "community-banner is-warning";
+      banner.innerHTML = `
+        <div class="community-banner-copy">
+          ${svgIcon("alertTriangle", 20)}
+          <div>
+            <div class="community-banner-title">Включён показ непроверенных модов сторонних авторов (${unverifiedCount})</div>
+            <div class="community-banner-sub">Эти APK не проверялись — в них могут быть вирусы или вредоносный код. Проверяйте файлы перед установкой.</div>
+          </div>
+        </div>
+        <div class="community-banner-actions">
+          <button type="button" class="m3-btn m3-btn-tonal" id="bannerHideUnverifiedBtn">Скрыть непроверенные</button>
+          <a class="m3-btn m3-btn-outlined" href="#settings">Настройки</a>
+        </div>
+      `;
+      banner.classList.remove("hidden");
+      banner.querySelector("#bannerHideUnverifiedBtn")?.addEventListener("click", () => {
+        setShowUnverifiedMods(false);
+        renderCatalog();
+        showSnackbar("Непроверенные моды скрыты");
+      });
+      return;
+    }
+
+    if (unverifiedCount > 0 || currentFilter === "community" || communityCount > 0) {
+      const subText = unverifiedCount > 0
+        ? `Скрыто непроверенных модов от других авторов: ${unverifiedCount} (могут содержать вирусы). Включите их в Настройках, если доверяете источнику.`
+        : `В каталоге есть официальные сборки с галочкой @dlz10 и моды сообщества: проверенные без вирусов и непроверенные (скрыты до включения в Настройках).`;
+      banner.className = "community-banner";
+      banner.innerHTML = `
+        <div class="community-banner-copy">
+          ${svgIcon("shieldCheck", 20)}
+          <div>
+            <div class="community-banner-title">Моды сторонних авторов и защита</div>
+            <div class="community-banner-sub">${escapeHtml(subText)}</div>
+          </div>
+        </div>
+        <div class="community-banner-actions">
+          <a class="m3-btn m3-btn-tonal" href="#settings">Настройки показа</a>
+          <button type="button" class="m3-btn m3-btn-outlined" id="bannerAddModBtn">+ Добавить свой мод</button>
+        </div>
+      `;
+      banner.classList.remove("hidden");
+      banner.querySelector("#bannerAddModBtn")?.addEventListener("click", () => openModFormDialog());
+      return;
+    }
+
+    banner.classList.add("hidden");
+    banner.innerHTML = "";
+  }
+
   function renderCatalog() {
     document.querySelectorAll('[data-release-label]').forEach(label=>{
       const app=APPS[label.dataset.releaseLabel];
       if(app)label.textContent='v'+app.version;
     });
-    const list = Object.values(APPS).filter((app) => {
-      if (currentFilter !== "all" && app.category !== currentFilter) return false;
+    const showUnverified = showUnverifiedMods();
+    const allApps = allCatalogItems();
+    const visibleUniverse = allApps.filter((app) => app.trust !== "unverified" || showUnverified);
+
+    const filterCounts = {
+      all: visibleUniverse.length,
+      official: visibleUniverse.filter((a) => a.trust === "official" || (!a.isCommunity && a.official !== false)).length,
+      community: visibleUniverse.filter((a) => Boolean(a.isCommunity || a.trust !== "official")).length,
+      messenger: visibleUniverse.filter((a) => a.category === "messenger").length,
+      media: visibleUniverse.filter((a) => a.category === "media").length,
+      system: visibleUniverse.filter((a) => a.category === "system").length
+    };
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      const f = btn.getAttribute("data-filter");
+      const cnt = btn.querySelector(".chip-count");
+      if (cnt && Object.prototype.hasOwnProperty.call(filterCounts, f)) {
+        cnt.textContent = String(filterCounts[f]);
+      }
+    });
+
+    syncCommunityBanner(allApps, showUnverified);
+
+    const list = visibleUniverse.filter((app) => {
+      if (currentFilter === "official") {
+        if (!(app.trust === "official" || (!app.isCommunity && app.official !== false))) return false;
+      } else if (currentFilter === "community") {
+        if (!(app.isCommunity || app.trust !== "official")) return false;
+      } else if (currentFilter !== "all" && app.category !== currentFilter) {
+        return false;
+      }
       if (currentQuery) {
-        const hay = `${app.name} ${app.base} ${app.packageName} ${app.shortDesc}`.toLowerCase();
+        const hay = `${app.name} ${app.base} ${app.packageName} ${app.shortDesc} ${app.authorHandle || ""}`.toLowerCase();
         if (!hay.includes(currentQuery)) return false;
       }
       return true;
     });
 
     emptySearch.classList.toggle("hidden", list.length > 0);
+    if (list.length === 0 && emptySearch) {
+      const titleEl = emptySearch.querySelector(".empty-title");
+      const subEl = emptySearch.querySelector(".empty-sub");
+      const hiddenUnverified = allApps.filter((a) => a.trust === "unverified").length;
+      if (currentFilter === "community" && !currentQuery) {
+        if (titleEl) titleEl.textContent = "Пока нет видимых модов от авторов";
+        if (subEl) subEl.textContent = hiddenUnverified > 0 && !showUnverified
+          ? `Непроверенные моды (${hiddenUnverified}) сейчас скрыты — включите их отображение в Настройках или добавьте свой мод.`
+          : "Станьте первым автором — нажмите «Добавить мод», чтобы опубликовать сборку.";
+      } else {
+        if (titleEl) titleEl.textContent = "Ничего не нашлось";
+        if (subEl) subEl.textContent = "Попробуйте другой запрос или сбросьте фильтр.";
+      }
+    }
+
     const resultCount = document.getElementById("catalogResultCount");
     if (resultCount) resultCount.textContent = `${list.length} ${plural(list.length, ["приложение", "приложения", "приложений"])}`;
     const clearButton = document.getElementById("clearSearchBtn");
     if (clearButton) clearButton.hidden = !currentQuery;
 
     const ids = list.map((a) => a.id).join("|");
-    const sig = list.map((a) => [a.id, a.version, a.statusLabel, a.apkUrl, a.shortDesc, a.sizeMb, a.tags.join(",")].join("~")).join("|");
+    const sig = list.map((a) => [a.id, a.version, a.trust, a.statusLabel, a.apkUrl, a.shortDesc, a.sizeMb, a.authorHandle, a.checkedAt, (a.tags || []).join(",")].join("~")).join("|") + `::u=${showUnverified ? 1 : 0}`;
     if (ids === lastCatalogIds && sig === lastCatalogSig && appsGrid.childElementCount === list.length) return;
     const sameSet = ids === lastCatalogIds && appsGrid.childElementCount === list.length;
     lastCatalogIds = ids;
@@ -945,13 +1167,16 @@
 
     list.forEach((app, index) => {
       const card = document.createElement("article");
-      card.className = `surface-card app-card ${app.apkUrl ? "is-available" : ""} clickable${sameSet ? " no-enter" : ""}`;
+      const trust = app.trust || (app.isCommunity ? "unverified" : "official");
+      card.className = `surface-card app-card ${app.apkUrl ? "is-available" : ""} ${trust === "unverified" ? "is-unverified" : ""} clickable${sameSet ? " no-enter" : ""}`;
       card.setAttribute("data-app-card", app.id);
+      card.setAttribute("data-trust", trust);
       card.setAttribute("data-motion-scene", "");
       card.style.setProperty("--i", String(index));
 
-      const presentation=APP_PRESENTATION[app.id];
-      const metaPills = [app.minAndroid,app.sizeMb]
+      const presentation = getAppPresentation(app);
+      const metaPills = [app.minAndroid, app.sizeMb]
+        .filter(Boolean)
         .map((tag) => `<span class="meta-pill">${escapeHtml(tag)}</span>`)
         .join("");
 
@@ -965,25 +1190,40 @@
         : "";
 
       const actionButtons = app.apkUrl
-        ? `
-          <a class="m3-btn m3-btn-filled grow" href="${escapeHtml(app.apkUrl)}" download data-stop-card>
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11" /><path d="m7 10 5 5 5-5" /><path d="M5 20h14" /></svg>
-            <span>Скачать APK</span>
-          </a>
-          <a class="m3-btn m3-btn-tonal" href="#app=${escapeHtml(app.id)}" data-stop-card>Подробнее</a>
-          ${repoButton}
-        `
+        ? (trust === "unverified"
+            ? `
+              <a class="m3-btn m3-btn-tonal grow" href="#app=${escapeHtml(app.id)}" data-stop-card>Подробнее и риск</a>
+              <a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.apkUrl)}" target="_blank" rel="noopener noreferrer" download data-stop-card>APK (риск)</a>
+              ${repoButton}
+            `
+            : `
+              <a class="m3-btn m3-btn-filled grow" href="${escapeHtml(app.apkUrl)}" download data-stop-card>
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11" /><path d="m7 10 5 5 5-5" /><path d="M5 20h14" /></svg>
+                <span>Скачать APK</span>
+              </a>
+              <a class="m3-btn m3-btn-tonal" href="#app=${escapeHtml(app.id)}" data-stop-card>Подробнее</a>
+              ${repoButton}
+            `)
         : `
           <button class="m3-btn m3-btn-tonal grow" type="button" data-open-app="${escapeHtml(app.id)}">Подробнее · ${escapeHtml(app.sizeMb)}</button>
-          <a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.telegramUrl)}" target="_blank" rel="noopener noreferrer" data-stop-card>${escapeHtml(app.telegramLabel || "Telegram")}</a>
+          <a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.telegramUrl || "#")}" target="_blank" rel="noopener noreferrer" data-stop-card>${escapeHtml(app.telegramLabel || "Telegram")}</a>
           ${repoButton}
         `;
+
+      const authorHandle = app.authorHandle || (app.isCommunity ? "unknown" : "dlz10");
+      const authorBlock = app.isCommunity
+        ? authorHtml(authorHandle, app.authorName, app.authorAvatar)
+        : authorHtml("dlz10");
+
+      const riskStrip = trust === "unverified"
+        ? `<div class="card-risk-note">${svgIcon("alertTriangle", 14)}<span>Не проверен · сторонний APK может содержать вирусы</span></div>`
+        : "";
 
       card.innerHTML = `
         <div class="app-card-top">
           <span class="app-cover-category">${escapeHtml(presentation.category)}</span>
           ${appIconHtml(app, "app-icon", 64)}
-          <span class="status-badge ${escapeHtml(app.statusType)}">${escapeHtml(app.statusLabel)}</span>
+          <span class="status-badge ${escapeHtml(app.statusType || "available")}">${escapeHtml(app.statusLabel || ("v" + app.version))}</span>
           <span class="app-cover-motif" aria-hidden="true">${svgIcon(presentation.motif,100)}</span>
           <span class="card-art" aria-hidden="true"><span></span><span></span><span></span></span>
         </div>
@@ -992,8 +1232,11 @@
         <div class="app-title-wrap">
           <h3 class="app-name"><a href="#app=${escapeHtml(app.id)}" data-stop-card>${escapeHtml(app.name)}</a></h3>
           <div class="app-caption">${escapeHtml(presentation.caption)}</div>
-          <div class="app-base">${escapeHtml(app.base)} · ${authorHtml("dlz10")}</div>
+          <div class="app-base">${escapeHtml(app.base)} · ${authorBlock}</div>
+          ${trustPillHtml(app)}
         </div>
+
+        ${riskStrip}
 
         <p class="app-desc">${escapeHtml(app.shortDesc)}</p>
 
@@ -1010,6 +1253,7 @@
 
       appsGrid.appendChild(card);
     });
+    bindFallbackIcons(appsGrid);
   }
 
   const ICON_PATHS = {
@@ -1028,7 +1272,13 @@
     send: '<path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/>',
     play: '<rect x="3" y="3" width="18" height="18" rx="6"/><path d="m10 8 6 4-6 4V8Z"/>',
     home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z"/>',
-    share: '<path d="M12 16V3m-4 4 4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>'
+    share: '<path d="M12 16V3m-4 4 4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
+    verifiedCheck: '<path d="M12 2 14.9 4.2l3.6-.3 1.1 3.4 3 2-1.1 3.4 1.1 3.4-3 2-1.1 3.4-3.6-.3L12 22l-2.9-2.2-3.6.3-1.1-3.4-3-2 1.1-3.4-1.1-3.4 3-2 1.1-3.4 3.6.3L12 2Z" fill="currentColor" stroke="none"/><path d="m8.8 12.2 2.2 2.2 4.4-4.4" stroke="var(--md-on-primary)" stroke-width="2.2"/>',
+    shieldCheck: '<path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.4 7.5 9.5 4.4-1.1 7.5-4.9 7.5-9.5V6L12 3z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
+    alertTriangle: '<path d="M10.3 3.9 1.8 18.5a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+    trash: '<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>'
   };
 
   function svgIcon(name, size) {
@@ -1048,6 +1298,21 @@
   function renderDetail(appId) {
     const app = APPS[appId];
     if (!app) {
+      if (communityLoading && /^mod-/i.test(String(appId || ""))) {
+        pendingOpenModId = appId;
+        catalogView.classList.add("hidden");
+        detailView.classList.remove("hidden");
+        detailView.innerHTML = `
+          <div class="back-row"><button class="m3-btn m3-btn-text back-btn" type="button" id="backToCatalogLoading">${svgIcon("back", 18)}<span>Назад в каталог</span></button></div>
+          <div class="surface-card detail-hero-card" aria-busy="true">
+            <span class="skeleton skeleton-line w-40"></span>
+            <span class="skeleton skeleton-line w-70"></span>
+            <span class="skeleton skeleton-line w-70"></span>
+          </div>
+        `;
+        document.getElementById("backToCatalogLoading")?.addEventListener("click", () => { window.location.hash = "#/"; });
+        return;
+      }
       showCatalog();
       return;
     }
@@ -1082,19 +1347,29 @@
       ? app.variants.map((v) => `<a class="m3-btn m3-btn-tonal" href="${escapeHtml(v.apkUrl)}" download>${svgIcon("download", 16)}<span>${escapeHtml(v.label)}</span></a>`).join("\n        ")
       : "";
     const mirrorLabel = (app.mirrorUrl || "").includes("github.com") ? "Зеркало GitHub" : "Зеркало Firebase";
+    const downloadPrimaryLabel = app.isCommunity
+      ? (app.trust === "unverified"
+          ? `Скачать APK на свой риск (${escapeHtml(app.sizeMb)})`
+          : `Скачать APK · ${escapeHtml(app.sizeMb)}`)
+      : `Скачать APK — для всех (64+32 bit · ${escapeHtml(app.sizeMb)})`;
+    const vtButtonHtml = app.virusTotalUrl
+      ? `<a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.virusTotalUrl)}" target="_blank" rel="noopener noreferrer">Отчёт VirusTotal</a>`
+      : "";
     const actionsHtml = app.apkUrl
       ? `
-        <a class="m3-btn m3-btn-filled m3-btn-lg" href="${escapeHtml(app.apkUrl)}" download>${svgIcon("download", 18)}<span>Скачать APK — для всех (64+32 bit · ${escapeHtml(app.sizeMb)})</span></a>
+        <a class="m3-btn ${app.trust === "unverified" ? "m3-btn-danger" : "m3-btn-filled"} m3-btn-lg" href="${escapeHtml(app.apkUrl)}" ${app.isCommunity ? 'target="_blank" rel="noopener noreferrer"' : ""} download>${svgIcon("download", 18)}<span>${downloadPrimaryLabel}</span></a>
         ${variantsHtml}
         ${(app.id === "hergram" || app.id === "hertok") ? `<a class="m3-btn m3-btn-tonal" href="#${escapeHtml(app.id)}-badges">Активировать код значка</a>` : ""}
         ${app.mirrorUrl ? `<a class="m3-btn m3-btn-tonal" href="${escapeHtml(app.mirrorUrl)}" target="_blank" rel="noopener noreferrer" download>${mirrorLabel}</a>` : ""}
+        ${vtButtonHtml}
         ${repoBtnHtml}
-        <a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.telegramUrl)}" target="_blank" rel="noopener noreferrer">Telegram ${escapeHtml(app.telegramLabel || "")}</a>
+        ${app.telegramUrl ? `<a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.telegramUrl)}" target="_blank" rel="noopener noreferrer">Telegram ${escapeHtml(app.telegramLabel || "")}</a>` : ""}
       `
       : `
         <button class="m3-btn m3-btn-tonal" type="button" disabled>Ожидает загрузки APK (${escapeHtml(app.sizeMb)})</button>
+        ${vtButtonHtml}
         ${repoBtnHtml}
-        <a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.telegramUrl)}" target="_blank" rel="noopener noreferrer">Канал ${escapeHtml(app.telegramLabel || "")}</a>
+        ${app.telegramUrl ? `<a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.telegramUrl)}" target="_blank" rel="noopener noreferrer">Канал ${escapeHtml(app.telegramLabel || "")}</a>` : ""}
       `;
 
     const stats = [
@@ -1168,18 +1443,31 @@
         </ol>
       `;
     } else if (currentDetailTab === "install") {
+      const shaBlock = app.sha256
+        ? `
+          <div class="sha-box">
+            <div>
+              <div class="stat-label">Контрольная сумма SHA-256 (<code>${escapeHtml(app.packageName)}</code>)</div>
+              <div class="sha-value mono">${escapeHtml(app.sha256)}</div>
+            </div>
+            <button class="m3-btn m3-btn-tonal" type="button" id="copyDetailShaBtn">${svgIcon("copy", 17)}<span>Копировать SHA-256</span></button>
+          </div>
+        `
+        : `
+          <div class="sha-box">
+            <div>
+              <div class="stat-label">Контрольная сумма SHA-256</div>
+              <div class="info-text" style="margin:4px 0 0;">Автор не указал SHA-256 для этой сборки — перед установкой обязательно проверьте скачанный APK на вирусы.</div>
+            </div>
+            ${app.virusTotalUrl ? `<a class="m3-btn m3-btn-tonal" href="${escapeHtml(app.virusTotalUrl)}" target="_blank" rel="noopener noreferrer">Открыть VirusTotal</a>` : ""}
+          </div>
+        `;
       panelHtml = `
         <h3>Установка</h3>
         <ol class="plain-list">
-          ${app.installSteps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}
+          ${(app.installSteps || []).map((step) => `<li>${escapeHtml(step)}</li>`).join("")}
         </ol>
-        <div class="sha-box">
-          <div>
-            <div class="stat-label">Контрольная сумма SHA-256 (<code>${escapeHtml(app.packageName)}</code>)</div>
-            <div class="sha-value mono">${escapeHtml(app.sha256)}</div>
-          </div>
-          <button class="m3-btn m3-btn-tonal" type="button" id="copyDetailShaBtn">${svgIcon("copy", 17)}<span>Копировать SHA-256</span></button>
-        </div>
+        ${shaBlock}
       `;
     } else if (currentDetailTab === "reviews") {
       panelHtml = reviewsPanelHtml(app);
@@ -1187,6 +1475,72 @@
 
     const prevTabs = detailView.querySelector(".detail-tabs");
     const prevTabsScroll = isRerender && prevTabs ? prevTabs.scrollLeft : 0;
+    const presentation = getAppPresentation(app);
+    const authorHandle = app.authorHandle || (app.isCommunity ? "unknown" : "dlz10");
+    const authorBlock = app.isCommunity
+      ? authorHtml(authorHandle, app.authorName, app.authorAvatar)
+      : authorHtml("dlz10");
+    const me = getUser();
+    const isAdminUser = Boolean(me && me.handle === "dlz10");
+    const isOwnerUser = Boolean(me && app.isCommunity && me.handle === authorHandle);
+
+    let calloutHtml = "";
+    if (app.isCommunity || app.trust !== "official") {
+      const v = app.verification && typeof app.verification === "object" ? app.verification : null;
+      const verifyChips = v ? [
+        v.apk && v.apk.status === "ok" ? `<span class="verify-chip is-ok">${svgIcon("check", 13)}<span>${v.isZip ? "APK · ZIP/PK" : "APK проверен"}</span></span>` : "",
+        v.sha256 && v.sha256.status === "ok" ? `<span class="verify-chip is-ok">${svgIcon("check", 13)}<span>SHA-256 подтверждён</span></span>` : "",
+        v.virustotal && v.virustotal.status === "ok" ? `<span class="verify-chip is-ok">${svgIcon("shieldCheck", 13)}<span>${v.vtTotal ? `VT 0/${v.vtTotal}` : "VT отчёт файла"}</span></span>` : "",
+        v.virustotal && v.virustotal.status === "warn" && v.vtTotal ? `<span class="verify-chip is-warn">${svgIcon("alertTriangle", 13)}<span>VT ${v.vtMalicious}/${v.vtTotal}</span></span>` : "",
+        v.repoFullName ? `<span class="verify-chip is-ok">${svgIcon("check", 13)}<span>GitHub ${escapeHtml(v.repoFullName)}${v.repoStars ? ` · ★${v.repoStars}` : ""}</span></span>` : (v.source && v.source.status === "ok" ? `<span class="verify-chip is-ok">${svgIcon("check", 13)}<span>${escapeHtml(v.source.label)}</span></span>` : "")
+      ].filter(Boolean).join("") : "";
+      const verifyChipsHtml = verifyChips ? `<div class="verify-chips-row">${verifyChips}</div>` : "";
+      if (app.trust === "unverified") {
+        calloutHtml = `
+          <div class="trust-callout is-unverified">
+            <div class="trust-callout-head">${svgIcon("alertTriangle", 19)}<span>Непроверенный мод стороннего автора — возможны вирусы!</span></div>
+            <div class="trust-callout-text">Эта сборка добавлена пользователем <strong>@${escapeHtml(authorHandle)}</strong> и ещё не проходила ручную проверку администратора. Автопроверка подтверждает только формат ссылок, но не гарантирует отсутствие вредоносного кода — устанавливайте на свой риск.</div>
+            ${verifyChipsHtml}
+            ${app.virusTotalUrl ? `<div class="trust-callout-meta"><a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.virusTotalUrl)}" target="_blank" rel="noopener noreferrer">Проверить отчёт VirusTotal</a></div>` : ""}
+          </div>
+        `;
+      } else {
+        const checkedStr = app.checkedAt ? ` · дата проверки: ${new Date(app.checkedAt).toLocaleDateString("ru")}` : "";
+        calloutHtml = `
+          <div class="trust-callout is-community-verified">
+            <div class="trust-callout-head">${svgIcon("shieldCheck", 19)}<span>Неофициальный мод · Проверен без вирусов</span></div>
+            <div class="trust-callout-text">Сборка от стороннего автора <strong>@${escapeHtml(authorHandle)}</strong>${app.checkedBy ? ` проверена модератором @${escapeHtml(app.checkedBy)}` : ""}${checkedStr}. Это не официальная сборка @dlz10 — рекомендуется сверять SHA-256.${app.safetyNote ? `<br /><strong>Комментарий проверки:</strong> ${escapeHtml(app.safetyNote)}` : ""}</div>
+            ${verifyChipsHtml}
+            ${app.virusTotalUrl ? `<div class="trust-callout-meta"><a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.virusTotalUrl)}" target="_blank" rel="noopener noreferrer">Отчёт VirusTotal</a></div>` : ""}
+          </div>
+        `;
+      }
+    }
+
+    let moderationHtml = "";
+    if (app.isCommunity && (isAdminUser || isOwnerUser)) {
+      moderationHtml = `
+        <div class="moderation-box" id="modManageBox">
+          <h4>${isAdminUser ? "Модерация сборки (@dlz10)" : "Управление вашим модом"}</h4>
+          ${isAdminUser ? `
+            <input id="modSafetyNoteInput" class="m3-input" type="text" maxlength="240" value="${escapeHtml(app.safetyNote || "")}" placeholder="Комментарий проверки (напр. VirusTotal 0/64, подпись проверена)" style="margin-bottom:0;" />
+          ` : `<div class="info-text" style="margin:0;font-size:12px;">Если изменить ссылку на APK, версию или SHA-256, статус проверки автоматически сбросится на «Не проверен».</div>`}
+          <div class="moderation-actions">
+            ${isAdminUser ? `
+              <button type="button" class="m3-btn m3-btn-filled" data-mod-trust="community_verified">${svgIcon("shieldCheck", 16)}<span>Проверен без вирусов</span></button>
+              <button type="button" class="m3-btn m3-btn-tonal" data-mod-trust="official">${svgIcon("verifiedCheck", 16)}<span>Выдать галочку (Официальный)</span></button>
+              <button type="button" class="m3-btn m3-btn-outlined" data-mod-trust="unverified">${svgIcon("alertTriangle", 16)}<span>Снять проверку</span></button>
+            ` : ""}
+            <button type="button" class="m3-btn m3-btn-tonal" id="editModBtn">${svgIcon("edit", 15)}<span>Редактировать</span></button>
+            <button type="button" class="m3-btn m3-btn-danger" id="deleteModBtn">${svgIcon("trash", 15)}<span>Удалить</span></button>
+          </div>
+        </div>
+      `;
+    }
+
+    const dockIcon = app.isCommunity
+      ? appIconHtml(app, "dock-icon-el hs-icon", 42)
+      : `<span class="hs-icon" data-icon="${escapeHtml(app.id)}" aria-hidden="true"></span>`;
 
     detailView.innerHTML = `
       <div class="back-row">
@@ -1194,23 +1548,27 @@
         <button class="m3-btn m3-btn-tonal share-app-btn" type="button" data-share-app>${svgIcon('share',17)}<span>Поделиться</span></button>
       </div>
 
-      <article class="surface-card detail-hero-card ${isRerender ? "no-enter" : ""}" data-app-theme="${escapeHtml(app.id)}">
+      <article class="surface-card detail-hero-card ${isRerender ? "no-enter" : ""}" data-app-theme="${escapeHtml(app.id)}" data-trust="${escapeHtml(app.trust || "official")}">
         <div class="detail-hero">
           <div class="detail-identity">
             ${appIconHtml(app, "detail-icon", 96)}
             <div>
-              <span class="section-eyebrow">${escapeHtml(APP_PRESENTATION[app.id].category)} · HERSTORE</span>
+              <span class="section-eyebrow">${escapeHtml(presentation.category)} · ${app.isCommunity ? "МОД СООБЩЕСТВА" : "HERSTORE"}</span>
               <div class="detail-title-row">
                 <h1 class="detail-title">${escapeHtml(app.name)}</h1>
-                <span class="status-badge ${escapeHtml(app.statusType)}">${escapeHtml(app.statusLabel)}</span>
+                <span class="status-badge ${escapeHtml(app.statusType || "available")}">${escapeHtml(app.statusLabel || ("v" + app.version))}</span>
+                ${trustPillHtml(app)}
               </div>
-              <p class="detail-sub">${escapeHtml(app.base)} · ${escapeHtml(app.minAndroid)} · ${escapeHtml(app.packageName)} · Автор: ${authorHtml("dlz10")}</p>
+              <p class="detail-sub">${escapeHtml(app.base)} · ${escapeHtml(app.minAndroid)} · ${escapeHtml(app.packageName)} · Автор: ${authorBlock}</p>
             </div>
           </div>
 
           <p class="detail-summary">${escapeHtml(app.shortDesc)}</p>
           <div class="detail-actions">${actionsHtml}</div>
         </div>
+
+        ${calloutHtml}
+        ${moderationHtml}
 
         <div class="detail-stats">${statsHtml}</div>
       </article>
@@ -1219,11 +1577,12 @@
 
       <section id="detailPanel" class="surface-card detail-panel ${isSamePanel ? "no-enter" : ""}" role="tabpanel" aria-labelledby="tab-${currentDetailTab}" tabindex="0">${panelHtml}</section>
       ${app.apkUrl?`<aside class="download-dock" aria-label="Скачать ${escapeHtml(app.name)}" inert>
-        <span class="hs-icon" data-icon="${escapeHtml(app.id)}" aria-hidden="true"></span>
+        ${dockIcon}
         <span class="download-dock-copy"><strong>${escapeHtml(app.name)}</strong><small>v${escapeHtml(app.version)} · ${escapeHtml(app.sizeMb)}</small></span>
-        <a href="${escapeHtml(app.apkUrl)}" download class="m3-btn m3-btn-filled">${svgIcon('download',18)}<span>Скачать APK</span></a>
+        <a href="${escapeHtml(app.apkUrl)}" ${app.isCommunity ? 'target="_blank" rel="noopener noreferrer"' : ""} download class="m3-btn ${app.trust === "unverified" ? "m3-btn-danger" : "m3-btn-filled"}">${svgIcon('download',18)}<span>${app.trust === "unverified" ? "APK (риск)" : "Скачать APK"}</span></a>
       </aside>`:''}
     `;
+    bindFallbackIcons(detailView);
     if(window.HSUI?.syncDownload)window.HSUI.syncDownload();
 
     const tabsRow = detailView.querySelector(".detail-tabs");
@@ -1350,7 +1709,7 @@
     });
 
     const copySha = document.getElementById("copyDetailShaBtn");
-    if (copySha) {
+    if (copySha && app.sha256) {
       copySha.addEventListener("click", async () => {
         try {
           await copyText(app.sha256);
@@ -1366,6 +1725,57 @@
           showSnackbar(app.sha256);
         }
       });
+    }
+
+    if (app.isCommunity) {
+      detailView.querySelectorAll("[data-mod-trust]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const nextTrust = btn.getAttribute("data-mod-trust");
+          const safetyInput = document.getElementById("modSafetyNoteInput");
+          const safetyNote = safetyInput ? safetyInput.value.trim() : "";
+          btn.disabled = true;
+          try {
+            const res = await storeApiRequest({ action: "moderateMod", modId: app.id, trust: nextTrust, safetyNote });
+            if (res && res.mod) {
+              APPS[app.id] = res.mod;
+              showSnackbar(nextTrust === "community_verified"
+                ? "Мод отмечен как проверенный без вирусов"
+                : nextTrust === "official"
+                  ? "Мод отмечен как официальный ✓"
+                  : "Статус проверки снят (не проверен)");
+              renderCatalog();
+              renderDetail(app.id);
+            }
+          } catch (err) {
+            btn.disabled = false;
+            showSnackbar((err && err.message) || "Не удалось обновить статус");
+          }
+        });
+      });
+
+      const editBtn = document.getElementById("editModBtn");
+      if (editBtn) {
+        editBtn.addEventListener("click", () => openModFormDialog(app));
+      }
+
+      const delBtn = document.getElementById("deleteModBtn");
+      if (delBtn) {
+        delBtn.addEventListener("click", async () => {
+          if (!confirm(`Удалить мод «${app.name}» из HerStore? Это действие необратимо.`)) return;
+          delBtn.disabled = true;
+          try {
+            await storeApiRequest({ action: "deleteMod", modId: app.id });
+            delete APPS[app.id];
+            delete reviewsCache[app.id];
+            showSnackbar("Мод удалён");
+            window.location.hash = "#/";
+            renderCatalog();
+          } catch (err) {
+            delBtn.disabled = false;
+            showSnackbar((err && err.message) || "Не удалось удалить мод");
+          }
+        });
+      }
     }
 
     if (currentDetailTab !== "reviews") return;
@@ -1517,6 +1927,8 @@
       savedMode = localStorage.getItem("herstore_mode");
       reducedMotion = localStorage.getItem("herstore_motion") === "reduced";
     } catch (_) {}
+    const showUnverified = showUnverifiedMods();
+    const unverifiedCount = allCatalogItems().filter((a) => a.trust === "unverified").length;
     const modeChoice = savedMode === "light" || savedMode === "dark" ? savedMode : "system";
 
     const seeds = [
@@ -1563,8 +1975,16 @@
           </div>
         </div>
 
-        <div class="settings-group-title">Каталог</div>
+        <div class="settings-group-title">Каталог и безопасность</div>
         <div class="settings-stack">
+          <div class="settings-card settings-row ${showUnverified ? "is-warn-active" : ""}" style="--i:${n()}">
+            <div>
+              <div class="settings-label" style="margin-bottom:2px">Показывать непроверенные моды</div>
+              <div class="settings-sub">Сторонние сборки без проверки администратора могут содержать вирусы. По умолчанию скрыты в каталоге.</div>
+              <span class="settings-status-tag ${showUnverified ? "is-on" : ""}">${showUnverified ? `Включено · на ваш риск (${unverifiedCount})` : `Скрыто · безопасно (${unverifiedCount})`}</span>
+            </div>
+            <button id="unverifiedSwitch" class="m3-switch" type="button" role="switch" aria-checked="${showUnverified ? "true" : "false"}" aria-label="Показывать непроверенные моды"></button>
+          </div>
           <div class="settings-card settings-row" style="--i:${n()}">
             <div>
               <div class="settings-label" style="margin-bottom:2px">Компактные карточки</div>
@@ -1642,6 +2062,24 @@
         html.classList.toggle("reduce-motion", next);
         try { localStorage.setItem("herstore_motion", next ? "reduced" : "full"); } catch (_) {}
         showSnackbar(next ? "Анимации уменьшены" : "Анимации включены");
+      });
+    }
+    const unverifiedSw = document.getElementById("unverifiedSwitch");
+    if (unverifiedSw) {
+      unverifiedSw.addEventListener("click", () => {
+        if (showUnverifiedMods()) {
+          setShowUnverifiedMods(false);
+          renderSettings();
+          renderCatalog();
+          showSnackbar("Непроверенные моды скрыты");
+          return;
+        }
+        openUnverifiedConfirmDialog(() => {
+          setShowUnverifiedMods(true);
+          renderSettings();
+          renderCatalog();
+          showSnackbar("Показ непроверенных модов включён — будьте осторожны");
+        });
       });
     }
     const sw = document.getElementById("compactSwitch");
@@ -1947,20 +2385,31 @@
       }
     } catch (_) {}
 
-    const appsBlock = isDev ? `
-      <div class="settings-group-title">Приложения разработчика</div>
+    const showUnverified = showUnverifiedMods();
+    const authorApps = allCatalogItems().filter((a) => {
+      const aHandle = a.authorHandle || (OFFICIAL_IDS.has(a.id) ? "dlz10" : "");
+      if (aHandle !== clean) return false;
+      if (a.trust !== "unverified") return true;
+      return showUnverified || (me && (me.handle === clean || me.handle === "dlz10"));
+    });
+    const hiddenAuthorUnverified = allCatalogItems().filter((a) => {
+      const aHandle = a.authorHandle || "";
+      return aHandle === clean && a.trust === "unverified";
+    }).length;
+    const appsBlock = authorApps.length ? `
+      <div class="settings-group-title">${isDev ? "Приложения разработчика" : "Моды автора"}</div>
       <div class="settings-stack">
-        ${Object.values(APPS).map((a) => `
+        ${authorApps.map((a) => `
           <a class="settings-card settings-link-row" href="#app=${escapeHtml(a.id)}">
             <div>
-              <div class="settings-label" style="margin-bottom:2px">${escapeHtml(a.name)} · v${escapeHtml(a.version)}</div>
+              <div class="settings-label" style="margin-bottom:2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span>${escapeHtml(a.name)} · v${escapeHtml(a.version)}</span>${trustPillHtml(a)}</div>
               <div class="settings-sub">${escapeHtml(a.base)} · ${escapeHtml(a.sizeMb)}</div>
             </div>
             <span class="settings-chev">›</span>
           </a>
         `).join("")}
       </div>
-    ` : "";
+    ` : (!showUnverified && hiddenAuthorUnverified > 0 ? `<div class="surface-card" style="margin-bottom:14px;"><div class="info-text" style="margin:0;">У @${escapeHtml(clean)} есть непроверенные моды (${hiddenAuthorUnverified}). <a href="#settings" style="color:var(--md-primary);">Включите отображение в Настройках</a>, чтобы увидеть их.</div></div>` : "");
 
     let badges = {};
     try {
@@ -2179,6 +2628,7 @@
         hadNetworkError = true;
       }
       try {
+        if (IS_MIRROR_HOST) throw new Error("mirror");
         const pResp = await fetchWithTimeout(`/api/hergram-badges?action=code&app=${encodeURIComponent(candidateApp)}&code=${encodeURIComponent(codeStr)}`, { cache: "no-store" });
         if (pResp.ok) {
           const payload = await pResp.json();
@@ -2323,6 +2773,7 @@
             <p class="info-text" style="margin-top:0;"><strong>Условия использования HerStore и сборок @HerDlz:</strong></p>
             <ul class="plain-list">
               <li>Исходный код фирменных модулей <strong>HerMax</strong>, <strong>HerGram</strong>, <strong>HerTok</strong>, <strong>HerTube</strong> и <strong>HerLauncher</strong> открыт для просмотра и аудита безопасности в репозиториях <a href="https://github.com/10dlz" target="_blank" rel="noopener noreferrer">github.com/10dlz</a> (All Rights Reserved — View &amp; Audit Only).</li>
+              <li><strong>Официальные сборки с галочкой @dlz10</strong> публикуются непосредственно разработчиком. <strong>Неофициальные моды</strong> добавляются сторонними авторами: проверенные отмечаются без вирусов, а непроверенные скрыты по умолчанию и могут содержать вредоносный код — установка таких APK выполняется пользователем на свой риск.</li>
               <li>При использовании или публикации сборок на основе открытого кода сохраняйте ссылку на первоисточник <code>@HerDlz</code> и оригинальный репозиторий.</li>
               <li>Отзывы должны быть корректными; спам и автоматическая накрутка блокируются.</li>
             </ul>
@@ -2510,7 +2961,7 @@
       scrollTopOnRoute();
       return;
     }
-    const match = hash.match(/^#app=(hermax|hergram|hertok|hertube|herlauncher)$/i);
+    const match = hash.match(/^#app=([a-z0-9_-]{2,64})$/i);
     if (match) {
       const appId = match[1].toLowerCase();
       if (detailView.getAttribute("data-rendered") !== appId) currentDetailTab = "overview";
@@ -2554,6 +3005,11 @@
         renderCatalog();
       });
     });
+
+    const addModBtn = document.getElementById("openSubmitModBtn");
+    if (addModBtn) {
+      addModBtn.addEventListener("click", () => openModFormDialog());
+    }
 
     if (searchInput) {
       const clearSearch = document.getElementById("clearSearchBtn");
@@ -2628,12 +3084,12 @@
           hm.base = `MAX ${data.baseVersion}`;
         }
         if (data.sizeMb) hm.sizeMb = data.sizeMb;
-        if (data.apkUrl && /^https?:\/\//i.test(data.apkUrl)) hm.apkUrl = data.apkUrl;
+        if (data.apkUrl && /^https?:\/\//i.test(data.apkUrl)) hm.apkUrl = mirrorizeUrl(data.apkUrl);
         if (data.mirrorUrl && /^https?:\/\//i.test(data.mirrorUrl)) hm.mirrorUrl = data.mirrorUrl;
         if (Array.isArray(data.variants)) {
           const splitVars = data.variants.filter((v) => v && v.id !== "universal" && /^https?:\/\//i.test(v.apkUrl || ""));
           if (splitVars.length) {
-            hm.variants = splitVars.map((v) => ({ label: `${v.label}${v.sizeMb ? " · " + v.sizeMb : ""}`, apkUrl: v.apkUrl }));
+            hm.variants = splitVars.map((v) => ({ label: `${v.label}${v.sizeMb ? " · " + v.sizeMb : ""}`, apkUrl: mirrorizeUrl(v.apkUrl) }));
           }
         }
         if (data.sha256) hm.sha256 = data.sha256;
@@ -2659,13 +3115,15 @@
 
   async function syncHerGramManifest() {
     let data = null;
-    try {
-      const pRes = await fetchWithTimeout("/api/hergram-badges?action=version", { cache: "no-store" });
-      if (pRes.ok) {
-        const wrap = await pRes.json();
-        if (wrap && wrap.ok && wrap.version) data = wrap.version;
-      }
-    } catch (_) {}
+    if (!IS_MIRROR_HOST) {
+      try {
+        const pRes = await fetchWithTimeout("/api/hergram-badges?action=version", { cache: "no-store" });
+        if (pRes.ok) {
+          const wrap = await pRes.json();
+          if (wrap && wrap.ok && wrap.version) data = wrap.version;
+        }
+      } catch (_) {}
+    }
     if (!data) {
       try {
         const res = await fetchWithTimeout("https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/hergram/version.json", { cache: "no-store" });
@@ -2684,13 +3142,13 @@
       if (data.telegramLabel) hg.telegramLabel = String(data.telegramLabel);
       const liveApk = data.apkUniversal || data.apk || data.url || data.apkUrl || "";
       if (liveApk || hg.apkUrl) {
-        if (typeof liveApk === "string" && /^https?:\/\//i.test(liveApk)) hg.apkUrl = liveApk;
+        if (typeof liveApk === "string" && /^https?:\/\//i.test(liveApk)) hg.apkUrl = mirrorizeUrl(liveApk);
         const vList = [];
         if (data.apkArm64 && /^https?:\/\//i.test(data.apkArm64)) {
-          vList.push({ label: `64-bit (arm64-v8a)${data.sizeArm64Mb ? " · " + data.sizeArm64Mb : ""}`, apkUrl: data.apkArm64 });
+          vList.push({ label: `64-bit (arm64-v8a)${data.sizeArm64Mb ? " · " + data.sizeArm64Mb : ""}`, apkUrl: mirrorizeUrl(data.apkArm64) });
         }
         if (data.apkArm32 && /^https?:\/\//i.test(data.apkArm32)) {
-          vList.push({ label: `32-bit (armeabi-v7a)${data.sizeArm32Mb ? " · " + data.sizeArm32Mb : ""}`, apkUrl: data.apkArm32 });
+          vList.push({ label: `32-bit (armeabi-v7a)${data.sizeArm32Mb ? " · " + data.sizeArm32Mb : ""}`, apkUrl: mirrorizeUrl(data.apkArm32) });
         }
         if (vList.length) hg.variants = vList;
         if (data.mirrorUrl && /^https?:\/\//i.test(data.mirrorUrl)) hg.mirrorUrl = data.mirrorUrl;
@@ -2753,7 +3211,7 @@
       if (data.publishedAt) ht.publishedAt = data.publishedAt;
       if (data.sha256) ht.sha256 = data.sha256;
       const liveApk = data.apkUrl || data.url || "";
-      if (typeof liveApk === "string" && /^https?:\/\//i.test(liveApk)) ht.apkUrl = liveApk;
+      if (typeof liveApk === "string" && /^https?:\/\//i.test(liveApk)) ht.apkUrl = mirrorizeUrl(liveApk);
       if (typeof data.repoUrl === "string" && /^https?:\/\//i.test(data.repoUrl)) ht.repoUrl = data.repoUrl;
       ht.statusType = "available";
       ht.statusLabel = `v${ht.version} · Скачать`;
@@ -2775,7 +3233,7 @@
       if (data.publishedAt) hl.publishedAt = data.publishedAt;
       if (data.sha256) hl.sha256 = data.sha256;
       const liveApk = data.apkUrl || data.url || "";
-      if (typeof liveApk === "string" && /^https?:\/\//i.test(liveApk)) hl.apkUrl = liveApk;
+      if (typeof liveApk === "string" && /^https?:\/\//i.test(liveApk)) hl.apkUrl = mirrorizeUrl(liveApk);
       if (typeof data.repoUrl === "string" && /^https?:\/\//i.test(data.repoUrl)) hl.repoUrl = data.repoUrl;
       hl.statusType = "available";
       hl.statusLabel = `v${hl.version} · Скачать`;
@@ -2797,7 +3255,7 @@
       if (data.publishedAt) ht.publishedAt = data.publishedAt;
       if (data.sha256) ht.sha256 = data.sha256;
       const liveApk = data.apkUrl || data.url || "";
-      if (typeof liveApk === "string" && /^https?:\/\//i.test(liveApk)) ht.apkUrl = liveApk;
+      if (typeof liveApk === "string" && /^https?:\/\//i.test(liveApk)) ht.apkUrl = mirrorizeUrl(liveApk);
       if (typeof data.repoUrl === "string" && /^https?:\/\//i.test(data.repoUrl)) ht.repoUrl = data.repoUrl;
       ht.statusType = "available";
       ht.statusLabel = `v${ht.version} · Скачать`;
@@ -2856,6 +3314,423 @@
     if (gate) gate.classList.add("hidden");
   }
 
+  async function storeApiRequest(body, query = "") {
+    if (window.HSMessages && typeof window.HSMessages.request === "function") {
+      return window.HSMessages.request(body, query, undefined, "store");
+    }
+    await authReady;
+    const token = fbUser ? await fbUser.getIdToken() : null;
+    const headers = token ? { Authorization: "Bearer " + token } : {};
+    if (body) headers["Content-Type"] = "application/json";
+    const res = await fetchWithTimeout(`/api/store${query}`, {
+      method: body ? "POST" : "GET",
+      headers,
+      body: body ? JSON.stringify(body) : undefined,
+      credentials: "same-origin",
+      cache: "no-store"
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      const err = new Error(data.error || "Ошибка запроса");
+      err.code = data.code;
+      throw err;
+    }
+    return data;
+  }
+
+  function openUnverifiedConfirmDialog(onConfirm) {
+    const dlg = document.getElementById("unverifiedConfirmDialog");
+    const wrap = document.getElementById("unverifiedConfirmContainer");
+    if (!dlg || !wrap) {
+      if (window.confirm("Непроверенные моды от сторонних авторов могут содержать вирусы. Включить отображение на свой риск?")) onConfirm();
+      return;
+    }
+    wrap.innerHTML = `
+      <div class="hs-dialog-head">
+        <h2 id="unverifiedConfirmTitle" style="display:flex;align-items:center;gap:8px;color:var(--md-error);">${svgIcon("alertTriangle", 22)}<span>Внимание: возможны вирусы</span></h2>
+        <button type="button" class="icon-btn" id="unverifiedCloseBtn" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="hs-dialog-body">
+        <p class="info-text" style="margin:0;">Непроверенные моды загружаются сторонними авторами и <strong>не проходили проверку администрацией</strong>.</p>
+        <p class="info-text" style="margin:0;">В таких APK могут присутствовать вирусы, трояны или модифицированный код. Перед установкой проверяйте файлы (например, через VirusTotal) и доверяйте только проверенным авторам.</p>
+      </div>
+      <div class="hs-dialog-foot">
+        <button type="button" class="m3-btn m3-btn-tonal" id="unverifiedCancelBtn">Оставить скрытыми</button>
+        <button type="button" class="m3-btn m3-btn-danger" id="unverifiedConfirmBtn">Показать на свой риск</button>
+      </div>
+    `;
+    const close = () => { if (dlg.open) dlg.close(); };
+    wrap.querySelector("#unverifiedCloseBtn")?.addEventListener("click", close);
+    wrap.querySelector("#unverifiedCancelBtn")?.addEventListener("click", close);
+    wrap.querySelector("#unverifiedConfirmBtn")?.addEventListener("click", () => {
+      close();
+      onConfirm();
+    });
+    if (!dlg.dataset.boundClose) {
+      dlg.dataset.boundClose = "1";
+      dlg.addEventListener("click", (ev) => { if (ev.target === dlg) dlg.close(); });
+    }
+    dlg.showModal();
+  }
+
+  function openModFormDialog(existingMod = null) {
+    const dlg = document.getElementById("modFormDialog");
+    const wrap = document.getElementById("modFormContainer");
+    if (!dlg || !wrap) return;
+    const user = getUser();
+    const isEdit = Boolean(existingMod && existingMod.id);
+    const isAdminUser = Boolean(user && user.handle === "dlz10");
+
+    if (!user || (!fbUser && !user.tgId)) {
+      wrap.innerHTML = `
+        <div class="hs-dialog-head">
+          <h2 id="modFormTitle">Добавить свой мод</h2>
+          <button type="button" class="icon-btn" id="modDlgCloseBtn" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+        <div class="hs-dialog-body">
+          <div class="trust-callout is-unverified" style="margin-top:0;">
+            <div class="trust-callout-head">${svgIcon("alertTriangle", 18)}<span>Требуется профиль HerStore</span></div>
+            <div class="trust-callout-text">Чтобы опубликовать сторонний мод от своего @юзернейма, сначала войдите через Google или Telegram в разделе «Аккаунт». Все сторонние моды изначально помечаются как непроверенные и могут содержать предупреждение о безопасности для пользователей.</div>
+          </div>
+        </div>
+        <div class="hs-dialog-foot">
+          <button type="button" class="m3-btn m3-btn-tonal" id="modDlgCancelBtn">Закрыть</button>
+          <a class="m3-btn m3-btn-filled" href="#account" id="modDlgLoginLink">Войти в аккаунт</a>
+        </div>
+      `;
+      wrap.querySelector("#modDlgCloseBtn")?.addEventListener("click", () => dlg.close());
+      wrap.querySelector("#modDlgCancelBtn")?.addEventListener("click", () => dlg.close());
+      wrap.querySelector("#modDlgLoginLink")?.addEventListener("click", () => dlg.close());
+      if (!dlg.dataset.boundClose) {
+        dlg.dataset.boundClose = "1";
+        dlg.addEventListener("click", (ev) => { if (ev.target === dlg) dlg.close(); });
+      }
+      dlg.showModal();
+      return;
+    }
+
+    const v = existingMod || {};
+    const featuresVal = Array.isArray(v.features) && v.features.length
+      ? v.features.map((f) => f.text).filter(Boolean).join("\n")
+      : "";
+    const changelogVal = Array.isArray(v.changelog) && v.changelog[0] && Array.isArray(v.changelog[0].items)
+      ? v.changelog[0].items.join("\n")
+      : "";
+
+    wrap.innerHTML = `
+      <div class="hs-dialog-head">
+        <h2 id="modFormTitle">${isEdit ? `Редактировать «${escapeHtml(v.name)}»` : "Добавить сторонний мод"}</h2>
+        <button type="button" class="icon-btn" id="modDlgCloseBtn" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <form id="modSubmitForm" style="display:flex;flex-direction:column;min-height:0;overflow:hidden;">
+        <div class="hs-dialog-body">
+          <div class="trust-callout is-unverified" style="margin-top:0;">
+            <div class="trust-callout-head">${svgIcon("alertTriangle", 17)}<span>Моды от сторонних авторов проходят проверку</span></div>
+            <div class="trust-callout-text">После публикации новый мод получает статус <strong>«Не проверен · риск вирусов»</strong> и скрыт по умолчанию, пока пользователь не включит показ непроверенных в Настройках или пока @dlz10 не проверит файл.</div>
+          </div>
+
+          <div class="hs-form-grid">
+            <div class="hs-field">
+              <label for="modNameInput">Название мода *</label>
+              <input id="modNameInput" name="name" class="m3-input" required maxlength="48" value="${escapeHtml(v.name || "")}" placeholder="Напр. MaxPlus Mod" />
+            </div>
+            <div class="hs-field">
+              <label for="modCatInput">Категория *</label>
+              <select id="modCatInput" name="category" class="m3-input">
+                <option value="messenger"${v.category === "messenger" ? " selected" : ""}>Мессенджер</option>
+                <option value="media"${v.category === "media" ? " selected" : ""}>Медиа</option>
+                <option value="system"${v.category === "system" ? " selected" : ""}>Утилита / Система</option>
+                <option value="other"${!v.category || v.category === "other" ? " selected" : ""}>Другое</option>
+              </select>
+            </div>
+            <div class="hs-field">
+              <label for="modBaseInput">На базе приложения *</label>
+              <input id="modBaseInput" name="base" class="m3-input" required maxlength="48" value="${escapeHtml(v.base || "")}" placeholder="MAX 26.34.1 / Telegram" />
+            </div>
+            <div class="hs-field">
+              <label for="modVersionInput">Версия мода *</label>
+              <input id="modVersionInput" name="version" class="m3-input" required maxlength="24" value="${escapeHtml(v.version || "")}" placeholder="1.0.0" />
+            </div>
+            <div class="hs-field">
+              <label for="modPackageInput">Package ID (необязательно)</label>
+              <input id="modPackageInput" name="packageName" class="m3-input" maxlength="80" value="${escapeHtml(v.packageName && v.packageName !== "сторонний.пакет" ? v.packageName : "")}" placeholder="com.example.mod" />
+            </div>
+            <div class="hs-field">
+              <label for="modSizeInput">Размер и Android</label>
+              <input id="modSizeInput" name="sizeMb" class="m3-input" maxlength="24" value="${escapeHtml(v.sizeMb || "")}" placeholder="45.2 МБ" />
+            </div>
+            <div class="hs-field is-full">
+              <div class="hs-apk-helper">
+                <div class="hs-apk-helper-copy">
+                  <strong>Автопроверка локального APK и ссылок</strong>
+                  <span>Выберите свой .apk — HerStore проверит заголовок ZIP/PK и сам посчитает SHA-256. Файл никуда не отправляется, а заливать сам APK лучше в GitHub Releases (бесплатно и быстро).</span>
+                </div>
+                <div class="hs-apk-helper-actions">
+                  <label class="m3-btn m3-btn-tonal hs-file-btn">
+                    <input type="file" id="modLocalApkFile" accept=".apk,application/vnd.android.package-archive" hidden />
+                    <span>Выбрать .apk</span>
+                  </label>
+                  <a class="m3-btn m3-btn-outlined" href="https://www.virustotal.com/gui/home/upload" target="_blank" rel="noopener noreferrer">VirusTotal ↗</a>
+                </div>
+                <div id="modLocalApkStatus" class="hs-local-apk-status"></div>
+              </div>
+            </div>
+            <div class="hs-field is-full">
+              <label for="modApkInput">Прямая HTTPS-ссылка на APK * (лучше GitHub Releases)</label>
+              <input id="modApkInput" name="apkUrl" type="url" class="m3-input" required maxlength="512" value="${escapeHtml(v.apkUrl || "")}" placeholder="https://github.com/user/repo/releases/download/v1.0/mod.apk" />
+            </div>
+            <div class="hs-field">
+              <label for="modVtInput">Отчёт файла VirusTotal ${isAdminUser ? "(необязательно)" : "*"}</label>
+              <input id="modVtInput" name="virusTotalUrl" type="url" class="m3-input" ${isAdminUser ? "" : "required"} maxlength="512" value="${escapeHtml(v.virusTotalUrl || "")}" placeholder="https://www.virustotal.com/gui/file/..." />
+            </div>
+            <div class="hs-field">
+              <label for="modSourceInput">GitHub-репозиторий или Telegram-канал</label>
+              <input id="modSourceInput" name="sourceUrl" type="url" class="m3-input" maxlength="512" value="${escapeHtml(v.sourceUrl || "")}" placeholder="https://github.com/user/repo или https://t.me/..." />
+            </div>
+            <div class="hs-field is-full">
+              <label for="modShaInput">SHA-256 файла (64 hex — заполнится сам из .apk / GitHub / VirusTotal)</label>
+              <input id="modShaInput" name="sha256" class="m3-input mono" maxlength="64" value="${escapeHtml(v.sha256 || "")}" placeholder="Контрольная сумма SHA-256 APK" />
+            </div>
+            <div class="hs-field is-full">
+              <div id="modVerifyBox" class="hs-verify-box" aria-live="polite"></div>
+            </div>
+            <div class="hs-field is-full">
+              <label for="modDescInput">Краткое описание * (10–320 символов)</label>
+              <textarea id="modDescInput" name="shortDesc" class="m3-input" required minlength="10" maxlength="320" placeholder="Что изменено в моде и для кого он сделан">${escapeHtml(v.shortDesc || "")}</textarea>
+            </div>
+            <div class="hs-field is-full">
+              <label for="modFeaturesInput">Особенности (по одной на строке, необязательно)</label>
+              <textarea id="modFeaturesInput" name="featuresText" class="m3-input" style="min-height:74px;" placeholder="Убрана реклама&#10;Встроенный переводчик&#10;Кастомная тема">${escapeHtml(featuresVal)}</textarea>
+            </div>
+            <div class="hs-field is-full">
+              <label for="modChangelogInput">Что нового в этой версии (необязательно)</label>
+              <textarea id="modChangelogInput" name="changelogText" class="m3-input" style="min-height:68px;" placeholder="Первый релиз для сообщества">${escapeHtml(changelogVal)}</textarea>
+            </div>
+            ${isAdminUser ? `
+              <div class="hs-field is-full">
+                <label for="modTrustSelect">Статус доверия (@dlz10)</label>
+                <select id="modTrustSelect" name="trust" class="m3-input">
+                  <option value="unverified"${v.trust === "unverified" ? " selected" : ""}>Не проверен (скрыт по умолчанию)</option>
+                  <option value="community_verified"${!isEdit || v.trust === "community_verified" ? " selected" : ""}>Неофициальный · Проверен без вирусов</option>
+                  <option value="official"${v.trust === "official" ? " selected" : ""}>Официальный · С галочкой ✓</option>
+                </select>
+              </div>
+            ` : ""}
+          </div>
+
+          ${!isEdit ? `
+            <label class="hs-check-row">
+              <input type="checkbox" id="modDisclaimerCheck" required />
+              <span>Подтверждаю, что файл не содержит вирусов и принадлежит мне или имеет разрешение на публикацию. Я понимаю, что до проверки @dlz10 мод будет скрыт под фильтром непроверенных с предупреждением о рисках.</span>
+            </label>
+          ` : ""}
+          <div id="modFormError" class="hs-form-error" role="alert"></div>
+        </div>
+        <div class="hs-dialog-foot">
+          <span class="info-text" style="margin:0 auto 0 0;font-size:12px;">От имени <strong>@${escapeHtml(user.handle)}</strong></span>
+          <button type="button" class="m3-btn m3-btn-tonal" id="modVerifyLinksBtn">${svgIcon("shieldCheck", 16)}<span>Проверить ссылки</span></button>
+          <button type="button" class="m3-btn m3-btn-outlined" id="modDlgCancelBtn">Отмена</button>
+          <button type="submit" class="m3-btn m3-btn-filled" id="modSubmitBtn">${isEdit ? "Сохранить" : "Опубликовать мод"}</button>
+        </div>
+      </form>
+    `;
+
+    const close = () => { if (dlg.open) dlg.close(); };
+    wrap.querySelector("#modDlgCloseBtn")?.addEventListener("click", close);
+    wrap.querySelector("#modDlgCancelBtn")?.addEventListener("click", close);
+    if (!dlg.dataset.boundClose) {
+      dlg.dataset.boundClose = "1";
+      dlg.addEventListener("click", (ev) => { if (ev.target === dlg) dlg.close(); });
+    }
+
+    const form = wrap.querySelector("#modSubmitForm");
+    const errBox = wrap.querySelector("#modFormError");
+    const subBtn = wrap.querySelector("#modSubmitBtn");
+    const verifyBtn = wrap.querySelector("#modVerifyLinksBtn");
+    const verifyBox = wrap.querySelector("#modVerifyBox");
+    const localApkInput = wrap.querySelector("#modLocalApkFile");
+    const localApkStatus = wrap.querySelector("#modLocalApkStatus");
+
+    function renderVerifyReport(report) {
+      if (!verifyBox || !report || !report.checks) return;
+      const rows = ["apk", "sha256", "virustotal", "source"]
+        .map((k) => report.checks[k])
+        .filter(Boolean)
+        .map((c) => {
+          const mark = c.status === "ok" ? "✓" : c.status === "warn" ? "!" : "✕";
+          return `<div class="hs-verify-row is-${escapeHtml(c.status)}"><span class="hs-verify-mark">${mark}</span><div><strong>${escapeHtml(c.label)}:</strong> ${escapeHtml(c.detail)}</div></div>`;
+        }).join("");
+      verifyBox.innerHTML = rows;
+    }
+
+    localApkInput?.addEventListener("change", async () => {
+      const file = localApkInput.files && localApkInput.files[0];
+      if (!file || !localApkStatus) return;
+      localApkStatus.className = "hs-local-apk-status";
+      if (!file.name.toLowerCase().endsWith(".apk")) {
+        localApkStatus.classList.add("is-fail");
+        localApkStatus.textContent = "Выберите именно файл с расширением .apk.";
+        return;
+      }
+      if (file.size < 50 * 1024) {
+        localApkStatus.classList.add("is-fail");
+        localApkStatus.textContent = "Файл слишком маленький (<50 КБ) — не похоже на рабочий APK.";
+        return;
+      }
+      localApkStatus.textContent = "Читаю заголовок и считаю SHA-256...";
+      try {
+        const headBytes = new Uint8Array(await file.slice(0, 4).arrayBuffer());
+        const isZip = headBytes.length >= 4 && headBytes[0] === 0x50 && headBytes[1] === 0x4b && headBytes[2] === 0x03 && headBytes[3] === 0x04;
+        if (!isZip) {
+          localApkStatus.classList.add("is-fail");
+          localApkStatus.textContent = "Это не APK (нет ZIP/PK-сигнатуры). Возможно файл повреждён или переименован.";
+          return;
+        }
+        const digestBuf = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+        const hex = Array.from(new Uint8Array(digestBuf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        const shaEl = wrap.querySelector("#modShaInput");
+        const sizeEl = wrap.querySelector("#modSizeInput");
+        if (shaEl) shaEl.value = hex;
+        if (sizeEl && !sizeEl.value.trim()) sizeEl.value = `${(file.size / (1024 * 1024)).toFixed(1)} МБ`;
+        localApkStatus.classList.add("is-ok");
+        localApkStatus.textContent = `✓ ${file.name} · ${(file.size / (1024 * 1024)).toFixed(1)} МБ · ZIP/PK · SHA-256 подставлен`;
+      } catch (_) {
+        localApkStatus.classList.add("is-fail");
+        localApkStatus.textContent = "Не удалось прочитать файл в браузере.";
+      }
+    });
+
+    verifyBtn?.addEventListener("click", async () => {
+      if (!form || !verifyBox) return;
+      if (errBox) errBox.textContent = "";
+      const fd = new FormData(form);
+      const apkUrl = String(fd.get("apkUrl") || "").trim();
+      const virusTotalUrl = String(fd.get("virusTotalUrl") || "").trim();
+      const sourceUrl = String(fd.get("sourceUrl") || "").trim();
+      const sha256 = String(fd.get("sha256") || "").trim();
+      if (!apkUrl) {
+        if (errBox) errBox.textContent = "Сначала вставьте прямую ссылку на APK.";
+        return;
+      }
+      verifyBtn.disabled = true;
+      verifyBox.innerHTML = `<div class="hs-verify-row"><span class="hs-verify-mark">…</span><div>Проверяю APK, SHA-256, VirusTotal и GitHub…</div></div>`;
+      try {
+        const res = await storeApiRequest({ action: "verifyMod", apkUrl, virusTotalUrl, sourceUrl, sha256 });
+        if (res && res.report) {
+          renderVerifyReport(res.report);
+          const det = res.report.detected || {};
+          const shaEl = wrap.querySelector("#modShaInput");
+          const sizeEl = wrap.querySelector("#modSizeInput");
+          if (shaEl && !shaEl.value.trim() && det.sha256) shaEl.value = det.sha256;
+          if (sizeEl && !sizeEl.value.trim() && det.sizeMb) sizeEl.value = det.sizeMb;
+        }
+      } catch (err) {
+        verifyBox.innerHTML = "";
+        if (errBox) errBox.textContent = (err && err.message) || "Не удалось проверить ссылки.";
+      } finally {
+        verifyBtn.disabled = false;
+      }
+    });
+
+    form?.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      if (errBox) errBox.textContent = "";
+      const fd = new FormData(form);
+      const payload = {
+        action: isEdit ? "editMod" : "submitMod",
+        ...(isEdit ? { modId: existingMod.id } : {}),
+        name: String(fd.get("name") || "").trim(),
+        category: String(fd.get("category") || "other"),
+        base: String(fd.get("base") || "").trim(),
+        version: String(fd.get("version") || "").trim(),
+        packageName: String(fd.get("packageName") || "").trim(),
+        sizeMb: String(fd.get("sizeMb") || "").trim(),
+        apkUrl: String(fd.get("apkUrl") || "").trim(),
+        virusTotalUrl: String(fd.get("virusTotalUrl") || "").trim(),
+        sourceUrl: String(fd.get("sourceUrl") || "").trim(),
+        sha256: String(fd.get("sha256") || "").trim(),
+        shortDesc: String(fd.get("shortDesc") || "").trim(),
+        featuresText: String(fd.get("featuresText") || ""),
+        changelogText: String(fd.get("changelogText") || "")
+      };
+      if (!isEdit) {
+        payload.disclaimerAccepted = Boolean(wrap.querySelector("#modDisclaimerCheck")?.checked);
+      }
+      if (isAdminUser && fd.get("trust")) {
+        payload.trust = String(fd.get("trust"));
+      }
+      if (subBtn) subBtn.disabled = true;
+      try {
+        const res = await storeApiRequest(payload);
+        if (res && res.mod) {
+          APPS[res.mod.id] = res.mod;
+          close();
+          renderCatalog();
+          if (res.mod.trust === "unverified" && !showUnverifiedMods()) {
+            showSnackbar("Мод опубликован как «Не проверен». Он скрыт у других до проверки.");
+          } else {
+            showSnackbar(isEdit ? "Мод обновлён!" : "Мод опубликован!");
+          }
+          window.location.hash = `#app=${res.mod.id}`;
+        }
+      } catch (err) {
+        if (errBox) errBox.textContent = (err && err.message) || "Не удалось сохранить мод.";
+        if (err && (err.code === "LOGIN" || err.code === "PROFILE_REQUIRED") && errBox) {
+          errBox.innerHTML += ` <a href="#account" style="color:inherit;text-decoration:underline;">Перейти в аккаунт</a>`;
+        }
+      } finally {
+        if (subBtn) subBtn.disabled = false;
+      }
+    });
+
+    dlg.showModal();
+  }
+
+  async function syncCommunityCatalog() {
+    if (IS_MIRROR_HOST) {
+      communityLoaded = true;
+      renderCatalog();
+      return;
+    }
+    communityLoading = true;
+    try {
+      const res = await fetchWithTimeout("/api/store?catalog=1", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || !data.ok) return;
+      const list = Array.isArray(data.communityMods) ? data.communityMods : [];
+      Object.keys(APPS).forEach((k) => {
+        if (APPS[k] && APPS[k].isCommunity) delete APPS[k];
+      });
+      list.forEach((mod) => {
+        if (mod && mod.id) APPS[mod.id] = mod;
+      });
+      communityLoaded = true;
+    } catch (_) {
+    } finally {
+      communityLoading = false;
+      renderCatalog();
+      if (settingsView && !settingsView.classList.contains("hidden")) {
+        renderSettings();
+      }
+      if (pendingOpenModId && window.location.hash.toLowerCase() === `#app=${pendingOpenModId.toLowerCase()}`) {
+        pendingOpenModId = "";
+        handleRoute();
+      } else if (/^#u=[a-z0-9_]+$/i.test(window.location.hash || "")) {
+        handleRoute();
+      }
+    }
+  }
+
+  if (IS_MIRROR_HOST) {
+    Object.values(APPS).forEach((a) => {
+      if (!a) return;
+      if (a.apkUrl) a.apkUrl = mirrorizeUrl(a.apkUrl);
+      if (Array.isArray(a.variants)) {
+        a.variants.forEach((v) => { if (v && v.apkUrl) v.apkUrl = mirrorizeUrl(v.apkUrl); });
+      }
+    });
+  }
   if(window.HSMessages) window.HSMessages.configure({getUser,waitAuth:()=>authReady,getToken:async()=>{await authReady;return fbUser?fbUser.getIdToken():null;},notify:showSnackbar});
   if(window.HSAccount) window.HSAccount.configure({getUser,notify:showSnackbar});
   initTheme();
@@ -2863,6 +3738,7 @@
   initControls();
   initKittyEasterEggs();
   handleRoute();
+  syncCommunityCatalog();
   syncHerMaxManifest();
   syncHerGramManifest();
   syncHerTokManifest();
