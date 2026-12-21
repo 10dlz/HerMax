@@ -752,7 +752,7 @@
       repoUrl: "https://github.com/10dlz/HerLauncher",
       telegramUrl: "https://t.me/HerDlz10",
       telegramLabel: "@HerDlz10",
-      sha256: "4a475e88d462de9d5064990214828614ed242f57aaced9dbd18cf8ab4a6c51d9",
+      sha256: "139c2b012a7fbe1fe707f6f7f7d9073752d1cf966e2ae7f5310b52361ce4c67a",
       shortDesc: "Лаунчер в стиле Pixel: ИИ-ассистент Котик HerMax (Qwen 3.5, свой ключ и пробный режим), кастомная глава и левая смарт-страница с плеером, Liquid Glass для панелей и папок, биометрия и GPU-параллакс.",
       tags: ["Android 13", "2.06 МБ", "com.herlauncher.app"],
       features: [
