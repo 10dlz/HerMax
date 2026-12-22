@@ -448,27 +448,27 @@
       name: "HerTok",
       base: "TikTok 48.0.3",
       baseVersion: "48.0.3",
-      version: "3.0.0",
+      version: "3.1.2",
       packageName: "com.zhiliaoapp.musically",
       minAndroid: "Android 6.0+ · arm64",
-      sizeMb: "487.3 МБ",
-      publishedAt: "2026-12-21",
+      sizeMb: "487.4 МБ",
+      publishedAt: "2026-12-22",
       available: true,
       statusType: "available",
-      statusLabel: "v3.0.0 · Скачать",
+      statusLabel: "v3.1.2 · Скачать",
       icon: "assets/icons/icon_hertok.svg",
-      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v3.0.0/HerTok.apk",
+      apkUrl: "https://github.com/10dlz/HerTok/releases/download/v3.1.2/HerTok.apk",
       mirrorUrl: "",
       repoUrl: "https://github.com/10dlz/HerTok",
       telegramUrl: "https://t.me/HerT0k",
       telegramLabel: "@HerT0k",
-      sha256: "d004548d716169aa2268396af62d604e349cf75c651bcf4a77ff8f69d24f70e9",
-      shortDesc: "Крупное обновление TikTok 48.0.3: система плагинов HerPlugin (.htp/.htjs/.htui + 7 встроенных модулей), живой iOS 26 Liquid Glass и статичный Material You, 8 иконок, сброс «Как оригинальный TikTok», мгновенный профиль, защита входа и надёжные удалённые ЛС.",
-      tags: ["TikTok 48.0.3", "487.3 МБ", "Плагины", "com.zhiliaoapp.musically"],
+      sha256: "1fc9b1cea9e69acb2b57d119e97103fb02caab48d94860a44afc878033560cb6",
+      shortDesc: "TikTok 48.0.3 с настоящим живым iOS 26 Liquid Glass (преломление реального экрана, оптическая капля вкладки, 6 зон без нагрева, ползунки радуги/преломления/блюра), плагинами HerPlugin, Pixel Material You и 8 иконками.",
+      tags: ["TikTok 48.0.3", "487.4 МБ", "Liquid Glass", "com.zhiliaoapp.musically"],
       features: [
-        { title: "Платформа плагинов HerPlugin (.htp / .htjs / .htui)", text: "Компилируемые DEX-плагины (.htp), скрипты прямо на телефоне (.htjs), пакеты стилей (.htui), онлайн-каталог и 7 рабочих встроенных модулей: снятие запрета скриншотов, массовое скачивание профиля, сохранение медиа/ГС ЛС, Motion Blur, чистый экран, стиль удалённых ЛС и фиксер 48.0.3." },
-        { title: "iOS 26 Liquid Glass vs Pixel Material You + 8 иконок", text: "Асинхронный PixelCopy и скролл-перелив в Liquid Glass, статичный скруглённый док Monet Material You, сброс «Как оригинальный TikTok» в 1 клик и 8 вариаций фирменной иконки в Studio." },
-        { title: "Мгновенный профиль, защита входа и удалённые ЛС", text: "Асинхронная индексация профиля без лагов, «Безопасный вход» без сброса аккаунта и перехват удалённых сообщений из локальной IM-базы (серый цвет + векторная корзинка)." }
+        { title: "Живой iOS 26 Liquid Glass (AGSL + RenderNode)", text: "Под панелью вживую преломляется настоящий контент ленты, чатов и сетки профиля без полос и лагов; оптическая капля вкладки, радуга по краям, слипание капель, 6 тумблеров «Где использовать liquid glass» (без нагрева) и ползунки радуги, преломления и блюра." },
+        { title: "Платформа плагинов HerPlugin (.htp / .htjs / .htui)", text: "Компилируемые DEX-плагины (.htp), скрипты прямо на телефоне (.htjs), пакеты стилей (.htui), онлайн-каталог и 7 рабочих встроенных модулей: обход запрета скриншотов, массовое скачивание профиля, сохранение медиа/ГС ЛС, Motion Blur, чистый экран, стиль удалённых ЛС и фиксер 48.0.3." },
+        { title: "Pixel Material You, 8 иконок и мгновенный профиль", text: "Статичный скруглённый док Monet Material You, сброс «Как оригинальный TikTok» в 1 клик, 8 вариаций иконки в Studio, мгновенный профиль, «Безопасный вход» и надёжные удалённые ЛС (серый + корзинка)." }
       ],
       screens: [
         { src: "assets/screens/hertok_studio.png?v=3", title: "HerTok Studio v2.4 и Bento 2×2" },
@@ -478,6 +478,34 @@
         { src: "assets/screens/hertok_dock.png?v=3", title: "Нижняя панель iPhone Liquid Glass" }
       ],
       changelog: [
+        {
+          "tag": "v3.1.2",
+          "date": "2026-12-22",
+          "items": [
+            "Исправлено падение ника и описания видео под нижнюю панель и на полосу перемотки при сдвиге ленты — позиция инфо жёстко фиксируется без провалов и скачков",
+            "Увеличен чистый зазор между описанием видео и бегунком перемотки (замер реальной нижней границы текста desc/title)",
+            "Исправлено залипание даты публикации при переиспользовании карточек видео в ленте"
+          ]
+        },
+        {
+          "tag": "v3.1.1",
+          "date": "2026-12-22",
+          "items": [
+            "Исправлено дёргание/растягивание значка и капли в нижней панели при движении видео — капля теперь реагирует только на тапы и свайпы по самой панели",
+            "Исправлено проваливание информации видео (ник, дата, описание) под панель при свайпе и добавлена плавная анимация возврата над полосой перемотки",
+            "Добавлена автопроверка обновлений при запуске с предложением обновиться в 1 тап (с проверкой SHA-256 и кнопкой «Пропустить»)"
+          ]
+        },
+        {
+          "tag": "v3.1.0",
+          "date": "2026-12-22",
+          "items": [
+            "Живой GPU Liquid Glass (RenderNode + AGSL): под панелью вживую виден, отражается и преломляется настоящий контент экрана (лента, чаты «Входящих», сетка профиля) — полностью убраны вертикальные полосы и зависший старый кадр, исправлен светлый/тёмный адаптивный контраст",
+            "Оптическая капля активной вкладки: плавно перетекает при нажатии и свайпе по панели, увеличивает и преломляет иконки/бейджи под собой, сохранены радужная дисперсия по краям, блики и smooth-min слипание капель",
+            "Раздел «Где использовать liquid glass» (6 переключателей: Лента, Друзья, Входящие, Профиль, Комментарии и всплывающие окна, Капля активной вкладки): где выключено — обычная непрозрачная панель и полная остановка захвата фона, чтобы телефон не грелся",
+            "Отдельные ползунки оптики в HerTok Studio с живым превью и мгновенным применением без перезапуска: «Сила радуги» (0 = выкл), «Сила преломления» и «Блюр»"
+          ]
+        },
         {
           "tag": "v3.0.0",
           "date": "2026-12-21",
@@ -683,8 +711,8 @@
       apkUrl: "https://herstore.pages.dev/download/HerTube.apk",
       mirrorUrl: "https://github.com/10dlz/HerTube/releases/download/v2.1.0/HerTube-2.1.0.apk",
       repoUrl: "https://github.com/10dlz/HerTube",
-      telegramUrl: "https://t.me/HerDlz10",
-      telegramLabel: "@HerDlz10",
+      telegramUrl: "https://t.me/HerTube",
+      telegramLabel: "@HerTube",
       sha256: "b26667c3d4ce464eda5fb917532cece3b2fdd1b381ab4faa7e1125b3b3a4cc3a",
       shortDesc: "100% нативный YouTube на Compose + Media3 с 120 Гц AGSL Liquid Glass, Ambilight и сверхстабильным обходом без VPN (ByeDPI авто-сортировка, Tor, VLESS, CF Worker, Smart DoH), входом в Google, таймером сна, котиками HerTok и Плеером+.",
       tags: ["Liquid Glass 120Hz", "Без VPN", "44.8 МБ", "xyz.dlz10.hertube"],
@@ -724,7 +752,7 @@
       ],
       installSteps: [
         "У HerTube собственный пакет xyz.dlz10.hertube (Android 7.0+) — удалять официальный YouTube не требуется.",
-        "Скачайте HerTube.apk (44.9 МБ) с HerStore или GitHub Releases и разрешите установку из этого источника.",
+        "Скачайте HerTube.apk (44.8 МБ) с HerStore или GitHub Releases и разрешите установку из этого источника.",
         "Откройте HerTube и при необходимости нажмите «Studio» в шапке для проверки ByeDPI / выбора региона / входа в Google."
       ]
     },
@@ -1623,10 +1651,30 @@
     return forms[2];
   }
 
+  function renderReviewReplyHtml(rep, fallbackHandle = "") {
+    if (!rep || typeof rep !== "object" || !rep.text) return "";
+    const rHandle = String(rep.handle || fallbackHandle || "").toLowerCase();
+    const repRole = (rep.role === "owner" || rHandle === "dlz10") ? "Создатель · @dlz10" : "Ответ автора";
+    const repDate = rep.ts ? new Date(rep.ts).toLocaleDateString("ru") : "";
+    return `
+      <div class="review-reply">
+        <div class="review-reply-head">
+          <span class="review-reply-who">${authorHtml(rHandle, rep.name || rHandle, rep.avatar)}</span>
+          <span class="review-reply-badge">${escapeHtml(repRole)}</span>
+          ${repDate ? `<span class="review-meta">${escapeHtml(repDate)}</span>` : ""}
+        </div>
+        <div class="review-reply-text">${escapeHtml(censorText(rep.text))}</div>
+      </div>
+    `;
+  }
+
   function reviewsPanelHtml(app) {
     const user = getUser();
+    const userHandle = user ? String(user.handle || "").toLowerCase() : "";
     const draft = reviewDrafts[app.id] || { text: "", rating: 5 };
     const items = reviewsCache[app.id] || null;
+    const authorHandle = String(app.authorHandle || (app.isCommunity ? "unknown" : "dlz10")).toLowerCase();
+    const canReply = Boolean(userHandle && (userHandle === "dlz10" || (app.isCommunity && userHandle === authorHandle)));
     const ratings = items ? items.map((r) => clampRating(r.rating)) : [];
     const avgNum = ratings.length ? ratings.reduce((sum, n) => sum + n, 0) / ratings.length : 0;
     const summary = ratings.length ? `
@@ -1667,18 +1715,37 @@
       ? [0, 1, 2].map((i) => `<div class="review-item" style="--i:${i}" aria-hidden="true"><span class="skeleton skeleton-line w-40"></span><span class="skeleton skeleton-line w-90"></span><span class="skeleton skeleton-line w-70"></span></div>`).join("")
       : items.length === 0
         ? `<p class="info-text">Отзывов пока нет.</p>`
-        : items.map((r, i) => `
+        : items.map((r, i) => {
+          const rep = r.reply && typeof r.reply === "object" && r.reply.text ? r.reply : null;
+          const replyBlock = renderReviewReplyHtml(rep, authorHandle);
+          const replyControls = canReply && r._key ? `
+            <div class="review-owner-actions">
+              <button type="button" class="review-reply-btn" data-toggle-reply="${escapeHtml(r._key)}">${rep ? "Изменить ответ" : "Ответить"}</button>
+              ${rep ? `<button type="button" class="review-del-btn" data-del-reply="${escapeHtml(r._key)}">Удалить ответ</button>` : ""}
+            </div>
+            <form class="review-reply-form hidden" data-reply-form="${escapeHtml(r._key)}">
+              <textarea class="m3-input" maxlength="500" rows="2" placeholder="Напишите ответ на отзыв от имени @${escapeHtml(user.handle)}..." required>${rep ? escapeHtml(rep.text) : ""}</textarea>
+              <div class="review-reply-form-actions">
+                <button type="button" class="m3-btn m3-btn-tonal" data-cancel-reply="${escapeHtml(r._key)}">Отмена</button>
+                <button type="submit" class="m3-btn m3-btn-filled">${rep ? "Сохранить ответ" : "Отправить ответ"}</button>
+              </div>
+            </form>
+          ` : "";
+          return `
           <div class="review-item" style="--i:${Math.min(i, 8)}">
             <div class="review-head">
               <span class="review-author">${authorHtml(r.handle, r.author, r.avatar)}</span>
               <div style="display:flex;align-items:center;gap:8px;">
                 <span class="review-stars" aria-label="Оценка ${clampRating(r.rating)} из 5">${starsText(r.rating)}</span>
-                ${(user && user.handle === "dlz10" && r._key) ? `<button type="button" class="review-del-btn" data-del-review="${escapeHtml(r._key)}">Удалить</button>` : ""}
+                ${(userHandle === "dlz10" && r._key) ? `<button type="button" class="review-del-btn" data-del-review="${escapeHtml(r._key)}">Удалить</button>` : ""}
               </div>
             </div>
             <div class="info-text" style="margin:0;">${escapeHtml(censorText(r.text))}</div>
+            ${replyBlock}
+            ${replyControls}
           </div>
-        `).join("");
+        `;
+        }).join("");
 
     return `
       <h3>Отзывы</h3>
@@ -1843,6 +1910,8 @@
         if (u.tgId) entry.tgId = u.tgId;
         try {
           const uidKey = fbUser ? fbUser.uid : `tg_${u.tgId}`;
+          const prevItem = (reviewsCache[app.id] || []).find((x) => x._key === uidKey);
+          if (prevItem && prevItem.reply) entry.reply = prevItem.reply;
           const q = fbUser ? `?auth=${encodeURIComponent(await fbUser.getIdToken())}` : "";
           const res = await fetch(`${RTDB_STORE}/reviews/${app.id}/${uidKey}.json${q}`, {
             method: "PUT",
@@ -1862,14 +1931,81 @@
         }
       });
     }
+    detailView.querySelectorAll("[data-toggle-reply]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-toggle-reply");
+        const formEl = detailView.querySelector(`[data-reply-form="${CSS.escape(key)}"]`);
+        if (!formEl) return;
+        formEl.classList.toggle("hidden");
+        if (!formEl.classList.contains("hidden")) {
+          formEl.querySelector("textarea")?.focus();
+        }
+      });
+    });
+    detailView.querySelectorAll("[data-cancel-reply]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-cancel-reply");
+        detailView.querySelector(`[data-reply-form="${CSS.escape(key)}"]`)?.classList.add("hidden");
+      });
+    });
+    detailView.querySelectorAll("[data-reply-form]").forEach((formEl) => {
+      formEl.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const rKey = formEl.getAttribute("data-reply-form");
+        const ta = formEl.querySelector("textarea");
+        const text = ta ? ta.value.trim() : "";
+        if (text.length < 2) {
+          showSnackbar("Введите минимум 2 символа");
+          return;
+        }
+        const subBtn = formEl.querySelector("button[type='submit']");
+        if (subBtn) subBtn.disabled = true;
+        try {
+          const res = await storeApiRequest({ action: "replyReview", appId: app.id, reviewKey: rKey, text });
+          reviewsCache[app.id] = (reviewsCache[app.id] || []).map((x) =>
+            x._key === rKey ? { ...x, reply: res.reply || { handle: (getUser() || {}).handle || "", name: (getUser() || {}).name || "", text, ts: Date.now() } } : x
+          );
+          showSnackbar("Ответ опубликован!");
+          renderDetail(appId);
+        } catch (err) {
+          if (subBtn) subBtn.disabled = false;
+          showSnackbar((err && err.message) || "Не удалось отправить ответ");
+        }
+      });
+    });
+    detailView.querySelectorAll("[data-del-reply]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const rKey = btn.getAttribute("data-del-reply");
+        if (!rKey) return;
+        btn.disabled = true;
+        try {
+          await storeApiRequest({ action: "deleteReviewReply", appId: app.id, reviewKey: rKey });
+          reviewsCache[app.id] = (reviewsCache[app.id] || []).map((x) => {
+            if (x._key !== rKey) return x;
+            const copy = { ...x };
+            delete copy.reply;
+            return copy;
+          });
+          showSnackbar("Ответ удалён");
+          renderDetail(appId);
+        } catch (err) {
+          btn.disabled = false;
+          showSnackbar((err && err.message) || "Не удалось удалить ответ");
+        }
+      });
+    });
     detailView.querySelectorAll("[data-del-review]").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const rKey = btn.getAttribute("data-del-review");
-        if (!rKey || !fbUser) { showSnackbar("Для удаления войдите через Google как @HerDlz"); return; }
+        if (!rKey) return;
         try {
-          const tok = await fbUser.getIdToken();
-          const res = await fetch(`${RTDB_STORE}/reviews/${app.id}/${rKey}.json?auth=${encodeURIComponent(tok)}`, { method: "DELETE" });
-          if (!res.ok) throw new Error("delete failed");
+          if (fbUser) {
+            const tok = await fbUser.getIdToken();
+            const res = await fetch(`${RTDB_STORE}/reviews/${app.id}/${rKey}.json?auth=${encodeURIComponent(tok)}`, { method: "DELETE" });
+            if (!res.ok) throw new Error("delete failed");
+          } else {
+            await storeApiRequest({ action: "deleteReview", appId: app.id, key: rKey });
+          }
           reviewsCache[app.id] = (reviewsCache[app.id] || []).filter((x) => x._key !== rKey);
           showSnackbar("Отзыв удалён");
           renderDetail(appId);
@@ -2457,6 +2593,7 @@
                   <span class="review-stars">${starsText(r.rating)}</span>
                 </div>
                 <div class="info-text" style="margin:0;">${escapeHtml(censorText(r.text))}</div>
+                ${renderReviewReplyHtml(r.reply, (APPS[r.appId] && APPS[r.appId].authorHandle) || "dlz10")}
               </div>
             `).join("")}
         </div>

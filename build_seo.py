@@ -12,16 +12,16 @@ INDEX_PATH = HERSTORE / "index.html"
 SITEMAP_PATH = HERSTORE / "sitemap.xml"
 BASE_URL = "https://herstore.pages.dev"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "32"
+ASSET_VER = "37"
 
 SEO_META = {
     "hermax": {
-        "title": "Скачать HerMax 2.5.0 APK — мод MAX 26.34.1 | HerStore",
-        "h1": "HerMax 2.5.0 — скачать APK",
-        "meta_desc": "Скачать HerMax 2.5.0 APK на базе MAX 26.34.1. M3 Expressive и Bubble Studio, раскрытие аватарки как в Telegram, музыка во всех профилях, удалённые сообщения в чате и проверка SHA-256.",
-        "keywords": "HerMax, скачать HerMax, HerMax 2.5, HerMax APK, мод MAX, MAX 26.34.1 мод, HerMax Studio, ru.oneme.app, dlz10",
+        "title": "Скачать HerMax 2.7.0 APK — мод MAX 26.34.1 | HerStore",
+        "h1": "HerMax 2.7.0 — скачать APK",
+        "meta_desc": "Скачать HerMax 2.7.0 APK (MAX 26.34.1): обои чатов, интерактивная гирлянда, снег, Котики Her 2.0, 7 форм аватарок M3 Expressive, 8 иконок, островок музыки и Анти-удаление Pro. SHA-256 и зеркала без VPN.",
+        "keywords": "HerMax, скачать HerMax, HerMax 2.7.0, HerMax 2.7, HerMax APK, мод MAX, MAX 26.34.1 мод, HerMax Studio, ru.oneme.app, ХерМакс, ХерСтор, dlz10",
         "category_schema": "CommunicationApplication",
-        "lead": "Мод клиента MAX (база 26.34.1) с Material 3 Expressive, раскрытием аватарок как в Telegram, музыкой во всех профилях, удалёнными сообщениями прямо в чате, Bubble Studio и виджетом огоньков.",
+        "lead": "Мод клиента MAX (база 26.34.1): обои чатов, интерактивная гирлянда, снег и угольки, Котики Her 2.0, 7 форм аватарок и лоадер M3 Expressive, 8 иконок, островок музыки и Анти-удаление Pro.",
         "faq": [
             ("Как установить HerMax поверх официального MAX?", "Удалите официальный клиент MAX перед установкой APK, так как подписи пакетов различаются. Затем откройте скачанный HerMax.apk и разрешите установку."),
             ("Где открыть настройки HerMax Studio?", "Откройте вкладку настроек внутри MAX и нажмите на верхнюю карточку HerMax Studio."),
@@ -31,8 +31,8 @@ SEO_META = {
     "hergram": {
         "title": "Скачать HerGram 2.4.1 APK (32/64-bit и Universal) — мод Telegram с плагинами | HerStore",
         "h1": "HerGram 2.4.1 — скачать APK",
-        "meta_desc": "Скачать HerGram 2.4 APK (xyz.dlz10.hergram) для 32-bit, 64-bit и Universal: система плагинов и макросов, блокировка рекламы в каналах, полный режим Призрака, iOS 26 Liquid Glass и Material You 3.",
-        "keywords": "HerGram, скачать HerGram, HerGram 2.4 APK, HerGram 32 bit, HerGram arm64, плагины Telegram Android, xyz.dlz10.hergram, Невидимка, AyuGram, Material You, dlz10",
+        "meta_desc": "Скачать HerGram 2.4.1 APK (xyz.dlz10.hergram) для 32-bit, 64-bit и Universal: система плагинов и макросов, блокировка рекламы в каналах, полный режим Призрака, iOS 26 Liquid Glass и Material You 3.",
+        "keywords": "HerGram, скачать HerGram, HerGram 2.4.1 APK, HerGram 32 bit, HerGram arm64, плагины Telegram Android, xyz.dlz10.hergram, Невидимка, AyuGram, Material You, ХерГрам, dlz10",
         "category_schema": "CommunicationApplication",
         "lead": "Мод Telegram Android в отдельном пакете xyz.dlz10.hergram для любых устройств (Universal, 64-bit arm64 и 32-bit armeabi-v7a): система плагинов и макросов, блокировка рекламы, полный режим Призрака, Liquid Glass и 28 значков.",
         "faq": [
@@ -42,16 +42,16 @@ SEO_META = {
         ],
     },
     "hertok": {
-        "title": "Скачать HerTok 2.4.8 APK — мод TikTok 48.0.3 без водяного знака | HerStore",
-        "h1": "HerTok 2.4.8 — скачать APK",
-        "meta_desc": "Скачать HerTok 2.4.8 APK на базе TikTok 48.0.3. Исправлен цвет кнопки лайка, точные даты видео в ленте, рабочий двойной тап лайка, системные отступы дока и Studio, стили Material You, iOS 26 и Минимал.",
-        "keywords": "HerTok, скачать HerTok, HerTok 2.4.8, HerTok APK, мод TikTok, TikTok 48.0.3 мод, TikTok без водяного знака, TikTok Material You, com.zhiliaoapp.musically, dlz10",
+        "title": "Скачать HerTok 3.1.2 APK — мод TikTok 48.0.3 с живым Liquid Glass и плагинами | HerStore",
+        "h1": "HerTok 3.1.2 — скачать APK",
+        "meta_desc": "Скачать HerTok 3.1.2 APK на базе TikTok 48.0.3: живой iOS 26 Liquid Glass с преломлением экрана и оптической каплей вкладки, фикс описания видео над полосой перемотки и точные даты, 6 тумблеров зон стекла, ползунки оптики и OTA.",
+        "keywords": "HerTok, скачать HerTok, HerTok 3.1.2, HerTok APK, мод TikTok, плагины TikTok, TikTok 48.0.3 мод, TikTok Liquid Glass, TikTok без водяного знака, TikTok Material You, com.zhiliaoapp.musically, dlz10",
         "category_schema": "MultimediaApplication",
-        "lead": "Мод TikTok 48.0.3 для Android arm64: стили Material You 3 Expressive, iOS 26 Liquid Glass и Минимал, точные даты видео и X-Ray, OTA-центр с SHA-256, живой ambilight, рамки аватара, 24 значка, история с обложками и загрузка без водяного знака.",
+        "lead": "Флагманский мод TikTok 48.0.3 для Android arm64: настоящий iOS 26 Liquid Glass с живым преломлением ленты, чатов и профиля без полос, оптической каплей активной вкладки, 6 тумблерами зон без нагрева и ползунками радуги/преломления/блюра, плюс плагины HerPlugin и Pixel Material You.",
         "faq": [
-            ("Как установить HerTok?", "Удалите официальный TikTok перед установкой, скачайте HerTok.apk и установите его на устройство arm64."),
-            ("Как войти в Google-аккаунт в HerTok?", "В настройках HerTok Studio предусмотрен встроенный браузерный обход OAuth для входа в Google."),
-            ("Как открыть HerTok Studio?", "Откройте настройки TikTok и нажмите на пункт HerTok Studio либо удерживайте вкладку профиля.")
+            ("Как установить HerTok?", "Поверх старого HerTok (v2.4.x / v3.0.0) обновляется без удаления и с сохранением аккаунта. Если стоит официальный TikTok — удалите его перед установкой HerTok.apk (arm64)."),
+            ("Как настроить Liquid Glass под свой телефон?", "Откройте HerTok Studio → Нижняя панель → «Где использовать liquid glass» (отдельные тумблеры для Ленты, Друзей, Входящих, Профиля, Комментариев и Капли) и ползунки «Сила радуги», «Сила преломления», «Блюр»."),
+            ("Как работают плагины в HerTok?", "Откройте HerTok Studio → Плагины. Доступны 7 встроенных модулей, редактор .htjs-скриптов прямо на телефоне, импорт .htp/.htui и онлайн-каталог.")
         ],
     },
     "hertube": {
@@ -68,15 +68,16 @@ SEO_META = {
         ],
     },
     "herlauncher": {
-        "title": "Скачать HerLauncher 1.1.0 APK — Pixel лаунчер Material You | HerStore",
-        "h1": "HerLauncher 1.1.0 — скачать APK",
-        "meta_desc": "Скачать HerLauncher 1.1.0 APK для Android 8.0+. Лаунчер в стиле Google Pixel с цветами OKLCH Monet из обоев, тематическими значками, Icon Packs и стеклянным доком.",
-        "keywords": "HerLauncher, скачать HerLauncher, Pixel лаунчер APK, Material You лаунчер Android, OKLCH Monet лаунчер, com.herlauncher.app, dlz10",
+        "title": "Скачать HerLauncher 1.7.0 APK — Pixel лаунчер Liquid Glass + HerAi | HerStore",
+        "h1": "HerLauncher 1.7.0 — скачать APK",
+        "meta_desc": "Скачать HerLauncher 1.7.0 APK (2.20 МБ) для Android 8.0+: Pixel-лаунчер Apple Liquid Glass (AGSL), крупные папки 2×2, стеклянные виджеты (Погода, Медиаплеер, Тумблеры), 3D-переходы 120 Гц и HerAi с голосом Gemini.",
+        "keywords": "HerLauncher, скачать HerLauncher, HerLauncher 1.7.0, Pixel лаунчер APK, Liquid Glass лаунчер Android, Material You лаунчер, HerAi, com.herlauncher.app, dlz10",
         "category_schema": "UtilitiesApplication",
-        "lead": "Лёгкий Pixel-лаунчер для Android 8.0+ (1.46 МБ): цвета OKLCH Monet из обоев, тематические значки Android 13+, поддержка Icon Packs, стеклянный док и папки.",
+        "lead": "Лёгкий Pixel-лаунчер Apple Liquid Glass + Material 3 Expressive (2.20 МБ): перетаскиваемый док с преломлением и физикой капель, крупные папки 2×2 с запуском в 1 тап, стеклянные виджеты, 3D-перелистывание 120 Гц и HerAi (котик HerMax) с реальным голосом Gemini.",
         "faq": [
             ("Как сделать HerLauncher основным рабочим столом?", "Откройте настройки лаунчера и нажмите на верхний баннер «Завершите настройку», чтобы выбрать HerLauncher по умолчанию."),
-            ("Поддерживаются ли сторонние наборы иконок?", "Да, поддерживаются тематические значки Android 13+, авто-стилизация и сторонние Icon Packs (appfilter.xml).")
+            ("Как сделать большую папку 2×2 или включить 3D Куб?", "Удерживайте папку на рабочем столе и выберите «Большая папка 2×2». Эффекты перелистывания страниц (3D Куб, Карусель, Карточки, Глубина) настраиваются в Настройки → Анимации."),
+            ("Как работает голосовой ассистент HerAi?", "Нажмите на котика HerMax или микрофон в доке. Встроенный пробный режим (150 запросов) и озвучка голосами Gemini TTS работают сразу без ключа; при желании можно вставить свой API-ключ в Настройки → HerAi.")
         ],
     },
 }
@@ -203,6 +204,11 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
         if (app.get("variants") or [])
         else f'Скачать APK ({esc(app["sizeMb"])})'
     )
+    og_img = (
+        f"{BASE_URL}/assets/og_{aid}.png"
+        if (HERSTORE / "assets" / f"og_{aid}.png").exists()
+        else f"{BASE_URL}/assets/og_herstore.png"
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="ru" data-seed="violet" data-mode="light">
@@ -214,12 +220,17 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
   <meta name="keywords" content="{esc(seo['keywords'])}" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="{esc(canonical)}" />
+  <meta property="og:site_name" content="HerStore" />
+  <meta property="og:locale" content="ru_RU" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="{esc(canonical)}" />
   <meta property="og:title" content="{esc(seo['title'])}" />
   <meta property="og:description" content="{esc(seo['meta_desc'])}" />
-  <meta property="og:image" content="{BASE_URL}/assets/og_herstore.png" />
+  <meta property="og:image" content="{esc(og_img)}" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{esc(seo['title'])}" />
+  <meta name="twitter:description" content="{esc(seo['meta_desc'])}" />
+  <meta name="twitter:image" content="{esc(og_img)}" />
   <meta name="theme-color" content="#F7F2FA" />
   <meta name="color-scheme" content="light dark" />
   <link rel="icon" type="image/svg+xml" href="{esc(ICONS_FILE[aid])}" />
@@ -471,13 +482,60 @@ def main() -> None:
         ],
     }
 
+    web_site = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "HerStore",
+        "alternateName": ["ХерСтор", "HerStore APK", "Сборки @HerDlz10"],
+        "url": f"{BASE_URL}/",
+        "inLanguage": "ru",
+        "publisher": {
+            "@type": "Organization",
+            "name": "HerStore",
+            "url": f"{BASE_URL}/",
+            "logo": f"{BASE_URL}/assets/icons/icon_hermax_1024.png",
+            "sameAs": [
+                "https://t.me/HerDlz10",
+                "https://github.com/10dlz",
+                "https://herstore-app.web.app/",
+            ],
+        },
+    }
+
+    idx_text = re.sub(r'\s*<script type="application/ld\+json">.*?</script>', '', idx_text, flags=re.DOTALL)
+    ld_blocks = (
+        f'\n  <script type="application/ld+json">\n    {json.dumps(web_site, ensure_ascii=False)}\n  </script>'
+        f'\n  <script type="application/ld+json">\n    {json.dumps(item_list, ensure_ascii=False)}\n  </script>\n'
+    )
+    idx_text = idx_text.replace('</head>', f'{ld_blocks}</head>', 1)
+
+    # Sync homepage meta description, OG description, and hero collection labels with catalog.json
+    summary_parts = ", ".join(f"{a['name']} {a['version']}" for a in apps[:-1]) + f" и {apps[-1]['name']} {apps[-1]['version']}"
+    new_desc = f"HerStore (ХерСтор) — официальный каталог APK от @HerDlz10: {summary_parts}. Прямые ссылки, исходники, проверка VirusTotal и SHA-256."
     idx_text = re.sub(
-        r'<script type="application/ld\+json">.*?</script>',
-        f'<script type="application/ld+json">\n    {json.dumps(item_list, ensure_ascii=False)}\n  </script>',
+        r'<meta name="description" content="[^"]*" />',
+        f'<meta name="description" content="{esc(new_desc)}" />',
         idx_text,
         count=1,
-        flags=re.DOTALL,
     )
+    idx_text = re.sub(
+        r'<meta property="og:description" content="[^"]*" />',
+        f'<meta property="og:description" content="{esc(new_desc)}" />',
+        idx_text,
+        count=1,
+    )
+    idx_text = re.sub(
+        r'<meta name="keywords" content="[^"]*" />',
+        '<meta name="keywords" content="HerStore, ХерСтор, HerMax, HerGram, HerTok, HerTube, HerLauncher, dlz10, скачать HerMax, скачать HerGram, скачать HerTok, скачать HerTube, скачать HerLauncher, Android APK, моды Android" />',
+        idx_text,
+        count=1,
+    )
+    for a in apps:
+        idx_text = re.sub(
+            rf'(data-release-label="{re.escape(a["id"])}">)v[^<]+(</span>)',
+            rf'\1v{a["version"]}\2',
+            idx_text,
+        )
 
     ssr_block = (
         '<div id="appsGrid" class="apps-grid" aria-label="Приложения каталога">\n'
@@ -508,8 +566,8 @@ def main() -> None:
         aid = a["id"]
         idx_text = idx_text.replace(f'<a href="#app={aid}">{a["name"]}</a>', f'<a href="{aid}/">{a["name"]}</a>')
 
-    # Bump ?v= query strings to ASSET_VER
-    idx_text = re.sub(r'\?v=\d+', f'?v={ASSET_VER}', idx_text)
+    # Bump ONLY local CSS/JS ?v= query strings (never clobber .apk?v=270r2!)
+    idx_text = re.sub(r'((?:styles|storefront)\.css|(?:ui|messages|account-tools|app)\.js)\?v=\d+', rf'\1?v={ASSET_VER}', idx_text)
 
     # Remove unused eager Turnstile script from landing page head/body to improve Core Web Vitals
     idx_text = idx_text.replace('  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>\n', '')
