@@ -1381,7 +1381,7 @@
     detailView.setAttribute("data-tab", currentDetailTab);
 
     const repoBtnHtml = app.repoUrl
-      ? `<a class="m3-btn m3-btn-outlined m3-btn-source" href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 18-6-6 6-6" /><path d="m16 6 6 6-6 6" /></svg><span>Открытый код</span></a>`
+      ? `<a class="m3-btn m3-btn-outlined m3-btn-source" href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 18-6-6 6-6" /><path d="m16 6 6 6-6 6" /></svg><span>${app.id === "hermax" ? "Аудит (.smali)" : "Код на GitHub"}</span></a>`
       : "";
     const variantsHtml = Array.isArray(app.variants)
       ? app.variants.map((v) => `<a class="m3-btn m3-btn-tonal" href="${escapeHtml(v.apkUrl)}" download>${svgIcon("download", 16)}<span>${escapeHtml(v.label)}</span></a>`).join("\n        ")
@@ -3238,7 +3238,11 @@
         if (Array.isArray(data.variants)) {
           const splitVars = data.variants.filter((v) => v && v.id !== "universal" && /^https?:\/\//i.test(v.apkUrl || ""));
           if (splitVars.length) {
-            hm.variants = splitVars.map((v) => ({ label: `${v.label}${v.sizeMb ? " · " + v.sizeMb : ""}`, apkUrl: mirrorizeUrl(v.apkUrl) }));
+            const pcVars = Array.isArray(hm.variants) ? hm.variants.filter((v) => v && /\.exe(\?|$)/i.test(v.apkUrl || "")) : [];
+            hm.variants = [
+              ...splitVars.map((v) => ({ label: `${v.label}${v.sizeMb ? " · " + v.sizeMb : ""}`, apkUrl: mirrorizeUrl(v.apkUrl) })),
+              ...pcVars
+            ];
           }
         }
         if (data.sha256) hm.sha256 = data.sha256;

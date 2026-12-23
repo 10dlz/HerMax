@@ -9,10 +9,10 @@
   "minSupportedCode": 240,
   "title": "HerMax 2.7.0",
   "subtitle": "Обои чатов, интерактивная гирлянда, снег и угольки, Котики Her 2.0, 7 форм аватарок и лоадер M3 Expressive, 8 иконок, островок музыки и редактор раскладки",
-  "url": "https://herstore.pages.dev/download/HerMax.apk?v=270r2",
-  "apkUrl": "https://herstore.pages.dev/download/HerMax.apk?v=270r2",
+  "url": "https://herstore.fun/download/HerMax.apk?v=270r2",
+  "apkUrl": "https://herstore.fun/download/HerMax.apk?v=270r2",
   "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax.apk",
-  "pageUrl": "https://herstore.pages.dev/#app=hermax",
+  "pageUrl": "https://herstore.fun/#app=hermax",
   "repoUrl": "https://github.com/10dlz/HerMax",
   "telegramUrl": "https://t.me/HerMaxs",
   "sha256": "7ddbb27a7646a71db8752a44e5abe28a8ce5ae175247e2868edea64c81b72c00",
@@ -24,7 +24,7 @@
       "fileName": "HerMax.apk",
       "sizeMb": "75.5 МБ",
       "sizeBytes": 79172879,
-      "apkUrl": "https://herstore.pages.dev/download/HerMax.apk?v=270r2",
+      "apkUrl": "https://herstore.fun/download/HerMax.apk?v=270r2",
       "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax.apk",
       "sha256": "7ddbb27a7646a71db8752a44e5abe28a8ce5ae175247e2868edea64c81b72c00"
     },
@@ -35,7 +35,7 @@
       "fileName": "HerMax-arm64-v8a.apk",
       "sizeMb": "39.0 МБ",
       "sizeBytes": 40904206,
-      "apkUrl": "https://herstore.pages.dev/download/HerMax-arm64-v8a.apk?v=270r2",
+      "apkUrl": "https://herstore.fun/download/HerMax-arm64-v8a.apk?v=270r2",
       "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax-arm64-v8a.apk",
       "sha256": "372e34a595043a28f244419dc6ce1188b46f97e8b7dd79834fd06b82d2c011b6"
     },
@@ -46,7 +46,7 @@
       "fileName": "HerMax-armeabi-v7a.apk",
       "sizeMb": "38.0 МБ",
       "sizeBytes": 39855664,
-      "apkUrl": "https://herstore.pages.dev/download/HerMax-armeabi-v7a.apk?v=270r2",
+      "apkUrl": "https://herstore.fun/download/HerMax-armeabi-v7a.apk?v=270r2",
       "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax-armeabi-v7a.apk",
       "sha256": "013829f811664ddfec1f29b481baab13454f8ec0a2f26b994f81da06b6cbc0a9"
     }
