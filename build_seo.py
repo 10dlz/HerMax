@@ -42,14 +42,14 @@ SEO_META = {
         ],
     },
     "hergram": {
-        "title": "Скачать HerGram 2.4.1 APK (32/64-bit и Universal) — мод Telegram с плагинами | HerStore",
-        "h1": "HerGram 2.4.1 — скачать APK",
-        "meta_desc": "Скачать HerGram 2.4.1 APK (xyz.dlz10.hergram) для 32-bit, 64-bit и Universal: система плагинов и макросов, блокировка рекламы в каналах, полный режим Призрака, iOS 26 Liquid Glass и Material You 3.",
-        "keywords": "HerGram, скачать HerGram, HerGram 2.4.1 APK, HerGram 32 bit, HerGram arm64, плагины Telegram Android, xyz.dlz10.hergram, Невидимка, AyuGram, Material You, ХерГрам, dlz10",
+        "title": "Скачать HerGram 2.4.2 APK (32/64-bit и Universal) — мод Telegram с плагинами | HerStore",
+        "h1": "HerGram 2.4.2 — скачать APK",
+        "meta_desc": "Скачать HerGram 2.4.2 APK (xyz.dlz10.hergram) для 32-bit, 64-bit и Universal: новая иконка как в HerStore, система плагинов и макросов, блокировка рекламы в каналах, полный режим Призрака, iOS 26 Liquid Glass и Material You 3.",
+        "keywords": "HerGram, скачать HerGram, HerGram 2.4.2 APK, HerGram 32 bit, HerGram arm64, плагины Telegram Android, xyz.dlz10.hergram, Невидимка, AyuGram, Material You, ХерГрам, dlz10",
         "category_schema": "CommunicationApplication",
-        "lead": "Мод Telegram Android в отдельном пакете xyz.dlz10.hergram для любых устройств (Universal, 64-bit arm64 и 32-bit armeabi-v7a): система плагинов и макросов, блокировка рекламы, полный режим Призрака, Liquid Glass и 28 значков.",
+        "lead": "Мод Telegram Android в отдельном пакете xyz.dlz10.hergram для любых устройств (Universal, 64-bit arm64 и 32-bit armeabi-v7a): новая иконка HerStore, система плагинов и макросов, блокировка рекламы, полный режим Призрака, Liquid Glass и 28 значков.",
         "faq": [
-            ("Какой APK выбрать: Universal, 64-bit или 32-bit?", "Для большинства современных Android берите 64-bit (arm64-v8a · 38.0 МБ), для старых или бюджетных телефонов — 32-bit (armeabi-v7a · 36.8 МБ), а Universal (67.8 МБ) подойдёт гарантированно на любое устройство и эмулятор."),
+            ("Какой APK выбрать: Universal, 64-bit или 32-bit?", "Для большинства современных Android берите 64-bit (arm64-v8a · 37.9 МБ), для старых или бюджетных телефонов — 32-bit (armeabi-v7a · 36.7 МБ), а Universal (67.8 МБ) подойдёт гарантированно на любое устройство и эмулятор."),
             ("Нужно ли удалять официальный Telegram?", "Нет. У HerGram отдельный идентификатор пакета xyz.dlz10.hergram — оба клиента работают одновременно."),
             ("Как работают плагины в HerGram?", "Откройте Настройки → HerGram Studio → Плагины и макросы (или меню чата → «Плагины в чате»). Доступны калькулятор /calc, шифры /b64 /rot13 /hex, макросы ;;shrug, эффекты текста, 8 шрифтов и конструктор своих правил с обменом кодами HERPLUGIN:.")
         ],

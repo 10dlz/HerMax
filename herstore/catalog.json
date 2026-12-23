@@ -250,32 +250,32 @@
       "name": "HerGram",
       "base": "Telegram Android",
       "baseVersion": "13.1.1",
-      "version": "2.4.1",
+      "version": "2.4.2",
       "packageName": "xyz.dlz10.hergram",
       "minAndroid": "Android 6.0+ · 32 & 64-bit",
       "sizeMb": "67.8 МБ",
-      "publishedAt": "2026-12-14",
+      "publishedAt": "2026-12-23",
       "available": true,
       "statusType": "available",
-      "statusLabel": "v2.4.1 · Скачать",
+      "statusLabel": "v2.4.2 · Скачать",
       "icon": "assets/icons/icon_hergram.svg",
-      "apkUrl": "https://herstore.fun/download/HerGram-2.4.1-universal.apk",
+      "apkUrl": "https://herstore.fun/download/HerGram-2.4.2-universal.apk",
       "variants": [
         {
-          "label": "64-bit (arm64-v8a) · 38.0 МБ",
-          "apkUrl": "https://herstore.fun/download/HerGram-2.4.1-arm64.apk"
+          "label": "64-bit (arm64-v8a) · 37.9 МБ",
+          "apkUrl": "https://herstore.fun/download/HerGram-2.4.2-arm64.apk"
         },
         {
-          "label": "32-bit (armeabi-v7a) · 36.8 МБ",
-          "apkUrl": "https://herstore.fun/download/HerGram-2.4.1-arm32.apk"
+          "label": "32-bit (armeabi-v7a) · 36.7 МБ",
+          "apkUrl": "https://herstore.fun/download/HerGram-2.4.2-arm32.apk"
         }
       ],
-      "mirrorUrl": "https://github.com/10dlz/HerGram/releases/download/v2.4.1/HerGram-2.4.1-universal.apk",
+      "mirrorUrl": "https://github.com/10dlz/HerGram/releases/download/v2.4.2/HerGram-2.4.2-universal.apk",
       "repoUrl": "https://github.com/10dlz/HerGram",
       "telegramUrl": "https://t.me/HerGramMod",
       "telegramLabel": "@HerGramMod",
-      "sha256": "e2be99d16182aa3cafa3c089aedbf57f3760b2856eaea248662c35c528ae8dbd",
-      "shortDesc": "Мод Telegram 13.1.1 (xyz.dlz10.hergram): система плагинов (8 модулей + свои правила/макросы + HERPLUGIN:), блокировка рекламы в каналах, полный режим Призрака, Material You 3 Expressive, iOS 26 Liquid Glass и сборки 32-bit, 64-bit и Universal.",
+      "sha256": "972bf067c3225ae5c5f64162cf045fee7efc5443674b56b6ae726544618ef7a4",
+      "shortDesc": "Мод Telegram 13.1.1 (xyz.dlz10.hergram): новая иконка как в HerStore, система плагинов (8 модулей + свои правила/макросы + HERPLUGIN:), блокировка рекламы в каналах, полный режим Призрака, Material You 3 Expressive, iOS 26 Liquid Glass и сборки 32/64-bit.",
       "tags": [
         "Telegram",
         "32 & 64-bit",
@@ -335,6 +335,15 @@
         }
       ],
       "changelog": [
+        {
+          "tag": "v2.4.2",
+          "date": "2026-12-23",
+          "items": [
+            "Новая фирменная иконка HerGram 1-в-1 как в HerStore (#1D1A24 фон, волна Material You 3 и фиолетовый самолётик #4D2F8B) + обновлённая адаптивная Monochrome-иконка Android 13+",
+            "Обновлён герб внутри HerGram Studio и приветственного баннера под единый стиль с иконкой",
+            "Все ссылки магазина переведены на новый домен herstore.fun"
+          ]
+        },
         {
           "tag": "v2.4.1",
           "date": "2026-12-14",

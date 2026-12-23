@@ -20,12 +20,16 @@ const FILES = {
     filename: "HerMax-PC-v2.7.0-Setup.exe",
   },
   "HerGram.apk": {
-    url: "https://github.com/10dlz/HerGram/releases/download/v2.4.1/HerGram-2.4.1-universal.apk",
-    filename: "HerGram-2.4.1-universal.apk",
+    url: "https://github.com/10dlz/HerGram/releases/download/v2.4.2/HerGram-2.4.2-universal.apk",
+    filename: "HerGram-2.4.2-universal.apk",
   },
   "HerGram-universal.apk": {
-    url: "https://github.com/10dlz/HerGram/releases/download/v2.4.1/HerGram-2.4.1-universal.apk",
-    filename: "HerGram-2.4.1-universal.apk",
+    url: "https://github.com/10dlz/HerGram/releases/download/v2.4.2/HerGram-2.4.2-universal.apk",
+    filename: "HerGram-2.4.2-universal.apk",
+  },
+  "HerGram-2.4.2-universal.apk": {
+    url: "https://github.com/10dlz/HerGram/releases/download/v2.4.2/HerGram-2.4.2-universal.apk",
+    filename: "HerGram-2.4.2-universal.apk",
   },
   "HerGram-2.4.1-universal.apk": {
     url: "https://github.com/10dlz/HerGram/releases/download/v2.4.1/HerGram-2.4.1-universal.apk",
@@ -36,12 +40,16 @@ const FILES = {
     filename: "HerGram-2.4-universal.apk",
   },
   "HerGram-arm64.apk": {
-    url: "https://github.com/10dlz/HerGram/releases/download/v2.4.1/HerGram-2.4.1-arm64.apk",
-    filename: "HerGram-2.4.1-arm64.apk",
+    url: "https://github.com/10dlz/HerGram/releases/download/v2.4.2/HerGram-2.4.2-arm64.apk",
+    filename: "HerGram-2.4.2-arm64.apk",
   },
   "HerGram-arm64-v8a.apk": {
-    url: "https://github.com/10dlz/HerGram/releases/download/v2.4.1/HerGram-2.4.1-arm64.apk",
-    filename: "HerGram-2.4.1-arm64.apk",
+    url: "https://github.com/10dlz/HerGram/releases/download/v2.4.2/HerGram-2.4.2-arm64.apk",
+    filename: "HerGram-2.4.2-arm64.apk",
+  },
+  "HerGram-2.4.2-arm64.apk": {
+    url: "https://github.com/10dlz/HerGram/releases/download/v2.4.2/HerGram-2.4.2-arm64.apk",
+    filename: "HerGram-2.4.2-arm64.apk",
   },
   "HerGram-2.4.1-arm64.apk": {
     url: "https://github.com/10dlz/HerGram/releases/download/v2.4.1/HerGram-2.4.1-arm64.apk",
@@ -52,12 +60,16 @@ const FILES = {
     filename: "HerGram-2.4-arm64.apk",
   },
   "HerGram-arm32.apk": {
-    url: "https://github.com/10dlz/HerGram/releases/download/v2.4.1/HerGram-2.4.1-arm32.apk",
-    filename: "HerGram-2.4.1-arm32.apk",
+    url: "https://github.com/10dlz/HerGram/releases/download/v2.4.2/HerGram-2.4.2-arm32.apk",
+    filename: "HerGram-2.4.2-arm32.apk",
   },
   "HerGram-armeabi-v7a.apk": {
-    url: "https://github.com/10dlz/HerGram/releases/download/v2.4.1/HerGram-2.4.1-arm32.apk",
-    filename: "HerGram-2.4.1-arm32.apk",
+    url: "https://github.com/10dlz/HerGram/releases/download/v2.4.2/HerGram-2.4.2-arm32.apk",
+    filename: "HerGram-2.4.2-arm32.apk",
+  },
+  "HerGram-2.4.2-arm32.apk": {
+    url: "https://github.com/10dlz/HerGram/releases/download/v2.4.2/HerGram-2.4.2-arm32.apk",
+    filename: "HerGram-2.4.2-arm32.apk",
   },
   "HerGram-2.4.1-arm32.apk": {
     url: "https://github.com/10dlz/HerGram/releases/download/v2.4.1/HerGram-2.4.1-arm32.apk",
