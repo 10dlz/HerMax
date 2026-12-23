@@ -12,7 +12,7 @@ INDEX_PATH = HERSTORE / "index.html"
 SITEMAP_PATH = HERSTORE / "sitemap.xml"
 BASE_URL = "https://herstore.fun"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "41"
+ASSET_VER = "42"
 
 SEO_META = {
     "hermax": {
@@ -26,6 +26,19 @@ SEO_META = {
             ("Как установить HerMax поверх официального MAX?", "Удалите официальный клиент MAX перед установкой APK, так как подписи пакетов различаются. Затем откройте скачанный HerMax.apk и разрешите установку."),
             ("Где открыть настройки HerMax Studio?", "Откройте вкладку настроек внутри MAX и нажмите на верхнюю карточку HerMax Studio."),
             ("Как активировать код значка?", "Нажмите «Ввести код» в HerMax Studio или откройте ссылку hermax://redeem из HerStore.")
+        ],
+    },
+    "hermax-pc": {
+        "title": "Скачать HerMax PC 2.7.0 для Windows — нативный клиент MAX | HerStore",
+        "h1": "HerMax PC 2.7.0 — скачать для Windows",
+        "meta_desc": "Скачать HerMax PC v2.7.0 (Setup.exe, Windows 10/11 x64): нативный C++/Qt клиент MAX с обоями чатов, гирляндой, снегом, Котиками Her 2.0, 7 формами аватарок, островком музыки, Призраком и Сейфом по PIN.",
+        "keywords": "HerMax PC, скачать HerMax на ПК, HerMax Windows, HerMax Setup.exe, мод MAX на компьютер, HerMax 2.7.0 PC, dlz10",
+        "category_schema": "CommunicationApplication",
+        "lead": "Нативный клиент HerMax v2.7.0 для Windows 10/11 (x64) на базе официального ПК-клиента MAX: все функции мобильной версии 2.7.0 без Electron и браузера.",
+        "faq": [
+            ("Есть ли в HerMax PC исходный код?", "Нет, исходный код десктопной сборки на C++/QML закрыт. Для аудита открыты только .smali-модули Android-версии."),
+            ("Как установить HerMax PC на Windows 10/11?", "Скачайте HerMax-PC-v2.7.0-Setup.exe (208.5 МБ), при появлении SmartScreen выберите «Подробнее» → «Выполнить в любом случае»."),
+            ("Где находятся настройки HerMax PC?", "Откройте Настройки внутри клиента и выберите вкладку «HerMax PC».")
         ],
     },
     "hergram": {
@@ -84,6 +97,7 @@ SEO_META = {
 
 ICONS_FILE = {
     "hermax": "../assets/icons/icon_hermax.svg",
+    "hermax-pc": "../assets/icons/icon_hermax_pc.svg",
     "hergram": "../assets/icons/icon_hergram.svg",
     "hertok": "../assets/icons/icon_hertok.svg",
     "hertube": "../assets/icons/icon_hertube.svg",
@@ -200,10 +214,15 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
         for v in (app.get("variants") or [])
     )
     primary_dl_label = (
-        f'Скачать APK — для всех ({esc(app["sizeMb"])})'
-        if (app.get("variants") or [])
-        else f'Скачать APK ({esc(app["sizeMb"])})'
+        f'Скачать Setup.exe ({esc(app["sizeMb"])})'
+        if (aid == "hermax-pc" or str(app.get("apkUrl", "")).endswith(".exe"))
+        else (
+            f'Скачать APK — для всех ({esc(app["sizeMb"])})'
+            if (app.get("variants") or [])
+            else f'Скачать APK ({esc(app["sizeMb"])})'
+        )
     )
+    repo_label = "Релиз GitHub" if aid == "hermax-pc" else ("Аудит (.smali)" if aid == "hermax" else "GitHub")
     og_img = (
         f"{BASE_URL}/assets/og_{aid}.png"
         if (HERSTORE / "assets" / f"og_{aid}.png").exists()
@@ -301,6 +320,7 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
       </a>
       <nav class="desktop-nav" aria-label="Приложения">
         <a href="../hermax/"{' aria-current="page"' if aid == 'hermax' else ''}>HerMax</a>
+        <a href="../hermax-pc/"{' aria-current="page"' if aid == 'hermax-pc' else ''}>HerMax PC</a>
         <a href="../hergram/"{' aria-current="page"' if aid == 'hergram' else ''}>HerGram</a>
         <a href="../hertok/"{' aria-current="page"' if aid == 'hertok' else ''}>HerTok</a>
         <a href="../hertube/"{' aria-current="page"' if aid == 'hertube' else ''}>HerTube</a>
@@ -336,7 +356,7 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
         <a class="m3-btn m3-btn-tonal" href="{esc(app_url_js)}">Открыть отзывы в каталоге</a>
         {badge_btn}
         {mirror_btn}
-        <a class="m3-btn m3-btn-outlined" href="{esc(app['repoUrl'])}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="m3-btn m3-btn-outlined" href="{esc(app['repoUrl'])}" target="_blank" rel="noopener noreferrer">{repo_label}</a>
         <a class="m3-btn m3-btn-outlined" href="{esc(app['telegramUrl'])}" target="_blank" rel="noopener noreferrer">Канал {esc(app.get('telegramLabel', '@HerDlz10'))}</a>
       </div>
     </section>
@@ -356,7 +376,7 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
     </section>
 
     <section class="seo-section">
-      <h2>Установка на Android</h2>
+      <h2>{"Установка на Windows" if aid == "hermax-pc" else "Установка на Android"}</h2>
       <div class="surface-card">
         <ol class="plain-list">{install_lis}</ol>
       </div>
@@ -434,7 +454,7 @@ def build_ssr_grid(apps: list[dict]) -> str:
             f'<p class="app-desc">{esc(app["shortDesc"])}</p>'
             f'<div class="app-meta-row card-tags"><span class="meta-pill">{esc(app["minAndroid"])}</span><span class="meta-pill">{esc(app["sizeMb"])}</span></div>'
             f'<div class="app-actions">'
-            f'<a class="m3-btn m3-btn-filled grow" href="{esc(app["apkUrl"])}">Скачать APK</a>'
+            f'<a class="m3-btn m3-btn-filled grow" href="{esc(app["apkUrl"])}">{"Скачать Setup.exe" if aid == "hermax-pc" else "Скачать APK"}</a>'
             f'<a class="m3-btn m3-btn-tonal" href="{esc(aid)}/">Подробнее</a>'
             f'</div></div></article>'
         )

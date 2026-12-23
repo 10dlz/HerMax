@@ -204,8 +204,7 @@
       sha256: "7ddbb27a7646a71db8752a44e5abe28a8ce5ae175247e2868edea64c81b72c00",
       variants: [
         { label: "64-bit (arm64-v8a) · 39.0 МБ", apkUrl: "https://herstore.fun/download/HerMax-arm64-v8a.apk?v=270r2" },
-        { label: "32-bit (armeabi-v7a) · 38.0 МБ", apkUrl: "https://herstore.fun/download/HerMax-armeabi-v7a.apk?v=270r2" },
-        { label: "Windows PC (Setup x64) · 208.5 МБ", apkUrl: "https://herstore.fun/download/HerMax-PC-v2.7.0-Setup.exe" }
+        { label: "32-bit (armeabi-v7a) · 38.0 МБ", apkUrl: "https://herstore.fun/download/HerMax-armeabi-v7a.apk?v=270r2" }
       ],
       shortDesc: "Мод MAX 26.34.1: M3 Expressive и Bubble Studio, раскрытие аватарки как в Telegram, музыка во всех профилях, удалённые сообщения в чате, сейф по биометрии и виджет огоньков.",
       tags: ["MAX 26.34.1", "64+32 bit", "75.5 МБ", "ru.oneme.app"],
@@ -314,6 +313,57 @@
         "Полностью удалите оригинальный MAX перед установкой (подписи пакетов различаются). Проверьте клонирование приложений и Второе пространство, чтобы не осталось дубликата.",
         "Скачайте HerMax.apk напрямую с GitHub Releases или с зеркала Firebase и разрешите установку из этого источника.",
         "Последующие обновления приходят автоматически при запуске или через HerMax Studio → Система."
+      ]
+    },
+    "hermax-pc": {
+      id: "hermax-pc",
+      official: true,
+      trust: "official",
+      isCommunity: false,
+      authorHandle: "dlz10",
+      category: "messenger",
+      name: "HerMax PC",
+      base: "Windows 10/11 · x64",
+      baseVersion: "MAX Desktop Native",
+      version: "2.7.0",
+      packageName: "HerMax-PC-v2.7.0-Setup.exe",
+      minAndroid: "Windows 10/11 (x64)",
+      sizeMb: "208.5 МБ",
+      publishedAt: "2026-12-23",
+      available: true,
+      statusType: "available",
+      statusLabel: "v2.7.0 · PC",
+      icon: "assets/icons/icon_hermax_pc.svg",
+      apkUrl: "https://herstore.fun/download/HerMax-PC-v2.7.0-Setup.exe",
+      mirrorUrl: "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax-PC-v2.7.0-Setup.exe",
+      repoUrl: "https://github.com/10dlz/HerMax/releases/tag/v2.7.0",
+      telegramUrl: "https://t.me/HerMaxs",
+      telegramLabel: "@HerMaxs",
+      sha256: "1e44ce4808821304e16cfcc1f998aa3bcd00373fb77df6a4d34cf1ceded4128d",
+      shortDesc: "Нативный HerMax v2.7.0 для Windows PC (без Electron): обои чатов, гирлянда, снег и угольки, Котики Her 2.0, 7 форм аватарок + 9 рамок, островок музыки, свои шрифты .ttf, Призрак, Анти-удаление и Сейф по PIN.",
+      tags: ["Windows 10/11", "x64 Native", "208.5 МБ", "Setup.exe"],
+      features: [
+        { title: "Нативный C++ / Qt 6 · Без Electron и браузера", text: "Встроен прямо в официальный ПК-клиент MAX: нативные звонки, стикеры, кэш, мгновенный запуск и отдельная вкладка «HerMax PC» в настройках с полным переносом функций v2.7.0 с телефона." },
+        { title: "Котики Her 2.0, обои, гирлянда и M3 Expressive", text: "9 оригинальных спрайтов котиков Her, гирлянда Эдисон, снег/иней/угольки, 7 форм аватарок с 9 рамками по контуру, островок музыки, свой шрифт .ttf, масштаб интерфейса и наборы HMX2:." },
+        { title: "Призрак, Анти-удаление и Сейф чатов по PIN", text: "Отключение отчётов прочтения и набора, доверенные чаты, сохранение удалённых сообщений и истории правок, подтверждение звонка, скрытый Сейф по PIN и облачные значки профиля." }
+      ],
+      screens: [],
+      changelog: [
+        {
+          tag: "v2.7.0",
+          date: "2026-12-23",
+          items: [
+            "Полный перенос функций HerMax v2.7.0 на Windows 10/11 x64: обои чатов, гирлянда Эдисон, снег/угольки/иней, островок музыки, Eco-режим и пресеты HMX2:",
+            "7 форм аватарок и 9 рамок по контуру, кастомные шрифты (.ttf) и масштаб текста, редактор раскладки, чипы фильтров чатов и серии огоньков (Streaks)",
+            "Котики Her 2.0 на наших спрайтах, Призрак + исключения, Анти-удаление в чатах, Сейф по PIN, облачные значки и профиль без перезапуска",
+            "Исправлена ошибка загрузки настроек PIN-кода, из-за которой главное окно могло не открываться при старте"
+          ]
+        }
+      ],
+      installSteps: [
+        "Скачайте установщик HerMax-PC-v2.7.0-Setup.exe (208.5 МБ) с HerStore или GitHub Releases.",
+        "Если Windows SmartScreen покажет предупреждение «Неизвестный издатель» — нажмите «Подробнее» → «Выполнить в любом случае» и дождитесь распаковки.",
+        "Запустите HerMax с ярлыка на рабочем столе; настройки мода открываются в Настройки → HerMax PC."
       ]
     },
     hergram: {
@@ -985,7 +1035,7 @@
     }
   }
 
-  const OFFICIAL_IDS = new Set(["hermax", "hergram", "hertok", "hertube", "herlauncher"]);
+  const OFFICIAL_IDS = new Set(["hermax", "hermax-pc", "hergram", "hertok", "hertube", "herlauncher"]);
   let communityLoaded = false;
   let communityLoading = true;
   let pendingOpenModId = "";
@@ -1019,6 +1069,7 @@
   let lastCatalogSig = "";
   const APP_PRESENTATION = {
     hermax: { category: 'Мессенджер', caption: 'MAX 26.34.1 · Темы, значки и AyuGram', motif: 'spark' },
+    "hermax-pc": { category: 'Windows PC', caption: 'Windows 10/11 x64 · Нативный клиент v2.7.0', motif: 'spark' },
     hergram: { category: 'Мессенджер', caption: 'Telegram 13.1.1 · Отдельный пакет', motif: 'send' },
     hertok: { category: 'Видео', caption: 'TikTok 48.0.3 · Выбор качества и HerStore UI', motif: 'play' },
     hertube: { category: 'Видео', caption: 'YouTube Натив · Liquid Glass и Без VPN', motif: 'play' },
@@ -1220,11 +1271,13 @@
         .map((tag) => `<span class="meta-pill">${escapeHtml(tag)}</span>`)
         .join("");
 
+      const isPcApp = app.id === "hermax-pc" || /\.exe(\?|$)/i.test(app.apkUrl || "");
+      const repoLabel = isPcApp ? "Релиз GitHub" : (app.id === "hermax" ? "Аудит (.smali)" : "Открытый код");
       const repoButton = app.repoUrl
         ? `
           <a class="m3-btn m3-btn-outlined m3-btn-source" href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer" data-stop-card>
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 18-6-6 6-6" /><path d="m16 6 6 6-6 6" /></svg>
-            <span>Открытый код</span>
+            <span>${repoLabel}</span>
           </a>
         `
         : "";
@@ -1239,7 +1292,7 @@
             : `
               <a class="m3-btn m3-btn-filled grow" href="${escapeHtml(app.apkUrl)}" download data-stop-card>
                 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11" /><path d="m7 10 5 5 5-5" /><path d="M5 20h14" /></svg>
-                <span>Скачать APK</span>
+                <span>${isPcApp ? "Скачать Setup.exe" : "Скачать APK"}</span>
               </a>
               <a class="m3-btn m3-btn-tonal" href="#app=${escapeHtml(app.id)}" data-stop-card>Подробнее</a>
               ${repoButton}
@@ -1380,18 +1433,26 @@
     }
     detailView.setAttribute("data-tab", currentDetailTab);
 
+    const isPcApp = app.id === "hermax-pc" || /\.exe(\?|$)/i.test(app.apkUrl || "");
     const repoBtnHtml = app.repoUrl
-      ? `<a class="m3-btn m3-btn-outlined m3-btn-source" href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 18-6-6 6-6" /><path d="m16 6 6 6-6 6" /></svg><span>${app.id === "hermax" ? "Аудит (.smali)" : "Код на GitHub"}</span></a>`
+      ? `<a class="m3-btn m3-btn-outlined m3-btn-source" href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 18-6-6 6-6" /><path d="m16 6 6 6-6 6" /></svg><span>${isPcApp ? "Релиз GitHub" : (app.id === "hermax" ? "Аудит (.smali)" : "Код на GitHub")}</span></a>`
       : "";
     const variantsHtml = Array.isArray(app.variants)
       ? app.variants.map((v) => `<a class="m3-btn m3-btn-tonal" href="${escapeHtml(v.apkUrl)}" download>${svgIcon("download", 16)}<span>${escapeHtml(v.label)}</span></a>`).join("\n        ")
       : "";
+    const pcCrossLinkHtml = app.id === "hermax"
+      ? `<a class="m3-btn m3-btn-tonal m3-btn-wide" href="#app=hermax-pc">${svgIcon("download", 16)}<span>Также для Windows PC · 208.5 МБ →</span></a>`
+      : (app.id === "hermax-pc"
+          ? `<a class="m3-btn m3-btn-tonal m3-btn-wide" href="#app=hermax"><span>Версия для Android (APK) →</span></a>`
+          : "");
     const mirrorLabel = (app.mirrorUrl || "").includes("github.com") ? "Зеркало GitHub" : "Зеркало Firebase";
-    const downloadPrimaryLabel = app.isCommunity
-      ? (app.trust === "unverified"
-          ? `Скачать APK на свой риск (${escapeHtml(app.sizeMb)})`
-          : `Скачать APK · ${escapeHtml(app.sizeMb)}`)
-      : `Скачать APK — для всех (64+32 bit · ${escapeHtml(app.sizeMb)})`;
+    const downloadPrimaryLabel = isPcApp
+      ? `Скачать Setup.exe (Windows x64 · ${escapeHtml(app.sizeMb)})`
+      : (app.isCommunity
+          ? (app.trust === "unverified"
+              ? `Скачать APK на свой риск (${escapeHtml(app.sizeMb)})`
+              : `Скачать APK · ${escapeHtml(app.sizeMb)}`)
+          : `Скачать APK — для всех (64+32 bit · ${escapeHtml(app.sizeMb)})`);
     const vtButtonHtml = app.virusTotalUrl
       ? `<a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.virusTotalUrl)}" target="_blank" rel="noopener noreferrer">Отчёт VirusTotal</a>`
       : "";
@@ -1399,11 +1460,12 @@
       ? `
         <a class="m3-btn ${app.trust === "unverified" ? "m3-btn-danger" : "m3-btn-filled"} m3-btn-lg" href="${escapeHtml(app.apkUrl)}" ${app.isCommunity ? 'target="_blank" rel="noopener noreferrer"' : ""} download>${svgIcon("download", 18)}<span>${downloadPrimaryLabel}</span></a>
         ${variantsHtml}
-        ${(app.id === "hergram" || app.id === "hertok") ? `<a class="m3-btn m3-btn-tonal" href="#${escapeHtml(app.id)}-badges">Активировать код значка</a>` : ""}
+        ${pcCrossLinkHtml}
+        ${(app.id === "hergram" || app.id === "hertok") ? `<a class="m3-btn m3-btn-tonal m3-btn-wide" href="#${escapeHtml(app.id)}-badges">Активировать код значка</a>` : ""}
         ${app.mirrorUrl ? `<a class="m3-btn m3-btn-tonal" href="${escapeHtml(app.mirrorUrl)}" target="_blank" rel="noopener noreferrer" download>${mirrorLabel}</a>` : ""}
         ${vtButtonHtml}
         ${repoBtnHtml}
-        ${app.telegramUrl ? `<a class="m3-btn m3-btn-outlined" href="${escapeHtml(app.telegramUrl)}" target="_blank" rel="noopener noreferrer">Telegram ${escapeHtml(app.telegramLabel || "")}</a>` : ""}
+        ${app.telegramUrl ? `<a class="m3-btn m3-btn-outlined m3-btn-wide" href="${escapeHtml(app.telegramUrl)}" target="_blank" rel="noopener noreferrer">Telegram ${escapeHtml(app.telegramLabel || "")}</a>` : ""}
       `
       : `
         <button class="m3-btn m3-btn-tonal" type="button" disabled>Ожидает загрузки APK (${escapeHtml(app.sizeMb)})</button>
@@ -1415,7 +1477,7 @@
     const stats = [
       { icon: "version", label: "Версия мода", val: app.version },
       { icon: "base", label: "База клиента", val: app.baseVersion },
-      { icon: "size", label: "Размер APK", val: app.sizeMb },
+      { icon: "size", label: isPcApp ? "Размер Setup" : "Размер APK", val: app.sizeMb },
       { icon: "date", label: "Собран", val: app.publishedAt }
     ];
     const statsHtml = stats.map((st, i) => `
@@ -1619,7 +1681,7 @@
       ${app.apkUrl?`<aside class="download-dock" aria-label="Скачать ${escapeHtml(app.name)}" inert>
         ${dockIcon}
         <span class="download-dock-copy"><strong>${escapeHtml(app.name)}</strong><small>v${escapeHtml(app.version)} · ${escapeHtml(app.sizeMb)}</small></span>
-        <a href="${escapeHtml(app.apkUrl)}" ${app.isCommunity ? 'target="_blank" rel="noopener noreferrer"' : ""} download class="m3-btn ${app.trust === "unverified" ? "m3-btn-danger" : "m3-btn-filled"}">${svgIcon('download',18)}<span>${app.trust === "unverified" ? "APK (риск)" : "Скачать APK"}</span></a>
+        <a href="${escapeHtml(app.apkUrl)}" ${app.isCommunity ? 'target="_blank" rel="noopener noreferrer"' : ""} download class="m3-btn ${app.trust === "unverified" ? "m3-btn-danger" : "m3-btn-filled"}">${svgIcon('download',18)}<span>${isPcApp ? "Скачать Setup.exe" : (app.trust === "unverified" ? "APK (риск)" : "Скачать APK")}</span></a>
       </aside>`:''}
     `;
     bindFallbackIcons(detailView);
