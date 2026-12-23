@@ -231,15 +231,15 @@
 
     iget-object v1, p0, Lher/mod/ModGlass$2;->fillP:Landroid/graphics/Paint;
 
-    new-instance v4, Landroid/graphics/LinearGradient;
+    new-instance v5, Landroid/graphics/LinearGradient;
 
-    iget-object v5, p0, Lher/mod/ModGlass$2;->box:Landroid/graphics/RectF;
+    iget-object v4, p0, Lher/mod/ModGlass$2;->box:Landroid/graphics/RectF;
 
-    iget v7, v5, Landroid/graphics/RectF;->top:F
+    iget v7, v4, Landroid/graphics/RectF;->top:F
 
-    iget-object v5, p0, Lher/mod/ModGlass$2;->box:Landroid/graphics/RectF;
+    iget-object v4, p0, Lher/mod/ModGlass$2;->box:Landroid/graphics/RectF;
 
-    iget v9, v5, Landroid/graphics/RectF;->bottom:F
+    iget v9, v4, Landroid/graphics/RectF;->bottom:F
 
     sget-object v12, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
@@ -247,11 +247,9 @@
 
     const/4 v8, 0x0
 
-    move-object v5, v4
-
     invoke-direct/range {v5 .. v12}, Landroid/graphics/LinearGradient;-><init>(FFFFIILandroid/graphics/Shader$TileMode;)V
 
-    invoke-virtual {v1, v4}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    invoke-virtual {v1, v5}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
     iget-object v1, p0, Lher/mod/ModGlass$2;->box:Landroid/graphics/RectF;
 
@@ -333,19 +331,19 @@
     :goto_1
     iget-object v2, p0, Lher/mod/ModGlass$2;->sheenP:Landroid/graphics/Paint;
 
-    new-instance v13, Landroid/graphics/LinearGradient;
+    new-instance v5, Landroid/graphics/LinearGradient;
 
-    iget-object v5, p0, Lher/mod/ModGlass$2;->sheenBox:Landroid/graphics/RectF;
+    iget-object v6, p0, Lher/mod/ModGlass$2;->sheenBox:Landroid/graphics/RectF;
 
-    iget v7, v5, Landroid/graphics/RectF;->top:F
+    iget v7, v6, Landroid/graphics/RectF;->top:F
 
-    iget-object v5, p0, Lher/mod/ModGlass$2;->sheenBox:Landroid/graphics/RectF;
+    iget-object v6, p0, Lher/mod/ModGlass$2;->sheenBox:Landroid/graphics/RectF;
 
-    iget v9, v5, Landroid/graphics/RectF;->bottom:F
+    iget v9, v6, Landroid/graphics/RectF;->bottom:F
 
-    const/16 v5, 0xff
+    const/16 v6, 0xff
 
-    invoke-static {v1, v5, v5, v5}, Landroid/graphics/Color;->argb(IIII)I
+    invoke-static {v1, v6, v6, v6}, Landroid/graphics/Color;->argb(IIII)I
 
     move-result v10
 
@@ -357,11 +355,9 @@
 
     const/4 v8, 0x0
 
-    move-object v5, v13
-
     invoke-direct/range {v5 .. v12}, Landroid/graphics/LinearGradient;-><init>(FFFFIILandroid/graphics/Shader$TileMode;)V
 
-    invoke-virtual {v2, v13}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    invoke-virtual {v2, v5}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
     iget-object v1, p0, Lher/mod/ModGlass$2;->sheenBox:Landroid/graphics/RectF;
 
@@ -463,31 +459,29 @@
 
     iget-object v1, p0, Lher/mod/ModGlass$2;->rimP:Landroid/graphics/Paint;
 
-    new-instance v2, Landroid/graphics/LinearGradient;
+    new-instance v6, Landroid/graphics/LinearGradient;
 
-    iget-object v3, p0, Lher/mod/ModGlass$2;->box:Landroid/graphics/RectF;
+    iget-object v2, p0, Lher/mod/ModGlass$2;->box:Landroid/graphics/RectF;
 
-    iget v7, v3, Landroid/graphics/RectF;->left:F
+    iget v7, v2, Landroid/graphics/RectF;->left:F
 
-    iget-object v3, p0, Lher/mod/ModGlass$2;->box:Landroid/graphics/RectF;
+    iget-object v2, p0, Lher/mod/ModGlass$2;->box:Landroid/graphics/RectF;
 
-    iget v8, v3, Landroid/graphics/RectF;->top:F
+    iget v8, v2, Landroid/graphics/RectF;->top:F
 
-    iget-object v3, p0, Lher/mod/ModGlass$2;->box:Landroid/graphics/RectF;
+    iget-object v2, p0, Lher/mod/ModGlass$2;->box:Landroid/graphics/RectF;
 
-    iget v9, v3, Landroid/graphics/RectF;->right:F
+    iget v9, v2, Landroid/graphics/RectF;->right:F
 
-    iget-object v3, p0, Lher/mod/ModGlass$2;->box:Landroid/graphics/RectF;
+    iget-object v2, p0, Lher/mod/ModGlass$2;->box:Landroid/graphics/RectF;
 
-    iget v10, v3, Landroid/graphics/RectF;->bottom:F
+    iget v10, v2, Landroid/graphics/RectF;->bottom:F
 
     sget-object v13, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
-    move-object v6, v2
-
     invoke-direct/range {v6 .. v13}, Landroid/graphics/LinearGradient;-><init>(FFFFIILandroid/graphics/Shader$TileMode;)V
 
-    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    invoke-virtual {v1, v6}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
     iget-object v1, p0, Lher/mod/ModGlass$2;->box:Landroid/graphics/RectF;
 

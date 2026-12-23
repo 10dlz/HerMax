@@ -53,7 +53,7 @@
     nop
 
     :try_start_0
-    invoke-static {}, Lher/mod/ModUpdater;->access$000()Lher/mod/ModUpdater$UpdateInfo;
+    invoke-static {}, Lher/mod/ModUpdater;->-$$Nest$smfetchBestUpdateInfo()Lher/mod/ModUpdater$UpdateInfo;
 
     move-result-object v0
     :try_end_0
@@ -96,7 +96,7 @@
 
     nop
 
-    invoke-static {}, Lher/mod/ModUpdater;->access$400()Landroid/os/Handler;
+    invoke-static {}, Lher/mod/ModUpdater;->-$$Nest$sfgetMAIN()Landroid/os/Handler;
 
     move-result-object v1
 

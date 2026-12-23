@@ -24,14 +24,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
-        }
-    .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$6;->this$0:Lher/mod/SettingsActivity;
 
@@ -49,7 +41,7 @@
 
     const/4 v0, 0x0
 
-    invoke-static {p1, v0}, Lher/mod/SettingsActivity;->access$700(Lher/mod/SettingsActivity;I)V
+    invoke-static {p1, v0}, Lher/mod/SettingsActivity;->-$$Nest$mopenTutorialSheet(Lher/mod/SettingsActivity;I)V
 
     return-void
 .end method

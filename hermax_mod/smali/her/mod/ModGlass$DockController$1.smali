@@ -24,14 +24,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/ModGlass$DockController;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
-        }
-    .end annotation
 
     iput-object p1, p0, Lher/mod/ModGlass$DockController$1;->this$0:Lher/mod/ModGlass$DockController;
 
@@ -53,7 +45,7 @@
 
     iget-object v0, p0, Lher/mod/ModGlass$DockController$1;->this$0:Lher/mod/ModGlass$DockController;
 
-    invoke-static {v0}, Lher/mod/ModGlass$DockController;->access$000(Lher/mod/ModGlass$DockController;)V
+    invoke-static {v0}, Lher/mod/ModGlass$DockController;->-$$Nest$mstepPhysics(Lher/mod/ModGlass$DockController;)V
 
     return-void
 .end method

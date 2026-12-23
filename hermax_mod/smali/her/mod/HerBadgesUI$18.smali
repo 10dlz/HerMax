@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/HerBadgesUI;->showCreatorGrantSheet(Landroid/app/Activity;Ljava/lang/Runnable;)V
+    value = Lher/mod/HerBadgesUI;->showCatalogSheet(Landroid/app/Activity;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;

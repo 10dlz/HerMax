@@ -20,27 +20,12 @@
 # instance fields
 .field final synthetic this$0:Lher/mod/SettingsActivity;
 
-.field final synthetic val$bid:Ljava/lang/String;
-
 .field final synthetic val$selfId:J
 
 
 # direct methods
-.method constructor <init>(Lher/mod/SettingsActivity;JLjava/lang/String;)V
+.method constructor <init>(Lher/mod/SettingsActivity;J)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010,
-            0x1010,
-            0x1010
-        }
-        names = {
-            null,
-            null,
-            null
-        }
-    .end annotation
-
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -51,8 +36,6 @@
 
     iput-wide p2, p0, Lher/mod/SettingsActivity$13;->val$selfId:J
 
-    iput-object p4, p0, Lher/mod/SettingsActivity$13;->val$bid:Ljava/lang/String;
-
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -61,17 +44,21 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 4
+    .locals 3
 
     iget-object p1, p0, Lher/mod/SettingsActivity$13;->this$0:Lher/mod/SettingsActivity;
 
     iget-wide v0, p0, Lher/mod/SettingsActivity$13;->val$selfId:J
 
-    const-string v2, "\u0412\u0430\u0448 \u043f\u0440\u043e\u0444\u0438\u043b\u044c"
+    invoke-static {v0, v1}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
 
-    iget-object v3, p0, Lher/mod/SettingsActivity$13;->val$bid:Ljava/lang/String;
+    move-result-object v0
 
-    invoke-static {p1, v0, v1, v2, v3}, Lher/mod/HerBadgesUI;->showHolderSheet(Landroid/app/Activity;JLjava/lang/String;Ljava/lang/String;)V
+    const-string v1, "MAX ID \u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d"
+
+    const-string v2, "MAX ID"
+
+    invoke-static {p1, v2, v0, v1}, Lher/mod/ModCore;->copyToClipboard(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     return-void
 .end method

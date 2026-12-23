@@ -3,7 +3,7 @@
 .source "SettingsActivity.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Lher/mod/SettingsActivity$OnToggleListener;
 
 
 # annotations
@@ -24,14 +24,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
-        }
-    .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$33;->this$0:Lher/mod/SettingsActivity;
 
@@ -42,16 +34,12 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .locals 1
+.method public onToggle(Z)V
+    .locals 0
 
     iget-object p1, p0, Lher/mod/SettingsActivity$33;->this$0:Lher/mod/SettingsActivity;
 
-    new-instance v0, Lher/mod/SettingsActivity$33$1;
-
-    invoke-direct {v0, p0}, Lher/mod/SettingsActivity$33$1;-><init>(Lher/mod/SettingsActivity$33;)V
-
-    invoke-static {p1, v0}, Lher/mod/HerDialogs;->showMusicSearchDialog(Landroid/app/Activity;Ljava/lang/Runnable;)V
+    invoke-static {p1}, Lher/mod/SettingsActivity;->-$$Nest$mmarkNeedsRestart(Lher/mod/SettingsActivity;)V
 
     return-void
 .end method

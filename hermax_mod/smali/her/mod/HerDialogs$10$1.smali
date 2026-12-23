@@ -26,17 +26,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/HerDialogs$10;Ljava/lang/String;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010,
-            0x1010
-        }
-        names = {
-            null,
-            null
-        }
-    .end annotation
-
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -59,11 +48,11 @@
 
     iget-object v0, p0, Lher/mod/HerDialogs$10$1;->val$q:Ljava/lang/String;
 
-    invoke-static {v0}, Lher/mod/HerDialogs;->access$000(Ljava/lang/String;)Ljava/util/List;
+    invoke-static {v0}, Lher/mod/HerDialogs;->-$$Nest$smsearchItunesBlocking(Ljava/lang/String;)Ljava/util/List;
 
     move-result-object v0
 
-    invoke-static {}, Lher/mod/HerDialogs;->access$100()Landroid/os/Handler;
+    invoke-static {}, Lher/mod/HerDialogs;->-$$Nest$sfgetMAIN()Landroid/os/Handler;
 
     move-result-object v1
 

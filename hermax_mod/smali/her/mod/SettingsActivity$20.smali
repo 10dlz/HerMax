@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/SettingsActivity;->makeHeroPill(Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Landroid/widget/TextView;
+    value = Lher/mod/SettingsActivity;->buildLiveShowcaseCard()Landroid/widget/LinearLayout;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,32 +20,12 @@
 # instance fields
 .field final synthetic this$0:Lher/mod/SettingsActivity;
 
-.field final synthetic val$click:Landroid/view/View$OnClickListener;
-
 
 # direct methods
-.method constructor <init>(Lher/mod/SettingsActivity;Landroid/view/View$OnClickListener;)V
+.method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010,
-            0x1010
-        }
-        names = {
-            null,
-            null
-        }
-    .end annotation
-
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$20;->this$0:Lher/mod/SettingsActivity;
-
-    iput-object p2, p0, Lher/mod/SettingsActivity$20;->val$click:Landroid/view/View$OnClickListener;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -57,16 +37,13 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    invoke-static {p1}, Lher/mod/HerMotion;->hapticTick(Landroid/view/View;)V
+    iget-object p1, p0, Lher/mod/SettingsActivity$20;->this$0:Lher/mod/SettingsActivity;
 
-    iget-object v0, p0, Lher/mod/SettingsActivity$20;->val$click:Landroid/view/View$OnClickListener;
+    new-instance v0, Lher/mod/SettingsActivity$20$1;
 
-    if-eqz v0, :cond_0
+    invoke-direct {v0, p0}, Lher/mod/SettingsActivity$20$1;-><init>(Lher/mod/SettingsActivity$20;)V
 
-    iget-object v0, p0, Lher/mod/SettingsActivity$20;->val$click:Landroid/view/View$OnClickListener;
+    invoke-static {p1, v0}, Lher/mod/HerDialogs;->showMusicSearchDialog(Landroid/app/Activity;Ljava/lang/Runnable;)V
 
-    invoke-interface {v0, p1}, Landroid/view/View$OnClickListener;->onClick(Landroid/view/View;)V
-
-    :cond_0
     return-void
 .end method

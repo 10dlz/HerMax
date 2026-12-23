@@ -51,7 +51,7 @@
     return-void
 .end method
 
-.method synthetic constructor <init>(Lher/mod/HerProfileController$1;)V
+.method synthetic constructor <init>(Lher/mod/HerProfileController-IA;)V
     .locals 0
 
     invoke-direct {p0}, Lher/mod/HerProfileController$HeroStageHolder;-><init>()V

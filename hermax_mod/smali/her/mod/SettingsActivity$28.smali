@@ -3,7 +3,7 @@
 .source "SettingsActivity.java"
 
 # interfaces
-.implements Lher/mod/SettingsActivity$OnToggleListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -24,14 +24,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
-        }
-    .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$28;->this$0:Lher/mod/SettingsActivity;
 
@@ -42,18 +34,16 @@
 
 
 # virtual methods
-.method public onToggle(Z)V
-    .locals 2
-
-    iget-object v0, p0, Lher/mod/SettingsActivity$28;->this$0:Lher/mod/SettingsActivity;
-
-    const-string v1, "badge_show_hermax"
-
-    invoke-static {v0, v1, p1}, Lher/mod/ModPrefs;->putBool(Landroid/content/Context;Ljava/lang/String;Z)V
+.method public onClick(Landroid/view/View;)V
+    .locals 1
 
     iget-object p1, p0, Lher/mod/SettingsActivity$28;->this$0:Lher/mod/SettingsActivity;
 
-    invoke-static {p1}, Lher/mod/SettingsActivity;->access$400(Lher/mod/SettingsActivity;)V
+    new-instance v0, Lher/mod/SettingsActivity$28$1;
+
+    invoke-direct {v0, p0}, Lher/mod/SettingsActivity$28$1;-><init>(Lher/mod/SettingsActivity$28;)V
+
+    invoke-static {p1, v0}, Lher/mod/HerBadgesUI;->showCreatorGrantSheet(Landroid/app/Activity;Ljava/lang/Runnable;)V
 
     return-void
 .end method

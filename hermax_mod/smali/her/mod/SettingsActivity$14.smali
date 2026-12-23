@@ -20,20 +20,25 @@
 # instance fields
 .field final synthetic this$0:Lher/mod/SettingsActivity;
 
+.field final synthetic val$bid:Ljava/lang/String;
+
+.field final synthetic val$selfId:J
+
 
 # direct methods
-.method constructor <init>(Lher/mod/SettingsActivity;)V
+.method constructor <init>(Lher/mod/SettingsActivity;JLjava/lang/String;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
         }
     .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$14;->this$0:Lher/mod/SettingsActivity;
+
+    iput-wide p2, p0, Lher/mod/SettingsActivity$14;->val$selfId:J
+
+    iput-object p4, p0, Lher/mod/SettingsActivity$14;->val$bid:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -43,21 +48,17 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 2
+    .locals 4
 
     iget-object p1, p0, Lher/mod/SettingsActivity$14;->this$0:Lher/mod/SettingsActivity;
 
-    const/4 v0, 0x1
+    iget-wide v0, p0, Lher/mod/SettingsActivity$14;->val$selfId:J
 
-    invoke-static {p1, v0}, Lher/mod/ModCloud;->uploadSelfStateAsync(Landroid/content/Context;Z)V
+    const-string v2, "\u0412\u0430\u0448 \u043f\u0440\u043e\u0444\u0438\u043b\u044c"
 
-    iget-object p1, p0, Lher/mod/SettingsActivity$14;->this$0:Lher/mod/SettingsActivity;
+    iget-object v3, p0, Lher/mod/SettingsActivity$14;->val$bid:Ljava/lang/String;
 
-    new-instance v1, Lher/mod/SettingsActivity$14$1;
-
-    invoke-direct {v1, p0}, Lher/mod/SettingsActivity$14$1;-><init>(Lher/mod/SettingsActivity$14;)V
-
-    invoke-static {p1, v0, v1}, Lher/mod/HerBadgesV3;->syncAllAsync(Landroid/content/Context;ZLjava/lang/Runnable;)V
+    invoke-static {p1, v0, v1, v2, v3}, Lher/mod/HerBadgesUI;->showHolderSheet(Landroid/app/Activity;JLjava/lang/String;Ljava/lang/String;)V
 
     return-void
 .end method

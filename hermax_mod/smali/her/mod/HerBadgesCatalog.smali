@@ -48,78 +48,98 @@
 
 
 # direct methods
+.method static bridge synthetic -$$Nest$smresolveTier(Ljava/lang/String;Ljava/lang/String;)I
+    .locals 0
+
+    invoke-static {p0, p1}, Lher/mod/HerBadgesCatalog;->resolveTier(Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static bridge synthetic -$$Nest$smshiftDepth(IF)I
+    .locals 0
+
+    invoke-static {p0, p1}, Lher/mod/HerBadgesCatalog;->shiftDepth(IF)I
+
+    move-result p0
+
+    return p0
+.end method
+
 .method static constructor <clinit>()V
-    .locals 34
+    .locals 35
 
-    const-string v32, "gamer"
+    const-string v33, "gamer"
 
-    const-string v33, "chill"
+    const-string v34, "chill"
 
-    const-string v0, "owner"
+    const-string v1, "owner"
 
-    const-string v1, "verified"
+    const-string v2, "verified"
 
-    const-string v2, "dev"
+    const-string v3, "dev"
 
-    const-string v3, "team"
+    const-string v4, "team"
 
-    const-string v4, "supporter"
+    const-string v5, "supporter"
 
-    const-string v5, "donor"
+    const-string v6, "donor"
 
-    const-string v6, "sponsor"
+    const-string v7, "sponsor"
 
-    const-string v7, "partner"
+    const-string v8, "partner"
 
-    const-string v8, "vip"
+    const-string v9, "vip"
 
-    const-string v9, "booster"
+    const-string v10, "booster"
 
-    const-string v10, "early"
+    const-string v11, "early"
 
-    const-string v11, "legend"
+    const-string v12, "legend"
 
-    const-string v12, "trophy"
+    const-string v13, "trophy"
 
-    const-string v13, "bug_hunter"
+    const-string v14, "bug_hunter"
 
-    const-string v14, "beta"
+    const-string v15, "beta"
 
-    const-string v15, "designer"
+    const-string v16, "designer"
 
-    const-string v16, "media"
+    const-string v17, "media"
 
-    const-string v17, "friend"
+    const-string v18, "friend"
 
-    const-string v18, "kitty"
+    const-string v19, "kitty"
 
-    const-string v19, "heart"
+    const-string v20, "heart"
 
-    const-string v20, "flame"
+    const-string v21, "flame"
 
-    const-string v21, "hermax"
+    const-string v22, "hermax"
 
-    const-string v22, "hergram"
+    const-string v23, "hergram"
 
-    const-string v23, "hertok"
+    const-string v24, "hertok"
 
-    const-string v24, "herstore"
+    const-string v25, "herstore"
 
-    const-string v25, "music"
+    const-string v26, "music"
 
-    const-string v26, "dj"
+    const-string v27, "dj"
 
-    const-string v27, "sound"
+    const-string v28, "sound"
 
-    const-string v28, "star"
+    const-string v29, "star"
 
-    const-string v29, "gift"
+    const-string v30, "gift"
 
-    const-string v30, "night"
+    const-string v31, "night"
 
-    const-string v31, "ghost"
+    const-string v32, "ghost"
 
-    filled-new-array/range {v0 .. v33}, [Ljava/lang/String;
+    filled-new-array/range {v1 .. v34}, [Ljava/lang/String;
 
     move-result-object v0
 
@@ -876,26 +896,6 @@
     return-void
 .end method
 
-.method static synthetic access$000(Ljava/lang/String;Ljava/lang/String;)I
-    .locals 0
-
-    invoke-static {p0, p1}, Lher/mod/HerBadgesCatalog;->resolveTier(Ljava/lang/String;Ljava/lang/String;)I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method static synthetic access$100(IF)I
-    .locals 0
-
-    invoke-static {p0, p1}, Lher/mod/HerBadgesCatalog;->shiftDepth(IF)I
-
-    move-result p0
-
-    return p0
-.end method
-
 .method public static get(Ljava/lang/String;)Lher/mod/HerBadgesCatalog$BadgeDef;
     .locals 1
 
@@ -968,13 +968,11 @@
 .end method
 
 .method private static reg(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;FF)V
-    .locals 12
+    .locals 11
 
     sget-object v0, Lher/mod/HerBadgesCatalog;->BADGES:Ljava/util/LinkedHashMap;
 
-    new-instance v11, Lher/mod/HerBadgesCatalog$BadgeDef;
-
-    move-object v1, v11
+    new-instance v1, Lher/mod/HerBadgesCatalog$BadgeDef;
 
     move-object v2, p0
 
@@ -984,7 +982,7 @@
 
     move-object v5, p3
 
-    move/from16 v6, p4
+    move v6, p4
 
     move/from16 v7, p5
 
@@ -996,9 +994,7 @@
 
     invoke-direct/range {v1 .. v10}, Lher/mod/HerBadgesCatalog$BadgeDef;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;FF)V
 
-    move-object v1, p0
-
-    invoke-virtual {v0, p0, v11}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v0, p0, v1}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     return-void
 .end method

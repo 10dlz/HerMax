@@ -8,8 +8,8 @@
   const IS_MIRROR_HOST = !/\.pages\.dev$/i.test(window.location.hostname || "") && !/^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname || "");
   function mirrorizeUrl(url) {
     if (!IS_MIRROR_HOST || typeof url !== "string") return url;
-    return url.replace(/^https:\/\/herstore\.pages\.dev\/download\//i, "/download/")
-              .replace(/^https:\/\/herstore\.pages\.dev\/hertok\/plugins\//i, "/hertok/plugins/");
+    return url.replace(/^https:\/\/(?:herstore\.pages\.dev|herstore\.fun)\/download\//i, "/download/")
+              .replace(/^https:\/\/(?:herstore\.pages\.dev|herstore\.fun)\/hertok\/plugins\//i, "/hertok/plugins/");
   }
   const reviewsCache = {};
   const reviewErrors = {};
@@ -196,15 +196,16 @@
       statusType: "available",
       statusLabel: "v2.7.0 · Скачать",
       icon: "assets/icons/icon_hermax.svg",
-      apkUrl: "https://herstore.pages.dev/download/HerMax.apk?v=270r2",
+      apkUrl: "https://herstore.fun/download/HerMax.apk?v=270r2",
       mirrorUrl: "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax.apk",
       repoUrl: "https://github.com/10dlz/HerMax",
       telegramUrl: "https://t.me/HerMaxs",
       telegramLabel: "@HerMaxs",
       sha256: "7ddbb27a7646a71db8752a44e5abe28a8ce5ae175247e2868edea64c81b72c00",
       variants: [
-        { label: "64-bit (arm64-v8a) · 39.0 МБ", apkUrl: "https://herstore.pages.dev/download/HerMax-arm64-v8a.apk?v=270r2" },
-        { label: "32-bit (armeabi-v7a) · 38.0 МБ", apkUrl: "https://herstore.pages.dev/download/HerMax-armeabi-v7a.apk?v=270r2" }
+        { label: "64-bit (arm64-v8a) · 39.0 МБ", apkUrl: "https://herstore.fun/download/HerMax-arm64-v8a.apk?v=270r2" },
+        { label: "32-bit (armeabi-v7a) · 38.0 МБ", apkUrl: "https://herstore.fun/download/HerMax-armeabi-v7a.apk?v=270r2" },
+        { label: "Windows PC (Setup x64) · 208.5 МБ", apkUrl: "https://herstore.fun/download/HerMax-PC-v2.7.0-Setup.exe" }
       ],
       shortDesc: "Мод MAX 26.34.1: M3 Expressive и Bubble Studio, раскрытие аватарки как в Telegram, музыка во всех профилях, удалённые сообщения в чате, сейф по биометрии и виджет огоньков.",
       tags: ["MAX 26.34.1", "64+32 bit", "75.5 МБ", "ru.oneme.app"],
@@ -334,10 +335,10 @@
       statusType: "available",
       statusLabel: "v2.4.1 · Скачать",
       icon: "assets/icons/icon_hergram.svg",
-      apkUrl: "https://herstore.pages.dev/download/HerGram-2.4.1-universal.apk",
+      apkUrl: "https://herstore.fun/download/HerGram-2.4.1-universal.apk",
       variants: [
-        { label: "64-bit (arm64-v8a) · 38.0 МБ", apkUrl: "https://herstore.pages.dev/download/HerGram-2.4.1-arm64.apk" },
-        { label: "32-bit (armeabi-v7a) · 36.8 МБ", apkUrl: "https://herstore.pages.dev/download/HerGram-2.4.1-arm32.apk" }
+        { label: "64-bit (arm64-v8a) · 38.0 МБ", apkUrl: "https://herstore.fun/download/HerGram-2.4.1-arm64.apk" },
+        { label: "32-bit (armeabi-v7a) · 36.8 МБ", apkUrl: "https://herstore.fun/download/HerGram-2.4.1-arm32.apk" }
       ],
       mirrorUrl: "https://github.com/10dlz/HerGram/releases/download/v2.4.1/HerGram-2.4.1-universal.apk",
       repoUrl: "https://github.com/10dlz/HerGram",
@@ -510,7 +511,7 @@
           "tag": "v3.0.0",
           "date": "2026-12-21",
           "items": [
-            "Clean-room платформа плагинов HerPlugin (0% чужого кода): форматы .htp (DexClassLoader + CLI SDK), .htjs (скрипты с редактором прямо в приложении) и .htui (пакеты стилей), изоляция сбоев, живой журнал и онлайн-каталог herstore.pages.dev/hertok/plugins.json",
+            "Clean-room платформа плагинов HerPlugin (0% чужого кода): форматы .htp (DexClassLoader + CLI SDK), .htjs (скрипты с редактором прямо в приложении) и .htui (пакеты стилей), изоляция сбоев, живой журнал и онлайн-каталог herstore.fun/hertok/plugins.json",
             "7 рабочих встроенных модулей: обход запрета скриншотов, массовое скачивание профиля, сохранение медиа и голосовых из ЛС, Motion Blur ленты, чистый экран и шрифты, стиль удалённых ЛС (серый + корзинка) и фиксер TikTok 48.0.3",
             "Настоящий iOS 26 Liquid Glass (асинхронный PixelCopy для SurfaceView и перелив капсулы при скролле) vs статичный скруглённый Pixel Material You (Monet от обоев Android 12+) + кнопка «Как оригинальный TikTok» в 1 клик",
             "Обновлённая основная иконка и 8 вариаций в Studio (Classic Violet, Liquid Sapphire, Titanium Matte, Crimson Velvet, Sunset Bronze, Arctic Ceramic, Cyber Azure, Obsidian Gold)",
@@ -708,7 +709,7 @@
       statusType: "available",
       statusLabel: "v2.1.0 · Скачать",
       icon: "assets/icons/icon_hertube.svg",
-      apkUrl: "https://herstore.pages.dev/download/HerTube.apk",
+      apkUrl: "https://herstore.fun/download/HerTube.apk",
       mirrorUrl: "https://github.com/10dlz/HerTube/releases/download/v2.1.0/HerTube-2.1.0.apk",
       repoUrl: "https://github.com/10dlz/HerTube",
       telegramUrl: "https://t.me/HerTube",
@@ -775,7 +776,7 @@
       statusType: "available",
       statusLabel: "v1.5.0 · Скачать",
       icon: "assets/icons/icon_herlauncher.svg",
-      apkUrl: "https://herstore.pages.dev/download/HerLauncher.apk",
+      apkUrl: "https://herstore.fun/download/HerLauncher.apk",
       mirrorUrl: "",
       repoUrl: "https://github.com/10dlz/HerLauncher",
       telegramUrl: "https://t.me/HerDlz10",
@@ -1757,7 +1758,7 @@
 
   function wireDetail(app, appId) {
     detailView.querySelector('[data-share-app]')?.addEventListener('click',async()=>{
-      const url='https://herstore.pages.dev/#app='+appId;
+      const url='https://herstore.fun/#app='+appId;
       try {
         if(navigator.share)await navigator.share({title:app.name+' — HerStore',url});
         else {await copyText(url);showSnackbar('Ссылка на '+app.name+' скопирована');}
@@ -3052,7 +3053,7 @@
                 </div>
               </div>
               <ol class="plain-list">
-                <li>Откройте <strong>herstore.pages.dev</strong> в браузере <strong>Safari</strong> на iPhone или iPad.</li>
+                <li>Откройте <strong>herstore.fun</strong> в браузере <strong>Safari</strong> на iPhone или iPad.</li>
                 <li>Нажмите кнопку <strong>«Поделиться»</strong> (квадрат со стрелкой вверх внизу экрана).</li>
                 <li>Пролистайте вниз и выберите <strong>«На экран «Домой»»</strong> (Add to Home Screen).</li>
                 <li>Нажмите <strong>«Добавить»</strong> — иконка HerStore появится на рабочем столе!</li>
@@ -3456,8 +3457,8 @@
   }
 
   function initBotGate() {
-    // Do not block initial catalog or landing pages with a full-screen Turnstile modal
-    // so search crawlers and users from Google/Yandex can read content immediately.
+    // Do not block initial catalog or landing pages with a full-screen overlay
+    // so users and search crawlers open the storefront immediately without friction.
     const gate = document.getElementById("botGate");
     if (gate) gate.classList.add("hidden");
   }
@@ -3835,16 +3836,18 @@
   }
 
   async function syncCommunityCatalog() {
-    if (IS_MIRROR_HOST) {
-      communityLoaded = true;
-      renderCatalog();
-      return;
-    }
     communityLoading = true;
     try {
-      const res = await fetchWithTimeout("/api/store?catalog=1", { cache: "no-store" });
-      if (!res.ok) return;
-      const data = await res.json();
+      let data = null;
+      let res = await fetchWithTimeout("/api/store?catalog=1", { cache: "no-store" }).catch(() => null);
+      if (res && res.ok && (res.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
+        data = await res.json();
+      } else if (!/\.pages\.dev$/i.test(window.location.hostname || "")) {
+        res = await fetchWithTimeout("https://herstore.pages.dev/api/store?catalog=1", { cache: "no-store" }).catch(() => null);
+        if (res && res.ok && (res.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
+          data = await res.json();
+        }
+      }
       if (!data || !data.ok) return;
       const list = Array.isArray(data.communityMods) ? data.communityMods : [];
       Object.keys(APPS).forEach((k) => {

@@ -1,5 +1,5 @@
 import catalog from '../../catalog.json' with { type: 'json' };
-import { ApiError, fail, json, authenticate, database, read, write, publicUser } from './messages.js';
+import { ApiError, fail, json, authenticate, database, read, write, publicUser, isAllowedOrigin } from './messages.js';
 
 const BADGE_LABELS = {
   verified: 'Проверенный', owner: 'Создатель', dev: 'Разработчик', team: 'Команда HerMax',
@@ -671,6 +671,19 @@ function summarizeReviews(rawAppReviews, dirMap) {
     const rating = Math.max(1, Math.min(5, Math.round(Number(r.rating) || 5)));
     const handle = String(r.handle || '').toLowerCase();
     const profile = dirMap?.[handle];
+    let reply = null;
+    if (r.reply && typeof r.reply === 'object' && r.reply.text) {
+      const rHandle = String(r.reply.handle || '').toLowerCase();
+      const rProfile = dirMap?.[rHandle];
+      reply = {
+        handle: rHandle,
+        name: String(rProfile?.name || r.reply.name || rHandle || 'Автор').slice(0, 64),
+        avatar: rProfile?.avatar || (typeof r.reply.avatar === 'string' ? r.reply.avatar : ''),
+        role: rHandle === 'dlz10' ? 'owner' : 'author',
+        text: String(r.reply.text).slice(0, 500),
+        ts: Number(r.reply.ts || 0)
+      };
+    }
     items.push({
       key,
       author: String(profile?.name || r.author || handle || 'Пользователь').slice(0, 64),
@@ -680,13 +693,24 @@ function summarizeReviews(rawAppReviews, dirMap) {
       ts: Number(r.ts || 0),
       avatar: profile?.avatar || '',
       verified: Boolean(profile?.verified),
-      badges: profile?.badges || []
+      badges: profile?.badges || [],
+      ...(reply ? { reply } : {})
     });
   }
   items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
   const count = items.length;
   const average = count ? Math.round((items.reduce((s, r) => s + r.rating, 0) / count) * 10) / 10 : null;
   return { count, average, reviews: items };
+}
+
+export async function canUserReplyToReviews(env, me, appId) {
+  if (!me || typeof appId !== 'string') return false;
+  if (me.handle === 'dlz10') return true;
+  if (!/^mod-[a-z0-9-]{3,60}$/.test(appId)) return false;
+  const mods = await allCommunityModsMap(env);
+  const mod = mods[appId];
+  if (!mod || typeof mod !== 'object') return false;
+  return mod.ownerId === me.id || String(mod.authorHandle || '').toLowerCase() === me.handle;
 }
 
 export function presentCommunityMod(id, raw, { dirMap = null, reviewStats = null } = {}) {
@@ -975,7 +999,7 @@ export async function onRequest({ request, env }) {
 
     if (request.method === 'POST') {
       const native = request.headers.get('Authorization')?.startsWith('Bearer HS1.');
-      if ((!native && request.headers.get('Origin') !== url.origin) || (request.headers.get('Origin') && request.headers.get('Origin') !== url.origin)) {
+      if ((!native && !request.headers.get('Origin')) || !isAllowedOrigin(request, url)) {
         fail(403, 'ORIGIN', 'Запрос с другого сайта запрещён.');
       }
       if (!request.headers.get('Content-Type')?.startsWith('application/json')) fail(415, 'JSON', 'Ожидается JSON.');
@@ -1265,17 +1289,61 @@ export async function onRequest({ request, env }) {
         if (!Number.isInteger(rating) || rating < 1 || rating > 5) fail(400, 'RATING', 'Поставьте оценку от 1 до 5.');
         const text = typeof body.text === 'string' ? body.text.trim() : '';
         if (text.length < 2 || text.length > 600) fail(400, 'REVIEW', 'Напишите отзыв от 2 до 600 символов.');
+        const existingRev = await read(env, `herstore/reviews/${appId}/${me.id}`).catch(() => null);
         await write(env, `herstore/reviews/${appId}/${me.id}`, {
           author: me.name,
           handle: me.handle,
           rating,
           text,
-          ts: Date.now()
+          ts: Date.now(),
+          ...(existingRev?.reply ? { reply: existingRev.reply } : {})
         });
         cachedReviewMap = null;
         cachedReleases = null;
         const [reviewsMap, dirMap] = await Promise.all([allReviewsMap(env), directory(env)]);
         return json({ ok: true, appId, ...summarizeReviews(reviewsMap[appId], dirMap) });
+      }
+
+      if (body.action === 'replyReview') {
+        const appId = body.appId;
+        if (!(await validAnyAppId(env, appId))) fail(400, 'APP', 'Приложение не найдено.');
+        const reviewKey = typeof body.reviewKey === 'string' ? body.reviewKey.trim() : '';
+        if (!/^[A-Za-z0-9_-]{3,128}$/.test(reviewKey)) fail(400, 'REVIEW', 'Отзыв не найден.');
+        if (!(await canUserReplyToReviews(env, me, appId))) {
+          fail(403, 'FORBIDDEN', 'Отвечать на отзывы может только автор этого мода или @dlz10.');
+        }
+        const text = typeof body.text === 'string' ? body.text.trim() : '';
+        if (text.length < 2 || text.length > 500) fail(400, 'REPLY', 'Ответ должен быть от 2 до 500 символов.');
+        const review = await read(env, `herstore/reviews/${appId}/${reviewKey}`);
+        if (!review || !review.text) fail(404, 'REVIEW_NOT_FOUND', 'Отзыв не найден.');
+        const replyObj = {
+          handle: me.handle,
+          name: String(me.name || me.handle).slice(0, 64),
+          avatar: typeof me.avatar === 'string' ? me.avatar : '',
+          role: me.handle === 'dlz10' ? 'owner' : 'author',
+          text,
+          ts: Date.now()
+        };
+        await write(env, `herstore/reviews/${appId}/${reviewKey}/reply`, replyObj);
+        cachedReviewMap = null;
+        cachedReleases = null;
+        const [reviewsMap, dirMap] = await Promise.all([allReviewsMap(env), directory(env)]);
+        return json({ ok: true, appId, reviewKey, reply: replyObj, ...summarizeReviews(reviewsMap[appId], dirMap) });
+      }
+
+      if (body.action === 'deleteReviewReply') {
+        const appId = body.appId;
+        if (!(await validAnyAppId(env, appId))) fail(400, 'APP', 'Приложение не найдено.');
+        const reviewKey = typeof body.reviewKey === 'string' ? body.reviewKey.trim() : '';
+        if (!/^[A-Za-z0-9_-]{3,128}$/.test(reviewKey)) fail(400, 'REVIEW', 'Отзыв не найден.');
+        const review = await read(env, `herstore/reviews/${appId}/${reviewKey}`);
+        if (!review || !review.reply) fail(404, 'REPLY_NOT_FOUND', 'Ответ не найден.');
+        const canDel = me.handle === 'dlz10' || String(review.reply.handle || '').toLowerCase() === me.handle || await canUserReplyToReviews(env, me, appId);
+        if (!canDel) fail(403, 'FORBIDDEN', 'Удалить ответ может только автор мода или @dlz10.');
+        await database(env, `herstore/reviews/${appId}/${reviewKey}/reply`, { method: 'DELETE' });
+        cachedReviewMap = null;
+        cachedReleases = null;
+        return json({ ok: true, appId, reviewKey });
       }
 
       if (body.action === 'deleteReview') {

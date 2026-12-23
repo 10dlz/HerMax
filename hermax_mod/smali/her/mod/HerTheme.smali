@@ -85,149 +85,115 @@
 .end method
 
 .method private constructor <init>(Ljava/lang/String;Ljava/lang/String;IIIIIIIIIIIIIIIIIIZZIIIIIIII[I[I)V
-    .locals 2
-
-    move-object v0, p0
+    .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    move-object v1, p1
+    iput-object p1, p0, Lher/mod/HerTheme;->id:Ljava/lang/String;
 
-    iput-object v1, v0, Lher/mod/HerTheme;->id:Ljava/lang/String;
+    iput-object p2, p0, Lher/mod/HerTheme;->name:Ljava/lang/String;
 
-    move-object v1, p2
+    iput p3, p0, Lher/mod/HerTheme;->bgCanvas:I
 
-    iput-object v1, v0, Lher/mod/HerTheme;->name:Ljava/lang/String;
+    iput p4, p0, Lher/mod/HerTheme;->surfaceCard:I
 
-    move v1, p3
+    iput p5, p0, Lher/mod/HerTheme;->surfaceElevated:I
 
-    iput v1, v0, Lher/mod/HerTheme;->bgCanvas:I
+    iput p6, p0, Lher/mod/HerTheme;->primaryContainer:I
 
-    move v1, p4
+    iput p7, p0, Lher/mod/HerTheme;->primaryAccent:I
 
-    iput v1, v0, Lher/mod/HerTheme;->surfaceCard:I
+    iput p8, p0, Lher/mod/HerTheme;->onPrimaryAccent:I
 
-    move v1, p5
+    iput p9, p0, Lher/mod/HerTheme;->secondarySoft:I
 
-    iput v1, v0, Lher/mod/HerTheme;->surfaceElevated:I
+    iput p10, p0, Lher/mod/HerTheme;->textPrimary:I
 
-    move v1, p6
+    iput p11, p0, Lher/mod/HerTheme;->textSecondary:I
 
-    iput v1, v0, Lher/mod/HerTheme;->primaryContainer:I
+    iput p12, p0, Lher/mod/HerTheme;->badgeTint:I
 
-    move v1, p7
+    iput p13, p0, Lher/mod/HerTheme;->badgeBg:I
 
-    iput v1, v0, Lher/mod/HerTheme;->primaryAccent:I
+    iput p14, p0, Lher/mod/HerTheme;->dockBg:I
 
-    move v1, p8
+    iput p15, p0, Lher/mod/HerTheme;->dockPillBg:I
 
-    iput v1, v0, Lher/mod/HerTheme;->onPrimaryAccent:I
+    move/from16 p1, p16
 
-    move v1, p9
+    iput p1, p0, Lher/mod/HerTheme;->strokeSubtle:I
 
-    iput v1, v0, Lher/mod/HerTheme;->secondarySoft:I
+    move/from16 p1, p17
 
-    move v1, p10
+    iput p1, p0, Lher/mod/HerTheme;->glassTint:I
 
-    iput v1, v0, Lher/mod/HerTheme;->textPrimary:I
+    move/from16 p1, p18
 
-    move v1, p11
+    iput p1, p0, Lher/mod/HerTheme;->glassActivePill:I
 
-    iput v1, v0, Lher/mod/HerTheme;->textSecondary:I
+    move/from16 p1, p19
 
-    move v1, p12
+    iput p1, p0, Lher/mod/HerTheme;->glassRimTop:I
 
-    iput v1, v0, Lher/mod/HerTheme;->badgeTint:I
+    move/from16 p1, p20
 
-    move v1, p13
+    iput p1, p0, Lher/mod/HerTheme;->glassRimBottom:I
 
-    iput v1, v0, Lher/mod/HerTheme;->badgeBg:I
+    move/from16 p1, p21
 
-    move/from16 v1, p14
+    iput-boolean p1, p0, Lher/mod/HerTheme;->isDark:Z
 
-    iput v1, v0, Lher/mod/HerTheme;->dockBg:I
+    move/from16 p1, p22
 
-    move/from16 v1, p15
+    iput-boolean p1, p0, Lher/mod/HerTheme;->isAmoled:Z
 
-    iput v1, v0, Lher/mod/HerTheme;->dockPillBg:I
+    move/from16 p1, p23
 
-    move/from16 v1, p16
+    iput p1, p0, Lher/mod/HerTheme;->heroBg:I
 
-    iput v1, v0, Lher/mod/HerTheme;->strokeSubtle:I
+    move/from16 p1, p24
 
-    move/from16 v1, p17
+    iput p1, p0, Lher/mod/HerTheme;->heroTextPrimary:I
 
-    iput v1, v0, Lher/mod/HerTheme;->glassTint:I
+    move/from16 p1, p25
 
-    move/from16 v1, p18
+    iput p1, p0, Lher/mod/HerTheme;->heroTextSecondary:I
 
-    iput v1, v0, Lher/mod/HerTheme;->glassActivePill:I
+    move/from16 p1, p26
 
-    move/from16 v1, p19
+    iput p1, p0, Lher/mod/HerTheme;->heroButtonBg:I
 
-    iput v1, v0, Lher/mod/HerTheme;->glassRimTop:I
+    move/from16 p1, p27
 
-    move/from16 v1, p20
+    iput p1, p0, Lher/mod/HerTheme;->heroButtonText:I
 
-    iput v1, v0, Lher/mod/HerTheme;->glassRimBottom:I
+    move/from16 p1, p28
 
-    move/from16 v1, p21
+    iput p1, p0, Lher/mod/HerTheme;->dividerColor:I
 
-    iput-boolean v1, v0, Lher/mod/HerTheme;->isDark:Z
+    move/from16 p1, p29
 
-    move/from16 v1, p22
+    iput p1, p0, Lher/mod/HerTheme;->flameBg:I
 
-    iput-boolean v1, v0, Lher/mod/HerTheme;->isAmoled:Z
+    move/from16 p1, p30
 
-    move/from16 v1, p23
+    iput p1, p0, Lher/mod/HerTheme;->flameInk:I
 
-    iput v1, v0, Lher/mod/HerTheme;->heroBg:I
+    move-object/from16 p1, p31
 
-    move/from16 v1, p24
+    iput-object p1, p0, Lher/mod/HerTheme;->categoryBg:[I
 
-    iput v1, v0, Lher/mod/HerTheme;->heroTextPrimary:I
+    move-object/from16 p1, p32
 
-    move/from16 v1, p25
-
-    iput v1, v0, Lher/mod/HerTheme;->heroTextSecondary:I
-
-    move/from16 v1, p26
-
-    iput v1, v0, Lher/mod/HerTheme;->heroButtonBg:I
-
-    move/from16 v1, p27
-
-    iput v1, v0, Lher/mod/HerTheme;->heroButtonText:I
-
-    move/from16 v1, p28
-
-    iput v1, v0, Lher/mod/HerTheme;->dividerColor:I
-
-    move/from16 v1, p29
-
-    iput v1, v0, Lher/mod/HerTheme;->flameBg:I
-
-    move/from16 v1, p30
-
-    iput v1, v0, Lher/mod/HerTheme;->flameInk:I
-
-    move-object/from16 v1, p31
-
-    iput-object v1, v0, Lher/mod/HerTheme;->categoryBg:[I
-
-    move-object/from16 v1, p32
-
-    iput-object v1, v0, Lher/mod/HerTheme;->categoryFg:[I
+    iput-object p1, p0, Lher/mod/HerTheme;->categoryFg:[I
 
     return-void
 .end method
 
 .method public static amberDark()Lher/mod/HerTheme;
-    .locals 34
+    .locals 33
 
-    new-instance v33, Lher/mod/HerTheme;
-
-    move-object/from16 v0, v33
+    new-instance v0, Lher/mod/HerTheme;
 
     const/4 v1, 0x1
 
@@ -301,15 +267,13 @@
 
     invoke-direct/range {v0 .. v32}, Lher/mod/HerTheme;-><init>(Ljava/lang/String;Ljava/lang/String;IIIIIIIIIIIIIIIIIIZZIIIIIIII[I[I)V
 
-    return-object v33
+    return-object v0
 .end method
 
 .method public static amberLight()Lher/mod/HerTheme;
-    .locals 34
+    .locals 33
 
-    new-instance v33, Lher/mod/HerTheme;
-
-    move-object/from16 v0, v33
+    new-instance v0, Lher/mod/HerTheme;
 
     const/4 v1, 0x0
 
@@ -383,27 +347,25 @@
 
     invoke-direct/range {v0 .. v32}, Lher/mod/HerTheme;-><init>(Ljava/lang/String;Ljava/lang/String;IIIIIIIIIIIIIIIIIIZZIIIIIIII[I[I)V
 
-    return-object v33
+    return-object v0
 .end method
 
 .method private asAmoled()Lher/mod/HerTheme;
-    .locals 35
+    .locals 34
 
     move-object/from16 v0, p0
 
-    new-instance v34, Lher/mod/HerTheme;
-
-    move-object/from16 v1, v34
+    new-instance v1, Lher/mod/HerTheme;
 
     iget-object v2, v0, Lher/mod/HerTheme;->id:Ljava/lang/String;
 
-    new-instance v3, Ljava/lang/StringBuilder;
+    iget-object v3, v0, Lher/mod/HerTheme;->name:Ljava/lang/String;
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+    new-instance v4, Ljava/lang/StringBuilder;
 
-    iget-object v4, v0, Lher/mod/HerTheme;->name:Ljava/lang/String;
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v3
 
@@ -435,61 +397,65 @@
 
     iget v4, v0, Lher/mod/HerTheme;->dockPillBg:I
 
+    iget v5, v0, Lher/mod/HerTheme;->glassActivePill:I
+
+    iget v6, v0, Lher/mod/HerTheme;->glassRimTop:I
+
+    iget v15, v0, Lher/mod/HerTheme;->glassRimBottom:I
+
+    move-object/from16 v16, v1
+
+    iget v1, v0, Lher/mod/HerTheme;->heroBg:I
+
+    move/from16 v24, v1
+
+    iget v1, v0, Lher/mod/HerTheme;->heroTextPrimary:I
+
+    move/from16 v25, v1
+
+    iget v1, v0, Lher/mod/HerTheme;->heroTextSecondary:I
+
+    move/from16 v26, v1
+
+    iget v1, v0, Lher/mod/HerTheme;->heroButtonBg:I
+
+    move/from16 v27, v1
+
+    iget v1, v0, Lher/mod/HerTheme;->heroButtonText:I
+
+    move/from16 v28, v1
+
+    iget v1, v0, Lher/mod/HerTheme;->flameBg:I
+
+    move/from16 v30, v1
+
+    iget v1, v0, Lher/mod/HerTheme;->flameInk:I
+
+    move/from16 v31, v1
+
+    iget-object v1, v0, Lher/mod/HerTheme;->categoryBg:[I
+
+    move-object/from16 v32, v1
+
+    iget-object v1, v0, Lher/mod/HerTheme;->categoryFg:[I
+
+    move-object/from16 v33, v1
+
+    move-object/from16 v1, v16
+
     move/from16 v16, v4
-
-    iget v4, v0, Lher/mod/HerTheme;->glassActivePill:I
-
-    move/from16 v19, v4
-
-    iget v4, v0, Lher/mod/HerTheme;->glassRimTop:I
-
-    move/from16 v20, v4
-
-    iget v4, v0, Lher/mod/HerTheme;->glassRimBottom:I
-
-    move/from16 v21, v4
-
-    iget v4, v0, Lher/mod/HerTheme;->heroBg:I
-
-    move/from16 v24, v4
-
-    iget v4, v0, Lher/mod/HerTheme;->heroTextPrimary:I
-
-    move/from16 v25, v4
-
-    iget v4, v0, Lher/mod/HerTheme;->heroTextSecondary:I
-
-    move/from16 v26, v4
-
-    iget v4, v0, Lher/mod/HerTheme;->heroButtonBg:I
-
-    move/from16 v27, v4
-
-    iget v4, v0, Lher/mod/HerTheme;->heroButtonText:I
-
-    move/from16 v28, v4
-
-    iget v4, v0, Lher/mod/HerTheme;->flameBg:I
-
-    move/from16 v30, v4
-
-    iget v4, v0, Lher/mod/HerTheme;->flameInk:I
-
-    move/from16 v31, v4
-
-    iget-object v4, v0, Lher/mod/HerTheme;->categoryBg:[I
-
-    move-object/from16 v32, v4
-
-    iget-object v4, v0, Lher/mod/HerTheme;->categoryFg:[I
-
-    move-object/from16 v33, v4
 
     const/high16 v4, -0x1000000
 
+    move/from16 v19, v5
+
     const v5, -0xefeeec
 
+    move/from16 v20, v6
+
     const v6, -0xe5e3e0
+
+    move/from16 v21, v15
 
     const v15, -0x19f4f3f2
 
@@ -505,7 +471,7 @@
 
     invoke-direct/range {v1 .. v33}, Lher/mod/HerTheme;-><init>(Ljava/lang/String;Ljava/lang/String;IIIIIIIIIIIIIIIIIIZZIIIIIIII[I[I)V
 
-    return-object v34
+    return-object v1
 .end method
 
 .method public static blend(IIF)I
@@ -609,11 +575,9 @@
 .end method
 
 .method public static blossomDark()Lher/mod/HerTheme;
-    .locals 34
+    .locals 33
 
-    new-instance v33, Lher/mod/HerTheme;
-
-    move-object/from16 v0, v33
+    new-instance v0, Lher/mod/HerTheme;
 
     const/4 v1, 0x1
 
@@ -687,15 +651,13 @@
 
     invoke-direct/range {v0 .. v32}, Lher/mod/HerTheme;-><init>(Ljava/lang/String;Ljava/lang/String;IIIIIIIIIIIIIIIIIIZZIIIIIIII[I[I)V
 
-    return-object v33
+    return-object v0
 .end method
 
 .method public static blossomLight()Lher/mod/HerTheme;
-    .locals 34
+    .locals 33
 
-    new-instance v33, Lher/mod/HerTheme;
-
-    move-object/from16 v0, v33
+    new-instance v0, Lher/mod/HerTheme;
 
     const/4 v1, 0x0
 
@@ -769,7 +731,7 @@
 
     invoke-direct/range {v0 .. v32}, Lher/mod/HerTheme;-><init>(Ljava/lang/String;Ljava/lang/String;IIIIIIIIIIIIIIIIIIZZIIIIIIII[I[I)V
 
-    return-object v33
+    return-object v0
 .end method
 
 .method public static bySpec(Ljava/lang/String;ZZI)Lher/mod/HerTheme;
@@ -1239,25 +1201,25 @@
 
     const v8, 0xffffff
 
-    const/4 v11, 0x2
+    const/4 v10, 0x2
 
     if-eqz p1, :cond_4
 
-    new-array v10, v0, [F
+    new-array v11, v0, [F
 
-    aput v3, v10, v2
+    aput v3, v11, v2
 
     const v12, 0x3da3d70a    # 0.08f
 
-    aput v12, v10, v4
+    aput v12, v11, v4
 
     const v12, 0x3dae147b    # 0.085f
 
-    aput v12, v10, v11
+    aput v12, v11, v10
 
-    invoke-static {v10}, Landroid/graphics/Color;->HSVToColor([F)I
+    invoke-static {v11}, Landroid/graphics/Color;->HSVToColor([F)I
 
-    move-result v10
+    move-result v11
 
     new-array v12, v0, [F
 
@@ -1269,7 +1231,7 @@
 
     const/high16 v13, 0x3e000000    # 0.125f
 
-    aput v13, v12, v11
+    aput v13, v12, v10
 
     invoke-static {v12}, Landroid/graphics/Color;->HSVToColor([F)I
 
@@ -1285,7 +1247,7 @@
 
     const v14, 0x3e333333    # 0.175f
 
-    aput v14, v13, v11
+    aput v14, v13, v10
 
     invoke-static {v13}, Landroid/graphics/Color;->HSVToColor([F)I
 
@@ -1309,53 +1271,53 @@
 
     const v5, 0x3f70a3d7    # 0.94f
 
-    aput v5, v7, v11
+    aput v5, v7, v10
 
     invoke-static {v7}, Landroid/graphics/Color;->HSVToColor([F)I
 
-    move-result v5
+    move-result v14
 
-    const v7, 0x3f19999a    # 0.6f
+    const v5, 0x3f19999a    # 0.6f
 
-    invoke-static {v7, v1}, Ljava/lang/Math;->min(FF)F
+    invoke-static {v5, v1}, Ljava/lang/Math;->min(FF)F
 
     move-result v1
 
-    new-array v7, v0, [F
+    new-array v5, v0, [F
 
-    aput v3, v7, v2
+    aput v3, v5, v2
 
-    aput v1, v7, v4
+    aput v1, v5, v4
 
     const v1, 0x3e99999a    # 0.3f
 
-    aput v1, v7, v11
+    aput v1, v5, v10
 
-    invoke-static {v7}, Landroid/graphics/Color;->HSVToColor([F)I
+    invoke-static {v5}, Landroid/graphics/Color;->HSVToColor([F)I
 
     move-result v1
 
-    invoke-static {v5}, Lher/mod/HerTheme;->luminance(I)F
+    invoke-static {v14}, Lher/mod/HerTheme;->luminance(I)F
 
-    move-result v7
+    move-result v5
 
-    const v14, 0x3f0f5c29    # 0.56f
+    const v7, 0x3f0f5c29    # 0.56f
 
-    cmpl-float v7, v7, v14
+    cmpl-float v5, v5, v7
 
-    if-lez v7, :cond_2
+    if-lez v5, :cond_2
 
-    move v7, v4
+    move v5, v4
 
     goto :goto_2
 
     :cond_2
-    move v7, v2
+    move v5, v2
 
     :goto_2
     const/4 v15, -0x1
 
-    if-eqz v7, :cond_3
+    if-eqz v5, :cond_3
 
     new-array v0, v0, [F
 
@@ -1367,21 +1329,19 @@
 
     const v2, 0x3e19999a    # 0.15f
 
-    aput v2, v0, v11
+    aput v2, v0, v10
 
     invoke-static {v0}, Landroid/graphics/Color;->HSVToColor([F)I
 
     move-result v0
 
-    move/from16 v34, v0
-
     goto :goto_3
 
     :cond_3
-    move/from16 v34, v15
+    move v0, v15
 
     :goto_3
-    invoke-static {v12, v1, v14}, Lher/mod/HerTheme;->blend(IIF)I
+    invoke-static {v12, v1, v7}, Lher/mod/HerTheme;->blend(IIF)I
 
     move-result v30
 
@@ -1389,13 +1349,11 @@
 
     nop
 
-    new-instance v0, Lher/mod/HerTheme;
-
-    move-object v7, v0
+    new-instance v7, Lher/mod/HerTheme;
 
     const v2, 0x3ecccccd    # 0.4f
 
-    invoke-static {v5, v15, v2}, Lher/mod/HerTheme;->blend(IIF)I
+    invoke-static {v14, v15, v2}, Lher/mod/HerTheme;->blend(IIF)I
 
     move-result v19
 
@@ -1405,7 +1363,7 @@
 
     or-int v21, v2, v3
 
-    and-int v2, v5, v8
+    and-int v2, v14, v8
 
     const/high16 v3, 0x42000000    # 32.0f
 
@@ -1415,11 +1373,11 @@
 
     or-int v23, v3, v6
 
-    and-int v3, v10, v8
+    and-int v3, v11, v8
 
-    const/high16 v6, 0x76000000
+    const/high16 v5, 0x76000000
 
-    or-int v24, v3, v6
+    or-int v24, v3, v5
 
     const/high16 v3, 0x5e000000
 
@@ -1459,42 +1417,44 @@
 
     const/16 v37, -0x3e88
 
+    move/from16 v16, v1
+
+    move/from16 v20, v1
+
+    move/from16 v33, v14
+
+    move/from16 v34, v0
+
+    move v15, v0
+
+    move v10, v11
+
     move v11, v12
 
     move v12, v13
 
     move v13, v1
 
-    move v14, v5
-
-    move/from16 v15, v34
-
-    move/from16 v16, v1
-
-    move/from16 v20, v1
-
-    move/from16 v33, v5
-
     invoke-direct/range {v7 .. v39}, Lher/mod/HerTheme;-><init>(Ljava/lang/String;Ljava/lang/String;IIIIIIIIIIIIIIIIIIZZIIIIIIII[I[I)V
 
-    return-object v0
+    return-object v7
 
     :cond_4
-    new-array v10, v0, [F
+    new-array v11, v0, [F
 
-    aput v3, v10, v2
+    aput v3, v11, v2
 
     const v12, 0x3d23d70a    # 0.04f
 
-    aput v12, v10, v4
+    aput v12, v11, v4
 
     const v12, 0x3f7c28f6    # 0.985f
 
-    aput v12, v10, v11
+    aput v12, v11, v10
 
-    invoke-static {v10}, Landroid/graphics/Color;->HSVToColor([F)I
+    invoke-static {v11}, Landroid/graphics/Color;->HSVToColor([F)I
 
-    move-result v10
+    move-result v11
 
     nop
 
@@ -1508,13 +1468,11 @@
 
     const v13, 0x3f6f5c29    # 0.935f
 
-    aput v13, v12, v11
+    aput v13, v12, v10
 
     invoke-static {v12}, Landroid/graphics/Color;->HSVToColor([F)I
 
-    move-result v15
-
-    move v12, v15
+    move-result v12
 
     const v13, 0x3f59999a    # 0.85f
 
@@ -1536,25 +1494,19 @@
 
     const v5, 0x3f1eb852    # 0.62f
 
-    aput v5, v13, v11
+    aput v5, v13, v10
 
     invoke-static {v13}, Landroid/graphics/Color;->HSVToColor([F)I
 
-    move-result v5
+    move-result v14
 
-    move v14, v5
+    const v5, 0x3ee66666    # 0.45f
 
-    move/from16 v19, v5
+    mul-float/2addr v1, v5
 
-    move/from16 v33, v5
+    const v5, 0x3eae147b    # 0.34f
 
-    const v13, 0x3ee66666    # 0.45f
-
-    mul-float/2addr v1, v13
-
-    const v13, 0x3eae147b    # 0.34f
-
-    invoke-static {v13, v1}, Ljava/lang/Math;->min(FF)F
+    invoke-static {v5, v1}, Ljava/lang/Math;->min(FF)F
 
     move-result v1
 
@@ -1566,23 +1518,17 @@
 
     const v1, 0x3f75c28f    # 0.96f
 
-    aput v1, v0, v11
+    aput v1, v0, v10
 
     invoke-static {v0}, Landroid/graphics/Color;->HSVToColor([F)I
 
-    move-result v0
+    move-result v13
 
-    move/from16 v16, v0
+    move v10, v11
 
-    move/from16 v20, v0
+    const/4 v11, -0x1
 
-    move v13, v0
-
-    const/4 v1, -0x1
-
-    move v11, v1
-
-    invoke-static {v1, v0, v7}, Lher/mod/HerTheme;->blend(IIF)I
+    invoke-static {v11, v13, v7}, Lher/mod/HerTheme;->blend(IIF)I
 
     move-result v30
 
@@ -1590,29 +1536,27 @@
 
     nop
 
-    new-instance v1, Lher/mod/HerTheme;
+    new-instance v7, Lher/mod/HerTheme;
 
-    move-object v7, v1
+    and-int v0, v13, v8
 
-    and-int/2addr v0, v8
+    const/high16 v1, -0x12000000
 
-    const/high16 v3, -0x12000000
+    or-int v22, v0, v1
 
-    or-int v22, v0, v3
-
-    and-int v0, v15, v8
+    and-int v0, v12, v8
 
     or-int v23, v0, v6
 
-    and-int v0, v5, v8
+    and-int v0, v14, v8
 
-    const/high16 v3, 0x44000000    # 512.0f
+    const/high16 v1, 0x44000000    # 512.0f
 
-    or-int v25, v0, v3
+    or-int v25, v0, v1
 
-    const/high16 v3, 0x33000000
+    const/high16 v1, 0x33000000
 
-    or-int v27, v0, v3
+    or-int v27, v0, v1
 
     invoke-static {v2}, Lher/mod/HerTheme;->defaultCatBg(Z)[I
 
@@ -1652,9 +1596,17 @@
 
     const v37, -0x52aa00
 
+    move/from16 v16, v13
+
+    move/from16 v19, v14
+
+    move/from16 v20, v13
+
+    move/from16 v33, v14
+
     invoke-direct/range {v7 .. v39}, Lher/mod/HerTheme;-><init>(Ljava/lang/String;Ljava/lang/String;IIIIIIIIIIIIIIIIIIZZIIIIIIII[I[I)V
 
-    return-object v1
+    return-object v7
 .end method
 
 .method public static getCustomSeed(Landroid/content/Context;)I
@@ -1793,11 +1745,9 @@
 .end method
 
 .method public static lavenderDark()Lher/mod/HerTheme;
-    .locals 34
+    .locals 33
 
-    new-instance v33, Lher/mod/HerTheme;
-
-    move-object/from16 v0, v33
+    new-instance v0, Lher/mod/HerTheme;
 
     const/4 v1, 0x1
 
@@ -1871,15 +1821,13 @@
 
     invoke-direct/range {v0 .. v32}, Lher/mod/HerTheme;-><init>(Ljava/lang/String;Ljava/lang/String;IIIIIIIIIIIIIIIIIIZZIIIIIIII[I[I)V
 
-    return-object v33
+    return-object v0
 .end method
 
 .method public static lavenderLight()Lher/mod/HerTheme;
-    .locals 34
+    .locals 33
 
-    new-instance v33, Lher/mod/HerTheme;
-
-    move-object/from16 v0, v33
+    new-instance v0, Lher/mod/HerTheme;
 
     const/4 v1, 0x0
 
@@ -1953,7 +1901,7 @@
 
     invoke-direct/range {v0 .. v32}, Lher/mod/HerTheme;-><init>(Ljava/lang/String;Ljava/lang/String;IIIIIIIIIIIIIIIIIIZZIIIIIIII[I[I)V
 
-    return-object v33
+    return-object v0
 .end method
 
 .method private static luminance(I)F
@@ -2001,11 +1949,9 @@
 .end method
 
 .method public static monoDark()Lher/mod/HerTheme;
-    .locals 34
+    .locals 33
 
-    new-instance v33, Lher/mod/HerTheme;
-
-    move-object/from16 v0, v33
+    new-instance v0, Lher/mod/HerTheme;
 
     const/4 v1, 0x1
 
@@ -2079,15 +2025,13 @@
 
     invoke-direct/range {v0 .. v32}, Lher/mod/HerTheme;-><init>(Ljava/lang/String;Ljava/lang/String;IIIIIIIIIIIIIIIIIIZZIIIIIIII[I[I)V
 
-    return-object v33
+    return-object v0
 .end method
 
 .method public static monoLight()Lher/mod/HerTheme;
-    .locals 34
+    .locals 33
 
-    new-instance v33, Lher/mod/HerTheme;
-
-    move-object/from16 v0, v33
+    new-instance v0, Lher/mod/HerTheme;
 
     const/4 v1, 0x0
 
@@ -2161,7 +2105,7 @@
 
     invoke-direct/range {v0 .. v32}, Lher/mod/HerTheme;-><init>(Ljava/lang/String;Ljava/lang/String;IIIIIIIIIIIIIIIIIIZZIIIIIIII[I[I)V
 
-    return-object v33
+    return-object v0
 .end method
 
 .method public static normalizePresetId(Ljava/lang/String;)Ljava/lang/String;
@@ -2235,11 +2179,9 @@
 .end method
 
 .method public static oceanDark()Lher/mod/HerTheme;
-    .locals 34
+    .locals 33
 
-    new-instance v33, Lher/mod/HerTheme;
-
-    move-object/from16 v0, v33
+    new-instance v0, Lher/mod/HerTheme;
 
     const/4 v1, 0x1
 
@@ -2313,15 +2255,13 @@
 
     invoke-direct/range {v0 .. v32}, Lher/mod/HerTheme;-><init>(Ljava/lang/String;Ljava/lang/String;IIIIIIIIIIIIIIIIIIZZIIIIIIII[I[I)V
 
-    return-object v33
+    return-object v0
 .end method
 
 .method public static oceanLight()Lher/mod/HerTheme;
-    .locals 34
+    .locals 33
 
-    new-instance v33, Lher/mod/HerTheme;
-
-    move-object/from16 v0, v33
+    new-instance v0, Lher/mod/HerTheme;
 
     const/4 v1, 0x0
 
@@ -2395,15 +2335,13 @@
 
     invoke-direct/range {v0 .. v32}, Lher/mod/HerTheme;-><init>(Ljava/lang/String;Ljava/lang/String;IIIIIIIIIIIIIIIIIIZZIIIIIIII[I[I)V
 
-    return-object v33
+    return-object v0
 .end method
 
 .method public static pixelDark()Lher/mod/HerTheme;
-    .locals 34
+    .locals 33
 
-    new-instance v33, Lher/mod/HerTheme;
-
-    move-object/from16 v0, v33
+    new-instance v0, Lher/mod/HerTheme;
 
     const/4 v1, 0x1
 
@@ -2477,15 +2415,13 @@
 
     invoke-direct/range {v0 .. v32}, Lher/mod/HerTheme;-><init>(Ljava/lang/String;Ljava/lang/String;IIIIIIIIIIIIIIIIIIZZIIIIIIII[I[I)V
 
-    return-object v33
+    return-object v0
 .end method
 
 .method public static pixelLight()Lher/mod/HerTheme;
-    .locals 34
+    .locals 33
 
-    new-instance v33, Lher/mod/HerTheme;
-
-    move-object/from16 v0, v33
+    new-instance v0, Lher/mod/HerTheme;
 
     const/4 v1, 0x0
 
@@ -2559,11 +2495,11 @@
 
     invoke-direct/range {v0 .. v32}, Lher/mod/HerTheme;-><init>(Ljava/lang/String;Ljava/lang/String;IIIIIIIIIIIIIIIIIIZZIIIIIIII[I[I)V
 
-    return-object v33
+    return-object v0
 .end method
 
 .method public static recolorArgb(ILjava/lang/String;Z)I
-    .locals 21
+    .locals 24
 
     move/from16 v0, p0
 
@@ -2615,9 +2551,9 @@
 
     aget v10, v4, v9
 
-    const/high16 v11, 0x43520000    # 210.0f
-
     const-string v12, "emerald"
+
+    const v13, 0x3e3851ec    # 0.18f
 
     const-string v14, "ocean"
 
@@ -2625,45 +2561,53 @@
 
     const v16, 0x3e23d70a    # 0.16f
 
-    const-string v3, "violet"
+    move/from16 p1, v5
 
-    const v9, 0x3e8f5c29    # 0.28f
+    const-string v5, "violet"
 
-    const-string v7, "mono"
+    move/from16 v17, v7
 
-    const v17, 0x43938000    # 295.0f
+    const v7, 0x3e8f5c29    # 0.28f
 
-    const/high16 v18, 0x435c0000    # 220.0f
+    move/from16 v18, v9
 
-    const v13, 0x3e0f5c29    # 0.14f
+    const-string v9, "mono"
+
+    const v19, 0x43938000    # 295.0f
+
+    const/high16 v20, 0x435c0000    # 220.0f
+
+    const/high16 v21, 0x43520000    # 210.0f
+
+    const v11, 0x3e0f5c29    # 0.14f
 
     if-eqz p2, :cond_7
 
-    const v19, 0x3d23d70a    # 0.04f
+    const v22, 0x3d23d70a    # 0.04f
 
-    cmpl-float v20, v8, v19
+    cmpl-float v23, v8, v22
 
-    if-ltz v20, :cond_7
+    if-ltz v23, :cond_7
 
-    const v20, 0x3e75c28f    # 0.24f
+    const v23, 0x3e75c28f    # 0.24f
 
-    cmpg-float v20, v8, v20
+    cmpg-float v23, v8, v23
 
-    if-gtz v20, :cond_7
+    if-gtz v23, :cond_7
 
-    cmpl-float v20, v6, v18
+    cmpl-float v23, v6, v20
 
-    if-ltz v20, :cond_7
+    if-ltz v23, :cond_7
 
-    cmpg-float v20, v6, v17
+    cmpg-float v23, v6, v19
 
-    if-gtz v20, :cond_7
+    if-gtz v23, :cond_7
 
-    cmpg-float v20, v10, v9
+    cmpg-float v23, v10, v7
 
-    if-gtz v20, :cond_7
+    if-gtz v23, :cond_7
 
-    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v5, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
@@ -2675,8 +2619,6 @@
 
     if-eqz v0, :cond_2
 
-    const/4 v3, 0x1
-
     goto :goto_0
 
     :cond_2
@@ -2686,19 +2628,13 @@
 
     if-eqz v0, :cond_3
 
-    aput v11, v4, v5
+    aput v21, v4, p1
 
-    const v0, 0x3e3851ec    # 0.18f
-
-    const/4 v3, 0x1
-
-    aput v0, v4, v3
+    aput v13, v4, v17
 
     goto :goto_1
 
     :cond_3
-    const/4 v3, 0x1
-
     invoke-virtual {v12, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -2707,14 +2643,14 @@
 
     const/high16 v0, 0x430e0000    # 142.0f
 
-    aput v0, v4, v5
+    aput v0, v4, p1
 
-    aput v13, v4, v3
+    aput v11, v4, v17
 
     goto :goto_1
 
     :cond_4
-    invoke-virtual {v7, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v9, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
@@ -2722,28 +2658,26 @@
 
     const/high16 v0, 0x43700000    # 240.0f
 
-    aput v0, v4, v5
+    aput v0, v4, p1
 
-    aput v19, v4, v3
+    aput v22, v4, v17
 
     goto :goto_1
 
     :cond_5
-    aput v18, v4, v5
+    aput v20, v4, p1
 
-    aput v13, v4, v3
+    aput v11, v4, v17
 
     goto :goto_1
 
     :cond_6
-    const/4 v3, 0x1
-
     :goto_0
     const/high16 v0, 0x43830000    # 262.0f
 
-    aput v0, v4, v5
+    aput v0, v4, p1
 
-    aput v16, v4, v3
+    aput v16, v4, v17
 
     :goto_1
     invoke-static {v1, v4}, Landroid/graphics/Color;->HSVToColor(I[F)I
@@ -2753,29 +2687,29 @@
     return v0
 
     :cond_7
-    cmpg-float v19, v8, v13
+    cmpg-float v22, v8, v11
 
-    if-gtz v19, :cond_8
+    if-gtz v22, :cond_8
 
     return v0
 
     :cond_8
-    const/high16 v19, 0x43340000    # 180.0f
+    const/high16 v22, 0x43340000    # 180.0f
 
-    cmpl-float v19, v6, v19
+    cmpl-float v22, v6, v22
 
-    if-ltz v19, :cond_9
+    if-ltz v22, :cond_9
 
-    cmpg-float v6, v6, v17
+    cmpg-float v6, v6, v19
 
     if-gtz v6, :cond_9
 
-    const/4 v6, 0x1
+    move/from16 v6, v17
 
     goto :goto_2
 
     :cond_9
-    move v6, v5
+    move/from16 v6, p1
 
     :goto_2
     if-nez v6, :cond_a
@@ -2783,13 +2717,13 @@
     return v0
 
     :cond_a
-    invoke-virtual {v7, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v9, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v6
 
     if-eqz v6, :cond_d
 
-    aput v18, v4, v5
+    aput v20, v4, p1
 
     const v0, 0x3d4ccccd    # 0.05f
 
@@ -2797,9 +2731,7 @@
 
     move-result v0
 
-    const/4 v2, 0x1
-
-    aput v0, v4, v2
+    aput v0, v4, v17
 
     const v0, 0x3ee66666    # 0.45f
 
@@ -2821,9 +2753,7 @@
 
     move-result v2
 
-    const/4 v3, 0x2
-
-    aput v2, v4, v3
+    aput v2, v4, v18
 
     :cond_b
     if-nez p2, :cond_c
@@ -2834,17 +2764,15 @@
 
     mul-float/2addr v10, v0
 
-    invoke-static {v13, v10}, Ljava/lang/Math;->max(FF)F
+    invoke-static {v11, v10}, Ljava/lang/Math;->max(FF)F
 
     move-result v0
 
-    invoke-static {v9, v0}, Ljava/lang/Math;->min(FF)F
+    invoke-static {v7, v0}, Ljava/lang/Math;->min(FF)F
 
     move-result v0
 
-    const/4 v2, 0x2
-
-    aput v0, v4, v2
+    aput v0, v4, v18
 
     :cond_c
     invoke-static {v1, v4}, Landroid/graphics/Color;->HSVToColor(I[F)I
@@ -2896,6 +2824,8 @@
 
     nop
 
+    move/from16 v11, v21
+
     goto :goto_3
 
     :cond_10
@@ -2929,11 +2859,11 @@
     goto :goto_3
 
     :cond_12
-    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v5, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v3
+    move-result v5
 
-    if-eqz v3, :cond_13
+    if-eqz v5, :cond_13
 
     nop
 
@@ -2944,13 +2874,13 @@
     goto :goto_3
 
     :cond_13
-    const-string v3, "amber"
+    const-string v5, "amber"
 
-    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v5, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v3
+    move-result v5
 
-    if-eqz v3, :cond_14
+    if-eqz v5, :cond_14
 
     nop
 
@@ -2961,29 +2891,25 @@
     goto :goto_3
 
     :cond_14
-    const-string v3, "custom"
+    const-string v5, "custom"
 
-    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v5, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
     if-eqz v2, :cond_15
 
-    const/4 v0, 0x3
-
-    new-array v0, v0, [F
+    new-array v0, v3, [F
 
     sget v2, Lher/mod/HerTheme;->cachedCustomSeed:I
 
     invoke-static {v2, v0}, Landroid/graphics/Color;->colorToHSV(I[F)V
 
-    aget v11, v0, v5
+    aget v11, v0, p1
 
     const v2, 0x3f59999a    # 0.85f
 
-    const/4 v3, 0x1
-
-    aget v0, v0, v3
+    aget v0, v0, v17
 
     invoke-static {v2, v0}, Ljava/lang/Math;->min(FF)F
 
@@ -2998,15 +2924,13 @@
     nop
 
     :goto_3
-    aput v11, v4, v5
+    aput v11, v4, p1
 
     mul-float/2addr v8, v7
 
     add-float v8, v8, v16
 
-    const v0, 0x3e3851ec    # 0.18f
-
-    invoke-static {v0, v8}, Ljava/lang/Math;->max(FF)F
+    invoke-static {v13, v8}, Ljava/lang/Math;->max(FF)F
 
     move-result v0
 
@@ -3016,9 +2940,7 @@
 
     move-result v0
 
-    const/4 v2, 0x1
-
-    aput v0, v4, v2
+    aput v0, v4, v17
 
     invoke-static {v1, v4}, Landroid/graphics/Color;->HSVToColor(I[F)I
 
@@ -3170,11 +3092,9 @@
 .end method
 
 .method public static sageDark()Lher/mod/HerTheme;
-    .locals 34
+    .locals 33
 
-    new-instance v33, Lher/mod/HerTheme;
-
-    move-object/from16 v0, v33
+    new-instance v0, Lher/mod/HerTheme;
 
     const/4 v1, 0x1
 
@@ -3248,15 +3168,13 @@
 
     invoke-direct/range {v0 .. v32}, Lher/mod/HerTheme;-><init>(Ljava/lang/String;Ljava/lang/String;IIIIIIIIIIIIIIIIIIZZIIIIIIII[I[I)V
 
-    return-object v33
+    return-object v0
 .end method
 
 .method public static sageLight()Lher/mod/HerTheme;
-    .locals 34
+    .locals 33
 
-    new-instance v33, Lher/mod/HerTheme;
-
-    move-object/from16 v0, v33
+    new-instance v0, Lher/mod/HerTheme;
 
     const/4 v1, 0x0
 
@@ -3330,15 +3248,13 @@
 
     invoke-direct/range {v0 .. v32}, Lher/mod/HerTheme;-><init>(Ljava/lang/String;Ljava/lang/String;IIIIIIIIIIIIIIIIIIZZIIIIIIII[I[I)V
 
-    return-object v33
+    return-object v0
 .end method
 
 .method public static violetDark()Lher/mod/HerTheme;
-    .locals 34
+    .locals 33
 
-    new-instance v33, Lher/mod/HerTheme;
-
-    move-object/from16 v0, v33
+    new-instance v0, Lher/mod/HerTheme;
 
     const/4 v1, 0x1
 
@@ -3412,15 +3328,13 @@
 
     invoke-direct/range {v0 .. v32}, Lher/mod/HerTheme;-><init>(Ljava/lang/String;Ljava/lang/String;IIIIIIIIIIIIIIIIIIZZIIIIIIII[I[I)V
 
-    return-object v33
+    return-object v0
 .end method
 
 .method public static violetLight()Lher/mod/HerTheme;
-    .locals 34
+    .locals 33
 
-    new-instance v33, Lher/mod/HerTheme;
-
-    move-object/from16 v0, v33
+    new-instance v0, Lher/mod/HerTheme;
 
     const/4 v1, 0x0
 
@@ -3494,7 +3408,7 @@
 
     invoke-direct/range {v0 .. v32}, Lher/mod/HerTheme;-><init>(Ljava/lang/String;Ljava/lang/String;IIIIIIIIIIIIIIIIIIZZIIIIIIII[I[I)V
 
-    return-object v33
+    return-object v0
 .end method
 
 
@@ -3580,7 +3494,7 @@
 .method public toLegacyPalette(Landroid/content/Context;)Lher/mod/ModPrefs$Palette;
     .locals 12
 
-    new-instance p1, Lher/mod/ModPrefs$Palette;
+    new-instance v0, Lher/mod/ModPrefs$Palette;
 
     iget-boolean v1, p0, Lher/mod/HerTheme;->isDark:Z
 
@@ -3604,9 +3518,7 @@
 
     iget v11, p0, Lher/mod/HerTheme;->flameInk:I
 
-    move-object v0, p1
-
     invoke-direct/range {v0 .. v11}, Lher/mod/ModPrefs$Palette;-><init>(ZIIIIIIIIII)V
 
-    return-object p1
+    return-object v0
 .end method

@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/SettingsActivity;->renderSystemSection(Ljava/lang/String;)V
+    value = Lher/mod/SettingsActivity;->renderAyuSection(Ljava/lang/String;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -24,14 +24,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
-        }
-    .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$80;->this$0:Lher/mod/SettingsActivity;
 
@@ -43,11 +35,17 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 0
+    .locals 2
 
     iget-object p1, p0, Lher/mod/SettingsActivity$80;->this$0:Lher/mod/SettingsActivity;
 
-    invoke-static {p1}, Lher/mod/SettingsActivity;->access$1400(Lher/mod/SettingsActivity;)V
+    new-instance v0, Lher/mod/SettingsActivity$80$1;
+
+    invoke-direct {v0, p0}, Lher/mod/SettingsActivity$80$1;-><init>(Lher/mod/SettingsActivity$80;)V
+
+    const/4 v1, 0x0
+
+    invoke-static {p1, v1, v0}, Lher/mod/HerPrivacy;->showChatPickerSheet(Landroid/app/Activity;ZLjava/lang/Runnable;)V
 
     return-void
 .end method

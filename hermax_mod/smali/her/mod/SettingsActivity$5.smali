@@ -28,19 +28,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/SettingsActivity;Landroid/widget/FrameLayout;Landroid/widget/TextView;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010,
-            0x1010,
-            0x1010
-        }
-        names = {
-            null,
-            null,
-            null
-        }
-    .end annotation
-
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -126,7 +113,7 @@
     :goto_2
     iget-object v1, p0, Lher/mod/SettingsActivity$5;->this$0:Lher/mod/SettingsActivity;
 
-    invoke-static {v1}, Lher/mod/SettingsActivity;->access$100(Lher/mod/SettingsActivity;)Ljava/lang/String;
+    invoke-static {v1}, Lher/mod/SettingsActivity;->-$$Nest$fgetsearchQuery(Lher/mod/SettingsActivity;)Ljava/lang/String;
 
     move-result-object v1
 
@@ -138,11 +125,11 @@
 
     iget-object v1, p0, Lher/mod/SettingsActivity$5;->this$0:Lher/mod/SettingsActivity;
 
-    invoke-static {v1, p1}, Lher/mod/SettingsActivity;->access$102(Lher/mod/SettingsActivity;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v1, p1}, Lher/mod/SettingsActivity;->-$$Nest$fputsearchQuery(Lher/mod/SettingsActivity;Ljava/lang/String;)V
 
     iget-object p1, p0, Lher/mod/SettingsActivity$5;->this$0:Lher/mod/SettingsActivity;
 
-    invoke-static {p1, v0}, Lher/mod/SettingsActivity;->access$200(Lher/mod/SettingsActivity;Z)V
+    invoke-static {p1, v0}, Lher/mod/SettingsActivity;->-$$Nest$mrenderStageImmediate(Lher/mod/SettingsActivity;Z)V
 
     :cond_4
     return-void

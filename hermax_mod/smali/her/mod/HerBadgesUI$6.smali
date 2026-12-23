@@ -3,7 +3,7 @@
 .source "HerBadgesUI.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Lher/mod/HerMotion$TiltListener;
 
 
 # annotations
@@ -18,13 +18,13 @@
 
 
 # instance fields
-.field final synthetic val$act:Landroid/app/Activity;
+.field final synthetic val$holoBg:Landroid/graphics/drawable/Drawable;
 
-.field final synthetic val$peerId:J
+.field final synthetic val$shimmerXY:[F
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;J)V
+.method constructor <init>([FLandroid/graphics/drawable/Drawable;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -32,9 +32,9 @@
         }
     .end annotation
 
-    iput-object p1, p0, Lher/mod/HerBadgesUI$6;->val$act:Landroid/app/Activity;
+    iput-object p1, p0, Lher/mod/HerBadgesUI$6;->val$shimmerXY:[F
 
-    iput-wide p2, p0, Lher/mod/HerBadgesUI$6;->val$peerId:J
+    iput-object p2, p0, Lher/mod/HerBadgesUI$6;->val$holoBg:Landroid/graphics/drawable/Drawable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -43,18 +43,24 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .locals 4
+.method public onTilt(FFZ)V
+    .locals 1
 
-    iget-object p1, p0, Lher/mod/HerBadgesUI$6;->val$act:Landroid/app/Activity;
+    iget-object p3, p0, Lher/mod/HerBadgesUI$6;->val$shimmerXY:[F
 
-    iget-wide v0, p0, Lher/mod/HerBadgesUI$6;->val$peerId:J
+    const/4 v0, 0x0
 
-    const/4 v2, 0x0
+    aput p1, p3, v0
 
-    const-string v3, ""
+    iget-object p1, p0, Lher/mod/HerBadgesUI$6;->val$shimmerXY:[F
 
-    invoke-static {p1, v3, v0, v1, v2}, Lher/mod/HerBadgesUI;->showRedeemModal(Landroid/app/Activity;Ljava/lang/String;JLjava/lang/Runnable;)V
+    const/4 p3, 0x1
+
+    aput p2, p1, p3
+
+    iget-object p1, p0, Lher/mod/HerBadgesUI$6;->val$holoBg:Landroid/graphics/drawable/Drawable;
+
+    invoke-virtual {p1}, Landroid/graphics/drawable/Drawable;->invalidateSelf()V
 
     return-void
 .end method

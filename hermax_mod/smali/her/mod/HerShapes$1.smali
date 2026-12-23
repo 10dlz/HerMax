@@ -391,23 +391,23 @@
 
     iget-object p1, p0, Lher/mod/HerShapes$1;->bgPaint:Landroid/graphics/Paint;
 
-    new-instance v0, Landroid/graphics/LinearGradient;
+    new-instance v2, Landroid/graphics/LinearGradient;
 
-    iget-object v2, p0, Lher/mod/HerShapes$1;->box:Landroid/graphics/RectF;
+    iget-object v0, p0, Lher/mod/HerShapes$1;->box:Landroid/graphics/RectF;
 
-    iget v3, v2, Landroid/graphics/RectF;->left:F
+    iget v3, v0, Landroid/graphics/RectF;->left:F
 
-    iget-object v2, p0, Lher/mod/HerShapes$1;->box:Landroid/graphics/RectF;
+    iget-object v0, p0, Lher/mod/HerShapes$1;->box:Landroid/graphics/RectF;
 
-    iget v4, v2, Landroid/graphics/RectF;->top:F
+    iget v4, v0, Landroid/graphics/RectF;->top:F
 
-    iget-object v2, p0, Lher/mod/HerShapes$1;->box:Landroid/graphics/RectF;
+    iget-object v0, p0, Lher/mod/HerShapes$1;->box:Landroid/graphics/RectF;
 
-    iget v5, v2, Landroid/graphics/RectF;->right:F
+    iget v5, v0, Landroid/graphics/RectF;->right:F
 
-    iget-object v2, p0, Lher/mod/HerShapes$1;->box:Landroid/graphics/RectF;
+    iget-object v0, p0, Lher/mod/HerShapes$1;->box:Landroid/graphics/RectF;
 
-    iget v6, v2, Landroid/graphics/RectF;->bottom:F
+    iget v6, v0, Landroid/graphics/RectF;->bottom:F
 
     iget v7, p0, Lher/mod/HerShapes$1;->val$surfaceColor:I
 
@@ -415,11 +415,9 @@
 
     sget-object v9, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
-    move-object v2, v0
-
     invoke-direct/range {v2 .. v9}, Landroid/graphics/LinearGradient;-><init>(FFFFIILandroid/graphics/Shader$TileMode;)V
 
-    invoke-virtual {p1, v0}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    invoke-virtual {p1, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
     iget-object p1, p0, Lher/mod/HerShapes$1;->clip:Landroid/graphics/Path;
 
@@ -519,37 +517,35 @@
 
     iget-object p1, p0, Lher/mod/HerShapes$1;->glowPaint:Landroid/graphics/Paint;
 
-    new-instance v0, Landroid/graphics/RadialGradient;
+    new-instance v2, Landroid/graphics/RadialGradient;
 
     iget v3, p0, Lher/mod/HerShapes$1;->orbX:F
 
     iget v4, p0, Lher/mod/HerShapes$1;->orbY:F
 
-    iget v2, p0, Lher/mod/HerShapes$1;->orbR:F
+    iget v0, p0, Lher/mod/HerShapes$1;->orbR:F
 
-    invoke-static {v1, v2}, Ljava/lang/Math;->max(FF)F
+    invoke-static {v1, v0}, Ljava/lang/Math;->max(FF)F
 
     move-result v5
 
-    iget v1, p0, Lher/mod/HerShapes$1;->val$motifColor:I
+    iget v0, p0, Lher/mod/HerShapes$1;->val$motifColor:I
 
-    const v2, 0xffffff
+    const v1, 0xffffff
 
-    and-int/2addr v1, v2
+    and-int/2addr v0, v1
 
-    const/high16 v2, 0x22000000
+    const/high16 v1, 0x22000000
 
-    or-int v6, v1, v2
+    or-int v6, v0, v1
 
     const/4 v7, 0x0
 
     sget-object v8, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
-    move-object v2, v0
-
     invoke-direct/range {v2 .. v8}, Landroid/graphics/RadialGradient;-><init>(FFFIILandroid/graphics/Shader$TileMode;)V
 
-    invoke-virtual {p1, v0}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    invoke-virtual {p1, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
     return-void
 

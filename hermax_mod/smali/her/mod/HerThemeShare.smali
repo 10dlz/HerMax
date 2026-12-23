@@ -591,7 +591,7 @@
 
     if-eqz v1, :cond_6
 
-    invoke-virtual/range {p0 .. p0}, Landroid/app/Activity;->isFinishing()Z
+    invoke-virtual {v1}, Landroid/app/Activity;->isFinishing()Z
 
     move-result v0
 
@@ -618,13 +618,13 @@
 
     if-eqz v2, :cond_1
 
-    invoke-interface/range {p2 .. p2}, Ljava/lang/Runnable;->run()V
+    invoke-interface {v2}, Ljava/lang/Runnable;->run()V
 
     :cond_1
     return-void
 
     :cond_2
-    invoke-static/range {p0 .. p0}, Lher/mod/HerTheme;->resolve(Landroid/content/Context;)Lher/mod/HerTheme;
+    invoke-static {v1}, Lher/mod/HerTheme;->resolve(Landroid/content/Context;)Lher/mod/HerTheme;
 
     move-result-object v5
 
@@ -679,7 +679,7 @@
 
     move-result-object v0
 
-    invoke-virtual/range {p0 .. p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+    invoke-virtual {v1}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v6
 
@@ -716,15 +716,7 @@
 
     move-result-object v2
 
-    new-instance v12, Ljava/lang/StringBuilder;
-
-    invoke-direct {v12}, Ljava/lang/StringBuilder;-><init>()V
-
-    iget-object v13, v0, Lher/mod/HerTheme;->name:Ljava/lang/String;
-
-    invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v12
+    iget-object v12, v0, Lher/mod/HerTheme;->name:Ljava/lang/String;
 
     if-eqz v8, :cond_5
 
@@ -743,16 +735,6 @@
     const-string v8, " \u00b7 \u0421\u0432\u0435\u0442\u043b\u0430\u044f"
 
     :goto_1
-    invoke-virtual {v12, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v8
-
-    const-string v9, " \u00b7 \u041f\u0443\u0437\u044b\u0440\u0438: "
-
-    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v8
-
     const-string v9, "by"
 
     invoke-virtual {v3, v9, v4}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
@@ -762,6 +744,24 @@
     invoke-static {v9}, Lher/mod/ModGlass;->bubbleStyleName(I)Ljava/lang/String;
 
     move-result-object v9
+
+    new-instance v13, Ljava/lang/StringBuilder;
+
+    invoke-direct {v13}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v13, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v12
+
+    invoke-virtual {v12, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    const-string v12, " \u00b7 \u041f\u0443\u0437\u044b\u0440\u0438: "
+
+    invoke-virtual {v8, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
 
     invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -881,121 +881,121 @@
 
     move-result v14
 
-    move-object/from16 v17, v3
+    move/from16 v17, v6
 
     invoke-static/range {v16 .. v16}, Ljava/lang/Math;->round(F)I
 
-    move-result v3
+    move-result v6
 
-    invoke-virtual {v13, v7, v4, v14, v3}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v13, v7, v4, v14, v6}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    iget v3, v0, Lher/mod/HerTheme;->surfaceCard:I
+    iget v4, v0, Lher/mod/HerTheme;->surfaceCard:I
 
-    iget v4, v0, Lher/mod/HerTheme;->strokeSubtle:I
+    iget v6, v0, Lher/mod/HerTheme;->strokeSubtle:I
 
-    invoke-static {v3, v4, v10, v12}, Lher/mod/HerShapes;->squircleCard(IIIF)Landroid/graphics/drawable/GradientDrawable;
+    invoke-static {v4, v6, v10, v12}, Lher/mod/HerShapes;->squircleCard(IIIF)Landroid/graphics/drawable/GradientDrawable;
 
-    move-result-object v3
+    move-result-object v4
 
-    invoke-virtual {v13, v3}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v13, v4}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v4, -0x2
+    const/4 v6, -0x2
 
-    invoke-direct {v3, v4, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v4, v6, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     const v7, 0x800003
 
-    iput v7, v3, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
+    iput v7, v4, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
 
     const/high16 v7, 0x41000000    # 8.0f
 
-    mul-float/2addr v6, v7
+    mul-float v7, v7, v17
 
-    invoke-static {v6}, Ljava/lang/Math;->round(F)I
-
-    move-result v7
-
-    iput v7, v3, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
-
-    invoke-virtual {v8, v13, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    new-instance v3, Landroid/widget/TextView;
-
-    invoke-direct {v3, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    const-string v7, "\u0412\u044b\u0433\u043b\u044f\u0434\u0438\u0442 \u0447\u0438\u0441\u0442\u043e \u2014 \u043f\u0440\u0438\u043c\u0435\u043d\u044f\u044e \u0432 1 \u0442\u0430\u043f"
-
-    invoke-virtual {v3, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    iget v7, v0, Lher/mod/HerTheme;->onPrimaryAccent:I
-
-    invoke-virtual {v3, v7}, Landroid/widget/TextView;->setTextColor(I)V
-
-    const/high16 v7, 0x41580000    # 13.5f
-
-    invoke-virtual {v3, v7}, Landroid/widget/TextView;->setTextSize(F)V
-
-    invoke-static {v15}, Ljava/lang/Math;->round(F)I
-
-    move-result v7
-
-    invoke-static/range {v16 .. v16}, Ljava/lang/Math;->round(F)I
+    invoke-static {v7}, Ljava/lang/Math;->round(F)I
 
     move-result v10
 
+    iput v10, v4, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    invoke-virtual {v8, v13, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    new-instance v4, Landroid/widget/TextView;
+
+    invoke-direct {v4, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    const-string v10, "\u0412\u044b\u0433\u043b\u044f\u0434\u0438\u0442 \u0447\u0438\u0441\u0442\u043e \u2014 \u043f\u0440\u0438\u043c\u0435\u043d\u044f\u044e \u0432 1 \u0442\u0430\u043f"
+
+    invoke-virtual {v4, v10}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    iget v10, v0, Lher/mod/HerTheme;->onPrimaryAccent:I
+
+    invoke-virtual {v4, v10}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/high16 v10, 0x41580000    # 13.5f
+
+    invoke-virtual {v4, v10}, Landroid/widget/TextView;->setTextSize(F)V
+
     invoke-static {v15}, Ljava/lang/Math;->round(F)I
 
-    move-result v13
+    move-result v10
 
     invoke-static/range {v16 .. v16}, Ljava/lang/Math;->round(F)I
 
+    move-result v13
+
+    invoke-static {v15}, Ljava/lang/Math;->round(F)I
+
     move-result v14
 
-    invoke-virtual {v3, v7, v10, v13, v14}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-static/range {v16 .. v16}, Ljava/lang/Math;->round(F)I
 
-    iget v7, v0, Lher/mod/HerTheme;->primaryAccent:I
+    move-result v15
+
+    invoke-virtual {v4, v10, v13, v14, v15}, Landroid/widget/TextView;->setPadding(IIII)V
 
     iget v10, v0, Lher/mod/HerTheme;->primaryAccent:I
 
+    iget v13, v0, Lher/mod/HerTheme;->primaryAccent:I
+
     iget v0, v0, Lher/mod/HerTheme;->primaryContainer:I
 
-    const v13, 0x3e8f5c29    # 0.28f
+    const v14, 0x3e8f5c29    # 0.28f
 
-    invoke-static {v10, v0, v13}, Lher/mod/HerTheme;->blend(IIF)I
+    invoke-static {v13, v0, v14}, Lher/mod/HerTheme;->blend(IIF)I
 
     move-result v0
 
-    const/4 v10, 0x0
+    const/4 v13, 0x0
 
-    invoke-static {v7, v0, v10, v10, v12}, Lher/mod/HerShapes;->gradientCard(IIIIF)Landroid/graphics/drawable/GradientDrawable;
+    invoke-static {v10, v0, v13, v13, v12}, Lher/mod/HerShapes;->gradientCard(IIIIF)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v0
 
-    invoke-virtual {v3, v0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v4, v0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v0, v4, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v0, v6, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    const v7, 0x800005
+    const v10, 0x800005
 
-    iput v7, v0, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
+    iput v10, v0, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
 
-    invoke-virtual {v8, v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v8, v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v3, -0x1
+    const/4 v4, -0x1
 
-    invoke-direct {v0, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v0, v4, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-static {v9}, Ljava/lang/Math;->round(F)I
 
-    move-result v3
+    move-result v4
 
-    iput v3, v0, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+    iput v4, v0, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
     invoke-virtual {v2, v8, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
@@ -1003,61 +1003,59 @@
 
     invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    const/4 v3, 0x0
+    const/4 v13, 0x0
 
-    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v0, v13}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    new-instance v7, Lher/mod/HerThemeShare$4;
+    new-instance v4, Lher/mod/HerThemeShare$4;
 
-    invoke-direct {v7, v11}, Lher/mod/HerThemeShare$4;-><init>(Landroid/app/Dialog;)V
+    invoke-direct {v4, v11}, Lher/mod/HerThemeShare$4;-><init>(Landroid/app/Dialog;)V
 
     const-string v8, "\u041e\u0442\u043c\u0435\u043d\u0430"
 
-    invoke-static {v1, v5, v8, v3, v7}, Lher/mod/HerSheet;->makePillBtn(Landroid/content/Context;Lher/mod/HerTheme;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/widget/TextView;
+    invoke-static {v1, v5, v8, v13, v4}, Lher/mod/HerSheet;->makePillBtn(Landroid/content/Context;Lher/mod/HerTheme;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/widget/TextView;
 
-    move-result-object v7
+    move-result-object v4
 
     new-instance v8, Lher/mod/HerThemeShare$5;
 
-    move-object/from16 v9, v17
+    invoke-direct {v8, v1, v3, v11}, Lher/mod/HerThemeShare$5;-><init>(Landroid/app/Activity;Lorg/json/JSONObject;Landroid/app/Dialog;)V
 
-    invoke-direct {v8, v1, v9, v11}, Lher/mod/HerThemeShare$5;-><init>(Landroid/app/Activity;Lorg/json/JSONObject;Landroid/app/Dialog;)V
+    const-string v3, "\u041f\u0440\u0438\u043c\u0435\u043d\u0438\u0442\u044c \u0441\u0442\u0438\u043b\u044c"
 
-    const-string v9, "\u041f\u0440\u0438\u043c\u0435\u043d\u0438\u0442\u044c \u0441\u0442\u0438\u043b\u044c"
+    const/4 v9, 0x1
 
-    const/4 v10, 0x1
-
-    invoke-static {v1, v5, v9, v10, v8}, Lher/mod/HerSheet;->makePillBtn(Landroid/content/Context;Lher/mod/HerTheme;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/widget/TextView;
+    invoke-static {v1, v5, v3, v9, v8}, Lher/mod/HerSheet;->makePillBtn(Landroid/content/Context;Lher/mod/HerTheme;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/widget/TextView;
 
     move-result-object v1
 
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v8, 0x3f800000    # 1.0f
+    const/high16 v5, 0x3f800000    # 1.0f
 
-    invoke-direct {v5, v3, v4, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v3, v13, v6, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-static {v6}, Ljava/lang/Math;->round(F)I
+    invoke-static {v7}, Ljava/lang/Math;->round(F)I
 
-    move-result v6
+    move-result v7
 
-    iput v6, v5, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+    iput v7, v3, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    invoke-virtual {v0, v7, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v4, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v5, v3, v4, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v3, v13, v6, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-virtual {v0, v1, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     invoke-static {v2}, Lher/mod/HerMotion;->rise(Landroid/view/View;)V
 
-    const/4 v1, 0x1
+    const/4 v9, 0x1
 
-    invoke-static {v11, v2, v1}, Lher/mod/HerSheet;->present(Landroid/app/Dialog;Landroid/view/View;Z)V
+    invoke-static {v11, v2, v9}, Lher/mod/HerSheet;->present(Landroid/app/Dialog;Landroid/view/View;Z)V
 
     return-void
 

@@ -44,7 +44,7 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 3
+    .locals 4
 
     :try_start_0
     new-instance p1, Landroid/content/Intent;
@@ -59,19 +59,19 @@
 
     const-string v0, "android.intent.extra.TEXT"
 
-    new-instance v1, Ljava/lang/StringBuilder;
+    iget-object v1, p0, Lher/mod/HerThemeShare$1;->val$link:Ljava/lang/String;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    new-instance v2, Ljava/lang/StringBuilder;
 
-    const-string v2, "\u041c\u043e\u0439 \u0441\u0442\u0438\u043b\u044c HerMax 2.5:\n"
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v3, "\u041c\u043e\u0439 \u0441\u0442\u0438\u043b\u044c HerMax 2.5:\n"
 
-    move-result-object v1
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v2, p0, Lher/mod/HerThemeShare$1;->val$link:Ljava/lang/String;
+    move-result-object v2
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v1
 

@@ -113,7 +113,7 @@
 
     iget-object v7, p0, Lher/mod/ModUpdater$4;->val$installBtn:Landroid/widget/TextView;
 
-    invoke-static/range {v1 .. v7}, Lher/mod/ModUpdater;->access$600(Landroid/app/Activity;Lher/mod/ModUpdater$UpdateInfo;Landroid/widget/ProgressBar;Landroid/widget/TextView;Ljava/util/concurrent/atomic/AtomicBoolean;Landroid/app/Dialog;Landroid/widget/TextView;)V
+    invoke-static/range {v1 .. v7}, Lher/mod/ModUpdater;->-$$Nest$smdownloadAndInstall(Landroid/app/Activity;Lher/mod/ModUpdater$UpdateInfo;Landroid/widget/ProgressBar;Landroid/widget/TextView;Ljava/util/concurrent/atomic/AtomicBoolean;Landroid/app/Dialog;Landroid/widget/TextView;)V
 
     return-void
 .end method

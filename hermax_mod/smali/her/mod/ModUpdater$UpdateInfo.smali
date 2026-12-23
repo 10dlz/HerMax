@@ -15,6 +15,8 @@
 
 
 # instance fields
+.field public abiLabel:Ljava/lang/String;
+
 .field public apkUrl:Ljava/lang/String;
 
 .field public baseVersion:Ljava/lang/String;
@@ -32,6 +34,8 @@
 .field public force:Z
 
 .field public minSupportedCode:I
+
+.field public mirrorUrl:Ljava/lang/String;
 
 .field public modVersionCode:I
 
@@ -60,6 +64,8 @@
 
     const-string v0, ""
 
+    iput-object v0, p0, Lher/mod/ModUpdater$UpdateInfo;->abiLabel:Ljava/lang/String;
+
     iput-object v0, p0, Lher/mod/ModUpdater$UpdateInfo;->apkUrl:Ljava/lang/String;
 
     const-string v1, "26.34.1"
@@ -71,6 +77,8 @@
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v1, p0, Lher/mod/ModUpdater$UpdateInfo;->changelog:Ljava/util/List;
+
+    iput-object v0, p0, Lher/mod/ModUpdater$UpdateInfo;->mirrorUrl:Ljava/lang/String;
 
     iput-object v0, p0, Lher/mod/ModUpdater$UpdateInfo;->modVersionName:Ljava/lang/String;
 

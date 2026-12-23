@@ -718,6 +718,36 @@
     const/4 v3, 0x0
 
     :goto_legacy_style
+    const/4 v4, 0x1
+
+    if-gt v1, v4, :cond_legacy_apply
+
+    const/16 v4, 0xfa
+
+    if-gt p2, v4, :cond_legacy_check_light
+
+    const-string p0, "sans-serif-thin"
+
+    invoke-static {p0, v3}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+    move-result-object p0
+
+    goto :goto_tf_done
+
+    :cond_legacy_check_light
+    const/16 v4, 0x15e
+
+    if-gt p2, v4, :cond_legacy_apply
+
+    const-string p0, "sans-serif-light"
+
+    invoke-static {p0, v3}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+    move-result-object p0
+
+    goto :goto_tf_done
+
+    :cond_legacy_apply
     invoke-static {v2, v3}, Landroid/graphics/Typeface;->create(Landroid/graphics/Typeface;I)Landroid/graphics/Typeface;
 
     move-result-object p0

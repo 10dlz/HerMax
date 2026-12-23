@@ -46,10 +46,12 @@ for commercial, personal, research, or noncommercial purposes:
       "HerTok", "HerGram", "@dlz10.xyz", "@HerDlz10", or "@HerMaxs".
 
 3. RELEASE BINARIES & THIRD-PARTY COMPONENTS
-Official compiled APKs distributed via GitHub Releases or https://herstore.pages.dev/
-are provided strictly as-is for personal end-user installation without warranty
-and may not be tampered with, re-signed, or redistributed. Third-party tools and
-target applications remain the property of their respective owners; see NOTICE.
+Official compiled APKs and Windows installers (including HerMax PC) distributed
+via GitHub Releases or https://herstore.fun/ are provided strictly as-is for
+personal end-user installation without warranty and may not be tampered with,
+re-signed, or redistributed. Desktop native sources and build toolchains are
+closed-source and excluded from the repository. Third-party tools and target
+applications remain the property of their respective owners; see NOTICE.
 
 4. SECURITY DISCLOSURE & TERMINATION
 Report security or privacy issues privately via @HerDlz10 or @HerMaxs before

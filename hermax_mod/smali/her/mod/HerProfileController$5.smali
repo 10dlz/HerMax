@@ -3,12 +3,12 @@
 .source "HerProfileController.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/HerProfileController;->bindHeaderExpandGesture(Landroid/view/ViewGroup;Landroid/view/ViewGroup;Lher/mod/HerProfileController$HeroStageHolder;I)V
+    value = Lher/mod/HerProfileController;->buildSelfLocalGlassPill(Landroid/content/Context;Lher/mod/ModMusic$TrackItem;I)Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,17 +18,15 @@
 
 
 # instance fields
-.field final synthetic val$appBar:Landroid/view/ViewGroup;
+.field final synthetic val$ctx:Landroid/content/Context;
 
-.field final synthetic val$h:Lher/mod/HerProfileController$HeroStageHolder;
+.field final synthetic val$playIcon:Landroid/widget/ImageView;
 
-.field final synthetic val$rootView:Landroid/view/ViewGroup;
-
-.field final synthetic val$touchSlop:I
+.field final synthetic val$theme:Lher/mod/HerTheme;
 
 
 # direct methods
-.method constructor <init>(Landroid/view/ViewGroup;Lher/mod/HerProfileController$HeroStageHolder;ILandroid/view/ViewGroup;)V
+.method constructor <init>(Landroid/content/Context;Landroid/widget/ImageView;Lher/mod/HerTheme;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -36,13 +34,11 @@
         }
     .end annotation
 
-    iput-object p1, p0, Lher/mod/HerProfileController$5;->val$rootView:Landroid/view/ViewGroup;
+    iput-object p1, p0, Lher/mod/HerProfileController$5;->val$ctx:Landroid/content/Context;
 
-    iput-object p2, p0, Lher/mod/HerProfileController$5;->val$h:Lher/mod/HerProfileController$HeroStageHolder;
+    iput-object p2, p0, Lher/mod/HerProfileController$5;->val$playIcon:Landroid/widget/ImageView;
 
-    iput p3, p0, Lher/mod/HerProfileController$5;->val$touchSlop:I
-
-    iput-object p4, p0, Lher/mod/HerProfileController$5;->val$appBar:Landroid/view/ViewGroup;
+    iput-object p3, p0, Lher/mod/HerProfileController$5;->val$theme:Lher/mod/HerTheme;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -51,29 +47,49 @@
 
 
 # virtual methods
-.method public run()V
-    .locals 2
+.method public onClick(Landroid/view/View;)V
+    .locals 3
 
-    iget-object v0, p0, Lher/mod/HerProfileController$5;->val$rootView:Landroid/view/ViewGroup;
+    invoke-static {p1}, Lher/mod/HerMotion;->hapticTick(Landroid/view/View;)V
 
-    invoke-static {v0}, Lher/mod/HerProfileController;->access$300(Landroid/view/ViewGroup;)V
+    :try_start_0
+    invoke-static {}, Lher/mod/ModMusicV2;->stopStream()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    iget-object v0, p0, Lher/mod/HerProfileController$5;->val$rootView:Landroid/view/ViewGroup;
+    goto :goto_0
 
-    invoke-static {v0}, Lher/mod/HerProfileController;->access$400(Landroid/view/ViewGroup;)Landroid/view/View;
+    :catchall_0
+    move-exception p1
 
-    move-result-object v0
+    :goto_0
+    iget-object p1, p0, Lher/mod/HerProfileController$5;->val$ctx:Landroid/content/Context;
 
-    if-nez v0, :cond_0
+    invoke-static {p1}, Lher/mod/ModMusic;->togglePlay(Landroid/content/Context;)Z
 
-    return-void
+    move-result p1
+
+    iget-object v0, p0, Lher/mod/HerProfileController$5;->val$playIcon:Landroid/widget/ImageView;
+
+    new-instance v1, Lher/mod/HerShapes$GlyphDrawable;
+
+    if-eqz p1, :cond_0
+
+    const/16 p1, 0x10
+
+    goto :goto_1
 
     :cond_0
-    new-instance v1, Lher/mod/HerProfileController$5$1;
+    const/16 p1, 0x14
 
-    invoke-direct {v1, p0}, Lher/mod/HerProfileController$5$1;-><init>(Lher/mod/HerProfileController$5;)V
+    :goto_1
+    iget-object v2, p0, Lher/mod/HerProfileController$5;->val$theme:Lher/mod/HerTheme;
 
-    invoke-virtual {v0, v1}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+    iget v2, v2, Lher/mod/HerTheme;->onPrimaryAccent:I
+
+    invoke-direct {v1, p1, v2}, Lher/mod/HerShapes$GlyphDrawable;-><init>(II)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
     return-void
 .end method

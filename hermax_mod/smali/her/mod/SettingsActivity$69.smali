@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/SettingsActivity;->renderAyuSection(Ljava/lang/String;)V
+    value = Lher/mod/SettingsActivity;->renderStreaksSection(Ljava/lang/String;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -24,14 +24,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
-        }
-    .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$69;->this$0:Lher/mod/SettingsActivity;
 
@@ -43,11 +35,19 @@
 
 # virtual methods
 .method public onToggle(Z)V
-    .locals 1
+    .locals 2
 
     iget-object v0, p0, Lher/mod/SettingsActivity$69;->this$0:Lher/mod/SettingsActivity;
 
-    invoke-static {v0, p1}, Lher/mod/HerPrivacy;->setGlobalNoRead(Landroid/content/Context;Z)V
+    xor-int/lit8 p1, p1, 0x1
+
+    const-string v1, "streak_banner_dismissed_v2"
+
+    invoke-static {v0, v1, p1}, Lher/mod/ModPrefs;->putBool(Landroid/content/Context;Ljava/lang/String;Z)V
+
+    iget-object p1, p0, Lher/mod/SettingsActivity$69;->this$0:Lher/mod/SettingsActivity;
+
+    invoke-static {p1}, Lher/mod/SettingsActivity;->-$$Nest$mmarkNeedsRestart(Lher/mod/SettingsActivity;)V
 
     return-void
 .end method

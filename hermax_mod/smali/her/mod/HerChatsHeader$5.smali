@@ -3,12 +3,12 @@
 .source "HerChatsHeader.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnLongClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/HerChatsHeader;->filterChatList(Ljava/lang/Object;Ljava/util/List;)Ljava/util/List;
+    value = Lher/mod/HerChatsHeader;->mountFilterStrip(Ljava/lang/Object;Landroid/view/ViewGroup;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,11 +18,19 @@
 
 
 # instance fields
-.field final synthetic val$uc:I
+.field final synthetic val$chatsWidget:Ljava/lang/Object;
+
+.field final synthetic val$chipViews:[Landroid/widget/TextView;
+
+.field final synthetic val$ctx:Landroid/content/Context;
+
+.field final synthetic val$defs:[[Ljava/lang/String;
+
+.field final synthetic val$indicatorPill:Landroid/view/View;
 
 
 # direct methods
-.method constructor <init>(I)V
+.method constructor <init>(Landroid/content/Context;Ljava/lang/Object;[Landroid/widget/TextView;[[Ljava/lang/String;Landroid/view/View;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -30,7 +38,15 @@
         }
     .end annotation
 
-    iput p1, p0, Lher/mod/HerChatsHeader$5;->val$uc:I
+    iput-object p1, p0, Lher/mod/HerChatsHeader$5;->val$ctx:Landroid/content/Context;
+
+    iput-object p2, p0, Lher/mod/HerChatsHeader$5;->val$chatsWidget:Ljava/lang/Object;
+
+    iput-object p3, p0, Lher/mod/HerChatsHeader$5;->val$chipViews:[Landroid/widget/TextView;
+
+    iput-object p4, p0, Lher/mod/HerChatsHeader$5;->val$defs:[[Ljava/lang/String;
+
+    iput-object p5, p0, Lher/mod/HerChatsHeader$5;->val$indicatorPill:Landroid/view/View;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -39,65 +55,31 @@
 
 
 # virtual methods
-.method public run()V
-    .locals 3
+.method public onLongClick(Landroid/view/View;)Z
+    .locals 4
 
-    invoke-static {}, Lher/mod/HerChatsHeader;->access$300()Ljava/lang/ref/WeakReference;
+    invoke-static {p1}, Lher/mod/HerMotion;->hapticConfirm(Landroid/view/View;)V
 
-    move-result-object v0
+    iget-object p1, p0, Lher/mod/HerChatsHeader$5;->val$ctx:Landroid/content/Context;
 
-    if-eqz v0, :cond_0
+    invoke-static {p1}, Lher/mod/HerDialogs;->findActivity(Landroid/content/Context;)Landroid/app/Activity;
 
-    invoke-static {}, Lher/mod/HerChatsHeader;->access$300()Ljava/lang/ref/WeakReference;
+    move-result-object p1
 
-    move-result-object v0
+    if-eqz p1, :cond_0
 
-    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+    iget-object v0, p0, Lher/mod/HerChatsHeader$5;->val$chatsWidget:Ljava/lang/Object;
 
-    move-result-object v0
+    iget-object v1, p0, Lher/mod/HerChatsHeader$5;->val$chipViews:[Landroid/widget/TextView;
 
-    check-cast v0, Landroid/widget/TextView;
+    iget-object v2, p0, Lher/mod/HerChatsHeader$5;->val$defs:[[Ljava/lang/String;
 
-    goto :goto_0
+    iget-object v3, p0, Lher/mod/HerChatsHeader$5;->val$indicatorPill:Landroid/view/View;
+
+    invoke-static {p1, v0, v1, v2, v3}, Lher/mod/HerChatsHeader;->-$$Nest$smshowUnreadPeekSheet(Landroid/app/Activity;Ljava/lang/Object;[Landroid/widget/TextView;[[Ljava/lang/String;Landroid/view/View;)V
 
     :cond_0
-    const/4 v0, 0x0
+    const/4 p1, 0x1
 
-    :goto_0
-    if-eqz v0, :cond_2
-
-    iget v1, p0, Lher/mod/HerChatsHeader$5;->val$uc:I
-
-    if-lez v1, :cond_1
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "\u041d\u0435\u043f\u0440\u043e\u0447\u0438\u0442\u0430\u043d\u043d\u044b\u0435 \u00b7 "
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    iget v2, p0, Lher/mod/HerChatsHeader$5;->val$uc:I
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    goto :goto_1
-
-    :cond_1
-    const-string v1, "\u041d\u0435\u043f\u0440\u043e\u0447\u0438\u0442\u0430\u043d\u043d\u044b\u0435"
-
-    :goto_1
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    :cond_2
-    return-void
+    return p1
 .end method

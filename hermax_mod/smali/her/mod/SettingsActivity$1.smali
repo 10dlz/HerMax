@@ -24,14 +24,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
-        }
-    .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$1;->this$0:Lher/mod/SettingsActivity;
 
@@ -55,7 +47,7 @@
 
     iget-object v0, p0, Lher/mod/SettingsActivity$1;->this$0:Lher/mod/SettingsActivity;
 
-    invoke-static {v0}, Lher/mod/SettingsActivity;->access$000(Lher/mod/SettingsActivity;)Ljava/lang/String;
+    invoke-static {v0}, Lher/mod/SettingsActivity;->-$$Nest$fgetcurrentSection(Lher/mod/SettingsActivity;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -63,7 +55,7 @@
 
     iget-object v0, p0, Lher/mod/SettingsActivity$1;->this$0:Lher/mod/SettingsActivity;
 
-    invoke-static {v0}, Lher/mod/SettingsActivity;->access$100(Lher/mod/SettingsActivity;)Ljava/lang/String;
+    invoke-static {v0}, Lher/mod/SettingsActivity;->-$$Nest$fgetsearchQuery(Lher/mod/SettingsActivity;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -77,7 +69,7 @@
 
     const/4 v1, 0x0
 
-    invoke-static {v0, v1}, Lher/mod/SettingsActivity;->access$200(Lher/mod/SettingsActivity;Z)V
+    invoke-static {v0, v1}, Lher/mod/SettingsActivity;->-$$Nest$mrenderStageImmediate(Lher/mod/SettingsActivity;Z)V
 
     :cond_0
     return-void

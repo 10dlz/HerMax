@@ -3,12 +3,12 @@
 .source "SettingsActivity.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/SettingsActivity;->renderSectionDetail(Ljava/lang/String;)V
+    value = Lher/mod/SettingsActivity;->makeHeroPill(Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Landroid/widget/TextView;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,20 +20,21 @@
 # instance fields
 .field final synthetic this$0:Lher/mod/SettingsActivity;
 
+.field final synthetic val$click:Landroid/view/View$OnClickListener;
+
 
 # direct methods
-.method constructor <init>(Lher/mod/SettingsActivity;)V
+.method constructor <init>(Lher/mod/SettingsActivity;Landroid/view/View$OnClickListener;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
         }
     .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$21;->this$0:Lher/mod/SettingsActivity;
+
+    iput-object p2, p0, Lher/mod/SettingsActivity$21;->val$click:Landroid/view/View$OnClickListener;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -42,16 +43,19 @@
 
 
 # virtual methods
-.method public run()V
+.method public onClick(Landroid/view/View;)V
     .locals 1
 
-    iget-object v0, p0, Lher/mod/SettingsActivity$21;->this$0:Lher/mod/SettingsActivity;
+    invoke-static {p1}, Lher/mod/HerMotion;->hapticTick(Landroid/view/View;)V
 
-    invoke-static {v0}, Lher/mod/SettingsActivity;->access$400(Lher/mod/SettingsActivity;)V
+    iget-object v0, p0, Lher/mod/SettingsActivity$21;->val$click:Landroid/view/View$OnClickListener;
 
-    iget-object v0, p0, Lher/mod/SettingsActivity$21;->this$0:Lher/mod/SettingsActivity;
+    if-eqz v0, :cond_0
 
-    invoke-static {v0}, Lher/mod/SettingsActivity;->access$500(Lher/mod/SettingsActivity;)V
+    iget-object v0, p0, Lher/mod/SettingsActivity$21;->val$click:Landroid/view/View$OnClickListener;
 
+    invoke-interface {v0, p1}, Landroid/view/View$OnClickListener;->onClick(Landroid/view/View;)V
+
+    :cond_0
     return-void
 .end method

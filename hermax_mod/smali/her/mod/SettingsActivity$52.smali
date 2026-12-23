@@ -3,7 +3,7 @@
 .source "SettingsActivity.java"
 
 # interfaces
-.implements Lher/mod/SettingsActivity$OnPickIntListener;
+.implements Lher/mod/SettingsActivity$OnToggleListener;
 
 
 # annotations
@@ -24,14 +24,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
-        }
-    .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$52;->this$0:Lher/mod/SettingsActivity;
 
@@ -42,24 +34,20 @@
 
 
 # virtual methods
-.method public onPick(I)V
-    .locals 2
+.method public onToggle(Z)V
+    .locals 1
 
-    iget-object v0, p0, Lher/mod/SettingsActivity$52;->this$0:Lher/mod/SettingsActivity;
-
-    const-string v1, "padding_mode"
-
-    invoke-static {v0, v1, p1}, Lher/mod/ModPrefs;->putInt(Landroid/content/Context;Ljava/lang/String;I)V
+    invoke-static {}, Lher/mod/ModPrefs;->bumpConfigVersion()V
 
     iget-object p1, p0, Lher/mod/SettingsActivity$52;->this$0:Lher/mod/SettingsActivity;
 
-    invoke-static {p1}, Lher/mod/SettingsActivity;->access$400(Lher/mod/SettingsActivity;)V
+    invoke-static {p1}, Lher/mod/SettingsActivity;->-$$Nest$mmarkNeedsRestart(Lher/mod/SettingsActivity;)V
 
     iget-object p1, p0, Lher/mod/SettingsActivity$52;->this$0:Lher/mod/SettingsActivity;
 
     const/4 v0, 0x0
 
-    invoke-static {p1, v0}, Lher/mod/SettingsActivity;->access$200(Lher/mod/SettingsActivity;Z)V
+    invoke-static {p1, v0}, Lher/mod/SettingsActivity;->-$$Nest$mrenderStageImmediate(Lher/mod/SettingsActivity;Z)V
 
     return-void
 .end method

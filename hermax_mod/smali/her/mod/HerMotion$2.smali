@@ -75,7 +75,7 @@
 
     if-eqz p2, :cond_3
 
-    invoke-static {p1}, Lher/mod/HerMotion;->access$000(Landroid/view/View;)Lher/mod/HerMotion$Spring;
+    invoke-static {p1}, Lher/mod/HerMotion;->-$$Nest$smgetOrCreateScaleSpring(Landroid/view/View;)Lher/mod/HerMotion$Spring;
 
     move-result-object p1
 
@@ -103,7 +103,7 @@
     if-ne p2, v0, :cond_3
 
     :cond_2
-    invoke-static {p1}, Lher/mod/HerMotion;->access$000(Landroid/view/View;)Lher/mod/HerMotion$Spring;
+    invoke-static {p1}, Lher/mod/HerMotion;->-$$Nest$smgetOrCreateScaleSpring(Landroid/view/View;)Lher/mod/HerMotion$Spring;
 
     move-result-object p1
 

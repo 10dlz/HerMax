@@ -35,13 +35,16 @@
     let response,data;
     const reqSig=timedSignal(signal,15000);
     try {
-      response=await fetch('/api/'+endpoint+query,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined,credentials:'same-origin',cache:'no-store',signal:reqSig.signal});
-      const ct=(response.headers.get('content-type')||'').toLowerCase();
+      const apiPath='/api/'+endpoint+query;
+      const opts={method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined,credentials:'same-origin',cache:'no-store',signal:reqSig.signal};
+      response=await fetch(apiPath,opts);
+      let ct=(response.headers.get('content-type')||'').toLowerCase();
+      if(!ct.includes('application/json') && !/\.pages\.dev$/i.test(location.hostname||'')) {
+        response=await fetch('https://herstore.pages.dev'+apiPath,{...opts,credentials:'include'});
+        ct=(response.headers.get('content-type')||'').toLowerCase();
+      }
       if(!ct.includes('application/json')) {
-        if(!/\.pages\.dev$/i.test(location.hostname||'')) {
-          throw new Error('Личные сообщения и публикация работают через основной сервер herstore.pages.dev.');
-        }
-        throw new Error('Не удалось связаться с сервером.');
+        throw new Error('Сервер API временно недоступен. Попробуйте ещё раз.');
       }
       data=await response.json();
     } catch(error) {

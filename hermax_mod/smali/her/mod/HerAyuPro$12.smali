@@ -73,7 +73,7 @@
 
     if-eqz p1, :cond_0
 
-    invoke-static {}, Lher/mod/HerAyuPro;->access$500()Landroid/media/MediaPlayer;
+    invoke-static {}, Lher/mod/HerAyuPro;->-$$Nest$sfgetactiveVoicePlayer()Landroid/media/MediaPlayer;
 
     move-result-object p1
 
@@ -142,7 +142,7 @@
 
     aput-object p1, v1, v0
 
-    invoke-static {p1}, Lher/mod/HerAyuPro;->access$502(Landroid/media/MediaPlayer;)Landroid/media/MediaPlayer;
+    invoke-static {p1}, Lher/mod/HerAyuPro;->-$$Nest$sfputactiveVoicePlayer(Landroid/media/MediaPlayer;)V
 
     invoke-virtual {p1}, Landroid/media/MediaPlayer;->start()V
 
@@ -160,7 +160,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    invoke-static {}, Lher/mod/HerAyuPro;->access$600()Landroid/os/Handler;
+    invoke-static {}, Lher/mod/HerAyuPro;->-$$Nest$sfgetMAIN()Landroid/os/Handler;
 
     move-result-object p1
 

@@ -1,5 +1,5 @@
 /* Browser-to-native authorization. No passwords or access tokens in callbacks. */
-import {ApiError,fail,json,hash,database,read,write,authenticate,publicUser} from './messages.js';
+import {ApiError,fail,json,hash,database,read,write,authenticate,publicUser,isAllowedOrigin} from './messages.js';
 const random=(bytes=32)=>{const b=crypto.getRandomValues(new Uint8Array(bytes));return btoa(String.fromCharCode(...b)).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_');};
 const validId=value=>typeof value==='string'&&/^[A-Za-z0-9_-]{32}$/.test(value);
 async function cas(env,path,mutate) {
@@ -30,7 +30,7 @@ export async function onRequest({request,env}) {
       if(!body||typeof body!=='object'||Array.isArray(body))fail(400,'JSON','Некорректный запрос.');
       // Native exchange has no cookies/ambient authority. All browser changes
       // require a same-origin request and independently verified profile.
-      if(request.headers.get('Origin')&&request.headers.get('Origin')!==url.origin) fail(403,'ORIGIN','Запрос с другого сайта запрещён.');
+      if(!isAllowedOrigin(request,url)) fail(403,'ORIGIN','Запрос с другого сайта запрещён.');
       if(body.action==='begin') {
         if(!/^[A-Za-z0-9_-]{43}$/.test(body.challenge||'')||!/^[A-Za-z0-9_-]{32,96}$/.test(body.state||''))fail(400,'PKCE','Некорректные параметры входа.');
         const ip=request.headers.get('CF-Connecting-IP');
@@ -64,7 +64,7 @@ export async function onRequest({request,env}) {
         });
         return json({ok:true,accessToken,refreshToken,expiresAt:updated.accessExpires});
       }
-      if(request.headers.get('Origin')!==url.origin && !request.headers.get('Authorization')?.startsWith('Bearer HS1.'))fail(403,'ORIGIN','Подтвердите вход на сайте.');
+      if((!request.headers.get('Origin') || !isAllowedOrigin(request,url)) && !request.headers.get('Authorization')?.startsWith('Bearer HS1.'))fail(403,'ORIGIN','Подтвердите вход на сайте.');
     }
     if(request.method==='GET'&&url.searchParams.has('flow')) {
       const id=url.searchParams.get('flow');if(!validId(id))fail(400,'FLOW','Некорректный запрос.');

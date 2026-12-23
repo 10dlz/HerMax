@@ -54,7 +54,7 @@
 
     if-eqz v0, :cond_1
 
-    invoke-static {}, Lher/mod/HerAyuPro;->access$500()Landroid/media/MediaPlayer;
+    invoke-static {}, Lher/mod/HerAyuPro;->-$$Nest$sfgetactiveVoicePlayer()Landroid/media/MediaPlayer;
 
     move-result-object v1
 
@@ -95,7 +95,7 @@
 
     invoke-virtual {v2, v0}, Landroid/widget/ProgressBar;->setProgress(I)V
 
-    invoke-static {}, Lher/mod/HerAyuPro;->access$600()Landroid/os/Handler;
+    invoke-static {}, Lher/mod/HerAyuPro;->-$$Nest$sfgetMAIN()Landroid/os/Handler;
 
     move-result-object v0
 

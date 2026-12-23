@@ -58,7 +58,7 @@
 
     iget-object v0, v0, Lher/mod/HerAddonsStore$AddonEntry;->payload:Ljava/lang/String;
 
-    invoke-static {v0}, Lher/mod/HerAddonsStore;->access$500(Ljava/lang/String;)[B
+    invoke-static {v0}, Lher/mod/HerAddonsStore;->-$$Nest$smdownloadBytes(Ljava/lang/String;)[B
 
     move-result-object v0
 
@@ -93,7 +93,7 @@
     :cond_0
     nop
 
-    invoke-static {}, Lher/mod/HerAddonsStore;->access$300()Landroid/os/Handler;
+    invoke-static {}, Lher/mod/HerAddonsStore;->-$$Nest$sfgetMAIN()Landroid/os/Handler;
 
     move-result-object v0
 

@@ -5236,6 +5236,52 @@
     :cond_her18
     return-object v1
 
+    :pswitch_13
+    instance-of v0, p1, Landroid/view/View;
+
+    if-eqz v0, :cond_her19
+
+    check-cast p1, Landroid/view/View;
+
+    invoke-static {p1}, Lher/mod/HerWallpaper;->attachToChatScreen(Landroid/view/View;)V
+
+    :cond_her19
+    return-object v1
+
+    :pswitch_14
+    instance-of v0, p1, Landroid/view/View;
+
+    if-eqz v0, :cond_her20
+
+    check-cast p1, Landroid/view/View;
+
+    if-eqz p2, :cond_her20_f
+
+    const/4 v0, 0x1
+
+    goto :goto_her20
+
+    :cond_her20_f
+    const/4 v0, 0x0
+
+    :goto_her20
+    invoke-static {p1, v0}, Lher/mod/HerLoginCustom;->attachLoginChrome(Landroid/view/View;Z)V
+
+    :cond_her20
+    return-object v1
+
+    :pswitch_15
+    instance-of v0, p1, Landroid/view/View;
+
+    if-eqz v0, :cond_her21
+
+    check-cast p1, Landroid/view/View;
+
+    invoke-static {p1}, Lher/mod/HerLoginCustom;->detachLoginChrome(Landroid/view/View;)V
+
+    :cond_her21
+    return-object v1
+
     .line 96
     :pswitch_1
     instance-of v0, p1, Landroid/graphics/drawable/Drawable;
@@ -5499,5 +5545,8 @@
         :pswitch_0
         :pswitch_11
         :pswitch_12
+        :pswitch_13
+        :pswitch_14
+        :pswitch_15
     .end packed-switch
 .end method

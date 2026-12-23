@@ -24,14 +24,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
-        }
-    .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$25;->this$0:Lher/mod/SettingsActivity;
 
@@ -43,23 +35,7 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 2
-
-    iget-object p1, p0, Lher/mod/SettingsActivity$25;->this$0:Lher/mod/SettingsActivity;
-
-    const-string v0, "\u041e\u0431\u043d\u043e\u0432\u043b\u044f\u0435\u043c..."
-
-    const/4 v1, 0x0
-
-    invoke-static {p1, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
-
-    iget-object p1, p0, Lher/mod/SettingsActivity$25;->this$0:Lher/mod/SettingsActivity;
-
-    invoke-static {p1}, Lher/mod/ModCloud;->fetchKnownPeersAsync(Landroid/content/Context;)V
+    .locals 4
 
     iget-object p1, p0, Lher/mod/SettingsActivity$25;->this$0:Lher/mod/SettingsActivity;
 
@@ -67,9 +43,11 @@
 
     invoke-direct {v0, p0}, Lher/mod/SettingsActivity$25$1;-><init>(Lher/mod/SettingsActivity$25;)V
 
-    const/4 v1, 0x1
+    const-string v1, ""
 
-    invoke-static {p1, v1, v0}, Lher/mod/HerBadgesV3;->syncAllAsync(Landroid/content/Context;ZLjava/lang/Runnable;)V
+    const-wide/16 v2, 0x0
+
+    invoke-static {p1, v1, v2, v3, v0}, Lher/mod/HerBadgesUI;->showRedeemModal(Landroid/app/Activity;Ljava/lang/String;JLjava/lang/Runnable;)V
 
     return-void
 .end method

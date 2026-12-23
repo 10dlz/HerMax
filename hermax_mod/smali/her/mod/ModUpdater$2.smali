@@ -48,7 +48,7 @@
 
     const/4 p1, 0x0
 
-    invoke-static {p1}, Lher/mod/ModUpdater;->access$502(Z)Z
+    invoke-static {p1}, Lher/mod/ModUpdater;->-$$Nest$sfputdialogShowing(Z)V
 
     iget-object p1, p0, Lher/mod/ModUpdater$2;->val$info:Lher/mod/ModUpdater$UpdateInfo;
 

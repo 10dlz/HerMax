@@ -74,23 +74,21 @@
 
     move-result v0
 
-    xor-int/lit8 v0, v0, 0x1
+    xor-int/lit8 v4, v0, 0x1
 
     iget-object v1, p0, Lher/mod/HerPrivacy$10;->val$act:Landroid/app/Activity;
 
-    iget-object v4, p0, Lher/mod/HerPrivacy$10;->val$titles:[Ljava/lang/String;
+    iget-object v5, p0, Lher/mod/HerPrivacy$10;->val$titles:[Ljava/lang/String;
 
-    aget-object v5, v4, p1
+    aget-object v5, v5, p1
 
     const-string v6, ""
-
-    move v4, v0
 
     invoke-static/range {v1 .. v6}, Lher/mod/HerPrivacy;->setChatHidden(Landroid/content/Context;JZLjava/lang/String;Ljava/lang/String;)V
 
     iget-object p1, p0, Lher/mod/HerPrivacy$10;->val$act:Landroid/app/Activity;
 
-    if-eqz v0, :cond_0
+    if-nez v0, :cond_0
 
     const-string v0, "\u0427\u0430\u0442 \u0441\u043a\u0440\u044b\u0442 \u0432 \u0421\u0435\u0439\u0444"
 

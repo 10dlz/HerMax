@@ -5,18 +5,32 @@
 *.jar
 *.exe
 *.zip
+*.mp4
 *.class
 out_build/
 _pc_out/
+pc_native/
+pc_work/
+herstore_mirror/
+hermax_v3_src/
 hermax_v3_src/build/
 hermax_v3_src/out_smali/
 herstore_backup_*/
+hermax_backup_*/
+hermax_backup_before_mega/
 tg_stickers/
+tg_post/
 video_assets/
 HerMaxDesktop/
 platform-tools-latest-windows/
 project_backup/
 claude_media/
+rw-ah-analyzer/
+screenshots/
+cartoon_dlz10/
+.firebase/
+herstore/.firebase/
+herstore/.wrangler/
 
 # Internal Firebase website, build scripts & channel assets (kept local only)
 website/
@@ -35,6 +49,9 @@ desktop/
 *.jks
 *.p12
 *.pem
+*.idsig
+*.session*
+tg_post/config.json
 .env
 .env.*
 *.secret

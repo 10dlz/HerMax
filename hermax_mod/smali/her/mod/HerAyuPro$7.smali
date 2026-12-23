@@ -58,7 +58,7 @@
 
     iget-object v1, p0, Lher/mod/HerAyuPro$7;->val$localFile:Ljava/io/File;
 
-    invoke-static {p1, v0, v1}, Lher/mod/HerAyuPro;->access$400(Landroid/app/Activity;Lher/mod/HerTheme;Ljava/io/File;)V
+    invoke-static {p1, v0, v1}, Lher/mod/HerAyuPro;->-$$Nest$smshowFullPhotoSheet(Landroid/app/Activity;Lher/mod/HerTheme;Ljava/io/File;)V
 
     return-void
 .end method

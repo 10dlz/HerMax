@@ -24,14 +24,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/DeletedArchiveActivity;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
-        }
-    .end annotation
 
     iput-object p1, p0, Lher/mod/DeletedArchiveActivity$5;->this$0:Lher/mod/DeletedArchiveActivity;
 
@@ -55,7 +47,7 @@
 
     iget-object v0, p0, Lher/mod/DeletedArchiveActivity$5;->this$0:Lher/mod/DeletedArchiveActivity;
 
-    invoke-static {v0}, Lher/mod/DeletedArchiveActivity;->access$300(Lher/mod/DeletedArchiveActivity;)V
+    invoke-static {v0}, Lher/mod/DeletedArchiveActivity;->-$$Nest$mrenderList(Lher/mod/DeletedArchiveActivity;)V
 
     return-void
 .end method

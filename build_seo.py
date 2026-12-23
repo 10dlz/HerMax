@@ -10,9 +10,9 @@ HERSTORE = ROOT / "herstore"
 CATALOG_PATH = HERSTORE / "catalog.json"
 INDEX_PATH = HERSTORE / "index.html"
 SITEMAP_PATH = HERSTORE / "sitemap.xml"
-BASE_URL = "https://herstore.pages.dev"
+BASE_URL = "https://herstore.fun"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "37"
+ASSET_VER = "40"
 
 SEO_META = {
     "hermax": {
@@ -55,14 +55,14 @@ SEO_META = {
         ],
     },
     "hertube": {
-        "title": "Скачать HerTube 2.1.0 APK — YouTube с Liquid Glass 120 Гц и Без VPN | HerStore",
-        "h1": "HerTube 2.1.0 — скачать APK",
-        "meta_desc": "Скачать HerTube 2.1.0 APK (xyz.dlz10.hertube): нативный YouTube с 120 Гц AGSL Liquid Glass, Ambilight, сверхстабильным ByeDPI/Tor/VLESS/Cloudflare Worker без VPN, входом в Google, таймером сна, котиками HerTok и Плеером+.",
-        "keywords": "HerTube, скачать HerTube, HerTube 2.1.0 APK, YouTube Liquid Glass, YouTube без VPN Android, ByeDPI YouTube, xyz.dlz10.hertube, dlz10",
+        "title": "Скачать HerTube 2.2.0 APK — YouTube со Встроенным VPN и Liquid Glass 120 Гц | HerStore",
+        "h1": "HerTube 2.2.0 — скачать APK",
+        "meta_desc": "Скачать HerTube 2.2.0 APK (xyz.dlz10.hertube): нативный YouTube со встроенным шифр-туннелем VPN и автопереключением ByeDPI/Edge VPN/Tor obfs4, 120 Гц AGSL Liquid Glass, Ambilight, входом в Google, таймером сна, котиками HerTok и Плеером+.",
+        "keywords": "HerTube, скачать HerTube, HerTube 2.2.0 APK, YouTube встроенный VPN, YouTube без VPN Android, ByeDPI YouTube, xyz.dlz10.hertube, dlz10",
         "category_schema": "MultimediaApplication",
-        "lead": "100% нативный клиент YouTube (xyz.dlz10.hertube) для Android 7.0+ на Jetpack Compose и Media3: 120 Гц AGSL Liquid Glass док со скольжением пальцем, Ambilight, стабильный обход без VPN (ByeDPI авто-сортировка, Tor, VLESS, Cloudflare Worker, Smart DoH), вход в Google, таймер сна, котики HerTok и Плеер+.",
+        "lead": "100% нативный клиент YouTube (xyz.dlz10.hertube) для Android 7.0+ на Jetpack Compose и Media3: встроенный шифрованный VPN HerTube с автопереключением (ByeDPI -> Edge VPN -> Tor + obfs4), 120 Гц AGSL Liquid Glass док, Ambilight, вход в Google, таймер сна, котики HerTok и Плеер+.",
         "faq": [
-            ("Как работает YouTube в HerTube без VPN?", "В HerTube встроен нативный ByeDPI (libciadpi.so с авто-каскадом под РФ), Tor с мостами obfs4/webtunnel, клиент VLESS/Trojan, Cloudflare Worker и умный DoH DNS. Открыть диагностику и сменить движок можно по кнопке Studio в шапке."),
+            ("Как работает YouTube в HerTube без стороннего VPN?", "В HerTube v2.2.0 встроен собственный шифрованный VPN-туннель (Edge MUX + SNI-split) с автопереключением поверх ByeDPI (libciadpi.so) и Tor с мостами obfs4 (libobfs4proxy.so). Если провайдер блокирует прямой трафик, приложение само переходит в туннель или включается кнопкой «Включить встроенный VPN» в 1 тап."),
             ("Нужно ли удалять официальный YouTube?", "Нет. HerTube использует отдельный пакет xyz.dlz10.hertube и устанавливается параллельно с обычным YouTube."),
             ("Как убрать чужие рекомендации и включить котиков?", "Лента по умолчанию настроена на RU, а страну можно переключить в HerTube Studio → Темы и Стиль или войти в свой Google-аккаунт кнопкой «Войти» в шапке. Котики по умолчанию выключены и включаются в HerTube Studio → Котики.")
         ],
@@ -243,6 +243,11 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
           return;
         }}
         var d = document.documentElement;
+        var h = (window.location.hostname || "").toLowerCase();
+        if ((h === "herstore-app.web.app" || h === "www.herstore.fun") && window.location.search.indexOf("noredirect") === -1) {{
+          window.location.replace("https://herstore.fun" + window.location.pathname + window.location.search + window.location.hash);
+          return;
+        }}
         var seed = localStorage.getItem("herstore_seed");
         var mode = localStorage.getItem("herstore_mode");
         if (!mode && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) mode = "dark";
@@ -291,7 +296,7 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
         <span class="brand-icon hs-icon"><img src="../assets/icons/icon_herstore.svg" alt="" width="40" height="40" /></span>
         <span class="brand-meta">
           <span class="brand-name">HerStore</span>
-          <span class="brand-domain">herstore.pages.dev</span>
+          <span class="brand-domain">herstore.fun</span>
         </span>
       </a>
       <nav class="desktop-nav" aria-label="Приложения">
@@ -391,6 +396,11 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
       if (btn) {{
         btn.addEventListener("click", function () {{
           var d = document.documentElement;
+        var h = (window.location.hostname || "").toLowerCase();
+        if ((h === "herstore-app.web.app" || h === "www.herstore.fun") && window.location.search.indexOf("noredirect") === -1) {{
+          window.location.replace("https://herstore.fun" + window.location.pathname + window.location.search + window.location.hash);
+          return;
+        }}
           var next = d.getAttribute("data-mode") === "dark" ? "light" : "dark";
           d.setAttribute("data-mode", next);
           try {{ localStorage.setItem("herstore_mode", next); }} catch (e) {{}}
@@ -498,6 +508,7 @@ def main() -> None:
                 "https://t.me/HerDlz10",
                 "https://github.com/10dlz",
                 "https://herstore-app.web.app/",
+                "https://herstore.pages.dev/",
             ],
         },
     }

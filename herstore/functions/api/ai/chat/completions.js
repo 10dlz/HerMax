@@ -1,6 +1,6 @@
-/* Unlimited owner endpoint (OpenAI-compatible) for @dlz10 via Bearer HER_AI_OWNER_KEY. */
+/* Unlimited owner endpoint (OpenAI-compatible) for HerAi (@dlz10) via Bearer HER_AI_OWNER_KEY. */
 import { ApiError, fail } from '../../messages.js';
-import { FACTS_BLOCK, PRIMARY_MODEL, FALLBACK_MODEL, CORS_HEADERS, extractText, aiJson } from '../../ai.js';
+import { FACTS_BLOCK, selectEcosystemKnowledge, CORS_HEADERS, runSmartModel, aiJson } from '../../ai.js';
 
 function constantEqual(a, b) {
   if (!a || !b || a.length !== b.length) return false;
@@ -21,7 +21,7 @@ export async function onRequest({ request, env }) {
       });
     }
     if (request.method !== 'POST') fail(405, 'METHOD', 'Метод не поддерживается.');
-    if (!env.AI) fail(503, 'AI_UNAVAILABLE', 'Сервис ИИ временно недоступен.');
+    if (!env.AI && !env.GEMINI_API_KEY) fail(503, 'AI_UNAVAILABLE', 'Сервис ИИ временно недоступен.');
 
     const ownerSecret = String(env.HER_AI_OWNER_KEY || '').trim();
     const authHeader = String(request.headers.get('Authorization') || '').trim();
@@ -39,45 +39,42 @@ export async function onRequest({ request, env }) {
     const incoming = Array.isArray(body?.messages) ? body.messages : [];
     if (!incoming.length) fail(400, 'MESSAGES', 'Пустой список сообщений.');
 
+    const nonSystemHistory = incoming
+      .filter((m) => m && typeof m.content === 'string' && m.role !== 'system')
+      .slice(-8)
+      .map((m) => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: m.content.trim().slice(0, 1800) }));
+    const latestUserPrompt = [...nonSystemHistory].reverse().find((m) => m.role === 'user')?.content || '';
+    const ecosystemKb = selectEcosystemKnowledge(latestUserPrompt, nonSystemHistory);
+
     const sanitized = incoming
       .filter((m) => m && typeof m.content === 'string')
-      .slice(-12)
+      .slice(-16)
       .map((m, idx) => {
         const role = m.role === 'system' || m.role === 'assistant' ? m.role : 'user';
-        let content = m.content.trim().slice(0, role === 'system' ? 6000 : 1800);
-        if (role === 'system' && idx === 0 && !content.includes('ПРАВДА О ПРОЕКТЕ')) {
-          content = `${content}\n\n${FACTS_BLOCK}`;
+        let content = m.content.trim().slice(0, role === 'system' ? 14000 : 2400);
+        if (role === 'system' && idx === 0) {
+          if (!content.includes('ПРАВДА О ПРОЕКТЕ')) {
+            content = `${content}\n\n${FACTS_BLOCK}`;
+          }
+          if (!content.includes('БАЗА ЗНАНИЙ ПРИЛОЖЕНИЙ HER')) {
+            content = `${content}\n\nБАЗА ЗНАНИЙ ПРИЛОЖЕНИЙ HER (РЕАЛЬНЫЕ НАСТРОЙКИ БЕЗ ЗАГЛУШЕК):\n${ecosystemKb}`;
+          }
         }
         return { role, content };
       });
 
     if (sanitized[0]?.role !== 'system') {
-      sanitized.unshift({ role: 'system', content: FACTS_BLOCK });
+      sanitized.unshift({
+        role: 'system',
+        content: `${FACTS_BLOCK}\n\nБАЗА ЗНАНИЙ ПРИЛОЖЕНИЙ HER (РЕАЛЬНЫЕ НАСТРОЙКИ БЕЗ ЗАГЛУШЕК):\n${ecosystemKb}`,
+      });
     }
 
-    let usedModel = PRIMARY_MODEL;
-    let content = '';
-    try {
-      const res = await env.AI.run(PRIMARY_MODEL, {
-        messages: sanitized,
-        max_tokens: 450,
-        temperature: 0.35,
-      });
-      content = extractText(res);
-    } catch (_) {
-      usedModel = FALLBACK_MODEL;
-      const res2 = await env.AI.run(FALLBACK_MODEL, {
-        messages: sanitized,
-        max_tokens: 550,
-        temperature: 0.35,
-        chat_template_kwargs: { enable_thinking: false },
-      });
-      content = extractText(res2);
-    }
+    const { model: usedModel, text: content } = await runSmartModel(env, sanitized, 2048);
 
     return new Response(
       JSON.stringify({
-        id: `hermax-owner-${Date.now()}`,
+        id: `herai-owner-${Date.now()}`,
         object: 'chat.completion',
         model: usedModel,
         choices: [

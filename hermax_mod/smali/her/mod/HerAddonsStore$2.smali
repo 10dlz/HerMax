@@ -50,7 +50,7 @@
 .method public run()V
     .locals 3
 
-    invoke-static {}, Lher/mod/HerAddonsStore;->access$000()Ljava/util/List;
+    invoke-static {}, Lher/mod/HerAddonsStore;->-$$Nest$smfetchRemoteAddons()Ljava/util/List;
 
     move-result-object v0
 
@@ -62,9 +62,9 @@
 
     if-nez v1, :cond_0
 
-    invoke-static {v0}, Lher/mod/HerAddonsStore;->access$102(Ljava/util/List;)Ljava/util/List;
+    invoke-static {v0}, Lher/mod/HerAddonsStore;->-$$Nest$sfputcachedRemote(Ljava/util/List;)V
 
-    invoke-static {}, Lher/mod/HerAddonsStore;->access$300()Landroid/os/Handler;
+    invoke-static {}, Lher/mod/HerAddonsStore;->-$$Nest$sfgetMAIN()Landroid/os/Handler;
 
     move-result-object v1
 

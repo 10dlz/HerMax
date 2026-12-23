@@ -105,7 +105,7 @@
 .end method
 
 .method public static decorateNonDmListTitle(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
-    .locals 6
+    .locals 11
 
     if-eqz p0, :cond_4
 
@@ -113,7 +113,9 @@
 
     if-nez p2, :cond_0
 
-    goto :goto_1
+    move-object v6, p2
+
+    goto :goto_2
 
     :cond_0
     :try_start_0
@@ -147,60 +149,71 @@
 
     move-result-wide v3
 
+    move-wide v7, v3
+
     goto :goto_0
 
     :cond_1
-    move-wide v3, v1
+    move-wide v7, v1
 
     :goto_0
-    cmp-long p1, v3, v1
+    cmp-long p1, v7, v1
 
     if-nez p1, :cond_2
 
     return-object p2
 
     :cond_2
-    invoke-static {p0, v3, v4}, Lher/mod/ModCloud;->scheduleFetchPeer(Landroid/content/Context;J)V
+    invoke-static {p0, v7, v8}, Lher/mod/ModCloud;->scheduleFetchPeer(Landroid/content/Context;J)V
 
     const/4 p1, 0x0
 
-    invoke-static {p0, v3, v4, p1, p1}, Lher/mod/HerBadgesV3;->hasAnyBadges(Landroid/content/Context;JZI)Z
+    invoke-static {p0, v7, v8, p1, p1}, Lher/mod/HerBadgesV3;->hasAnyBadges(Landroid/content/Context;JZI)Z
 
     move-result p1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
     if-nez p1, :cond_3
 
     return-object p2
 
     :cond_3
-    const/4 p1, 0x0
+    const/4 v9, 0x0
 
-    const/4 v5, 0x0
+    const/4 v10, 0x0
 
-    move-object v0, p0
+    move-object v5, p0
 
-    move-object v1, p2
+    move-object v6, p2
 
-    move-wide v2, v3
-
-    move v4, p1
-
-    invoke-static/range {v0 .. v5}, Lher/mod/ModBadges;->decorateName(Landroid/content/Context;Ljava/lang/CharSequence;JZI)Ljava/lang/CharSequence;
+    :try_start_1
+    invoke-static/range {v5 .. v10}, Lher/mod/ModBadges;->decorateName(Landroid/content/Context;Ljava/lang/CharSequence;JZI)Ljava/lang/CharSequence;
 
     move-result-object p0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
     return-object p0
 
     :catchall_0
-    move-exception p0
+    move-exception v0
 
-    return-object p2
+    goto :goto_1
+
+    :catchall_1
+    move-exception v0
+
+    move-object v6, p2
+
+    :goto_1
+    return-object v6
 
     :cond_4
-    :goto_1
-    return-object p2
+    move-object v6, p2
+
+    :goto_2
+    return-object v6
 .end method
 
 .method public static ensureQh3Cached(Ljava/lang/Class;)V

@@ -3,7 +3,7 @@
 .source "HerBadgesUI.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Landroid/content/DialogInterface$OnDismissListener;
 
 
 # annotations
@@ -18,17 +18,11 @@
 
 
 # instance fields
-.field final synthetic val$lastChatId:J
-
-.field final synthetic val$peerIdInput:Landroid/widget/EditText;
-
-.field final synthetic val$refreshTargetChips:Ljava/lang/Runnable;
-
-.field final synthetic val$targetIdHolder:[J
+.field final synthetic val$onDismiss:Ljava/lang/Runnable;
 
 
 # direct methods
-.method constructor <init>([JJLandroid/widget/EditText;Ljava/lang/Runnable;)V
+.method constructor <init>(Ljava/lang/Runnable;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -36,13 +30,7 @@
         }
     .end annotation
 
-    iput-object p1, p0, Lher/mod/HerBadgesUI$11;->val$targetIdHolder:[J
-
-    iput-wide p2, p0, Lher/mod/HerBadgesUI$11;->val$lastChatId:J
-
-    iput-object p4, p0, Lher/mod/HerBadgesUI$11;->val$peerIdInput:Landroid/widget/EditText;
-
-    iput-object p5, p0, Lher/mod/HerBadgesUI$11;->val$refreshTargetChips:Ljava/lang/Runnable;
+    iput-object p1, p0, Lher/mod/HerBadgesUI$11;->val$onDismiss:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -51,30 +39,10 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .locals 3
+.method public onDismiss(Landroid/content/DialogInterface;)V
+    .locals 0
 
-    invoke-static {p1}, Lher/mod/HerMotion;->hapticTick(Landroid/view/View;)V
-
-    iget-object p1, p0, Lher/mod/HerBadgesUI$11;->val$targetIdHolder:[J
-
-    const/4 v0, 0x0
-
-    iget-wide v1, p0, Lher/mod/HerBadgesUI$11;->val$lastChatId:J
-
-    aput-wide v1, p1, v0
-
-    iget-object p1, p0, Lher/mod/HerBadgesUI$11;->val$peerIdInput:Landroid/widget/EditText;
-
-    iget-wide v0, p0, Lher/mod/HerBadgesUI$11;->val$lastChatId:J
-
-    invoke-static {v0, v1}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {p1, v0}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
-
-    iget-object p1, p0, Lher/mod/HerBadgesUI$11;->val$refreshTargetChips:Ljava/lang/Runnable;
+    iget-object p1, p0, Lher/mod/HerBadgesUI$11;->val$onDismiss:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 

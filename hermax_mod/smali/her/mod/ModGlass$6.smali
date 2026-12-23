@@ -121,15 +121,15 @@
 
     iget-object v2, p0, Lher/mod/ModGlass$6;->fillP:Landroid/graphics/Paint;
 
-    new-instance v3, Landroid/graphics/LinearGradient;
+    new-instance v4, Landroid/graphics/LinearGradient;
 
-    iget v4, v0, Landroid/graphics/Rect;->top:I
+    iget v3, v0, Landroid/graphics/Rect;->top:I
 
-    int-to-float v6, v4
+    int-to-float v6, v3
 
-    iget v4, v0, Landroid/graphics/Rect;->bottom:I
+    iget v3, v0, Landroid/graphics/Rect;->bottom:I
 
-    int-to-float v8, v4
+    int-to-float v8, v3
 
     sget-object v11, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
@@ -137,11 +137,9 @@
 
     const/4 v7, 0x0
 
-    move-object v4, v3
-
     invoke-direct/range {v4 .. v11}, Landroid/graphics/LinearGradient;-><init>(FFFFIILandroid/graphics/Shader$TileMode;)V
 
-    invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    invoke-virtual {v2, v4}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
     iget-object v2, p0, Lher/mod/ModGlass$6;->fillP:Landroid/graphics/Paint;
 
@@ -195,7 +193,7 @@
 
     mul-float/2addr v2, v3
 
-    sub-float v7, v1, v2
+    sub-float v5, v1, v2
 
     iget v1, v0, Landroid/graphics/Rect;->left:I
 
@@ -207,9 +205,9 @@
 
     iget-object v8, p0, Lher/mod/ModGlass$6;->lineP:Landroid/graphics/Paint;
 
-    move-object v3, p1
+    move v7, v5
 
-    move v5, v7
+    move-object v3, p1
 
     invoke-virtual/range {v3 .. v8}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 

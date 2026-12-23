@@ -26,17 +26,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/ModUpdater$1;Lher/mod/ModUpdater$UpdateInfo;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010,
-            0x1010
-        }
-        names = {
-            null,
-            null
-        }
-    .end annotation
-
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -57,7 +46,7 @@
 .method public run()V
     .locals 5
 
-    invoke-static {}, Lher/mod/ModUpdater;->access$100()Ljava/util/concurrent/atomic/AtomicBoolean;
+    invoke-static {}, Lher/mod/ModUpdater;->-$$Nest$sfgetCHECK_IN_FLIGHT()Ljava/util/concurrent/atomic/AtomicBoolean;
 
     move-result-object v0
 
@@ -118,7 +107,7 @@
 
     iget v0, v0, Lher/mod/ModUpdater$UpdateInfo;->modVersionCode:I
 
-    const/16 v2, 0xfa
+    const/16 v2, 0x104
 
     if-gt v0, v2, :cond_4
 
@@ -126,9 +115,9 @@
 
     iget-object v0, v0, Lher/mod/ModUpdater$UpdateInfo;->modVersionName:Ljava/lang/String;
 
-    const-string v2, "2.5.0"
+    const-string v2, "2.6.0"
 
-    invoke-static {v0, v2}, Lher/mod/ModUpdater;->access$200(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {v0, v2}, Lher/mod/ModUpdater;->-$$Nest$smcompareSemver(Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v0
 
@@ -144,7 +133,7 @@
 
     iget-object v0, v0, Lher/mod/ModUpdater$1;->val$act:Landroid/app/Activity;
 
-    const-string v2, "\u0423 \u0432\u0430\u0441 \u0430\u043a\u0442\u0443\u0430\u043b\u044c\u043d\u0430\u044f \u0432\u0435\u0440\u0441\u0438\u044f HerMax 2.5.0"
+    const-string v2, "\u0423 \u0432\u0430\u0441 \u0430\u043a\u0442\u0443\u0430\u043b\u044c\u043d\u0430\u044f \u0432\u0435\u0440\u0441\u0438\u044f HerMax 2.6.0"
 
     invoke-static {v0, v2, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
@@ -221,7 +210,7 @@
 
     iget-boolean v2, v2, Lher/mod/ModUpdater$1;->val$manual:Z
 
-    invoke-static {v0, v1, v2}, Lher/mod/ModUpdater;->access$300(Landroid/app/Activity;Lher/mod/ModUpdater$UpdateInfo;Z)V
+    invoke-static {v0, v1, v2}, Lher/mod/ModUpdater;->-$$Nest$smshowUpdateModal(Landroid/app/Activity;Lher/mod/ModUpdater$UpdateInfo;Z)V
 
     return-void
 

@@ -19,7 +19,7 @@
       "statusType": "available",
       "statusLabel": "v2.7.0 · Скачать",
       "icon": "assets/icons/icon_hermax.svg",
-      "apkUrl": "https://herstore.pages.dev/download/HerMax.apk?v=270r2",
+      "apkUrl": "https://herstore.fun/download/HerMax.apk?v=270r2",
       "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax.apk",
       "repoUrl": "https://github.com/10dlz/HerMax",
       "telegramUrl": "https://t.me/HerMaxs",
@@ -28,11 +28,15 @@
       "variants": [
         {
           "label": "64-bit (arm64-v8a) · 39.0 МБ",
-          "apkUrl": "https://herstore.pages.dev/download/HerMax-arm64-v8a.apk?v=270r2"
+          "apkUrl": "https://herstore.fun/download/HerMax-arm64-v8a.apk?v=270r2"
         },
         {
           "label": "32-bit (armeabi-v7a) · 38.0 МБ",
-          "apkUrl": "https://herstore.pages.dev/download/HerMax-armeabi-v7a.apk?v=270r2"
+          "apkUrl": "https://herstore.fun/download/HerMax-armeabi-v7a.apk?v=270r2"
+        },
+        {
+          "label": "Windows PC (Setup x64) · 208.5 МБ",
+          "apkUrl": "https://herstore.fun/download/HerMax-PC-v2.7.0-Setup.exe"
         }
       ],
       "shortDesc": "Мод MAX 26.34.1: обои чатов и интерактивная гирлянда, снег/угольки/иней, Котики Her 2.0, 7 форм аватарок и лоадер M3 Expressive, 8 иконок, островок музыки, редактор раскладки и Анти-удаление Pro.",
@@ -195,15 +199,15 @@
       "statusType": "available",
       "statusLabel": "v2.4.1 · Скачать",
       "icon": "assets/icons/icon_hergram.svg",
-      "apkUrl": "https://herstore.pages.dev/download/HerGram-2.4.1-universal.apk",
+      "apkUrl": "https://herstore.fun/download/HerGram-2.4.1-universal.apk",
       "variants": [
         {
           "label": "64-bit (arm64-v8a) · 38.0 МБ",
-          "apkUrl": "https://herstore.pages.dev/download/HerGram-2.4.1-arm64.apk"
+          "apkUrl": "https://herstore.fun/download/HerGram-2.4.1-arm64.apk"
         },
         {
           "label": "32-bit (armeabi-v7a) · 36.8 МБ",
-          "apkUrl": "https://herstore.pages.dev/download/HerGram-2.4.1-arm32.apk"
+          "apkUrl": "https://herstore.fun/download/HerGram-2.4.1-arm32.apk"
         }
       ],
       "mirrorUrl": "https://github.com/10dlz/HerGram/releases/download/v2.4.1/HerGram-2.4.1-universal.apk",
@@ -278,7 +282,7 @@
             "Стеклянные кнопки в Профиле и Настройках с тонким 1dp стеклянным контуром и белым текстом вместо слепящих белых прямоугольников",
             "Исправлена светло-серая шапка Настроек, улучшен дымчато-графитовый стиль для моно/светлого акцента и читаемость счётчика вкладок + нижней полосы навигации",
             "Исправлен контакт разработчика на актуальный @HerDlz",
-            "Система плагинов HerPlugins, блокировка рекламы в каналах, полный режим Призрака и прямая загрузка 32/64/Universal APK с herstore.pages.dev без VPN"
+            "Система плагинов HerPlugins, блокировка рекламы в каналах, полный режим Призрака и прямая загрузка 32/64/Universal APK с herstore.fun без VPN"
           ]
         },
         {
@@ -447,7 +451,7 @@
           "tag": "v3.0.0",
           "date": "2026-12-21",
           "items": [
-            "Clean-room платформа плагинов HerPlugin (0% чужого кода): форматы .htp (DexClassLoader + CLI SDK), .htjs (скрипты с редактором прямо в приложении) и .htui (пакеты стилей), изоляция сбоев, живой журнал и онлайн-каталог herstore.pages.dev/hertok/plugins.json",
+            "Clean-room платформа плагинов HerPlugin (0% чужого кода): форматы .htp (DexClassLoader + CLI SDK), .htjs (скрипты с редактором прямо в приложении) и .htui (пакеты стилей), изоляция сбоев, живой журнал и онлайн-каталог herstore.fun/hertok/plugins.json",
             "7 рабочих встроенных модулей: обход запрета скриншотов, массовое скачивание профиля, сохранение медиа и голосовых из ЛС, Motion Blur ленты, чистый экран и шрифты, стиль удалённых ЛС (серый + корзинка) и фиксер TikTok 48.0.3",
             "Настоящий iOS 26 Liquid Glass (асинхронный PixelCopy для SurfaceView и перелив капсулы при скролле) vs статичный скруглённый Pixel Material You (Monet от обоев Android 12+) + кнопка «Как оригинальный TikTok» в 1 клик",
             "Обновлённая основная иконка и 8 вариаций в Studio (Classic Violet, Liquid Sapphire, Titanium Matte, Crimson Velvet, Sunset Bronze, Arctic Ceramic, Cyber Azure, Obsidian Gold)",
@@ -635,40 +639,40 @@
       "name": "HerTube",
       "base": "YouTube Натив · Media3",
       "baseVersion": "Native Compose + Media3",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "packageName": "xyz.dlz10.hertube",
       "minAndroid": "Android 7.0+",
-      "sizeMb": "44.8 МБ",
-      "publishedAt": "2026-12-15",
+      "sizeMb": "33.7 МБ",
+      "publishedAt": "2026-12-22",
       "available": true,
       "statusType": "available",
-      "statusLabel": "v2.1.0 · Скачать",
+      "statusLabel": "v2.2.0 · Скачать",
       "icon": "assets/icons/icon_hertube.svg",
-      "apkUrl": "https://herstore.pages.dev/download/HerTube.apk",
-      "mirrorUrl": "https://github.com/10dlz/HerTube/releases/download/v2.1.0/HerTube-2.1.0.apk",
+      "apkUrl": "https://herstore.fun/download/HerTube.apk",
+      "mirrorUrl": "https://github.com/10dlz/HerTube/releases/download/v2.2.0/HerTube-2.2.0.apk",
       "repoUrl": "https://github.com/10dlz/HerTube",
       "telegramUrl": "https://t.me/HerTube",
       "telegramLabel": "@HerTube",
-      "sha256": "b26667c3d4ce464eda5fb917532cece3b2fdd1b381ab4faa7e1125b3b3a4cc3a",
-      "shortDesc": "100% нативный YouTube на Compose + Media3 с 120 Гц AGSL Liquid Glass, Ambilight и сверхстабильным обходом без VPN (ByeDPI авто-сортировка, Tor, VLESS, CF Worker, Smart DoH), входом в Google, таймером сна, котиками HerTok и Плеером+.",
+      "sha256": "7283e57b89736b40fd4d5d7b2d3ceae63af615d80a21f134d8ad51ef96176d1f",
+      "shortDesc": "100% нативный YouTube на Compose + Media3 со встроенным VPN HerTube и автопереключением (Edge MUX + SNI-split, ByeDPI, Tor + obfs4, VLESS/Worker), 120 Гц AGSL Liquid Glass, Ambilight, входом в Google, котиками HerTok и Плеером+.",
       "tags": [
+        "Встроенный VPN",
         "Liquid Glass 120Hz",
-        "Без VPN",
-        "44.8 МБ",
+        "33.7 МБ",
         "xyz.dlz10.hertube"
       ],
       "features": [
         {
-          "title": "Без VPN — 5 встроенных движков обхода",
-          "text": "Встроенный нативный ByeDPI (libciadpi.so под все 4 ABI), встроенный Tor с поддержкой obfs4/webtunnel мостов, туннель VLESS/Trojan, персональный Cloudflare Worker и Smart DoH DNS с живой диагностикой задержек."
+          "title": "100% без стороннего VPN + Встроенный шифр-туннель",
+          "text": "Внутри HerTube встроен собственный шифрованный VPN-туннель (MUX поверх TLS WebSocket + SNI-split через релеи Cloudflare). Авто-режим сам переключается между ByeDPI, Встроенным VPN и Tor (libobfs4proxy + мосты) при блокировке оператора."
         },
         {
           "title": "Нативный UI, вход в Google и регион ленты",
-          "text": "Чистый Jetpack Compose + Media3 без тормозов WebView, быстрый вход в аккаунт Google прямо с главной, автоподбор региона (РФ по умолчанию) и ручной выбор страны (RU/BY/KZ/UA/DE/NL/US) без чужих подборок."
+          "text": "Чистый Jetpack Compose + Media3 без тормозов WebView, быстрый вход в аккаунт Google прямо с главной и через шифр-туннель, автоподбор региона (РФ по умолчанию) и ручной выбор страны (RU/BY/KZ/UA/DE/NL/US)."
         },
         {
           "title": "Material You 3, котики HerTok и Плеер+",
-          "text": "8 палитр + 360° HSV-спектр + AMOLED и Glass Dock, опциональные котики HerTok (не мешают скроллу), SponsorBlock, дизлайки RYD, тексты LRCLIB, таймкод-заметки, AudioFX EQ + Bass Boost и бэкап HTBACKUP:."
+          "text": "120 Гц Liquid Glass док, Ambilight, 8 палитр + 360° HSV-спектр + AMOLED, опциональные котики HerTok, SponsorBlock, дизлайки RYD, тексты LRCLIB, таймкод-заметки, AudioFX EQ + Bass Boost и бэкап HTBACKUP:."
         }
       ],
       "screens": [
@@ -690,6 +694,16 @@
         }
       ],
       "changelog": [
+        {
+          "tag": "v2.2.0",
+          "date": "2026-12-22",
+          "items": [
+            "Встроенный VPN HerTube внутри приложения (HerEdgeVpnEngine): собственный шифрованный MUX-туннель поверх TLS WebSocket с SNI-split и контролем потока 512 КБ — работает сразу из коробки без установки сторонних VPN",
+            "Умный каскад Авто-режима: стартует с быстрого ByeDPI и при любом сбое/ТСПУ-блокировке (главная, OAuth-аккаунт, WebView или видеопоток) за пару секунд переключается на Встроенный VPN, а далее на Tor с настоящим libobfs4proxy.so и встроенными мостами",
+            "Починены обходы сетевого стека и DNS: OAuth/чат переведены на проксируемый OkHttp (вместо системного JvmHttpClient), параллельная гонка DoH (AdGuard/Cloudflare/Quad9/Google) без 5-минутной блокировки, увеличенные таймауты инициализации видео и страниц",
+            "Быстрое управление в 1 тап: кнопка «Включить встроенный VPN» добавлена прямо на экран ошибки главной и в диалог ошибки плеера + переключатель и диагностика в HerTube Studio"
+          ]
+        },
         {
           "tag": "v2.1.0",
           "date": "2026-12-15",
@@ -714,8 +728,8 @@
       ],
       "installSteps": [
         "У HerTube собственный пакет xyz.dlz10.hertube (Android 7.0+) — удалять официальный YouTube не требуется.",
-        "Скачайте HerTube.apk (44.8 МБ) с HerStore или GitHub Releases и разрешите установку из этого источника.",
-        "Откройте HerTube и при необходимости нажмите «Studio» в шапке для проверки ByeDPI / выбора региона / входа в Google."
+        "Скачайте HerTube.apk (33.7 МБ) с HerStore или GitHub Releases и разрешите установку из этого источника.",
+        "Откройте HerTube — Авто-режим с ByeDPI и Встроенным VPN уже включён; переключить режим вручную или проверить доступ можно кнопкой «Studio» в шапке."
       ]
     },
     {
@@ -736,7 +750,7 @@
       "statusType": "available",
       "statusLabel": "v1.7.0 · Скачать",
       "icon": "assets/icons/icon_herlauncher.svg",
-      "apkUrl": "https://herstore.pages.dev/download/HerLauncher.apk",
+      "apkUrl": "https://herstore.fun/download/HerLauncher.apk",
       "mirrorUrl": "https://github.com/10dlz/HerLauncher/releases/download/v1.7.0/HerLauncher.apk",
       "repoUrl": "https://github.com/10dlz/HerLauncher",
       "telegramUrl": "https://t.me/HerLauncher",

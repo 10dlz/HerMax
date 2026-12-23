@@ -24,14 +24,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/HerSwitch;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
-        }
-    .end annotation
 
     iput-object p1, p0, Lher/mod/HerSwitch$2;->this$0:Lher/mod/HerSwitch;
 
@@ -51,7 +43,7 @@
 
     iget-object v0, p0, Lher/mod/HerSwitch$2;->this$0:Lher/mod/HerSwitch;
 
-    invoke-static {v0}, Lher/mod/HerSwitch;->access$400(Lher/mod/HerSwitch;)Z
+    invoke-static {v0}, Lher/mod/HerSwitch;->-$$Nest$fgetchecked(Lher/mod/HerSwitch;)Z
 
     move-result v0
 
@@ -63,7 +55,7 @@
 
     iget-object p1, p0, Lher/mod/HerSwitch$2;->this$0:Lher/mod/HerSwitch;
 
-    invoke-static {p1}, Lher/mod/HerSwitch;->access$500(Lher/mod/HerSwitch;)Lher/mod/HerSwitch$OnCheckedChangeListener;
+    invoke-static {p1}, Lher/mod/HerSwitch;->-$$Nest$fgetlistener(Lher/mod/HerSwitch;)Lher/mod/HerSwitch$OnCheckedChangeListener;
 
     move-result-object p1
 
@@ -71,7 +63,7 @@
 
     iget-object p1, p0, Lher/mod/HerSwitch$2;->this$0:Lher/mod/HerSwitch;
 
-    invoke-static {p1}, Lher/mod/HerSwitch;->access$500(Lher/mod/HerSwitch;)Lher/mod/HerSwitch$OnCheckedChangeListener;
+    invoke-static {p1}, Lher/mod/HerSwitch;->-$$Nest$fgetlistener(Lher/mod/HerSwitch;)Lher/mod/HerSwitch$OnCheckedChangeListener;
 
     move-result-object p1
 
@@ -79,7 +71,7 @@
 
     iget-object v1, p0, Lher/mod/HerSwitch$2;->this$0:Lher/mod/HerSwitch;
 
-    invoke-static {v1}, Lher/mod/HerSwitch;->access$400(Lher/mod/HerSwitch;)Z
+    invoke-static {v1}, Lher/mod/HerSwitch;->-$$Nest$fgetchecked(Lher/mod/HerSwitch;)Z
 
     move-result v1
 

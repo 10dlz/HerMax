@@ -58,7 +58,7 @@
 
     iget-object v1, p0, Lher/mod/HerAyuPro$2;->val$dst:Ljava/io/File;
 
-    invoke-static {v0, v1}, Lher/mod/HerAyuPro;->access$100(Ljava/lang/String;Ljava/io/File;)Z
+    invoke-static {v0, v1}, Lher/mod/HerAyuPro;->-$$Nest$smdownloadFile(Ljava/lang/String;Ljava/io/File;)Z
 
     move-result v0
 
@@ -76,11 +76,11 @@
 
     iget-object v0, p0, Lher/mod/HerAyuPro$2;->val$ctx:Landroid/content/Context;
 
-    invoke-static {v0}, Lher/mod/HerAyuPro;->access$200(Landroid/content/Context;)V
+    invoke-static {v0}, Lher/mod/HerAyuPro;->-$$Nest$smenforceVaultQuota(Landroid/content/Context;)V
 
     iget-object v0, p0, Lher/mod/HerAyuPro$2;->val$ctx:Landroid/content/Context;
 
-    invoke-static {v0}, Lher/mod/HerAyuPro;->access$300(Landroid/content/Context;)V
+    invoke-static {v0}, Lher/mod/HerAyuPro;->-$$Nest$smsaveVaultMetaLocked(Landroid/content/Context;)V
 
     :cond_0
     return-void

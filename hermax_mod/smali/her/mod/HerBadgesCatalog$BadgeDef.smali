@@ -44,17 +44,17 @@
 .method public constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;FF)V
     .locals 11
 
-    move-object v1, p1
-
-    move-object v3, p3
-
-    invoke-static {p1, p3}, Lher/mod/HerBadgesCatalog;->access$000(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {p1, p3}, Lher/mod/HerBadgesCatalog;->-$$Nest$smresolveTier(Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v10
 
     move-object v0, p0
 
+    move-object v1, p1
+
     move-object v2, p2
+
+    move-object v3, p3
 
     move-object v4, p4
 
@@ -100,7 +100,7 @@
 
     const p1, -0x419eb852    # -0.22f
 
-    invoke-static {p5, p1}, Lher/mod/HerBadgesCatalog;->access$100(IF)I
+    invoke-static {p5, p1}, Lher/mod/HerBadgesCatalog;->-$$Nest$smshiftDepth(IF)I
 
     move-result p1
 
@@ -108,7 +108,7 @@
 
     const p1, 0x3e3851ec    # 0.18f
 
-    invoke-static {p6, p1}, Lher/mod/HerBadgesCatalog;->access$100(IF)I
+    invoke-static {p6, p1}, Lher/mod/HerBadgesCatalog;->-$$Nest$smshiftDepth(IF)I
 
     move-result p1
 

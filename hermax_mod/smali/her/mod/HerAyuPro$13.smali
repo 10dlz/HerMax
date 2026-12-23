@@ -49,7 +49,7 @@
     :try_start_0
     iget-object v1, p0, Lher/mod/HerAyuPro$13;->val$ctx:Landroid/content/Context;
 
-    invoke-static {v1}, Lher/mod/HerAyuPro;->access$300(Landroid/content/Context;)V
+    invoke-static {v1}, Lher/mod/HerAyuPro;->-$$Nest$smsaveVaultMetaLocked(Landroid/content/Context;)V
 
     monitor-exit v0
 

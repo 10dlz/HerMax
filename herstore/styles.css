@@ -2103,6 +2103,86 @@ a:hover > .verified-badge svg,
   background: color-mix(in srgb, var(--md-error) 8%, transparent);
 }
 
+.review-reply {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--shape-md);
+  background: var(--md-surface-low);
+  border: 1px solid var(--md-outline-soft);
+  border-left: 3px solid var(--md-primary);
+}
+
+.review-reply-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.review-reply-who {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.review-reply-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--md-primary-soft);
+  color: var(--md-primary);
+}
+
+.review-reply-text {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--md-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.review-owner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.review-reply-btn {
+  background: var(--md-primary-soft);
+  border: 1px solid color-mix(in srgb, var(--md-primary) 28%, transparent);
+  color: var(--md-primary);
+  border-radius: 9px;
+  padding: 4px 11px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.review-reply-btn:hover {
+  background: color-mix(in srgb, var(--md-primary) 18%, transparent);
+}
+
+.review-reply-form {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.review-reply-form textarea {
+  min-height: 68px;
+  margin-bottom: 0;
+}
+
+.review-reply-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 /* Skeletons (flat pulse) */
 .skeleton {
   display: block;
@@ -2661,7 +2741,7 @@ textarea.m3-input {
   animation: pawFly 0.95s var(--ease-decel) forwards;
 }
 
-/* ---------- Cloudflare Turnstile gate ---------- */
+/* ---------- HerShield original anti-bot gate ---------- */
 .bot-gate {
   position: fixed;
   inset: 0;
@@ -2672,56 +2752,192 @@ textarea.m3-input {
   align-items: center;
   justify-content: center;
   padding: 24px;
+  transition: opacity 0.28s var(--ease-decel, ease), visibility 0.28s ease;
 }
 
 .bot-gate.hidden {
   display: none;
 }
 
+.bot-gate.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .bot-gate-card {
-  max-width: 480px;
+  max-width: 500px;
   width: 100%;
-  animation: riseIn 0.7s var(--spring-default) backwards;
+  animation: riseIn 0.55s var(--spring-default) backwards;
+}
+
+.bot-gate-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
 }
 
 .bot-gate-mark {
-  width: 64px;
-  height: 64px;
-  margin-bottom: 22px;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
 }
 
 .bot-gate-mark .hs-icon {
   width: 100%;
   height: 100%;
-  border-radius: 19px;
-}
-
-.bot-gate-mark .hs-cookie {
-  animation: spinSlow 4s linear infinite;
+  border-radius: 13px;
 }
 
 .bot-gate-domain {
-  font-size: 28px;
+  font-size: clamp(22px, 4vw, 28px);
   font-weight: 800;
-  margin-bottom: 6px;
   letter-spacing: -0.025em;
+  line-height: 1.15;
 }
 
 .bot-gate-title {
-  font-size: 19px;
-  font-weight: 650;
+  font-size: 20px;
+  font-weight: 700;
   margin: 0 0 8px;
 }
 
 .bot-gate-sub {
   font-size: 14px;
   color: var(--md-ink-muted);
-  margin: 0 0 18px;
+  margin: 0 0 20px;
   line-height: 1.55;
 }
 
 .bot-gate-widget {
   min-height: 68px;
+}
+
+.hershield-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  max-width: 340px;
+  min-height: 68px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--md-outline-variant, rgba(128, 128, 148, 0.28));
+  background: var(--md-surface-container, rgba(127, 127, 150, 0.08));
+  color: var(--md-ink);
+  cursor: pointer;
+  user-select: none;
+  text-align: left;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+
+.hershield-box:hover:not(:disabled) {
+  border-color: var(--md-primary);
+  background: var(--md-surface-container-high, rgba(103, 80, 164, 0.12));
+}
+
+.hershield-box:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.hershield-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.hershield-check {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 2px solid var(--md-outline, #79747e);
+  background: var(--md-surface, #ffffff);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.hershield-box.is-checking .hershield-check {
+  border-color: transparent;
+  background: transparent;
+}
+
+.hershield-box.is-ok .hershield-check {
+  border-color: #16a34a;
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.hershield-spinner {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3px solid rgba(103, 80, 164, 0.22);
+  border-top-color: var(--md-primary);
+  animation: hsSpin 0.75s linear infinite;
+}
+
+@keyframes hsSpin {
+  to { transform: rotate(360deg); }
+}
+
+.hershield-label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.hershield-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+  color: var(--md-ink-muted);
+}
+
+.hershield-brand {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--md-ink);
+}
+
+.hershield-brand svg {
+  color: var(--md-primary);
+}
+
+.hershield-meta {
+  font-size: 10px;
+  opacity: 0.78;
+}
+
+.bot-gate-explain {
+  font-size: 13px;
+  color: var(--md-ink-muted);
+  margin: 18px 0 20px;
+  line-height: 1.5;
+}
+
+.bot-gate-footer {
+  padding-top: 14px;
+  border-top: 1px solid var(--md-outline-variant, rgba(128, 128, 148, 0.22));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-size: 12px;
+  color: var(--md-ink-muted);
+}
+
+.bot-gate-footer code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
 }
 
 /* ---------- Lightbox ---------- */

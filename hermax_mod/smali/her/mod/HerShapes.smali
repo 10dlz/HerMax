@@ -487,27 +487,25 @@
 .end method
 
 .method public static storefrontHeroDrawable(IIIIIF)Landroid/graphics/drawable/Drawable;
-    .locals 8
+    .locals 7
 
-    new-instance v7, Lher/mod/HerShapes$1;
-
-    move-object v0, v7
-
-    move v1, p4
-
-    move v2, p3
+    new-instance v0, Lher/mod/HerShapes$1;
 
     move v3, p0
 
     move v4, p1
 
-    move v5, p5
-
     move v6, p2
+
+    move v2, p3
+
+    move v1, p4
+
+    move v5, p5
 
     invoke-direct/range {v0 .. v6}, Lher/mod/HerShapes$1;-><init>(IIIIFI)V
 
-    return-object v7
+    return-object v0
 .end method
 
 .method public static topRoundedSheet(IF)Landroid/graphics/drawable/GradientDrawable;

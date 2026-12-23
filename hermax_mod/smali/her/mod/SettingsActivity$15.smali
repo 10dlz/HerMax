@@ -24,14 +24,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
-        }
-    .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$15;->this$0:Lher/mod/SettingsActivity;
 
@@ -43,19 +35,21 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 4
+    .locals 2
 
     iget-object p1, p0, Lher/mod/SettingsActivity$15;->this$0:Lher/mod/SettingsActivity;
 
-    new-instance v0, Lher/mod/SettingsActivity$15$1;
+    const/4 v0, 0x1
 
-    invoke-direct {v0, p0}, Lher/mod/SettingsActivity$15$1;-><init>(Lher/mod/SettingsActivity$15;)V
+    invoke-static {p1, v0}, Lher/mod/ModCloud;->uploadSelfStateAsync(Landroid/content/Context;Z)V
 
-    const-string v1, ""
+    iget-object p1, p0, Lher/mod/SettingsActivity$15;->this$0:Lher/mod/SettingsActivity;
 
-    const-wide/16 v2, 0x0
+    new-instance v1, Lher/mod/SettingsActivity$15$1;
 
-    invoke-static {p1, v1, v2, v3, v0}, Lher/mod/HerBadgesUI;->showRedeemModal(Landroid/app/Activity;Ljava/lang/String;JLjava/lang/Runnable;)V
+    invoke-direct {v1, p0}, Lher/mod/SettingsActivity$15$1;-><init>(Lher/mod/SettingsActivity$15;)V
+
+    invoke-static {p1, v0, v1}, Lher/mod/HerBadgesV3;->syncAllAsync(Landroid/content/Context;ZLjava/lang/Runnable;)V
 
     return-void
 .end method

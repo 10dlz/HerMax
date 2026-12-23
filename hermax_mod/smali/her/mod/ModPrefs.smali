@@ -1082,7 +1082,7 @@
 
     move-result p0
 
-    const/16 v0, 0x50
+    const/16 v0, 0x3c
 
     invoke-static {v0, p0}, Ljava/lang/Math;->max(II)I
 

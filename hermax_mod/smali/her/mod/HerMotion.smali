@@ -30,6 +30,16 @@
 
 
 # direct methods
+.method static bridge synthetic -$$Nest$smgetOrCreateScaleSpring(Landroid/view/View;)Lher/mod/HerMotion$Spring;
+    .locals 0
+
+    invoke-static {p0}, Lher/mod/HerMotion;->getOrCreateScaleSpring(Landroid/view/View;)Lher/mod/HerMotion$Spring;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
 .method static constructor <clinit>()V
     .locals 6
 
@@ -74,16 +84,6 @@
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
-.end method
-
-.method static synthetic access$000(Landroid/view/View;)Lher/mod/HerMotion$Spring;
-    .locals 0
-
-    invoke-static {p0}, Lher/mod/HerMotion;->getOrCreateScaleSpring(Landroid/view/View;)Lher/mod/HerMotion$Spring;
-
-    move-result-object p0
-
-    return-object p0
 .end method
 
 .method public static animateIndicatorPill(Landroid/view/View;FIZ)V
@@ -305,67 +305,59 @@
 
     invoke-virtual {v0, v4}, Lher/mod/HerMotion$Spring;->setPrecision(F)Lher/mod/HerMotion$Spring;
 
+    move-result-object v7
+
+    new-instance v0, Lher/mod/HerMotion$Spring;
+
+    invoke-direct {v0, v1}, Lher/mod/HerMotion$Spring;-><init>(F)V
+
+    invoke-virtual {v0, v2, v3}, Lher/mod/HerMotion$Spring;->configure(FF)Lher/mod/HerMotion$Spring;
+
     move-result-object v0
 
-    new-instance v5, Lher/mod/HerMotion$Spring;
+    invoke-virtual {v0, v4}, Lher/mod/HerMotion$Spring;->setPrecision(F)Lher/mod/HerMotion$Spring;
 
-    invoke-direct {v5, v1}, Lher/mod/HerMotion$Spring;-><init>(F)V
+    move-result-object v8
 
-    invoke-virtual {v5, v2, v3}, Lher/mod/HerMotion$Spring;->configure(FF)Lher/mod/HerMotion$Spring;
+    new-instance v0, Lher/mod/HerMotion$Spring;
 
-    move-result-object v1
+    const/high16 v1, 0x3f800000    # 1.0f
 
-    invoke-virtual {v1, v4}, Lher/mod/HerMotion$Spring;->setPrecision(F)Lher/mod/HerMotion$Spring;
+    invoke-direct {v0, v1}, Lher/mod/HerMotion$Spring;-><init>(F)V
 
-    move-result-object v1
+    const/high16 v1, 0x43f00000    # 480.0f
 
-    new-instance v2, Lher/mod/HerMotion$Spring;
+    const v2, 0x3f2e147b    # 0.68f
 
-    const/high16 v3, 0x3f800000    # 1.0f
+    invoke-virtual {v0, v1, v2}, Lher/mod/HerMotion$Spring;->configure(FF)Lher/mod/HerMotion$Spring;
 
-    invoke-direct {v2, v3}, Lher/mod/HerMotion$Spring;-><init>(F)V
+    move-result-object v0
 
-    const/high16 v3, 0x43f00000    # 480.0f
+    const v1, 0x3a83126f    # 0.001f
 
-    const v4, 0x3f2e147b    # 0.68f
+    invoke-virtual {v0, v1}, Lher/mod/HerMotion$Spring;->setPrecision(F)Lher/mod/HerMotion$Spring;
 
-    invoke-virtual {v2, v3, v4}, Lher/mod/HerMotion$Spring;->configure(FF)Lher/mod/HerMotion$Spring;
+    move-result-object v9
 
-    move-result-object v2
-
-    const v3, 0x3a83126f    # 0.001f
-
-    invoke-virtual {v2, v3}, Lher/mod/HerMotion$Spring;->setPrecision(F)Lher/mod/HerMotion$Spring;
-
-    move-result-object v2
-
-    new-instance v3, Lher/mod/HerMotion$6;
-
-    move-object v5, v3
+    new-instance v5, Lher/mod/HerMotion$6;
 
     move-object v6, p0
-
-    move-object v7, v0
-
-    move-object v8, v1
-
-    move-object v9, v2
 
     move-object v10, p1
 
     invoke-direct/range {v5 .. v10}, Lher/mod/HerMotion$6;-><init>(Landroid/view/View;Lher/mod/HerMotion$Spring;Lher/mod/HerMotion$Spring;Lher/mod/HerMotion$Spring;Lher/mod/HerMotion$TiltListener;)V
 
-    invoke-virtual {v0, v3}, Lher/mod/HerMotion$Spring;->setListener(Lher/mod/HerMotion$SpringUpdateListener;)Lher/mod/HerMotion$Spring;
+    invoke-virtual {v7, v5}, Lher/mod/HerMotion$Spring;->setListener(Lher/mod/HerMotion$SpringUpdateListener;)Lher/mod/HerMotion$Spring;
 
-    invoke-virtual {v1, v3}, Lher/mod/HerMotion$Spring;->setListener(Lher/mod/HerMotion$SpringUpdateListener;)Lher/mod/HerMotion$Spring;
+    invoke-virtual {v8, v5}, Lher/mod/HerMotion$Spring;->setListener(Lher/mod/HerMotion$SpringUpdateListener;)Lher/mod/HerMotion$Spring;
 
-    invoke-virtual {v2, v3}, Lher/mod/HerMotion$Spring;->setListener(Lher/mod/HerMotion$SpringUpdateListener;)Lher/mod/HerMotion$Spring;
+    invoke-virtual {v9, v5}, Lher/mod/HerMotion$Spring;->setListener(Lher/mod/HerMotion$SpringUpdateListener;)Lher/mod/HerMotion$Spring;
 
-    new-instance p1, Lher/mod/HerMotion$7;
+    new-instance p0, Lher/mod/HerMotion$7;
 
-    invoke-direct {p1, v0, v1, v2}, Lher/mod/HerMotion$7;-><init>(Lher/mod/HerMotion$Spring;Lher/mod/HerMotion$Spring;Lher/mod/HerMotion$Spring;)V
+    invoke-direct {p0, v7, v8, v9}, Lher/mod/HerMotion$7;-><init>(Lher/mod/HerMotion$Spring;Lher/mod/HerMotion$Spring;Lher/mod/HerMotion$Spring;)V
 
-    invoke-virtual {p0, p1}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+    invoke-virtual {v6, p0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
     return-void
 .end method
@@ -410,21 +402,19 @@
 
     move-result-object v0
 
-    new-instance v1, Lher/mod/HerMotion$3;
-
-    move-object v2, v1
-
-    move-object v4, p3
-
-    move v5, p4
+    new-instance v2, Lher/mod/HerMotion$3;
 
     move-object v6, p1
 
     move-object v7, p2
 
+    move-object v4, p3
+
+    move v5, p4
+
     invoke-direct/range {v2 .. v7}, Lher/mod/HerMotion$3;-><init>([F[FFLandroid/graphics/drawable/GradientDrawable;Landroid/graphics/drawable/GradientDrawable;)V
 
-    invoke-virtual {v0, v1}, Lher/mod/HerMotion$Spring;->setListener(Lher/mod/HerMotion$SpringUpdateListener;)Lher/mod/HerMotion$Spring;
+    invoke-virtual {v0, v2}, Lher/mod/HerMotion$Spring;->setListener(Lher/mod/HerMotion$SpringUpdateListener;)Lher/mod/HerMotion$Spring;
 
     move-result-object p1
 

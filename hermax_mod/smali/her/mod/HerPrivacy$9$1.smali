@@ -24,14 +24,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/HerPrivacy$9;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
-        }
-    .end annotation
 
     iput-object p1, p0, Lher/mod/HerPrivacy$9$1;->this$0:Lher/mod/HerPrivacy$9;
 

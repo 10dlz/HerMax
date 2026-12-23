@@ -26,9 +26,9 @@
 
 .field public static final MANIFEST_URL:Ljava/lang/String; = "https://herstore.pages.dev/hermax/version.json"
 
-.field public static final MOD_VERSION_CODE:I = 0xfa
+.field public static final MOD_VERSION_CODE:I = 0x104
 
-.field public static final MOD_VERSION_NAME:Ljava/lang/String; = "2.5.0"
+.field public static final MOD_VERSION_NAME:Ljava/lang/String; = "2.6.0"
 
 .field private static final POOL:Ljava/util/concurrent/ExecutorService;
 
@@ -42,6 +42,96 @@
 
 
 # direct methods
+.method static bridge synthetic -$$Nest$sfgetCHECK_IN_FLIGHT()Ljava/util/concurrent/atomic/AtomicBoolean;
+    .locals 1
+
+    sget-object v0, Lher/mod/ModUpdater;->CHECK_IN_FLIGHT:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    return-object v0
+.end method
+
+.method static bridge synthetic -$$Nest$sfgetMAIN()Landroid/os/Handler;
+    .locals 1
+
+    sget-object v0, Lher/mod/ModUpdater;->MAIN:Landroid/os/Handler;
+
+    return-object v0
+.end method
+
+.method static bridge synthetic -$$Nest$sfputdialogShowing(Z)V
+    .locals 0
+
+    sput-boolean p0, Lher/mod/ModUpdater;->dialogShowing:Z
+
+    return-void
+.end method
+
+.method static bridge synthetic -$$Nest$smcompareSemver(Ljava/lang/String;Ljava/lang/String;)I
+    .locals 0
+
+    invoke-static {p0, p1}, Lher/mod/ModUpdater;->compareSemver(Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static bridge synthetic -$$Nest$smdownloadAndInstall(Landroid/app/Activity;Lher/mod/ModUpdater$UpdateInfo;Landroid/widget/ProgressBar;Landroid/widget/TextView;Ljava/util/concurrent/atomic/AtomicBoolean;Landroid/app/Dialog;Landroid/widget/TextView;)V
+    .locals 0
+
+    invoke-static/range {p0 .. p6}, Lher/mod/ModUpdater;->downloadAndInstall(Landroid/app/Activity;Lher/mod/ModUpdater$UpdateInfo;Landroid/widget/ProgressBar;Landroid/widget/TextView;Ljava/util/concurrent/atomic/AtomicBoolean;Landroid/app/Dialog;Landroid/widget/TextView;)V
+
+    return-void
+.end method
+
+.method static bridge synthetic -$$Nest$smfetchBestUpdateInfo()Lher/mod/ModUpdater$UpdateInfo;
+    .locals 1
+
+    invoke-static {}, Lher/mod/ModUpdater;->fetchBestUpdateInfo()Lher/mod/ModUpdater$UpdateInfo;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method static bridge synthetic -$$Nest$smlaunchApkInstaller(Landroid/app/Activity;Ljava/io/File;)Z
+    .locals 0
+
+    invoke-static {p0, p1}, Lher/mod/ModUpdater;->launchApkInstaller(Landroid/app/Activity;Ljava/io/File;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static bridge synthetic -$$Nest$smsha256File(Ljava/io/File;)Ljava/lang/String;
+    .locals 0
+
+    invoke-static {p0}, Lher/mod/ModUpdater;->sha256File(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static bridge synthetic -$$Nest$smshowUpdateModal(Landroid/app/Activity;Lher/mod/ModUpdater$UpdateInfo;Z)V
+    .locals 0
+
+    invoke-static {p0, p1, p2}, Lher/mod/ModUpdater;->showUpdateModal(Landroid/app/Activity;Lher/mod/ModUpdater$UpdateInfo;Z)V
+
+    return-void
+.end method
+
+.method static bridge synthetic -$$Nest$smupdatesDir(Landroid/content/Context;)Ljava/io/File;
+    .locals 0
+
+    invoke-static {p0}, Lher/mod/ModUpdater;->updatesDir(Landroid/content/Context;)Ljava/io/File;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
 .method static constructor <clinit>()V
     .locals 2
 
@@ -86,99 +176,302 @@
     return-void
 .end method
 
-.method static synthetic access$000()Lher/mod/ModUpdater$UpdateInfo;
-    .locals 1
+.method private static applyBestVariant(Lorg/json/JSONObject;Lher/mod/ModUpdater$UpdateInfo;)V
+    .locals 8
 
-    invoke-static {}, Lher/mod/ModUpdater;->fetchBestUpdateInfo()Lher/mod/ModUpdater$UpdateInfo;
+    if-eqz p0, :cond_b
 
-    move-result-object v0
+    if-nez p1, :cond_0
 
-    return-object v0
-.end method
+    goto/16 :goto_5
 
-.method static synthetic access$100()Ljava/util/concurrent/atomic/AtomicBoolean;
-    .locals 1
+    :cond_0
+    const-string v0, "mirrorUrl"
 
-    sget-object v0, Lher/mod/ModUpdater;->CHECK_IN_FLIGHT:Ljava/util/concurrent/atomic/AtomicBoolean;
+    const-string v1, ""
 
-    return-object v0
-.end method
+    invoke-virtual {p0, v0, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-.method static synthetic access$200(Ljava/lang/String;Ljava/lang/String;)I
-    .locals 0
+    move-result-object v2
 
-    invoke-static {p0, p1}, Lher/mod/ModUpdater;->compareSemver(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-virtual {v2}, Ljava/lang/String;->trim()Ljava/lang/String;
 
-    move-result p0
+    move-result-object v2
 
-    return p0
-.end method
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
-.method static synthetic access$300(Landroid/app/Activity;Lher/mod/ModUpdater$UpdateInfo;Z)V
-    .locals 0
+    move-result v3
 
-    invoke-static {p0, p1, p2}, Lher/mod/ModUpdater;->showUpdateModal(Landroid/app/Activity;Lher/mod/ModUpdater$UpdateInfo;Z)V
+    if-nez v3, :cond_1
 
-    return-void
-.end method
+    iput-object v2, p1, Lher/mod/ModUpdater$UpdateInfo;->mirrorUrl:Ljava/lang/String;
 
-.method static synthetic access$400()Landroid/os/Handler;
-    .locals 1
+    :cond_1
+    invoke-static {}, Lher/mod/ModUpdater;->getDevicePrimaryAbi()Ljava/lang/String;
 
-    sget-object v0, Lher/mod/ModUpdater;->MAIN:Landroid/os/Handler;
+    move-result-object v2
 
-    return-object v0
-.end method
+    const-string v3, "universal"
 
-.method static synthetic access$502(Z)Z
-    .locals 0
+    iput-object v3, p1, Lher/mod/ModUpdater$UpdateInfo;->abiLabel:Ljava/lang/String;
 
-    sput-boolean p0, Lher/mod/ModUpdater;->dialogShowing:Z
+    nop
 
-    return p0
-.end method
+    const-string v4, "variants"
 
-.method static synthetic access$600(Landroid/app/Activity;Lher/mod/ModUpdater$UpdateInfo;Landroid/widget/ProgressBar;Landroid/widget/TextView;Ljava/util/concurrent/atomic/AtomicBoolean;Landroid/app/Dialog;Landroid/widget/TextView;)V
-    .locals 0
+    invoke-virtual {p0, v4}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
 
-    invoke-static/range {p0 .. p6}, Lher/mod/ModUpdater;->downloadAndInstall(Landroid/app/Activity;Lher/mod/ModUpdater$UpdateInfo;Landroid/widget/ProgressBar;Landroid/widget/TextView;Ljava/util/concurrent/atomic/AtomicBoolean;Landroid/app/Dialog;Landroid/widget/TextView;)V
+    move-result-object v5
 
-    return-void
-.end method
+    if-eqz v5, :cond_2
 
-.method static synthetic access$700(Landroid/content/Context;)Ljava/io/File;
-    .locals 0
+    invoke-virtual {v5, v2}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
 
-    invoke-static {p0}, Lher/mod/ModUpdater;->updatesDir(Landroid/content/Context;)Ljava/io/File;
+    move-result-object v6
 
-    move-result-object p0
+    if-nez v6, :cond_3
 
-    return-object p0
-.end method
+    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-.method static synthetic access$800(Ljava/io/File;)Ljava/lang/String;
-    .locals 0
-    .annotation system Ldalvik/annotation/Throws;
-        value = {
-            Ljava/lang/Exception;
-        }
-    .end annotation
+    move-result v7
 
-    invoke-static {p0}, Lher/mod/ModUpdater;->sha256File(Ljava/io/File;)Ljava/lang/String;
+    if-nez v7, :cond_3
+
+    invoke-virtual {v5, v3}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+
+    move-result-object v6
+
+    goto :goto_0
+
+    :cond_2
+    const/4 v6, 0x0
+
+    :cond_3
+    :goto_0
+    const-string v3, "abi"
+
+    if-nez v6, :cond_5
+
+    invoke-virtual {p0, v4}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 
     move-result-object p0
 
-    return-object p0
-.end method
+    if-eqz p0, :cond_5
 
-.method static synthetic access$900(Landroid/app/Activity;Ljava/io/File;)Z
-    .locals 0
+    const/4 v4, 0x0
 
-    invoke-static {p0, p1}, Lher/mod/ModUpdater;->launchApkInstaller(Landroid/app/Activity;Ljava/io/File;)Z
+    :goto_1
+    invoke-virtual {p0}, Lorg/json/JSONArray;->length()I
 
-    move-result p0
+    move-result v5
 
-    return p0
+    if-ge v4, v5, :cond_5
+
+    invoke-virtual {p0, v4}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_4
+
+    invoke-virtual {v5, v3, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-virtual {v2, v7}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_4
+
+    nop
+
+    move-object v6, v5
+
+    goto :goto_2
+
+    :cond_4
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_1
+
+    :cond_5
+    :goto_2
+    if-eqz v6, :cond_a
+
+    const-string p0, "url"
+
+    invoke-virtual {v6, p0, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string v4, "apkUrl"
+
+    invoke-virtual {v6, v4, p0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v4
+
+    if-nez v4, :cond_9
+
+    iget-object v4, p1, Lher/mod/ModUpdater$UpdateInfo;->apkUrl:Ljava/lang/String;
+
+    invoke-virtual {p0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_6
+
+    iget-object v4, p1, Lher/mod/ModUpdater$UpdateInfo;->mirrorUrl:Ljava/lang/String;
+
+    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_6
+
+    iget-object v4, p1, Lher/mod/ModUpdater$UpdateInfo;->apkUrl:Ljava/lang/String;
+
+    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v4
+
+    if-nez v4, :cond_6
+
+    iget-object v4, p1, Lher/mod/ModUpdater$UpdateInfo;->apkUrl:Ljava/lang/String;
+
+    iput-object v4, p1, Lher/mod/ModUpdater$UpdateInfo;->mirrorUrl:Ljava/lang/String;
+
+    :cond_6
+    iput-object p0, p1, Lher/mod/ModUpdater$UpdateInfo;->apkUrl:Ljava/lang/String;
+
+    invoke-virtual {v6, v3, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    iput-object p0, p1, Lher/mod/ModUpdater$UpdateInfo;->abiLabel:Ljava/lang/String;
+
+    const-string p0, "sha256"
+
+    invoke-virtual {v6, p0, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/String;->length()I
+
+    move-result v2
+
+    const/16 v3, 0x40
+
+    if-ne v2, v3, :cond_7
+
+    goto :goto_3
+
+    :cond_7
+    move-object p0, v1
+
+    :goto_3
+    iput-object p0, p1, Lher/mod/ModUpdater$UpdateInfo;->sha256:Ljava/lang/String;
+
+    const-string p0, "sizeMb"
+
+    invoke-virtual {v6, p0, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :cond_8
+
+    iput-object p0, p1, Lher/mod/ModUpdater$UpdateInfo;->sizeMb:Ljava/lang/String;
+
+    goto :goto_4
+
+    :cond_8
+    const-string p0, "size"
+
+    const-wide/16 v2, 0x0
+
+    invoke-virtual {v6, p0, v2, v3}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;J)J
+
+    move-result-wide v4
+
+    cmp-long p0, v4, v2
+
+    if-lez p0, :cond_9
+
+    sget-object p0, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    long-to-float v2, v4
+
+    const/high16 v3, 0x49800000    # 1048576.0f
+
+    div-float/2addr v2, v3
+
+    invoke-static {v2}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object v2
+
+    filled-new-array {v2}, [Ljava/lang/Object;
+
+    move-result-object v2
+
+    const-string v3, "%.1f \u041c\u0411"
+
+    invoke-static {p0, v3, v2}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    iput-object p0, p1, Lher/mod/ModUpdater$UpdateInfo;->sizeMb:Ljava/lang/String;
+
+    :cond_9
+    :goto_4
+    invoke-virtual {v6, v0, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_a
+
+    iput-object p0, p1, Lher/mod/ModUpdater$UpdateInfo;->mirrorUrl:Ljava/lang/String;
+
+    :cond_a
+    return-void
+
+    :cond_b
+    :goto_5
+    return-void
 .end method
 
 .method public static checkManual(Landroid/app/Activity;)V
@@ -292,7 +585,7 @@
 .end method
 
 .method private static downloadAndInstall(Landroid/app/Activity;Lher/mod/ModUpdater$UpdateInfo;Landroid/widget/ProgressBar;Landroid/widget/TextView;Ljava/util/concurrent/atomic/AtomicBoolean;Landroid/app/Dialog;Landroid/widget/TextView;)V
-    .locals 11
+    .locals 10
 
     invoke-static {p0}, Lher/mod/ModPrefs;->ctx(Landroid/content/Context;)Landroid/content/Context;
 
@@ -302,9 +595,7 @@
 
     move-result-object v9
 
-    new-instance v10, Lher/mod/ModUpdater$5;
-
-    move-object v0, v10
+    new-instance v0, Lher/mod/ModUpdater$5;
 
     move-object v2, p0
 
@@ -316,13 +607,13 @@
 
     move-object v6, p4
 
-    move-object/from16 v7, p5
+    move-object v7, p5
 
     move-object/from16 v8, p6
 
     invoke-direct/range {v0 .. v8}, Lher/mod/ModUpdater$5;-><init>(Landroid/content/Context;Landroid/app/Activity;Lher/mod/ModUpdater$UpdateInfo;Landroid/widget/ProgressBar;Landroid/widget/TextView;Ljava/util/concurrent/atomic/AtomicBoolean;Landroid/app/Dialog;Landroid/widget/TextView;)V
 
-    invoke-interface {v9, v10}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
+    invoke-interface {v9, v0}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
     return-void
 .end method
@@ -411,6 +702,96 @@
 
     :cond_3
     const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method public static getDevicePrimaryAbi()Ljava/lang/String;
+    .locals 7
+
+    :try_start_0
+    sget-object v0, Landroid/os/Build;->SUPPORTED_ABIS:[Ljava/lang/String;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    const-string v1, "armeabi-v7a"
+
+    const-string v2, "arm64-v8a"
+
+    if-eqz v0, :cond_2
+
+    :try_start_1
+    sget-object v0, Landroid/os/Build;->SUPPORTED_ABIS:[Ljava/lang/String;
+
+    array-length v3, v0
+
+    const/4 v4, 0x0
+
+    :goto_0
+    if-ge v4, v3, :cond_2
+
+    aget-object v5, v0, v4
+
+    invoke-virtual {v2, v5}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_0
+
+    return-object v2
+
+    :cond_0
+    invoke-virtual {v1, v5}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_1
+
+    return-object v1
+
+    :cond_1
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_0
+
+    :cond_2
+    sget-object v0, Landroid/os/Build;->CPU_ABI:Ljava/lang/String;
+
+    invoke-virtual {v2, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_3
+
+    return-object v2
+
+    :cond_3
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_4
+
+    const-string v2, "armeabi"
+
+    invoke-virtual {v2, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    if-eqz v0, :cond_5
+
+    :cond_4
+    return-object v1
+
+    :catchall_0
+    move-exception v0
+
+    :cond_5
+    nop
+
+    const-string v0, "universal"
 
     return-object v0
 .end method
@@ -608,9 +989,9 @@
 
     const/4 v0, 0x0
 
-    if-eqz p0, :cond_2
+    if-eqz p0, :cond_3
 
-    if-eqz p1, :cond_2
+    if-eqz p1, :cond_3
 
     invoke-virtual {p1}, Ljava/io/File;->exists()Z
 
@@ -621,46 +1002,50 @@
     goto/16 :goto_0
 
     :cond_0
-    nop
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    const/4 v1, 0x1
+    const/16 v2, 0x1a
+
+    const/4 v3, 0x1
+
+    if-lt v1, v2, :cond_2
 
     :try_start_0
     invoke-virtual {p0}, Landroid/app/Activity;->getPackageManager()Landroid/content/pm/PackageManager;
 
-    move-result-object v2
+    move-result-object v1
 
-    invoke-virtual {v2}, Landroid/content/pm/PackageManager;->canRequestPackageInstalls()Z
+    invoke-virtual {v1}, Landroid/content/pm/PackageManager;->canRequestPackageInstalls()Z
 
-    move-result v2
+    move-result v1
 
-    if-nez v2, :cond_1
+    if-nez v1, :cond_1
 
-    new-instance v2, Lher/mod/ModUpdater$UpdateInfo;
+    new-instance v1, Lher/mod/ModUpdater$UpdateInfo;
 
-    invoke-direct {v2}, Lher/mod/ModUpdater$UpdateInfo;-><init>()V
+    invoke-direct {v1}, Lher/mod/ModUpdater$UpdateInfo;-><init>()V
 
-    sput-object v2, Lher/mod/ModUpdater;->pendingInstallInfo:Lher/mod/ModUpdater$UpdateInfo;
+    sput-object v1, Lher/mod/ModUpdater;->pendingInstallInfo:Lher/mod/ModUpdater$UpdateInfo;
 
-    new-instance v2, Landroid/content/Intent;
+    new-instance v1, Landroid/content/Intent;
 
-    const-string v3, "android.settings.MANAGE_UNKNOWN_APP_SOURCES"
-
-    new-instance v4, Ljava/lang/StringBuilder;
-
-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v5, "package:"
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
+    const-string v2, "android.settings.MANAGE_UNKNOWN_APP_SOURCES"
 
     invoke-virtual {p0}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
 
+    move-result-object v4
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v6, "package:"
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
     move-result-object v5
 
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v4
 
@@ -672,36 +1057,37 @@
 
     move-result-object v4
 
-    invoke-direct {v2, v3, v4}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
+    invoke-direct {v1, v2, v4}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
 
-    invoke-virtual {p0, v2}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+    invoke-virtual {p0, v1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
 
-    const-string v2, "\u0420\u0430\u0437\u0440\u0435\u0448\u0438\u0442\u0435 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0443 \u0438\u0437 HerMax \u2014 \u043f\u043e\u0441\u043b\u0435 \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u0430 \u043f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u0441\u044f"
+    const-string v1, "\u0420\u0430\u0437\u0440\u0435\u0448\u0438\u0442\u0435 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0443 \u0438\u0437 HerMax \u2014 \u043f\u043e\u0441\u043b\u0435 \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u0430 \u043f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u0441\u044f"
 
-    invoke-static {p0, v2, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    invoke-static {p0, v1, v3}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
-    move-result-object v2
+    move-result-object v1
 
-    invoke-virtual {v2}, Landroid/widget/Toast;->show()V
+    invoke-virtual {v1}, Landroid/widget/Toast;->show()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     return v0
 
     :catchall_0
-    move-exception v2
+    move-exception v1
 
     :cond_1
     nop
 
+    :cond_2
     :try_start_1
-    const-string v2, "androidx.core.content.FileProvider"
+    const-string v1, "androidx.core.content.FileProvider"
 
-    invoke-static {v2}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+    invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
-    move-result-object v2
+    move-result-object v1
 
-    const-string v3, "getUriForFile"
+    const-string v2, "getUriForFile"
 
     const-class v4, Landroid/content/Context;
 
@@ -713,63 +1099,63 @@
 
     move-result-object v4
 
-    invoke-virtual {v2, v3, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v1, v2, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
-    move-result-object v2
-
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+    move-result-object v1
 
     invoke-virtual {p0}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v2
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    new-instance v4, Ljava/lang/StringBuilder;
 
-    move-result-object v3
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
 
     const-string v4, ".provider"
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v3
+    move-result-object v2
 
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v2
 
-    filled-new-array {p0, v3, p1}, [Ljava/lang/Object;
+    filled-new-array {p0, v2, p1}, [Ljava/lang/Object;
 
     move-result-object p1
 
-    const/4 v3, 0x0
+    const/4 v2, 0x0
 
-    invoke-virtual {v2, v3, p1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v1, v2, p1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p1
 
     check-cast p1, Landroid/net/Uri;
 
-    new-instance v2, Landroid/content/Intent;
+    new-instance v1, Landroid/content/Intent;
 
-    const-string v3, "android.intent.action.VIEW"
+    const-string v2, "android.intent.action.VIEW"
 
-    invoke-direct {v2, v3}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+    invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    const-string v3, "application/vnd.android.package-archive"
+    const-string v2, "application/vnd.android.package-archive"
 
-    invoke-virtual {v2, p1, v3}, Landroid/content/Intent;->setDataAndType(Landroid/net/Uri;Ljava/lang/String;)Landroid/content/Intent;
+    invoke-virtual {v1, p1, v2}, Landroid/content/Intent;->setDataAndType(Landroid/net/Uri;Ljava/lang/String;)Landroid/content/Intent;
 
     const p1, 0x10000001
 
-    invoke-virtual {v2, p1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+    invoke-virtual {v1, p1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    invoke-virtual {p0, v2}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+    invoke-virtual {p0, v1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    return v1
+    return v3
 
     :catchall_1
     move-exception p1
@@ -780,7 +1166,7 @@
 
     return v0
 
-    :cond_2
+    :cond_3
     :goto_0
     return v0
 .end method
@@ -888,6 +1274,12 @@
     sget-object v0, Lher/mod/ModUpdater;->pendingInstallInfo:Lher/mod/ModUpdater$UpdateInfo;
 
     if-eqz v0, :cond_3
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1a
+
+    if-lt v0, v1, :cond_3
 
     :try_start_0
     invoke-virtual {p0}, Landroid/app/Activity;->getPackageManager()Landroid/content/pm/PackageManager;
@@ -1018,7 +1410,7 @@
 .end method
 
 .method private static parseCatalogHerMax(Ljava/lang/String;)Lher/mod/ModUpdater$UpdateInfo;
-    .locals 7
+    .locals 8
 
     const-string v0, ""
 
@@ -1131,19 +1523,21 @@
 
     iput-object v3, p0, Lher/mod/ModUpdater$UpdateInfo;->sizeMb:Ljava/lang/String;
 
-    new-instance v3, Ljava/lang/StringBuilder;
+    invoke-static {v4, p0}, Lher/mod/ModUpdater;->applyBestVariant(Lorg/json/JSONObject;Lher/mod/ModUpdater$UpdateInfo;)V
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+    iget-object v3, p0, Lher/mod/ModUpdater$UpdateInfo;->modVersionName:Ljava/lang/String;
 
-    const-string v5, "\u0414\u043e\u0441\u0442\u0443\u043f\u0435\u043d HerMax "
+    new-instance v5, Ljava/lang/StringBuilder;
 
-    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    move-result-object v3
+    const-string v6, "\u0414\u043e\u0441\u0442\u0443\u043f\u0435\u043d HerMax "
 
-    iget-object v5, p0, Lher/mod/ModUpdater$UpdateInfo;->modVersionName:Ljava/lang/String;
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v5
+
+    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v3
 
@@ -1153,33 +1547,33 @@
 
     iput-object v3, p0, Lher/mod/ModUpdater$UpdateInfo;->title:Ljava/lang/String;
 
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v5, "\u0411\u0430\u0437\u0430 "
-
-    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    iget-object v5, p0, Lher/mod/ModUpdater$UpdateInfo;->baseVersion:Ljava/lang/String;
-
-    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    const-string v5, " \u00b7 "
-
-    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
+    iget-object v3, p0, Lher/mod/ModUpdater$UpdateInfo;->baseVersion:Ljava/lang/String;
 
     const-string v5, "publishedAt"
 
     invoke-virtual {v4, v5, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
+
+    new-instance v6, Ljava/lang/StringBuilder;
+
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v7, "\u0411\u0430\u0437\u0430 "
+
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-virtual {v6, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const-string v6, " \u00b7 "
+
+    invoke-virtual {v3, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
 
     invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1271,9 +1665,9 @@
 .end method
 
 .method private static parseGithubRelease(Ljava/lang/String;)Lher/mod/ModUpdater$UpdateInfo;
-    .locals 10
+    .locals 18
 
-    const-string v0, "https://github.com/10dlz/HerMax/releases/latest/download/HerMax.apk"
+    const-string v0, "universal"
 
     const-string v1, ""
 
@@ -1282,187 +1676,383 @@
     :try_start_0
     new-instance v3, Lorg/json/JSONObject;
 
-    invoke-direct {v3, p0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+    move-object/from16 v4, p0
 
-    const-string p0, "tag_name"
+    invoke-direct {v3, v4}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {v3, p0, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    const-string v4, "tag_name"
 
-    move-result-object p0
+    invoke-virtual {v3, v4, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    const-string v4, "[^0-9.]"
+    move-result-object v4
 
-    invoke-virtual {p0, v4, v1}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    const-string v5, "[^0-9.]"
 
-    move-result-object p0
+    invoke-virtual {v4, v5, v1}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+    move-result-object v4
 
-    move-result v4
+    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
 
-    if-eqz v4, :cond_0
+    move-result v5
+
+    if-eqz v5, :cond_0
 
     return-object v2
 
     :cond_0
-    new-instance v4, Lher/mod/ModUpdater$UpdateInfo;
+    new-instance v5, Lher/mod/ModUpdater$UpdateInfo;
 
-    invoke-direct {v4}, Lher/mod/ModUpdater$UpdateInfo;-><init>()V
+    invoke-direct {v5}, Lher/mod/ModUpdater$UpdateInfo;-><init>()V
 
-    iput-object p0, v4, Lher/mod/ModUpdater$UpdateInfo;->modVersionName:Ljava/lang/String;
+    iput-object v4, v5, Lher/mod/ModUpdater$UpdateInfo;->modVersionName:Ljava/lang/String;
 
-    invoke-static {p0}, Lher/mod/ModUpdater;->versionNameToCode(Ljava/lang/String;)I
+    invoke-static {v4}, Lher/mod/ModUpdater;->versionNameToCode(Ljava/lang/String;)I
 
-    move-result v5
+    move-result v6
 
-    iput v5, v4, Lher/mod/ModUpdater$UpdateInfo;->modVersionCode:I
+    iput v6, v5, Lher/mod/ModUpdater$UpdateInfo;->modVersionCode:I
 
-    new-instance v5, Ljava/lang/StringBuilder;
+    new-instance v6, Ljava/lang/StringBuilder;
 
-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "\u0414\u043e\u0441\u0442\u0443\u043f\u0435\u043d HerMax "
+    const-string v7, "\u0414\u043e\u0441\u0442\u0443\u043f\u0435\u043d HerMax "
 
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v5
+    move-result-object v6
 
-    invoke-virtual {v5, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object p0
+    move-result-object v4
 
-    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object p0
+    move-result-object v4
 
-    iput-object p0, v4, Lher/mod/ModUpdater$UpdateInfo;->title:Ljava/lang/String;
+    iput-object v4, v5, Lher/mod/ModUpdater$UpdateInfo;->title:Ljava/lang/String;
 
-    const-string p0, "\u0420\u0435\u043b\u0438\u0437 GitHub"
+    const-string v4, "\u0420\u0435\u043b\u0438\u0437 GitHub"
 
-    iput-object p0, v4, Lher/mod/ModUpdater$UpdateInfo;->subtitle:Ljava/lang/String;
+    iput-object v4, v5, Lher/mod/ModUpdater$UpdateInfo;->subtitle:Ljava/lang/String;
 
-    iput-object v0, v4, Lher/mod/ModUpdater$UpdateInfo;->apkUrl:Ljava/lang/String;
+    invoke-static {}, Lher/mod/ModUpdater;->getDevicePrimaryAbi()Ljava/lang/String;
 
-    const-string p0, "assets"
+    move-result-object v4
 
-    invoke-virtual {v3, p0}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+    iput-object v0, v5, Lher/mod/ModUpdater$UpdateInfo;->abiLabel:Ljava/lang/String;
 
-    move-result-object p0
+    const-string v6, "https://github.com/10dlz/HerMax/releases/latest/download/HerMax.apk"
 
-    const/4 v5, 0x0
+    iput-object v6, v5, Lher/mod/ModUpdater$UpdateInfo;->apkUrl:Ljava/lang/String;
 
-    if-eqz p0, :cond_2
+    const-string v6, "assets"
 
-    move v6, v5
+    invoke-virtual {v3, v6}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object v6
+
+    if-eqz v6, :cond_9
+
+    nop
+
+    nop
+
+    move-object v9, v1
+
+    move-object v10, v9
+
+    const/4 v8, 0x0
 
     :goto_0
-    invoke-virtual {p0}, Lorg/json/JSONArray;->length()I
+    invoke-virtual {v6}, Lorg/json/JSONArray;->length()I
 
-    move-result v7
+    move-result v11
 
-    if-ge v6, v7, :cond_2
+    if-ge v8, v11, :cond_7
 
-    invoke-virtual {p0, v6}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+    invoke-virtual {v6, v8}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
-    move-result-object v7
+    move-result-object v11
 
-    if-eqz v7, :cond_1
+    if-nez v11, :cond_1
 
-    const-string v8, "name"
+    move-object/from16 v16, v2
 
-    invoke-virtual {v7, v8, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-object/from16 v17, v3
 
-    move-result-object v8
+    move v15, v8
 
-    const-string v9, ".apk"
+    goto/16 :goto_3
 
-    invoke-virtual {v8, v9}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+    :cond_1
+    const-string v12, "name"
 
-    move-result v8
+    invoke-virtual {v11, v12, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    if-eqz v8, :cond_1
+    move-result-object v12
 
-    const-string p0, "browser_download_url"
+    const-string v13, ".apk"
 
-    invoke-virtual {v7, p0, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v12, v13}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
-    move-result-object p0
+    move-result v13
 
-    iput-object p0, v4, Lher/mod/ModUpdater$UpdateInfo;->apkUrl:Ljava/lang/String;
+    if-nez v13, :cond_2
 
-    const-string p0, "size"
+    move-object/from16 v16, v2
 
-    const-wide/16 v8, 0x0
+    move-object/from16 v17, v3
 
-    invoke-virtual {v7, p0, v8, v9}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;J)J
+    move v15, v8
 
-    move-result-wide v6
+    goto/16 :goto_3
 
-    cmp-long p0, v6, v8
+    :cond_2
+    const-string v13, "browser_download_url"
 
-    if-lez p0, :cond_2
+    invoke-virtual {v11, v13, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    sget-object p0, Ljava/util/Locale;->US:Ljava/util/Locale;
+    move-result-object v13
 
-    const-string v0, "%.1f \u041c\u0411"
+    const-string v14, "size"
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    long-to-float v6, v6
+    move v15, v8
 
-    const/high16 v7, 0x49800000    # 1048576.0f
+    const-wide/16 v7, 0x0
 
-    div-float/2addr v6, v7
+    move-object/from16 v16, v2
 
-    invoke-static {v6}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+    move-object/from16 v17, v3
 
-    move-result-object v6
+    :try_start_1
+    invoke-virtual {v11, v14, v7, v8}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;J)J
 
-    filled-new-array {v6}, [Ljava/lang/Object;
+    move-result-wide v2
 
-    move-result-object v6
+    cmp-long v7, v2, v7
 
-    invoke-static {p0, v0, v6}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    if-lez v7, :cond_3
 
-    move-result-object p0
+    sget-object v7, Ljava/util/Locale;->US:Ljava/util/Locale;
 
-    iput-object p0, v4, Lher/mod/ModUpdater$UpdateInfo;->sizeMb:Ljava/lang/String;
+    const-string v8, "%.1f \u041c\u0411"
+
+    long-to-float v2, v2
+
+    const/high16 v3, 0x49800000    # 1048576.0f
+
+    div-float/2addr v2, v3
+
+    invoke-static {v2}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object v2
+
+    filled-new-array {v2}, [Ljava/lang/Object;
+
+    move-result-object v2
+
+    invoke-static {v7, v8, v2}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v2
 
     goto :goto_1
 
-    :cond_1
-    add-int/lit8 v6, v6, 0x1
+    :cond_3
+    move-object v2, v1
 
-    goto :goto_0
-
-    :cond_2
     :goto_1
-    const-string p0, "body"
+    invoke-virtual {v0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    invoke-virtual {v3, p0, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result v3
 
-    move-result-object p0
+    if-nez v3, :cond_4
 
-    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+    invoke-virtual {v12, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_4
+
+    invoke-virtual {v13}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v3
+
+    if-nez v3, :cond_4
+
+    iput-object v13, v5, Lher/mod/ModUpdater$UpdateInfo;->apkUrl:Ljava/lang/String;
+
+    iput-object v4, v5, Lher/mod/ModUpdater$UpdateInfo;->abiLabel:Ljava/lang/String;
+
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v3
+
+    if-nez v3, :cond_6
+
+    iput-object v2, v5, Lher/mod/ModUpdater$UpdateInfo;->sizeMb:Ljava/lang/String;
+
+    goto :goto_3
+
+    :cond_4
+    const-string v3, "arm64-v8a"
+
+    invoke-virtual {v12, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_5
+
+    const-string v3, "armeabi-v7a"
+
+    invoke-virtual {v12, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_5
+
+    invoke-virtual {v9}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_5
+
+    invoke-virtual {v13}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v3
+
+    if-nez v3, :cond_5
+
+    nop
+
+    goto :goto_2
+
+    :cond_5
+    invoke-virtual {v9}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_6
+
+    invoke-virtual {v13}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v3
+
+    if-nez v3, :cond_6
+
+    nop
+
+    nop
+
+    :goto_2
+    move-object v10, v2
+
+    move-object v9, v13
+
+    :cond_6
+    :goto_3
+    add-int/lit8 v8, v15, 0x1
+
+    move-object/from16 v2, v16
+
+    move-object/from16 v3, v17
+
+    goto/16 :goto_0
+
+    :cond_7
+    move-object/from16 v16, v2
+
+    move-object/from16 v17, v3
+
+    iget-object v2, v5, Lher/mod/ModUpdater$UpdateInfo;->abiLabel:Ljava/lang/String;
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_5
+    if-eqz v0, :cond_8
 
-    const-string v0, "\n"
+    invoke-virtual {v9}, Ljava/lang/String;->isEmpty()Z
 
-    invoke-virtual {p0, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+    move-result v0
 
-    move-result-object p0
+    if-nez v0, :cond_8
 
-    array-length v0, p0
+    iput-object v9, v5, Lher/mod/ModUpdater$UpdateInfo;->apkUrl:Ljava/lang/String;
 
-    :goto_2
-    if-ge v5, v0, :cond_5
+    iget-object v0, v5, Lher/mod/ModUpdater$UpdateInfo;->sizeMb:Ljava/lang/String;
 
-    aget-object v3, p0, v5
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
-    const-string v6, "^[-*\u2022\\s]+"
+    move-result v0
 
-    invoke-virtual {v3, v6, v1}, Ljava/lang/String;->replaceFirst(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    if-eqz v0, :cond_a
+
+    iput-object v10, v5, Lher/mod/ModUpdater$UpdateInfo;->sizeMb:Ljava/lang/String;
+
+    goto :goto_4
+
+    :cond_8
+    invoke-virtual {v9}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_a
+
+    iget-object v0, v5, Lher/mod/ModUpdater$UpdateInfo;->apkUrl:Ljava/lang/String;
+
+    invoke-virtual {v9, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_a
+
+    iput-object v9, v5, Lher/mod/ModUpdater$UpdateInfo;->mirrorUrl:Ljava/lang/String;
+
+    goto :goto_4
+
+    :cond_9
+    move-object/from16 v16, v2
+
+    move-object/from16 v17, v3
+
+    :cond_a
+    :goto_4
+    const-string v0, "body"
+
+    move-object/from16 v2, v17
+
+    invoke-virtual {v2, v0, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :cond_d
+
+    const-string v2, "\n"
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v0
+
+    array-length v2, v0
+
+    const/4 v7, 0x0
+
+    :goto_5
+    if-ge v7, v2, :cond_d
+
+    aget-object v3, v0, v7
+
+    const-string v4, "^[-*\u2022\\s]+"
+
+    invoke-virtual {v3, v4, v1}, Ljava/lang/String;->replaceFirst(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
@@ -1472,46 +2062,54 @@
 
     invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
 
-    move-result v6
+    move-result v4
 
-    if-nez v6, :cond_3
+    if-nez v4, :cond_b
 
-    iget-object v6, v4, Lher/mod/ModUpdater$UpdateInfo;->changelog:Ljava/util/List;
+    iget-object v4, v5, Lher/mod/ModUpdater$UpdateInfo;->changelog:Ljava/util/List;
 
-    invoke-interface {v6, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v4, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    :cond_3
-    iget-object v3, v4, Lher/mod/ModUpdater$UpdateInfo;->changelog:Ljava/util/List;
+    :cond_b
+    iget-object v3, v5, Lher/mod/ModUpdater$UpdateInfo;->changelog:Ljava/util/List;
 
     invoke-interface {v3}, Ljava/util/List;->size()I
 
     move-result v3
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    const/4 v6, 0x6
+    const/4 v4, 0x6
 
-    if-lt v3, v6, :cond_4
+    if-lt v3, v4, :cond_c
 
-    goto :goto_3
+    goto :goto_6
 
-    :cond_4
-    add-int/lit8 v5, v5, 0x1
+    :cond_c
+    add-int/lit8 v7, v7, 0x1
 
-    goto :goto_2
+    goto :goto_5
 
-    :cond_5
-    :goto_3
-    return-object v4
+    :cond_d
+    :goto_6
+    return-object v5
 
     :catchall_0
-    move-exception p0
+    move-exception v0
 
-    return-object v2
+    goto :goto_7
+
+    :catchall_1
+    move-exception v0
+
+    move-object/from16 v16, v2
+
+    :goto_7
+    return-object v16
 .end method
 
 .method private static parseManifest(Ljava/lang/String;)Lher/mod/ModUpdater$UpdateInfo;
-    .locals 6
+    .locals 7
 
     const-string v0, ""
 
@@ -1598,6 +2196,8 @@
 
     iput-object v2, p0, Lher/mod/ModUpdater$UpdateInfo;->sizeMb:Ljava/lang/String;
 
+    invoke-static {v1, p0}, Lher/mod/ModUpdater;->applyBestVariant(Lorg/json/JSONObject;Lher/mod/ModUpdater$UpdateInfo;)V
+
     const-string v2, "force"
 
     const/4 v3, 0x0
@@ -1610,19 +2210,19 @@
 
     const-string v2, "title"
 
-    new-instance v4, Ljava/lang/StringBuilder;
+    iget-object v4, p0, Lher/mod/ModUpdater$UpdateInfo;->modVersionName:Ljava/lang/String;
 
-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+    new-instance v5, Ljava/lang/StringBuilder;
 
-    const-string v5, "HerMax "
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v6, "HerMax "
 
-    move-result-object v4
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v5, p0, Lher/mod/ModUpdater$UpdateInfo;->modVersionName:Ljava/lang/String;
+    move-result-object v5
 
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v4
 
@@ -1860,11 +2460,11 @@
 
     sput-boolean v8, Lher/mod/ModUpdater;->dialogShowing:Z
 
-    invoke-static/range {p0 .. p0}, Lher/mod/HerTheme;->resolve(Landroid/content/Context;)Lher/mod/HerTheme;
+    invoke-static {v5}, Lher/mod/HerTheme;->resolve(Landroid/content/Context;)Lher/mod/HerTheme;
 
     move-result-object v0
 
-    invoke-virtual/range {p0 .. p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+    invoke-virtual {v5}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
 
@@ -1876,44 +2476,39 @@
 
     invoke-static {v5, v8}, Lher/mod/HerSheet;->createDialog(Landroid/content/Context;Z)Landroid/app/Dialog;
 
-    move-result-object v9
+    move-result-object v7
 
     new-instance v2, Lher/mod/ModUpdater$2;
 
     invoke-direct {v2, v6, v5}, Lher/mod/ModUpdater$2;-><init>(Lher/mod/ModUpdater$UpdateInfo;Landroid/app/Activity;)V
 
-    invoke-virtual {v9, v2}, Landroid/app/Dialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
+    invoke-virtual {v7, v2}, Landroid/app/Dialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
     invoke-static {v5, v0, v8}, Lher/mod/HerSheet;->makeSheetSurface(Landroid/content/Context;Lher/mod/HerTheme;Z)Landroid/widget/LinearLayout;
 
-    move-result-object v10
+    move-result-object v9
 
-    nop
-
-    iget-object v2, v6, Lher/mod/ModUpdater$UpdateInfo;->title:Ljava/lang/String;
+    iget-object v2, v6, Lher/mod/ModUpdater$UpdateInfo;->subtitle:Ljava/lang/String;
 
     invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v2
 
+    const-string v3, " \u00b7 "
+
+    const-string v4, ""
+
     if-nez v2, :cond_1
 
-    iget-object v2, v6, Lher/mod/ModUpdater$UpdateInfo;->title:Ljava/lang/String;
+    iget-object v2, v6, Lher/mod/ModUpdater$UpdateInfo;->subtitle:Ljava/lang/String;
 
-    goto :goto_0
+    new-instance v10, Ljava/lang/StringBuilder;
 
-    :cond_1
-    new-instance v2, Ljava/lang/StringBuilder;
+    invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v3, "\u0414\u043e\u0441\u0442\u0443\u043f\u0435\u043d HerMax "
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v10, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
-
-    iget-object v3, v6, Lher/mod/ModUpdater$UpdateInfo;->modVersionName:Ljava/lang/String;
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1923,66 +2518,103 @@
 
     move-result-object v2
 
+    goto :goto_0
+
+    :cond_1
+    move-object v2, v4
+
     :goto_0
-    new-instance v3, Ljava/lang/StringBuilder;
+    iget-object v10, v6, Lher/mod/ModUpdater$UpdateInfo;->abiLabel:Ljava/lang/String;
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual {v10}, Ljava/lang/String;->isEmpty()Z
 
-    iget-object v4, v6, Lher/mod/ModUpdater$UpdateInfo;->subtitle:Ljava/lang/String;
+    move-result v10
 
-    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
+    if-nez v10, :cond_2
 
-    move-result v4
+    iget-object v4, v6, Lher/mod/ModUpdater$UpdateInfo;->abiLabel:Ljava/lang/String;
 
-    if-nez v4, :cond_2
+    new-instance v10, Ljava/lang/StringBuilder;
+
+    invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v10, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    :cond_2
+    iget-object v3, v6, Lher/mod/ModUpdater$UpdateInfo;->sizeMb:Ljava/lang/String;
+
+    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v3
+
+    if-nez v3, :cond_3
+
+    iget-object v3, v6, Lher/mod/ModUpdater$UpdateInfo;->sizeMb:Ljava/lang/String;
+
+    goto :goto_1
+
+    :cond_3
+    const-string v3, "APK"
+
+    :goto_1
+    new-instance v10, Ljava/lang/StringBuilder;
+
+    invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v10, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    nop
+
+    iget-object v3, v6, Lher/mod/ModUpdater$UpdateInfo;->title:Ljava/lang/String;
+
+    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v3
+
+    if-nez v3, :cond_4
+
+    iget-object v3, v6, Lher/mod/ModUpdater$UpdateInfo;->title:Ljava/lang/String;
+
+    goto :goto_2
+
+    :cond_4
+    iget-object v3, v6, Lher/mod/ModUpdater$UpdateInfo;->modVersionName:Ljava/lang/String;
 
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    iget-object v7, v6, Lher/mod/ModUpdater$UpdateInfo;->subtitle:Ljava/lang/String;
+    const-string v10, "\u0414\u043e\u0441\u0442\u0443\u043f\u0435\u043d HerMax "
 
-    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    const-string v7, " \u00b7 "
-
-    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v4
 
-    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v4
-
-    goto :goto_1
-
-    :cond_2
-    const-string v4, ""
-
-    :goto_1
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    iget-object v4, v6, Lher/mod/ModUpdater$UpdateInfo;->sizeMb:Ljava/lang/String;
-
-    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v4
-
-    if-nez v4, :cond_3
-
-    iget-object v4, v6, Lher/mod/ModUpdater$UpdateInfo;->sizeMb:Ljava/lang/String;
-
-    goto :goto_2
-
-    :cond_3
-    const-string v4, "APK"
-
-    :goto_2
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v3
 
@@ -1990,7 +2622,8 @@
 
     move-result-object v3
 
-    invoke-static {v10, v0, v2, v3}, Lher/mod/HerSheet;->addHeader(Landroid/widget/LinearLayout;Lher/mod/HerTheme;Ljava/lang/String;Ljava/lang/String;)V
+    :goto_2
+    invoke-static {v9, v0, v3, v2}, Lher/mod/HerSheet;->addHeader(Landroid/widget/LinearLayout;Lher/mod/HerTheme;Ljava/lang/String;Ljava/lang/String;)V
 
     iget-object v2, v6, Lher/mod/ModUpdater$UpdateInfo;->changelog:Ljava/util/List;
 
@@ -2002,28 +2635,28 @@
 
     const/4 v4, -0x1
 
-    const/4 v11, -0x2
+    const/4 v10, -0x2
 
-    if-nez v2, :cond_5
+    if-nez v2, :cond_6
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    iget-object v7, v6, Lher/mod/ModUpdater$UpdateInfo;->changelog:Ljava/util/List;
+    iget-object v11, v6, Lher/mod/ModUpdater$UpdateInfo;->changelog:Ljava/util/List;
 
-    invoke-interface {v7}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    invoke-interface {v11}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
-    move-result-object v7
+    move-result-object v11
 
     :goto_3
-    invoke-interface {v7}, Ljava/util/Iterator;->hasNext()Z
+    invoke-interface {v11}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v12
 
-    if-eqz v12, :cond_4
+    if-eqz v12, :cond_5
 
-    invoke-interface {v7}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    invoke-interface {v11}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v12
 
@@ -2049,10 +2682,10 @@
 
     goto :goto_3
 
-    :cond_4
-    new-instance v7, Landroid/widget/TextView;
+    :cond_5
+    new-instance v11, Landroid/widget/TextView;
 
-    invoke-direct {v7, v5}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v11, v5}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -2062,21 +2695,21 @@
 
     move-result-object v2
 
-    invoke-virtual {v7, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v11, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     iget v2, v0, Lher/mod/HerTheme;->textPrimary:I
 
-    invoke-virtual {v7, v2}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v11, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
     const/high16 v2, 0x41500000    # 13.0f
 
-    invoke-virtual {v7, v2}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v11, v2}, Landroid/widget/TextView;->setTextSize(F)V
 
     const/4 v12, 0x0
 
     const v13, 0x3fa66666    # 1.3f
 
-    invoke-virtual {v7, v12, v13}, Landroid/widget/TextView;->setLineSpacing(FF)V
+    invoke-virtual {v11, v12, v13}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
     mul-float/2addr v2, v1
 
@@ -2100,7 +2733,7 @@
 
     move-result v13
 
-    invoke-virtual {v7, v12, v14, v2, v13}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v11, v12, v14, v2, v13}, Landroid/widget/TextView;->setPadding(IIII)V
 
     iget v2, v0, Lher/mod/HerTheme;->surfaceElevated:I
 
@@ -2126,11 +2759,11 @@
 
     move-result-object v2
 
-    invoke-virtual {v7, v2}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v11, v2}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v2, v4, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v2, v4, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     const/high16 v12, 0x41400000    # 12.0f
 
@@ -2142,28 +2775,28 @@
 
     iput v12, v2, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
-    invoke-virtual {v10, v7, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v9, v11, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    :cond_5
-    new-instance v7, Landroid/widget/ProgressBar;
+    :cond_6
+    new-instance v2, Landroid/widget/ProgressBar;
 
-    const v2, 0x1010078
+    const v11, 0x1010078
 
     const/4 v12, 0x0
 
-    invoke-direct {v7, v5, v12, v2}, Landroid/widget/ProgressBar;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+    invoke-direct {v2, v5, v12, v11}, Landroid/widget/ProgressBar;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
 
-    const/16 v2, 0x64
+    const/16 v11, 0x64
 
-    invoke-virtual {v7, v2}, Landroid/widget/ProgressBar;->setMax(I)V
+    invoke-virtual {v2, v11}, Landroid/widget/ProgressBar;->setMax(I)V
 
-    const/16 v2, 0x8
+    const/16 v11, 0x8
 
-    invoke-virtual {v7, v2}, Landroid/widget/ProgressBar;->setVisibility(I)V
+    invoke-virtual {v2, v11}, Landroid/widget/ProgressBar;->setVisibility(I)V
 
     new-instance v13, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v13, v4, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v13, v4, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     const/high16 v14, 0x40c00000    # 6.0f
 
@@ -2175,7 +2808,7 @@
 
     iput v14, v13, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
-    invoke-virtual {v10, v7, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v9, v2, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     new-instance v13, Landroid/widget/TextView;
 
@@ -2189,11 +2822,11 @@
 
     invoke-virtual {v13, v14}, Landroid/widget/TextView;->setTextSize(F)V
 
-    invoke-virtual {v13, v2}, Landroid/widget/TextView;->setVisibility(I)V
+    invoke-virtual {v13, v11}, Landroid/widget/TextView;->setVisibility(I)V
 
-    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v2, v4, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v11, v4, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     const/high16 v4, 0x41200000    # 10.0f
 
@@ -2203,31 +2836,31 @@
 
     move-result v4
 
-    iput v4, v2, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+    iput v4, v11, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
-    invoke-virtual {v10, v13, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v9, v13, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    new-instance v14, Landroid/widget/LinearLayout;
+    new-instance v11, Landroid/widget/LinearLayout;
 
-    invoke-direct {v14, v5}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v11, v5}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    const/4 v15, 0x0
+    const/4 v14, 0x0
 
-    invoke-virtual {v14, v15}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v11, v14}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    new-instance v2, Lher/mod/ModUpdater$3;
+    new-instance v4, Lher/mod/ModUpdater$3;
 
-    invoke-direct {v2, v5, v6}, Lher/mod/ModUpdater$3;-><init>(Landroid/app/Activity;Lher/mod/ModUpdater$UpdateInfo;)V
+    invoke-direct {v4, v5, v6}, Lher/mod/ModUpdater$3;-><init>(Landroid/app/Activity;Lher/mod/ModUpdater$UpdateInfo;)V
 
-    const-string v4, "HerStore"
+    const-string v15, "HerStore"
 
-    invoke-static {v5, v0, v4, v15, v2}, Lher/mod/HerSheet;->makePillBtn(Landroid/content/Context;Lher/mod/HerTheme;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/widget/TextView;
+    invoke-static {v5, v0, v15, v14, v4}, Lher/mod/HerSheet;->makePillBtn(Landroid/content/Context;Lher/mod/HerTheme;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/widget/TextView;
 
-    move-result-object v2
+    move-result-object v4
 
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v15, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v4, v15, v11, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v15, v14, v10, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     const/high16 v3, 0x41000000    # 8.0f
 
@@ -2237,57 +2870,45 @@
 
     move-result v1
 
-    iput v1, v4, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+    iput v1, v15, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    invoke-virtual {v14, v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v11, v4, v15}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     const-string v1, "\u041e\u0431\u043d\u043e\u0432\u0438\u0442\u044c \u0441\u0435\u0439\u0447\u0430\u0441"
 
     invoke-static {v5, v0, v1, v8, v12}, Lher/mod/HerSheet;->makePillBtn(Landroid/content/Context;Lher/mod/HerTheme;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/widget/TextView;
 
-    move-result-object v12
+    move-result-object v0
 
     new-instance v1, Ljava/util/concurrent/atomic/AtomicBoolean;
 
-    invoke-direct {v1, v15}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>(Z)V
+    invoke-direct {v1, v14}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>(Z)V
 
-    new-instance v4, Lher/mod/ModUpdater$4;
+    move-object v3, v2
 
-    move-object v0, v4
+    move-object v2, v0
 
-    move-object v2, v12
-
-    move-object v3, v7
-
-    move-object v7, v4
+    new-instance v0, Lher/mod/ModUpdater$4;
 
     move-object v4, v13
 
-    move-object/from16 v5, p0
-
-    move-object/from16 v6, p1
-
-    move-object v13, v7
-
-    move-object v7, v9
-
     invoke-direct/range {v0 .. v7}, Lher/mod/ModUpdater$4;-><init>(Ljava/util/concurrent/atomic/AtomicBoolean;Landroid/widget/TextView;Landroid/widget/ProgressBar;Landroid/widget/TextView;Landroid/app/Activity;Lher/mod/ModUpdater$UpdateInfo;Landroid/app/Dialog;)V
 
-    invoke-virtual {v12, v13}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v2, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const v1, 0x3fb33333    # 1.4f
 
-    invoke-direct {v0, v15, v11, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v0, v14, v10, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-virtual {v14, v12, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v11, v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-virtual {v10, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v9, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    invoke-static {v10}, Lher/mod/HerMotion;->rise(Landroid/view/View;)V
+    invoke-static {v9}, Lher/mod/HerMotion;->rise(Landroid/view/View;)V
 
-    invoke-static {v9, v10, v8}, Lher/mod/HerSheet;->present(Landroid/app/Dialog;Landroid/view/View;Z)V
+    invoke-static {v7, v9, v8}, Lher/mod/HerSheet;->present(Landroid/app/Dialog;Landroid/view/View;Z)V
 
     return-void
 .end method

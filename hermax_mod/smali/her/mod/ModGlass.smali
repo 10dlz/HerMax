@@ -59,6 +59,64 @@
 
 
 # direct methods
+.method static bridge synthetic -$$Nest$smapplyChatInputCapsuleNow(Landroid/view/View;)V
+    .locals 0
+
+    invoke-static {p0}, Lher/mod/ModGlass;->applyChatInputCapsuleNow(Landroid/view/View;)V
+
+    return-void
+.end method
+
+.method static bridge synthetic -$$Nest$smblendColor(IIF)I
+    .locals 0
+
+    invoke-static {p0, p1, p2}, Lher/mod/ModGlass;->blendColor(IIF)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static bridge synthetic -$$Nest$smclipOutPathCompat(Landroid/graphics/Canvas;Landroid/graphics/Path;)V
+    .locals 0
+
+    invoke-static {p0, p1}, Lher/mod/ModGlass;->clipOutPathCompat(Landroid/graphics/Canvas;Landroid/graphics/Path;)V
+
+    return-void
+.end method
+
+.method static bridge synthetic -$$Nest$smdisableParentClipping(Landroid/view/View;)V
+    .locals 0
+
+    invoke-static {p0}, Lher/mod/ModGlass;->disableParentClipping(Landroid/view/View;)V
+
+    return-void
+.end method
+
+.method static bridge synthetic -$$Nest$sminvokeSuperDispatchDraw(Landroid/view/View;Landroid/graphics/Canvas;)V
+    .locals 0
+
+    invoke-static {p0, p1}, Lher/mod/ModGlass;->invokeSuperDispatchDraw(Landroid/view/View;Landroid/graphics/Canvas;)V
+
+    return-void
+.end method
+
+.method static bridge synthetic -$$Nest$sminvokeTabRefresh(Landroid/view/View;)V
+    .locals 0
+
+    invoke-static {p0}, Lher/mod/ModGlass;->invokeTabRefresh(Landroid/view/View;)V
+
+    return-void
+.end method
+
+.method static bridge synthetic -$$Nest$smnormalizeDockChildrenLayout(Landroid/view/ViewGroup;F)V
+    .locals 0
+
+    invoke-static {p0, p1}, Lher/mod/ModGlass;->normalizeDockChildrenLayout(Landroid/view/ViewGroup;F)V
+
+    return-void
+.end method
+
 .method static constructor <clinit>()V
     .locals 1
 
@@ -75,64 +133,6 @@
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    return-void
-.end method
-
-.method static synthetic access$200(Landroid/view/View;)V
-    .locals 0
-
-    invoke-static {p0}, Lher/mod/ModGlass;->disableParentClipping(Landroid/view/View;)V
-
-    return-void
-.end method
-
-.method static synthetic access$300(Landroid/view/ViewGroup;F)V
-    .locals 0
-
-    invoke-static {p0, p1}, Lher/mod/ModGlass;->normalizeDockChildrenLayout(Landroid/view/ViewGroup;F)V
-
-    return-void
-.end method
-
-.method static synthetic access$400(Landroid/view/View;)V
-    .locals 0
-
-    invoke-static {p0}, Lher/mod/ModGlass;->invokeTabRefresh(Landroid/view/View;)V
-
-    return-void
-.end method
-
-.method static synthetic access$500(IIF)I
-    .locals 0
-
-    invoke-static {p0, p1, p2}, Lher/mod/ModGlass;->blendColor(IIF)I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method static synthetic access$600(Landroid/view/View;Landroid/graphics/Canvas;)V
-    .locals 0
-
-    invoke-static {p0, p1}, Lher/mod/ModGlass;->invokeSuperDispatchDraw(Landroid/view/View;Landroid/graphics/Canvas;)V
-
-    return-void
-.end method
-
-.method static synthetic access$700(Landroid/graphics/Canvas;Landroid/graphics/Path;)V
-    .locals 0
-
-    invoke-static {p0, p1}, Lher/mod/ModGlass;->clipOutPathCompat(Landroid/graphics/Canvas;Landroid/graphics/Path;)V
-
-    return-void
-.end method
-
-.method static synthetic access$800(Landroid/view/View;)V
-    .locals 0
-
-    invoke-static {p0}, Lher/mod/ModGlass;->applyChatInputCapsuleNow(Landroid/view/View;)V
 
     return-void
 .end method
@@ -323,7 +323,7 @@
     return-void
 
     :cond_0
-    invoke-virtual/range {p0 .. p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+    invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v1
 
@@ -681,7 +681,7 @@
 .end method
 
 .method private static buildBubbleShaders(Lher/mod/HerTheme;Landroid/graphics/Rect;IZLher/mod/ModGlass$BubbleShaderCache;)V
-    .locals 21
+    .locals 17
 
     move-object/from16 v0, p0
 
@@ -760,69 +760,59 @@
     move v11, v2
 
     :goto_2
-    new-instance v2, Landroid/graphics/LinearGradient;
+    new-instance v5, Landroid/graphics/LinearGradient;
 
-    iget v4, v1, Landroid/graphics/Rect;->left:I
+    iget v2, v1, Landroid/graphics/Rect;->left:I
 
-    int-to-float v6, v4
+    int-to-float v6, v2
 
-    iget v4, v1, Landroid/graphics/Rect;->top:I
+    iget v2, v1, Landroid/graphics/Rect;->top:I
 
-    int-to-float v7, v4
+    int-to-float v7, v2
 
-    iget v4, v1, Landroid/graphics/Rect;->right:I
+    iget v2, v1, Landroid/graphics/Rect;->right:I
 
-    int-to-float v8, v4
+    int-to-float v8, v2
 
-    iget v4, v1, Landroid/graphics/Rect;->bottom:I
+    iget v2, v1, Landroid/graphics/Rect;->bottom:I
 
-    int-to-float v9, v4
+    int-to-float v9, v2
 
     sget-object v12, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
-    move-object v5, v2
-
     invoke-direct/range {v5 .. v12}, Landroid/graphics/LinearGradient;-><init>(FFFFIILandroid/graphics/Shader$TileMode;)V
 
-    iput-object v2, v3, Lher/mod/ModGlass$BubbleShaderCache;->fillShader:Landroid/graphics/Shader;
+    iput-object v5, v3, Lher/mod/ModGlass$BubbleShaderCache;->fillShader:Landroid/graphics/Shader;
 
     if-nez p3, :cond_4
 
-    new-instance v2, Landroid/graphics/LinearGradient;
+    new-instance v6, Landroid/graphics/LinearGradient;
 
-    iget v4, v1, Landroid/graphics/Rect;->left:I
+    iget v2, v1, Landroid/graphics/Rect;->left:I
 
-    int-to-float v14, v4
+    int-to-float v7, v2
 
-    iget v4, v1, Landroid/graphics/Rect;->top:I
+    iget v2, v1, Landroid/graphics/Rect;->top:I
 
-    int-to-float v15, v4
+    int-to-float v8, v2
 
-    iget v4, v1, Landroid/graphics/Rect;->left:I
+    iget v2, v1, Landroid/graphics/Rect;->left:I
 
-    int-to-float v4, v4
+    int-to-float v9, v2
 
     iget v1, v1, Landroid/graphics/Rect;->bottom:I
 
-    int-to-float v1, v1
+    int-to-float v10, v1
 
-    iget v0, v0, Lher/mod/HerTheme;->strokeSubtle:I
+    iget v11, v0, Lher/mod/HerTheme;->strokeSubtle:I
 
-    const v19, 0x10ffffff
+    const v12, 0x10ffffff
 
-    sget-object v20, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+    sget-object v13, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
-    move-object v13, v2
+    invoke-direct/range {v6 .. v13}, Landroid/graphics/LinearGradient;-><init>(FFFFIILandroid/graphics/Shader$TileMode;)V
 
-    move/from16 v16, v4
-
-    move/from16 v17, v1
-
-    move/from16 v18, v0
-
-    invoke-direct/range {v13 .. v20}, Landroid/graphics/LinearGradient;-><init>(FFFFIILandroid/graphics/Shader$TileMode;)V
-
-    iput-object v2, v3, Lher/mod/ModGlass$BubbleShaderCache;->rimShader:Landroid/graphics/Shader;
+    iput-object v6, v3, Lher/mod/ModGlass$BubbleShaderCache;->rimShader:Landroid/graphics/Shader;
 
     :cond_4
     goto/16 :goto_8
@@ -906,19 +896,19 @@
 
     move-result v0
 
-    new-instance v5, Landroid/graphics/LinearGradient;
+    new-instance v9, Landroid/graphics/LinearGradient;
 
-    iget v6, v1, Landroid/graphics/Rect;->left:I
+    iget v5, v1, Landroid/graphics/Rect;->left:I
 
-    int-to-float v10, v6
+    int-to-float v10, v5
 
-    iget v6, v1, Landroid/graphics/Rect;->top:I
+    iget v5, v1, Landroid/graphics/Rect;->top:I
 
-    int-to-float v11, v6
+    int-to-float v11, v5
 
-    iget v6, v1, Landroid/graphics/Rect;->right:I
+    iget v5, v1, Landroid/graphics/Rect;->right:I
 
-    int-to-float v12, v6
+    int-to-float v12, v5
 
     iget v1, v1, Landroid/graphics/Rect;->bottom:I
 
@@ -934,11 +924,9 @@
 
     sget-object v16, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
-    move-object v9, v5
-
     invoke-direct/range {v9 .. v16}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    iput-object v5, v3, Lher/mod/ModGlass$BubbleShaderCache;->fillShader:Landroid/graphics/Shader;
+    iput-object v9, v3, Lher/mod/ModGlass$BubbleShaderCache;->fillShader:Landroid/graphics/Shader;
 
     goto/16 :goto_8
 
@@ -955,31 +943,29 @@
 
     iget v12, v0, Lher/mod/HerTheme;->surfaceCard:I
 
-    new-instance v0, Landroid/graphics/LinearGradient;
+    new-instance v6, Landroid/graphics/LinearGradient;
 
-    iget v2, v1, Landroid/graphics/Rect;->left:I
+    iget v0, v1, Landroid/graphics/Rect;->left:I
 
-    int-to-float v7, v2
+    int-to-float v7, v0
 
-    iget v2, v1, Landroid/graphics/Rect;->top:I
+    iget v0, v1, Landroid/graphics/Rect;->top:I
 
-    int-to-float v8, v2
+    int-to-float v8, v0
 
-    iget v2, v1, Landroid/graphics/Rect;->right:I
+    iget v0, v1, Landroid/graphics/Rect;->right:I
 
-    int-to-float v9, v2
+    int-to-float v9, v0
 
-    iget v1, v1, Landroid/graphics/Rect;->bottom:I
+    iget v0, v1, Landroid/graphics/Rect;->bottom:I
 
-    int-to-float v10, v1
+    int-to-float v10, v0
 
     sget-object v13, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
-    move-object v6, v0
-
     invoke-direct/range {v6 .. v13}, Landroid/graphics/LinearGradient;-><init>(FFFFIILandroid/graphics/Shader$TileMode;)V
 
-    iput-object v0, v3, Lher/mod/ModGlass$BubbleShaderCache;->fillShader:Landroid/graphics/Shader;
+    iput-object v6, v3, Lher/mod/ModGlass$BubbleShaderCache;->fillShader:Landroid/graphics/Shader;
 
     goto/16 :goto_8
 
@@ -1068,31 +1054,29 @@
     move v15, v2
 
     :goto_5
-    new-instance v2, Landroid/graphics/LinearGradient;
+    new-instance v9, Landroid/graphics/LinearGradient;
 
-    iget v4, v1, Landroid/graphics/Rect;->left:I
+    iget v2, v1, Landroid/graphics/Rect;->left:I
 
-    int-to-float v10, v4
+    int-to-float v10, v2
 
-    iget v4, v1, Landroid/graphics/Rect;->top:I
+    iget v2, v1, Landroid/graphics/Rect;->top:I
 
-    int-to-float v11, v4
+    int-to-float v11, v2
 
-    iget v4, v1, Landroid/graphics/Rect;->right:I
+    iget v2, v1, Landroid/graphics/Rect;->right:I
 
-    int-to-float v12, v4
+    int-to-float v12, v2
 
-    iget v4, v1, Landroid/graphics/Rect;->bottom:I
+    iget v2, v1, Landroid/graphics/Rect;->bottom:I
 
-    int-to-float v13, v4
+    int-to-float v13, v2
 
     sget-object v16, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
-    move-object v9, v2
-
     invoke-direct/range {v9 .. v16}, Landroid/graphics/LinearGradient;-><init>(FFFFIILandroid/graphics/Shader$TileMode;)V
 
-    iput-object v2, v3, Lher/mod/ModGlass$BubbleShaderCache;->fillShader:Landroid/graphics/Shader;
+    iput-object v9, v3, Lher/mod/ModGlass$BubbleShaderCache;->fillShader:Landroid/graphics/Shader;
 
     if-eqz p3, :cond_b
 
@@ -1131,19 +1115,19 @@
     iget v0, v0, Lher/mod/HerTheme;->strokeSubtle:I
 
     :goto_7
-    new-instance v5, Landroid/graphics/LinearGradient;
+    new-instance v9, Landroid/graphics/LinearGradient;
 
-    iget v6, v1, Landroid/graphics/Rect;->left:I
+    iget v5, v1, Landroid/graphics/Rect;->left:I
 
-    int-to-float v10, v6
+    int-to-float v10, v5
 
-    iget v6, v1, Landroid/graphics/Rect;->top:I
+    iget v5, v1, Landroid/graphics/Rect;->top:I
 
-    int-to-float v11, v6
+    int-to-float v11, v5
 
-    iget v6, v1, Landroid/graphics/Rect;->right:I
+    iget v5, v1, Landroid/graphics/Rect;->right:I
 
-    int-to-float v12, v6
+    int-to-float v12, v5
 
     iget v1, v1, Landroid/graphics/Rect;->bottom:I
 
@@ -1159,11 +1143,9 @@
 
     sget-object v16, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
-    move-object v9, v5
-
     invoke-direct/range {v9 .. v16}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    iput-object v5, v3, Lher/mod/ModGlass$BubbleShaderCache;->rimShader:Landroid/graphics/Shader;
+    iput-object v9, v3, Lher/mod/ModGlass$BubbleShaderCache;->rimShader:Landroid/graphics/Shader;
 
     :goto_8
     return-void
@@ -1283,12 +1265,24 @@
 .end method
 
 .method private static clipOutPathCompat(Landroid/graphics/Canvas;Landroid/graphics/Path;)V
-    .locals 0
+    .locals 2
 
-    nop
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1a
+
+    if-lt v0, v1, :cond_0
 
     invoke-virtual {p0, p1}, Landroid/graphics/Canvas;->clipOutPath(Landroid/graphics/Path;)Z
 
+    goto :goto_0
+
+    :cond_0
+    sget-object v0, Landroid/graphics/Region$Op;->DIFFERENCE:Landroid/graphics/Region$Op;
+
+    invoke-virtual {p0, p1, v0}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;Landroid/graphics/Region$Op;)Z
+
+    :goto_0
     return-void
 .end method
 
@@ -1581,7 +1575,7 @@
     return v4
 
     :cond_2
-    invoke-virtual/range {p0 .. p0}, Landroid/graphics/drawable/Drawable;->getBounds()Landroid/graphics/Rect;
+    invoke-virtual {v0}, Landroid/graphics/drawable/Drawable;->getBounds()Landroid/graphics/Rect;
 
     move-result-object v7
 
@@ -1629,7 +1623,7 @@
 
     new-instance v13, Lher/mod/ModGlass$BubbleShaderCache;
 
-    invoke-direct {v13, v14}, Lher/mod/ModGlass$BubbleShaderCache;-><init>(Lher/mod/ModGlass$1;)V
+    invoke-direct {v13, v14}, Lher/mod/ModGlass$BubbleShaderCache;-><init>(Lher/mod/ModGlass-IA;)V
 
     sget-object v15, Lher/mod/ModGlass;->BUBBLE_CACHE:Ljava/util/WeakHashMap;
 
@@ -3161,19 +3155,23 @@
 
     invoke-virtual {v1, v2, v5, v3}, Lher/mod/ModGlass$DockController;->configure(ILher/mod/ModPrefs$Palette;I)V
 
-    new-instance v4, Ljava/lang/StringBuilder;
+    iget-boolean v4, v5, Lher/mod/ModPrefs$Palette;->dark:Z
 
-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+    iget v6, v5, Lher/mod/ModPrefs$Palette;->surface:I
 
-    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    iget v5, v5, Lher/mod/ModPrefs$Palette;->accent:I
+
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v7, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
-
-    iget-boolean v4, v5, Lher/mod/ModPrefs$Palette;->dark:Z
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
@@ -3183,9 +3181,7 @@
 
     move-result-object v2
 
-    iget v4, v5, Lher/mod/ModPrefs$Palette;->surface:I
-
-    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
@@ -3193,9 +3189,7 @@
 
     move-result-object v2
 
-    iget v4, v5, Lher/mod/ModPrefs$Palette;->accent:I
-
-    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v2
 

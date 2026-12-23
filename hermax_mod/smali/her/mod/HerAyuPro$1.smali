@@ -31,7 +31,7 @@
 .method public run()V
     .locals 0
 
-    invoke-static {}, Lher/mod/HerAyuPro;->access$000()V
+    invoke-static {}, Lher/mod/HerAyuPro;->-$$Nest$smrefreshVisibleChatCells()V
 
     return-void
 .end method

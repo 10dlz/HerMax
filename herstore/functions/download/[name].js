@@ -11,6 +11,14 @@ const FILES = {
     url: "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax-armeabi-v7a.apk",
     filename: "HerMax-armeabi-v7a.apk",
   },
+  "HerMax-PC-v2.7.0-Setup.exe": {
+    url: "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax-PC-v2.7.0-Setup.exe",
+    filename: "HerMax-PC-v2.7.0-Setup.exe",
+  },
+  "HerMax-PC.exe": {
+    url: "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax-PC-v2.7.0-Setup.exe",
+    filename: "HerMax-PC-v2.7.0-Setup.exe",
+  },
   "HerGram.apk": {
     url: "https://github.com/10dlz/HerGram/releases/download/v2.4.1/HerGram-2.4.1-universal.apk",
     filename: "HerGram-2.4.1-universal.apk",
@@ -60,8 +68,12 @@ const FILES = {
     filename: "HerGram-2.4-arm32.apk",
   },
   "HerTube.apk": {
-    url: "https://github.com/10dlz/HerTube/releases/download/v2.1.0/HerTube-2.1.0.apk",
-    filename: "HerTube-2.1.0.apk",
+    url: "https://github.com/10dlz/HerTube/releases/download/v2.2.0/HerTube-2.2.0.apk",
+    filename: "HerTube-2.2.0.apk",
+  },
+  "HerTube-2.2.0.apk": {
+    url: "https://github.com/10dlz/HerTube/releases/download/v2.2.0/HerTube-2.2.0.apk",
+    filename: "HerTube-2.2.0.apk",
   },
   "HerTube-2.1.0.apk": {
     url: "https://github.com/10dlz/HerTube/releases/download/v2.1.0/HerTube-2.1.0.apk",
@@ -135,7 +147,8 @@ export async function onRequest(context) {
   }
 
   const headers = new Headers(CORS_HEADERS);
-  headers.set("Content-Type", "application/vnd.android.package-archive");
+  const ctype = entry.filename.endsWith(".exe") ? "application/octet-stream" : "application/vnd.android.package-archive";
+  headers.set("Content-Type", ctype);
   headers.set("Content-Disposition", `attachment; filename="${entry.filename}"`);
   headers.set("Accept-Ranges", upstream.headers.get("Accept-Ranges") || "bytes");
   headers.set("Cache-Control", "public, max-age=60");

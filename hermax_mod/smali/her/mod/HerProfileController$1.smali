@@ -73,7 +73,7 @@
 
     iget-object v3, p0, Lher/mod/HerProfileController$1;->val$rootView:Landroid/view/ViewGroup;
 
-    invoke-static {v2, v3, v0, v1}, Lher/mod/HerProfileController;->access$000(Ljava/lang/Object;Landroid/view/ViewGroup;J)V
+    invoke-static {v2, v3, v0, v1}, Lher/mod/HerProfileController;->-$$Nest$smrefreshModProfileSectionIfNeeded(Ljava/lang/Object;Landroid/view/ViewGroup;J)V
 
     :cond_1
     iget-object v0, p0, Lher/mod/HerProfileController$1;->val$profileScreen:Ljava/lang/Object;
@@ -82,7 +82,7 @@
 
     const/4 v2, 0x0
 
-    invoke-static {v0, v1, v2}, Lher/mod/HerProfileController;->access$100(Ljava/lang/Object;Landroid/view/ViewGroup;Ljava/lang/CharSequence;)V
+    invoke-static {v0, v1, v2}, Lher/mod/HerProfileController;->-$$Nest$smupdateHeroTitleAndPhoto(Ljava/lang/Object;Landroid/view/ViewGroup;Ljava/lang/CharSequence;)V
 
     return-void
 .end method

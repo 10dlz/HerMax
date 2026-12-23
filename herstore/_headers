@@ -31,6 +31,13 @@
 /addons.json
   Cache-Control: no-cache, no-store, must-revalidate
 
+/manifest.webmanifest
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-cache, must-revalidate
+
+/download/*
+  Cache-Control: no-cache, no-store, must-revalidate
+
 /hermax/
   Cache-Control: no-cache, must-revalidate
 
@@ -41,6 +48,9 @@
   Cache-Control: no-cache, must-revalidate
 
 /herlauncher/
+  Cache-Control: no-cache, must-revalidate
+
+/hertube/
   Cache-Control: no-cache, must-revalidate
 
 /sitemap.xml
@@ -60,6 +70,9 @@
   Cache-Control: no-cache, no-store, must-revalidate
 
 /herlauncher/version.json
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/hertube/version.json
   Cache-Control: no-cache, no-store, must-revalidate
 
 /assets/*

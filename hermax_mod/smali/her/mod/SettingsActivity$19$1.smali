@@ -24,14 +24,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/SettingsActivity$19;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
-        }
-    .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$19$1;->this$1:Lher/mod/SettingsActivity$19;
 
@@ -49,15 +41,9 @@
 
     iget-object v0, v0, Lher/mod/SettingsActivity$19;->this$0:Lher/mod/SettingsActivity;
 
-    invoke-static {v0}, Lher/mod/SettingsActivity;->access$400(Lher/mod/SettingsActivity;)V
-
-    iget-object v0, p0, Lher/mod/SettingsActivity$19$1;->this$1:Lher/mod/SettingsActivity$19;
-
-    iget-object v0, v0, Lher/mod/SettingsActivity$19;->this$0:Lher/mod/SettingsActivity;
-
     const/4 v1, 0x0
 
-    invoke-static {v0, v1}, Lher/mod/SettingsActivity;->access$200(Lher/mod/SettingsActivity;Z)V
+    invoke-static {v0, v1}, Lher/mod/SettingsActivity;->-$$Nest$mrenderStageImmediate(Lher/mod/SettingsActivity;Z)V
 
     return-void
 .end method

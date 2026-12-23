@@ -18,13 +18,11 @@
 
 
 # instance fields
-.field final synthetic val$chatsWidget:Ljava/lang/Object;
-
 .field final synthetic val$rootView:Landroid/view/View;
 
 
 # direct methods
-.method constructor <init>(Ljava/lang/Object;Landroid/view/View;)V
+.method constructor <init>(Landroid/view/View;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -32,9 +30,7 @@
         }
     .end annotation
 
-    iput-object p1, p0, Lher/mod/HerChatsHeader$1;->val$chatsWidget:Ljava/lang/Object;
-
-    iput-object p2, p0, Lher/mod/HerChatsHeader$1;->val$rootView:Landroid/view/View;
+    iput-object p1, p0, Lher/mod/HerChatsHeader$1;->val$rootView:Landroid/view/View;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,15 +40,11 @@
 
 # virtual methods
 .method public run()V
-    .locals 2
+    .locals 1
 
-    iget-object v0, p0, Lher/mod/HerChatsHeader$1;->val$chatsWidget:Ljava/lang/Object;
+    iget-object v0, p0, Lher/mod/HerChatsHeader$1;->val$rootView:Landroid/view/View;
 
-    iget-object v1, p0, Lher/mod/HerChatsHeader$1;->val$rootView:Landroid/view/View;
-
-    check-cast v1, Landroid/view/ViewGroup;
-
-    invoke-static {v0, v1}, Lher/mod/HerChatsHeader;->access$000(Ljava/lang/Object;Landroid/view/ViewGroup;)V
+    invoke-static {v0}, Lher/mod/HerSceneFX;->attachChatGlow(Landroid/view/View;)V
 
     return-void
 .end method

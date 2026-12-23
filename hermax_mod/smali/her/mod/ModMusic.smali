@@ -2532,6 +2532,14 @@
     .line 229
     invoke-static {p0, v6}, Lher/mod/ModMusic;->syncActiveToLegacyPrefs(Landroid/content/Context;Lher/mod/ModMusic$TrackItem;)V
 
+    const-string v6, "music_preview_url"
+
+    const-string v7, ""
+
+    invoke-static {p0, v6, v7}, Lher/mod/ModPrefs;->putStr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+
+    invoke-static {}, Lher/mod/ModMusicV2;->stopStream()V
+
     .line 230
     invoke-static {}, Lher/mod/ModMusic;->stop()V
     :try_end_6
@@ -2615,7 +2623,7 @@
 .end method
 
 .method public static declared-synchronized isPlaying()Z
-    .locals 2
+    .locals 4
 
     const-class v0, Lher/mod/ModMusic;
 
@@ -2628,8 +2636,6 @@
     if-eqz v1, :cond_0
 
     sget-object v1, Lher/mod/ModMusic;->player:Landroid/media/MediaPlayer;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     if-eqz v1, :cond_0
 
@@ -2640,12 +2646,44 @@
     :cond_0
     const/4 v1, 0x0
 
+    invoke-static {v1}, Lher/mod/ModPrefs;->ctx(Landroid/content/Context;)Landroid/content/Context;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_her_not_stream
+
+    const-string v2, "music_preview_url"
+
+    const-string v3, ""
+
+    invoke-static {v1, v2, v3}, Lher/mod/ModPrefs;->getStr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_her_not_stream
+
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :cond_her_not_stream
+
+    invoke-static {v1}, Lher/mod/ModMusicV2;->isStreamingUrl(Ljava/lang/String;)Z
+
+    move-result v1
+
+    goto :goto_0
+
+    :cond_her_not_stream
+    const/4 v1, 0x0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
     :goto_0
     monitor-exit v0
 
     return v1
 
-    .line 319
     :catchall_0
     move-exception v1
 
@@ -3551,6 +3589,14 @@
 
     invoke-static {p0, p1}, Lher/mod/ModMusic;->syncActiveToLegacyPrefs(Landroid/content/Context;Lher/mod/ModMusic$TrackItem;)V
 
+    const-string p1, "music_preview_url"
+
+    const-string v0, ""
+
+    invoke-static {p0, p1, v0}, Lher/mod/ModPrefs;->putStr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+
+    invoke-static {}, Lher/mod/ModMusicV2;->stopStream()V
+
     .line 165
     invoke-static {}, Lher/mod/ModMusic;->isPlaying()Z
 
@@ -3718,6 +3764,59 @@
 
     .line 334
     :try_start_0
+    invoke-static {p0}, Lher/mod/ModPrefs;->ctx(Landroid/content/Context;)Landroid/content/Context;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_her_local_play
+
+    const-string v1, "music_preview_url"
+
+    const-string v2, ""
+
+    invoke-static {p0, v1, v2}, Lher/mod/ModPrefs;->getStr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_her_local_play
+
+    const-string v2, "http://"
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_her_stream_play
+
+    const-string v2, "https://"
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_her_local_play
+
+    :cond_her_stream_play
+    invoke-static {v1}, Lher/mod/ModMusicV2;->isStreamingUrl(Ljava/lang/String;)Z
+
+    move-result v2
+
+    invoke-static {}, Lher/mod/ModMusic;->stop()V
+
+    const/4 v3, 0x0
+
+    invoke-static {p0, v1, v3}, Lher/mod/ModMusicV2;->toggleStreamPreview(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Runnable;)V
+
+    xor-int/lit8 v1, v2, 0x1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_2
+
+    monitor-exit v0
+
+    return v1
+
+    :cond_her_local_play
+    :try_start_her_local
     sget-boolean v1, Lher/mod/ModMusic;->playing:Z
 
     const/4 v2, 0x0
@@ -3725,8 +3824,8 @@
     if-eqz v1, :cond_0
 
     sget-object v1, Lher/mod/ModMusic;->player:Landroid/media/MediaPlayer;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_2
+    :try_end_her_local
+    .catchall {:try_start_her_local .. :try_end_her_local} :catchall_2
 
     if-eqz v1, :cond_0
 

@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/SettingsActivity;->makeCircleIconBtn(IIILandroid/view/View$OnClickListener;)Landroid/widget/FrameLayout;
+    value = Lher/mod/SettingsActivity;->openTutorialSheet(I)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,23 +20,12 @@
 # instance fields
 .field final synthetic this$0:Lher/mod/SettingsActivity;
 
-.field final synthetic val$click:Landroid/view/View$OnClickListener;
+.field final synthetic val$idx:I
 
 
 # direct methods
-.method constructor <init>(Lher/mod/SettingsActivity;Landroid/view/View$OnClickListener;)V
+.method constructor <init>(Lher/mod/SettingsActivity;I)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010,
-            0x1010
-        }
-        names = {
-            null,
-            null
-        }
-    .end annotation
-
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -45,7 +34,7 @@
 
     iput-object p1, p0, Lher/mod/SettingsActivity$95;->this$0:Lher/mod/SettingsActivity;
 
-    iput-object p2, p0, Lher/mod/SettingsActivity$95;->val$click:Landroid/view/View$OnClickListener;
+    iput p2, p0, Lher/mod/SettingsActivity$95;->val$idx:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -57,15 +46,17 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    invoke-static {p1}, Lher/mod/HerMotion;->hapticTick(Landroid/view/View;)V
+    iget p1, p0, Lher/mod/SettingsActivity$95;->val$idx:I
 
-    iget-object v0, p0, Lher/mod/SettingsActivity$95;->val$click:Landroid/view/View$OnClickListener;
+    if-lez p1, :cond_0
 
-    if-eqz v0, :cond_0
+    iget-object p1, p0, Lher/mod/SettingsActivity$95;->this$0:Lher/mod/SettingsActivity;
 
-    iget-object v0, p0, Lher/mod/SettingsActivity$95;->val$click:Landroid/view/View$OnClickListener;
+    iget v0, p0, Lher/mod/SettingsActivity$95;->val$idx:I
 
-    invoke-interface {v0, p1}, Landroid/view/View$OnClickListener;->onClick(Landroid/view/View;)V
+    add-int/lit8 v0, v0, -0x1
+
+    invoke-static {p1, v0}, Lher/mod/SettingsActivity;->-$$Nest$mopenTutorialSheet(Lher/mod/SettingsActivity;I)V
 
     :cond_0
     return-void

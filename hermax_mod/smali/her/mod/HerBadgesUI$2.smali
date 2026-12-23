@@ -52,7 +52,7 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 5
+    .locals 6
 
     invoke-static {p1}, Lher/mod/HerMotion;->hapticTick(Landroid/view/View;)V
 
@@ -79,29 +79,31 @@
 
     if-eqz v2, :cond_1
 
-    new-instance v2, Ljava/lang/StringBuilder;
+    iget-wide v2, p0, Lher/mod/HerBadgesUI$2;->val$resolvedId:J
 
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+    new-instance v4, Ljava/lang/StringBuilder;
 
-    const-string v3, "\u0427\u0430\u0442 "
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v5, "\u0427\u0430\u0442 "
 
     goto :goto_0
 
     :cond_1
-    new-instance v2, Ljava/lang/StringBuilder;
+    iget-wide v2, p0, Lher/mod/HerBadgesUI$2;->val$resolvedId:J
 
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+    new-instance v4, Ljava/lang/StringBuilder;
 
-    const-string v3, "\u041f\u0440\u043e\u0444\u0438\u043b\u044c "
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v5, "\u041f\u0440\u043e\u0444\u0438\u043b\u044c "
 
     :goto_0
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v2
+    move-result-object v4
 
-    iget-wide v3, p0, Lher/mod/HerBadgesUI$2;->val$resolvedId:J
-
-    invoke-virtual {v2, v3, v4}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
     move-result-object v2
 

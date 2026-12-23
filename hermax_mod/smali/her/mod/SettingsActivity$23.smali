@@ -24,14 +24,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
-        }
-    .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$23;->this$0:Lher/mod/SettingsActivity;
 
@@ -43,7 +35,7 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 4
+    .locals 1
 
     iget-object p1, p0, Lher/mod/SettingsActivity$23;->this$0:Lher/mod/SettingsActivity;
 
@@ -51,11 +43,7 @@
 
     invoke-direct {v0, p0}, Lher/mod/SettingsActivity$23$1;-><init>(Lher/mod/SettingsActivity$23;)V
 
-    const-string v1, ""
-
-    const-wide/16 v2, 0x0
-
-    invoke-static {p1, v1, v2, v3, v0}, Lher/mod/HerBadgesUI;->showRedeemModal(Landroid/app/Activity;Ljava/lang/String;JLjava/lang/Runnable;)V
+    invoke-static {p1, v0}, Lher/mod/HerBadgePerks;->showPerksSheet(Landroid/app/Activity;Ljava/lang/Runnable;)V
 
     return-void
 .end method

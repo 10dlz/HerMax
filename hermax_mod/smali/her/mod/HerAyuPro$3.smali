@@ -44,7 +44,7 @@
 
     iget-object v0, p0, Lher/mod/HerAyuPro$3;->val$ctx:Landroid/content/Context;
 
-    invoke-static {v0}, Lher/mod/HerAyuPro;->access$200(Landroid/content/Context;)V
+    invoke-static {v0}, Lher/mod/HerAyuPro;->-$$Nest$smenforceVaultQuota(Landroid/content/Context;)V
 
     return-void
 .end method

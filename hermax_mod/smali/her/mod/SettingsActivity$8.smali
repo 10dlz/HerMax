@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/SettingsActivity;->navigateToSection(Ljava/lang/String;)V
+    value = Lher/mod/SettingsActivity;->buildShell()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,20 +20,21 @@
 # instance fields
 .field final synthetic this$0:Lher/mod/SettingsActivity;
 
+.field final synthetic val$y:I
+
 
 # direct methods
-.method constructor <init>(Lher/mod/SettingsActivity;)V
+.method constructor <init>(Lher/mod/SettingsActivity;I)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
         }
     .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$8;->this$0:Lher/mod/SettingsActivity;
+
+    iput p2, p0, Lher/mod/SettingsActivity$8;->val$y:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -43,30 +44,19 @@
 
 # virtual methods
 .method public run()V
-    .locals 2
+    .locals 3
 
     iget-object v0, p0, Lher/mod/SettingsActivity$8;->this$0:Lher/mod/SettingsActivity;
+
+    invoke-static {v0}, Lher/mod/SettingsActivity;->-$$Nest$fgetmainScroll(Lher/mod/SettingsActivity;)Landroid/widget/ScrollView;
+
+    move-result-object v0
 
     const/4 v1, 0x0
 
-    invoke-static {v0, v1}, Lher/mod/SettingsActivity;->access$200(Lher/mod/SettingsActivity;Z)V
+    iget v2, p0, Lher/mod/SettingsActivity$8;->val$y:I
 
-    iget-object v0, p0, Lher/mod/SettingsActivity$8;->this$0:Lher/mod/SettingsActivity;
+    invoke-virtual {v0, v1, v2}, Landroid/widget/ScrollView;->scrollTo(II)V
 
-    invoke-static {v0}, Lher/mod/SettingsActivity;->access$800(Lher/mod/SettingsActivity;)Landroid/widget/ScrollView;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_0
-
-    iget-object v0, p0, Lher/mod/SettingsActivity$8;->this$0:Lher/mod/SettingsActivity;
-
-    invoke-static {v0}, Lher/mod/SettingsActivity;->access$800(Lher/mod/SettingsActivity;)Landroid/widget/ScrollView;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v1, v1}, Landroid/widget/ScrollView;->scrollTo(II)V
-
-    :cond_0
     return-void
 .end method

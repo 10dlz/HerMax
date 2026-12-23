@@ -1,11 +1,11 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "baseVersion": "Native Compose + Media3",
-  "publishedAt": "2026-12-15",
-  "sizeMb": "44.8 МБ",
+  "publishedAt": "2026-12-22",
+  "sizeMb": "33.7 МБ",
   "url": "https://herstore.pages.dev/download/HerTube.apk",
   "apkUrl": "https://herstore.pages.dev/download/HerTube.apk",
   "repoUrl": "https://github.com/10dlz/HerTube",
-  "sha256": "b26667c3d4ce464eda5fb917532cece3b2fdd1b381ab4faa7e1125b3b3a4cc3a",
-  "notes": "HerTube 2.1.0: 120 Гц AGSL Liquid Glass док со скольжением пальцем, Ambilight под видеоплеером, убраны микрофризы и перебои сети (ByeDPI -L s,o -u 1800 + lock-free, DoH singleflight, авто-сброс сокетов при смене Wi-Fi/4G, ленивый AudioFX, фоновый FocusStats), Таймер сна, быстрая скорость 0.75x–3x и проверка обновлений HerStore OTA."
+  "sha256": "7283e57b89736b40fd4d5d7b2d3ceae63af615d80a21f134d8ad51ef96176d1f",
+  "notes": "HerTube 2.2.0: 100% работа без стороннего VPN — встроенный шифрованный Edge VPN (MUX TLS + SNI-split через релеи Cloudflare, до 25+ МБ потоком без обрывов), умное автопереключение ByeDPI -> Встроенный VPN -> Tor (добавлен obfs4proxy + встроенные мосты), параллельная гонка DoH (AdGuard/Cloudflare/Quad9/Google), увеличенные таймауты и кнопка быстрого включения встроенного VPN прямо на главном экране и в диалоге плеера."
 }

@@ -2,6 +2,18 @@
 const DATABASE = 'https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app';
 const API_KEY = 'AIzaSyCNgBSYNdVmwewbW-8yybKvpxweZZjLhsY';
 export const SERVICE_UID = 'herstore-message-backend';
+export const ALLOWED_ORIGINS = new Set([
+  'https://herstore.fun',
+  'https://www.herstore.fun',
+  'https://herstore-app.web.app',
+  'https://hermax-app.web.app',
+  'https://herstore.pages.dev',
+]);
+export function isAllowedOrigin(request, url) {
+  const origin = request.headers.get('Origin');
+  if (!origin) return true;
+  return origin === url.origin || ALLOWED_ORIGINS.has(origin);
+}
 const SESSION = '__Host-herstore_messages';
 const encoder = new TextEncoder();
 let serviceCache = null;
@@ -157,7 +169,7 @@ async function telegramLogin(env, telegram) {
     if (!account) fail(409,'PROFILE_CONFLICT','Не удалось создать профиль. Обратитесь к разработчику.');
   }
   await write(env,`herstore/uidMap/${uid}`,{handle:account.handle,name:account.name,tgId:telegram.id});
-  return {account, cookie:`${SESSION}=${await signSession(env,telegram.id)}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=604800`};
+  return {account, cookie:`${SESSION}=${await signSession(env,telegram.id)}; HttpOnly; Secure; SameSite=None; Path=/; Max-Age=604800`};
 }
 const threadId = async (a,b) => hash([a,b].sort().join(':'));
 function initialThread(me,peer) {
@@ -280,7 +292,8 @@ export async function onRequest(context) {
     let body={};
     if(request.method==='POST') {
       const native=!request.headers.has('Origin')&&request.headers.get('Authorization')?.startsWith('Bearer HS1.');
-      if((!native&&request.headers.get('Origin')!==url.origin) || request.headers.get('Sec-Fetch-Site')==='cross-site') fail(403,'ORIGIN','Запрос с другого сайта запрещён.');
+      const origin=request.headers.get('Origin');
+      if((!native&&!isAllowedOrigin(request,url)) || (request.headers.get('Sec-Fetch-Site')==='cross-site'&&(!origin||!ALLOWED_ORIGINS.has(origin)))) fail(403,'ORIGIN','Запрос с другого сайта запрещён.');
       if(!request.headers.get('Content-Type')?.startsWith('application/json')) fail(415,'JSON','Ожидается JSON.');
       if(Number(request.headers.get('Content-Length')||0)>200000) fail(413,'SIZE','Слишком большой запрос.');
       const raw=await request.text();
@@ -288,7 +301,7 @@ export async function onRequest(context) {
       try { body=JSON.parse(raw); } catch(_) { fail(400,'JSON','Некорректный JSON.'); }
       if(!body || typeof body!=='object' || Array.isArray(body)) fail(400,'JSON','Некорректный запрос.');
       if(native&&!['send','block','read','typing'].includes(body.action)) fail(403,'ORIGIN','Это действие доступно на сайте.');
-      if(body.action==='logout') return json({ok:true},200,{'Set-Cookie':`${SESSION}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0`});
+      if(body.action==='logout') return json({ok:true},200,{'Set-Cookie':`${SESSION}=; HttpOnly; Secure; SameSite=None; Path=/; Max-Age=0`});
       if(body.action==='telegram-login') {
         const result=await telegramLogin(env,body.user);
         return json({ok:true,user:publicUser(result.account),tgId:result.account.tgId,uid:`tg_${result.account.tgId}`},200,{'Set-Cookie':result.cookie});

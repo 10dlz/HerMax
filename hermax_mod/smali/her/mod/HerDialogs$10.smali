@@ -155,7 +155,7 @@
 
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    invoke-static {}, Lher/mod/HerDialogs;->access$200()Ljava/util/concurrent/ExecutorService;
+    invoke-static {}, Lher/mod/HerDialogs;->-$$Nest$sfgetPOOL()Ljava/util/concurrent/ExecutorService;
 
     move-result-object v0
 

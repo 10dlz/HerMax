@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/SettingsActivity;->renderTabsStrip()V
+    value = Lher/mod/SettingsActivity;->buildHeaderSeedPicker()Landroid/widget/LinearLayout;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,23 +20,12 @@
 # instance fields
 .field final synthetic this$0:Lher/mod/SettingsActivity;
 
-.field final synthetic val$id:Ljava/lang/String;
+.field final synthetic val$key:Ljava/lang/String;
 
 
 # direct methods
 .method constructor <init>(Lher/mod/SettingsActivity;Ljava/lang/String;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010,
-            0x1010
-        }
-        names = {
-            null,
-            null
-        }
-    .end annotation
-
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -45,7 +34,7 @@
 
     iput-object p1, p0, Lher/mod/SettingsActivity$11;->this$0:Lher/mod/SettingsActivity;
 
-    iput-object p2, p0, Lher/mod/SettingsActivity$11;->val$id:Ljava/lang/String;
+    iput-object p2, p0, Lher/mod/SettingsActivity$11;->val$key:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -57,47 +46,13 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    iget-object p1, p0, Lher/mod/SettingsActivity$11;->val$id:Ljava/lang/String;
-
-    if-nez p1, :cond_0
+    invoke-static {p1}, Lher/mod/HerMotion;->hapticTick(Landroid/view/View;)V
 
     iget-object p1, p0, Lher/mod/SettingsActivity$11;->this$0:Lher/mod/SettingsActivity;
 
-    invoke-static {p1}, Lher/mod/SettingsActivity;->access$000(Lher/mod/SettingsActivity;)Ljava/lang/String;
+    iget-object v0, p0, Lher/mod/SettingsActivity$11;->val$key:Ljava/lang/String;
 
-    move-result-object p1
-
-    if-nez p1, :cond_0
-
-    return-void
-
-    :cond_0
-    iget-object p1, p0, Lher/mod/SettingsActivity$11;->val$id:Ljava/lang/String;
-
-    if-eqz p1, :cond_1
-
-    iget-object p1, p0, Lher/mod/SettingsActivity$11;->val$id:Ljava/lang/String;
-
-    iget-object v0, p0, Lher/mod/SettingsActivity$11;->this$0:Lher/mod/SettingsActivity;
-
-    invoke-static {v0}, Lher/mod/SettingsActivity;->access$000(Lher/mod/SettingsActivity;)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p1
-
-    if-eqz p1, :cond_1
-
-    return-void
-
-    :cond_1
-    iget-object p1, p0, Lher/mod/SettingsActivity$11;->this$0:Lher/mod/SettingsActivity;
-
-    iget-object v0, p0, Lher/mod/SettingsActivity$11;->val$id:Ljava/lang/String;
-
-    invoke-static {p1, v0}, Lher/mod/SettingsActivity;->access$1000(Lher/mod/SettingsActivity;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lher/mod/SettingsActivity;->-$$Nest$mapplyThemePreset(Lher/mod/SettingsActivity;Ljava/lang/String;)V
 
     return-void
 .end method

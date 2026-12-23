@@ -3,12 +3,12 @@
 .source "SettingsActivity.java"
 
 # interfaces
-.implements Lher/mod/SettingsActivity$OnToggleListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/SettingsActivity;->renderStreaksSection(Ljava/lang/String;)V
+    value = Lher/mod/SettingsActivity;->renderFontsSection(Ljava/lang/String;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -24,14 +24,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
-        }
-    .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$61;->this$0:Lher/mod/SettingsActivity;
 
@@ -42,14 +34,18 @@
 
 
 # virtual methods
-.method public onToggle(Z)V
-    .locals 0
-
-    invoke-static {}, Lher/mod/ModCore;->invalidateTitleCache()V
+.method public onClick(Landroid/view/View;)V
+    .locals 1
 
     iget-object p1, p0, Lher/mod/SettingsActivity$61;->this$0:Lher/mod/SettingsActivity;
 
-    invoke-static {p1}, Lher/mod/SettingsActivity;->access$400(Lher/mod/SettingsActivity;)V
+    const/4 v0, 0x0
+
+    invoke-static {p1, v0}, Lher/mod/SettingsActivity;->-$$Nest$fputfontImportForNickOnly(Lher/mod/SettingsActivity;Z)V
+
+    iget-object p1, p0, Lher/mod/SettingsActivity$61;->this$0:Lher/mod/SettingsActivity;
+
+    invoke-static {p1}, Lher/mod/SettingsActivity;->-$$Nest$mlaunchFontPicker(Lher/mod/SettingsActivity;)V
 
     return-void
 .end method

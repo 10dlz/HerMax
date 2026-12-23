@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/SettingsActivity;->buildHeroCard()Landroid/widget/LinearLayout;
+    value = Lher/mod/SettingsActivity;->renderTabsStrip()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,23 +20,12 @@
 # instance fields
 .field final synthetic this$0:Lher/mod/SettingsActivity;
 
-.field final synthetic val$selfId:J
+.field final synthetic val$id:Ljava/lang/String;
 
 
 # direct methods
-.method constructor <init>(Lher/mod/SettingsActivity;J)V
+.method constructor <init>(Lher/mod/SettingsActivity;Ljava/lang/String;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010,
-            0x1010
-        }
-        names = {
-            null,
-            null
-        }
-    .end annotation
-
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -45,7 +34,7 @@
 
     iput-object p1, p0, Lher/mod/SettingsActivity$12;->this$0:Lher/mod/SettingsActivity;
 
-    iput-wide p2, p0, Lher/mod/SettingsActivity$12;->val$selfId:J
+    iput-object p2, p0, Lher/mod/SettingsActivity$12;->val$id:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -55,21 +44,49 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 3
+    .locals 1
+
+    iget-object p1, p0, Lher/mod/SettingsActivity$12;->val$id:Ljava/lang/String;
+
+    if-nez p1, :cond_0
 
     iget-object p1, p0, Lher/mod/SettingsActivity$12;->this$0:Lher/mod/SettingsActivity;
 
-    iget-wide v0, p0, Lher/mod/SettingsActivity$12;->val$selfId:J
+    invoke-static {p1}, Lher/mod/SettingsActivity;->-$$Nest$fgetcurrentSection(Lher/mod/SettingsActivity;)Ljava/lang/String;
 
-    invoke-static {v0, v1}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+    move-result-object p1
+
+    if-nez p1, :cond_0
+
+    return-void
+
+    :cond_0
+    iget-object p1, p0, Lher/mod/SettingsActivity$12;->val$id:Ljava/lang/String;
+
+    if-eqz p1, :cond_1
+
+    iget-object p1, p0, Lher/mod/SettingsActivity$12;->val$id:Ljava/lang/String;
+
+    iget-object v0, p0, Lher/mod/SettingsActivity$12;->this$0:Lher/mod/SettingsActivity;
+
+    invoke-static {v0}, Lher/mod/SettingsActivity;->-$$Nest$fgetcurrentSection(Lher/mod/SettingsActivity;)Ljava/lang/String;
 
     move-result-object v0
 
-    const-string v1, "MAX ID \u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d"
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    const-string v2, "MAX ID"
+    move-result p1
 
-    invoke-static {p1, v2, v0, v1}, Lher/mod/ModCore;->copyToClipboard(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    if-eqz p1, :cond_1
+
+    return-void
+
+    :cond_1
+    iget-object p1, p0, Lher/mod/SettingsActivity$12;->this$0:Lher/mod/SettingsActivity;
+
+    iget-object v0, p0, Lher/mod/SettingsActivity$12;->val$id:Ljava/lang/String;
+
+    invoke-static {p1, v0}, Lher/mod/SettingsActivity;->-$$Nest$mnavigateToSection(Lher/mod/SettingsActivity;Ljava/lang/String;)V
 
     return-void
 .end method

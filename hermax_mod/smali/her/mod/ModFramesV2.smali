@@ -591,19 +591,19 @@
     add-float v7, p3, v7
 
     .line 295
-    const v8, 0x3ff33333    # 1.9f
+    const v8, 0x3fcccccd    # 1.6f
 
     invoke-static {v0, v8}, Lher/mod/DuotoneUI;->dpf(Landroid/content/Context;F)F
 
     move-result v8
 
-    const/high16 v9, 0x40800000    # 4.0f
+    const/high16 v9, 0x40400000    # 3.0f
 
     invoke-static {v0, v9}, Lher/mod/DuotoneUI;->dpf(Landroid/content/Context;F)F
 
     move-result v9
 
-    const v10, 0x3d75c28f    # 0.06f
+    const v10, 0x3d449ba6    # 0.048f
 
     mul-float/2addr v10, v4
 
@@ -747,6 +747,186 @@
 
     .line 315
     :goto_2
+    invoke-static/range {p0 .. p0}, Lher/mod/HerAvatarShape;->getShape(Landroid/content/Context;)I
+
+    move-result v15
+
+    if-lez v15, :cond_no_global_shape
+
+    const v13, 0x3efd70a4    # 0.495f
+
+    mul-float/2addr v4, v13
+
+    const v9, 0x3f051eb8    # 0.52f
+
+    mul-float/2addr v9, v8
+
+    sub-float/2addr v4, v9
+
+    const/4 v13, 0x3
+
+    if-ne v2, v13, :cond_gs_dashed
+
+    const v2, 0x3f3851ec    # 0.72f
+
+    mul-float/2addr v2, v8
+
+    invoke-virtual {v11, v2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+
+    invoke-static {v15, v4, v6, v7}, Lher/mod/HerAvatarShape;->getOffsetPath(IFFF)Landroid/graphics/Path;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0, v11}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+
+    invoke-virtual {v11, v12}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    const/16 v3, 0x82
+
+    invoke-static {v10, v3}, Lher/mod/ModPrefs;->applyAlpha(II)I
+
+    move-result v3
+
+    invoke-virtual {v11, v3}, Landroid/graphics/Paint;->setColor(I)V
+
+    const v3, 0x3f3851ec    # 0.72f
+
+    mul-float/2addr v2, v3
+
+    invoke-virtual {v11, v2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+
+    const v3, 0x3f733333    # 0.95f
+
+    mul-float/2addr v8, v3
+
+    sub-float/2addr v4, v8
+
+    invoke-static {v15, v4, v6, v7}, Lher/mod/HerAvatarShape;->getOffsetPath(IFFF)Landroid/graphics/Path;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0, v11}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+
+    invoke-virtual {v11, v12}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    return-void
+
+    :cond_gs_dashed
+    const/4 v13, 0x4
+
+    if-ne v2, v13, :cond_gs_neon
+
+    const v2, 0x3f8a3d71    # 1.08f
+
+    mul-float/2addr v8, v2
+
+    invoke-virtual {v11, v8}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+
+    const/high16 v2, 0x40900000    # 4.5f
+
+    invoke-static {v0, v2}, Lher/mod/DuotoneUI;->dpf(Landroid/content/Context;F)F
+
+    move-result v0
+
+    const v2, 0x3e75c28f    # 0.24f
+
+    mul-float/2addr v2, v4
+
+    invoke-static {v0, v2}, Ljava/lang/Math;->max(FF)F
+
+    move-result v0
+
+    new-instance v2, Landroid/graphics/DashPathEffect;
+
+    const v9, 0x3f266666    # 0.65f
+
+    mul-float/2addr v9, v0
+
+    const/4 v3, 0x2
+
+    new-array v3, v3, [F
+
+    aput v0, v3, v14
+
+    const/4 v0, 0x1
+
+    aput v9, v3, v0
+
+    const/4 v0, 0x0
+
+    invoke-direct {v2, v3, v0}, Landroid/graphics/DashPathEffect;-><init>([FF)V
+
+    invoke-virtual {v11, v2}, Landroid/graphics/Paint;->setPathEffect(Landroid/graphics/PathEffect;)Landroid/graphics/PathEffect;
+
+    invoke-static {v15, v4, v6, v7}, Lher/mod/HerAvatarShape;->getOffsetPath(IFFF)Landroid/graphics/Path;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0, v11}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+
+    invoke-virtual {v11, v12}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    return-void
+
+    :cond_gs_neon
+    const/16 v13, 0x8
+
+    if-ne v2, v13, :cond_gs_single
+
+    const v0, 0x3f970a3d    # 1.18f
+
+    mul-float/2addr v0, v8
+
+    invoke-virtual {v11, v0}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+
+    invoke-static {v15, v4, v6, v7}, Lher/mod/HerAvatarShape;->getOffsetPath(IFFF)Landroid/graphics/Path;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0, v11}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+
+    const v0, 0x55ffffff    # 3.518437E13f
+
+    invoke-virtual {v11, v0}, Landroid/graphics/Paint;->setColor(I)V
+
+    invoke-virtual {v11, v12}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    const v0, 0x3eb33333    # 0.35f
+
+    mul-float/2addr v8, v0
+
+    invoke-virtual {v11, v8}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+
+    sub-float/2addr v4, v8
+
+    invoke-static {v15, v4, v6, v7}, Lher/mod/HerAvatarShape;->getOffsetPath(IFFF)Landroid/graphics/Path;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0, v11}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+
+    invoke-virtual {v11, v12}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    return-void
+
+    :cond_gs_single
+    const v0, 0x3f866666    # 1.05f
+
+    mul-float/2addr v8, v0
+
+    invoke-virtual {v11, v8}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+
+    invoke-static {v15, v4, v6, v7}, Lher/mod/HerAvatarShape;->getOffsetPath(IFFF)Landroid/graphics/Path;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0, v11}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+
+    invoke-virtual {v11, v12}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    return-void
+
+    :cond_no_global_shape
     const v3, 0x3f866666    # 1.05f
 
     const v9, 0x3ed70a3d    # 0.42f
@@ -837,7 +1017,7 @@
 
     mul-float/2addr v4, v3
 
-    const v9, 0x3f0ccccd    # 0.55f
+    const v9, 0x3f1eb852    # 0.62f
 
     mul-float/2addr v9, v8
 
@@ -1673,9 +1853,13 @@
     move-result v8
 
     .line 182
+    invoke-static {v0, v1}, Ljava/lang/Math;->min(II)I
+
+    move-result v0
+
     int-to-float v5, v0
 
-    int-to-float v6, v1
+    move v6, v5
 
     const/4 v0, 0x0
 
@@ -1738,7 +1922,7 @@
 .end method
 
 .method public static preClipDrawable(Landroid/graphics/drawable/Drawable;Landroid/graphics/Canvas;)V
-    .locals 4
+    .locals 5
 
     .line 148
     if-eqz p0, :cond_5
@@ -1788,6 +1972,53 @@
 
     .line 154
     :cond_2
+    invoke-static {v1}, Lher/mod/HerAvatarShape;->getShape(Landroid/content/Context;)I
+
+    move-result v4
+
+    if-lez v4, :cond_dl_default
+
+    invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
+
+    move-result v1
+
+    invoke-static {v1}, Lher/mod/ModFramesV2;->pushClipState(I)V
+
+    invoke-virtual {v0}, Landroid/graphics/Rect;->width()I
+
+    move-result v1
+
+    invoke-virtual {v0}, Landroid/graphics/Rect;->height()I
+
+    move-result v2
+
+    invoke-static {v1, v2}, Ljava/lang/Math;->min(II)I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    const v2, 0x3efd70a4    # 0.495f
+
+    mul-float/2addr v1, v2
+
+    invoke-virtual {v0}, Landroid/graphics/Rect;->exactCenterX()F
+
+    move-result v2
+
+    invoke-virtual {v0}, Landroid/graphics/Rect;->exactCenterY()F
+
+    move-result v0
+
+    invoke-static {v4, v1, v2, v0}, Lher/mod/HerAvatarShape;->getOffsetPath(IFFF)Landroid/graphics/Path;
+
+    move-result-object p0
+
+    invoke-virtual {p1, p0}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
+
+    return-void
+
+    :cond_dl_default
     invoke-static {p0}, Lher/mod/ModFramesV2;->resolveDrawableUid(Landroid/graphics/drawable/Drawable;)J
 
     move-result-wide v2
@@ -1881,7 +2112,7 @@
 .end method
 
 .method public static preClipView(Landroid/view/View;Landroid/graphics/Canvas;)V
-    .locals 5
+    .locals 6
 
     .line 127
     if-eqz p0, :cond_5
@@ -1924,6 +2155,41 @@
 
     .line 134
     :cond_2
+    invoke-static {v0}, Lher/mod/HerAvatarShape;->getShape(Landroid/content/Context;)I
+
+    move-result v5
+
+    if-lez v5, :cond_vw_default
+
+    invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
+
+    move-result v0
+
+    invoke-static {v0}, Lher/mod/ModFramesV2;->pushClipState(I)V
+
+    invoke-static {v1, v2}, Ljava/lang/Math;->min(II)I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    const v3, 0x3efd70a4    # 0.495f
+
+    mul-float v1, v0, v3
+
+    const/high16 v3, 0x3f000000    # 0.5f
+
+    mul-float/2addr v0, v3
+
+    invoke-static {v5, v1, v0, v0}, Lher/mod/HerAvatarShape;->getOffsetPath(IFFF)Landroid/graphics/Path;
+
+    move-result-object p0
+
+    invoke-virtual {p1, p0}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
+
+    return-void
+
+    :cond_vw_default
     invoke-static {p0}, Lher/mod/ModFrames;->resolveViewUid(Landroid/view/View;)J
 
     move-result-wide v3
@@ -1966,19 +2232,13 @@
     .line 142
     const v3, 0x3efd70a4    # 0.495f
 
-    mul-float/2addr v0, v3
-
-    int-to-float v1, v1
+    mul-float v1, v0, v3
 
     const/high16 v3, 0x3f000000    # 0.5f
 
-    mul-float/2addr v1, v3
+    mul-float/2addr v0, v3
 
-    int-to-float v2, v2
-
-    mul-float/2addr v2, v3
-
-    invoke-static {p0, v0, v1, v2}, Lher/mod/ModFramesV2;->getShapePath(IFFF)Landroid/graphics/Path;
+    invoke-static {p0, v1, v0, v0}, Lher/mod/ModFramesV2;->getShapePath(IFFF)Landroid/graphics/Path;
 
     move-result-object p0
 
@@ -2185,8 +2445,11 @@
 
     cmp-long v0, p1, v4
 
-    if-lez v0, :cond_2
+    if-gtz v0, :cond_uid_pos
 
+    return v1
+
+    :cond_uid_pos
     cmp-long v0, v2, v4
 
     if-lez v0, :cond_1
@@ -2195,16 +2458,12 @@
 
     if-nez v0, :cond_1
 
-    goto :goto_0
-
-    :cond_1
-    move v0, v1
+    const/4 v0, 0x1
 
     goto :goto_1
 
-    :cond_2
-    :goto_0
-    const/4 v0, 0x1
+    :cond_1
+    move v0, v1
 
     .line 92
     :goto_1

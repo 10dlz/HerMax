@@ -64,7 +64,7 @@
 
     iget-object v2, p0, Lher/mod/HerAddonsStore$3;->val$onApplied:Ljava/lang/Runnable;
 
-    invoke-static {p1, v0, v1, v2}, Lher/mod/HerAddonsStore;->access$400(Landroid/app/Activity;Lher/mod/HerAddonsStore$AddonEntry;Landroid/widget/TextView;Ljava/lang/Runnable;)V
+    invoke-static {p1, v0, v1, v2}, Lher/mod/HerAddonsStore;->-$$Nest$sminstallAddon(Landroid/app/Activity;Lher/mod/HerAddonsStore$AddonEntry;Landroid/widget/TextView;Ljava/lang/Runnable;)V
 
     return-void
 .end method

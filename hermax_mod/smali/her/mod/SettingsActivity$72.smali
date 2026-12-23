@@ -3,7 +3,7 @@
 .source "SettingsActivity.java"
 
 # interfaces
-.implements Lher/mod/SettingsActivity$OnToggleListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -24,14 +24,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
-        }
-    .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$72;->this$0:Lher/mod/SettingsActivity;
 
@@ -42,12 +34,12 @@
 
 
 # virtual methods
-.method public onToggle(Z)V
+.method public onClick(Landroid/view/View;)V
     .locals 0
 
     iget-object p1, p0, Lher/mod/SettingsActivity$72;->this$0:Lher/mod/SettingsActivity;
 
-    invoke-static {p1}, Lher/mod/SettingsActivity;->access$400(Lher/mod/SettingsActivity;)V
+    invoke-static {p1}, Lher/mod/ModAyu;->openArchiveScreen(Landroid/content/Context;)V
 
     return-void
 .end method

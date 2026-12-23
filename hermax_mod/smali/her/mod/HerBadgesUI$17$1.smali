@@ -20,27 +20,14 @@
 # instance fields
 .field final synthetic this$0:Lher/mod/HerBadgesUI$17;
 
-.field final synthetic val$idx:I
+.field final synthetic val$c:Ljava/lang/String;
 
 .field final synthetic val$self:Ljava/lang/Runnable;
 
 
 # direct methods
-.method constructor <init>(Lher/mod/HerBadgesUI$17;ILjava/lang/Runnable;)V
+.method constructor <init>(Lher/mod/HerBadgesUI$17;Ljava/lang/String;Ljava/lang/Runnable;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010,
-            0x1010,
-            0x1010
-        }
-        names = {
-            null,
-            null,
-            null
-        }
-    .end annotation
-
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -49,7 +36,7 @@
 
     iput-object p1, p0, Lher/mod/HerBadgesUI$17$1;->this$0:Lher/mod/HerBadgesUI$17;
 
-    iput p2, p0, Lher/mod/HerBadgesUI$17$1;->val$idx:I
+    iput-object p2, p0, Lher/mod/HerBadgesUI$17$1;->val$c:Ljava/lang/String;
 
     iput-object p3, p0, Lher/mod/HerBadgesUI$17$1;->val$self:Ljava/lang/Runnable;
 
@@ -67,13 +54,13 @@
 
     iget-object p1, p0, Lher/mod/HerBadgesUI$17$1;->this$0:Lher/mod/HerBadgesUI$17;
 
-    iget-object p1, p1, Lher/mod/HerBadgesUI$17;->val$selIdx:[I
+    iget-object p1, p1, Lher/mod/HerBadgesUI$17;->val$activeCat:[Ljava/lang/String;
 
     const/4 v0, 0x0
 
-    iget v1, p0, Lher/mod/HerBadgesUI$17$1;->val$idx:I
+    iget-object v1, p0, Lher/mod/HerBadgesUI$17$1;->val$c:Ljava/lang/String;
 
-    aput v1, p1, v0
+    aput-object v1, p1, v0
 
     iget-object p1, p0, Lher/mod/HerBadgesUI$17$1;->val$self:Ljava/lang/Runnable;
 

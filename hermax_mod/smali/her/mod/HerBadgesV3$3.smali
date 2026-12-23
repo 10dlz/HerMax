@@ -70,7 +70,7 @@
 
     move-result-object v0
 
-    invoke-static {}, Lher/mod/HerBadgesV3;->access$000()Landroid/os/Handler;
+    invoke-static {}, Lher/mod/HerBadgesV3;->-$$Nest$sfgetMAIN()Landroid/os/Handler;
 
     move-result-object v1
 

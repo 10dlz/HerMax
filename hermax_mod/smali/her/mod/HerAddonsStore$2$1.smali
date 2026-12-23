@@ -26,17 +26,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/HerAddonsStore$2;Ljava/util/List;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010,
-            0x1010
-        }
-        names = {
-            null,
-            null
-        }
-    .end annotation
-
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -91,7 +80,7 @@
 
     iget-object v3, v3, Lher/mod/HerAddonsStore$2;->val$onApplied:Ljava/lang/Runnable;
 
-    invoke-static {v0, v1, v2, v3}, Lher/mod/HerAddonsStore;->access$200(Landroid/app/Activity;Landroid/widget/LinearLayout;Ljava/util/List;Ljava/lang/Runnable;)V
+    invoke-static {v0, v1, v2, v3}, Lher/mod/HerAddonsStore;->-$$Nest$smrenderAddonItems(Landroid/app/Activity;Landroid/widget/LinearLayout;Ljava/util/List;Ljava/lang/Runnable;)V
 
     :cond_0
     return-void

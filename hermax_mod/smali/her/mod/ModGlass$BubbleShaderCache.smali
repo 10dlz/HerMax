@@ -39,7 +39,7 @@
     return-void
 .end method
 
-.method synthetic constructor <init>(Lher/mod/ModGlass$1;)V
+.method synthetic constructor <init>(Lher/mod/ModGlass-IA;)V
     .locals 0
 
     invoke-direct {p0}, Lher/mod/ModGlass$BubbleShaderCache;-><init>()V

@@ -26,17 +26,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/ModUpdater$5;Ljava/io/File;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010,
-            0x1010
-        }
-        names = {
-            null,
-            null
-        }
-    .end annotation
-
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -110,7 +99,7 @@
 
     iget-object v1, p0, Lher/mod/ModUpdater$5$2;->val$out:Ljava/io/File;
 
-    invoke-static {v0, v1}, Lher/mod/ModUpdater;->access$900(Landroid/app/Activity;Ljava/io/File;)Z
+    invoke-static {v0, v1}, Lher/mod/ModUpdater;->-$$Nest$smlaunchApkInstaller(Landroid/app/Activity;Ljava/io/File;)Z
 
     return-void
 .end method

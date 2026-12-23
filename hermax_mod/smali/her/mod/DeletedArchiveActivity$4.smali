@@ -28,19 +28,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/DeletedArchiveActivity;ZLher/mod/ModAyu$ArchiveEntry;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010,
-            0x1010,
-            0x1010
-        }
-        names = {
-            null,
-            null,
-            null
-        }
-    .end annotation
-
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -106,7 +93,7 @@
 
     iget-object v0, v0, Lher/mod/ModAyu$ArchiveEntry;->text:Ljava/lang/String;
 
-    invoke-static {p1, v0}, Lher/mod/DeletedArchiveActivity;->access$500(Lher/mod/DeletedArchiveActivity;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lher/mod/DeletedArchiveActivity;->-$$Nest$mcopyText(Lher/mod/DeletedArchiveActivity;Ljava/lang/String;)V
 
     :goto_0
     return-void

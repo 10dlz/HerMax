@@ -24,14 +24,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/HerSwitch;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
-        }
-    .end annotation
 
     iput-object p1, p0, Lher/mod/HerSwitch$1;->this$0:Lher/mod/HerSwitch;
 
@@ -49,7 +41,7 @@
 
     iget-object p2, p0, Lher/mod/HerSwitch$1;->this$0:Lher/mod/HerSwitch;
 
-    invoke-static {p2}, Lher/mod/HerSwitch;->access$100(Lher/mod/HerSwitch;)Lher/mod/HerMotion$Spring;
+    invoke-static {p2}, Lher/mod/HerSwitch;->-$$Nest$fgetprogressSpring(Lher/mod/HerSwitch;)Lher/mod/HerMotion$Spring;
 
     move-result-object p2
 
@@ -57,13 +49,13 @@
 
     move-result p2
 
-    invoke-static {p1, p2}, Lher/mod/HerSwitch;->access$002(Lher/mod/HerSwitch;F)F
+    invoke-static {p1, p2}, Lher/mod/HerSwitch;->-$$Nest$fputprogress(Lher/mod/HerSwitch;F)V
 
     iget-object p1, p0, Lher/mod/HerSwitch$1;->this$0:Lher/mod/HerSwitch;
 
     iget-object p2, p0, Lher/mod/HerSwitch$1;->this$0:Lher/mod/HerSwitch;
 
-    invoke-static {p2}, Lher/mod/HerSwitch;->access$300(Lher/mod/HerSwitch;)Lher/mod/HerMotion$Spring;
+    invoke-static {p2}, Lher/mod/HerSwitch;->-$$Nest$fgetsquishSpring(Lher/mod/HerSwitch;)Lher/mod/HerMotion$Spring;
 
     move-result-object p2
 
@@ -71,7 +63,7 @@
 
     move-result p2
 
-    invoke-static {p1, p2}, Lher/mod/HerSwitch;->access$202(Lher/mod/HerSwitch;F)F
+    invoke-static {p1, p2}, Lher/mod/HerSwitch;->-$$Nest$fputsquish(Lher/mod/HerSwitch;F)V
 
     iget-object p1, p0, Lher/mod/HerSwitch$1;->this$0:Lher/mod/HerSwitch;
 

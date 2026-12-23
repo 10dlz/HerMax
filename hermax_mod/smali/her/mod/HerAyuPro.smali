@@ -91,6 +91,72 @@
 
 
 # direct methods
+.method static bridge synthetic -$$Nest$sfgetMAIN()Landroid/os/Handler;
+    .locals 1
+
+    sget-object v0, Lher/mod/HerAyuPro;->MAIN:Landroid/os/Handler;
+
+    return-object v0
+.end method
+
+.method static bridge synthetic -$$Nest$sfgetactiveVoicePlayer()Landroid/media/MediaPlayer;
+    .locals 1
+
+    sget-object v0, Lher/mod/HerAyuPro;->activeVoicePlayer:Landroid/media/MediaPlayer;
+
+    return-object v0
+.end method
+
+.method static bridge synthetic -$$Nest$sfputactiveVoicePlayer(Landroid/media/MediaPlayer;)V
+    .locals 0
+
+    sput-object p0, Lher/mod/HerAyuPro;->activeVoicePlayer:Landroid/media/MediaPlayer;
+
+    return-void
+.end method
+
+.method static bridge synthetic -$$Nest$smdownloadFile(Ljava/lang/String;Ljava/io/File;)Z
+    .locals 0
+
+    invoke-static {p0, p1}, Lher/mod/HerAyuPro;->downloadFile(Ljava/lang/String;Ljava/io/File;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static bridge synthetic -$$Nest$smenforceVaultQuota(Landroid/content/Context;)V
+    .locals 0
+
+    invoke-static {p0}, Lher/mod/HerAyuPro;->enforceVaultQuota(Landroid/content/Context;)V
+
+    return-void
+.end method
+
+.method static bridge synthetic -$$Nest$smrefreshVisibleChatCells()V
+    .locals 0
+
+    invoke-static {}, Lher/mod/HerAyuPro;->refreshVisibleChatCells()V
+
+    return-void
+.end method
+
+.method static bridge synthetic -$$Nest$smsaveVaultMetaLocked(Landroid/content/Context;)V
+    .locals 0
+
+    invoke-static {p0}, Lher/mod/HerAyuPro;->saveVaultMetaLocked(Landroid/content/Context;)V
+
+    return-void
+.end method
+
+.method static bridge synthetic -$$Nest$smshowFullPhotoSheet(Landroid/app/Activity;Lher/mod/HerTheme;Ljava/io/File;)V
+    .locals 0
+
+    invoke-static {p0, p1, p2}, Lher/mod/HerAyuPro;->showFullPhotoSheet(Landroid/app/Activity;Lher/mod/HerTheme;Ljava/io/File;)V
+
+    return-void
+.end method
+
 .method static constructor <clinit>()V
     .locals 2
 
@@ -151,72 +217,6 @@
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
-.end method
-
-.method static synthetic access$000()V
-    .locals 0
-
-    invoke-static {}, Lher/mod/HerAyuPro;->refreshVisibleChatCells()V
-
-    return-void
-.end method
-
-.method static synthetic access$100(Ljava/lang/String;Ljava/io/File;)Z
-    .locals 0
-
-    invoke-static {p0, p1}, Lher/mod/HerAyuPro;->downloadFile(Ljava/lang/String;Ljava/io/File;)Z
-
-    move-result p0
-
-    return p0
-.end method
-
-.method static synthetic access$200(Landroid/content/Context;)V
-    .locals 0
-
-    invoke-static {p0}, Lher/mod/HerAyuPro;->enforceVaultQuota(Landroid/content/Context;)V
-
-    return-void
-.end method
-
-.method static synthetic access$300(Landroid/content/Context;)V
-    .locals 0
-
-    invoke-static {p0}, Lher/mod/HerAyuPro;->saveVaultMetaLocked(Landroid/content/Context;)V
-
-    return-void
-.end method
-
-.method static synthetic access$400(Landroid/app/Activity;Lher/mod/HerTheme;Ljava/io/File;)V
-    .locals 0
-
-    invoke-static {p0, p1, p2}, Lher/mod/HerAyuPro;->showFullPhotoSheet(Landroid/app/Activity;Lher/mod/HerTheme;Ljava/io/File;)V
-
-    return-void
-.end method
-
-.method static synthetic access$500()Landroid/media/MediaPlayer;
-    .locals 1
-
-    sget-object v0, Lher/mod/HerAyuPro;->activeVoicePlayer:Landroid/media/MediaPlayer;
-
-    return-object v0
-.end method
-
-.method static synthetic access$502(Landroid/media/MediaPlayer;)Landroid/media/MediaPlayer;
-    .locals 0
-
-    sput-object p0, Lher/mod/HerAyuPro;->activeVoicePlayer:Landroid/media/MediaPlayer;
-
-    return-object p0
-.end method
-
-.method static synthetic access$600()Landroid/os/Handler;
-    .locals 1
-
-    sget-object v0, Lher/mod/HerAyuPro;->MAIN:Landroid/os/Handler;
-
-    return-object v0
 .end method
 
 .method private static applyBubbleAlpha(Landroid/view/View;F)V
@@ -616,21 +616,21 @@
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    new-instance p0, Ljava/lang/StringBuilder;
-
-    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "\u0421\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u043e \u0432\u043b\u043e\u0436\u0435\u043d\u0438\u0435: "
-
-    invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p2}, Lher/mod/HerAyuPro$MediaVaultItem;->mediaLabelRu()Ljava/lang/String;
 
     move-result-object p0
 
-    invoke-virtual {p2}, Lher/mod/HerAyuPro$MediaVaultItem;->mediaLabelRu()Ljava/lang/String;
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "\u0421\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u043e \u0432\u043b\u043e\u0436\u0435\u043d\u0438\u0435: "
+
+    invoke-virtual {p2, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p2
 
-    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p0
 
@@ -706,7 +706,7 @@
 
     move-object/from16 v3, p1
 
-    invoke-virtual/range {p0 .. p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+    invoke-virtual {v0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
 
@@ -894,67 +894,69 @@
 
     div-long v16, v11, v14
 
+    move-wide/from16 p3, v14
+
     invoke-static/range {v16 .. v17}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
-    move-result-object v2
+    move-result-object v14
 
-    rem-long/2addr v11, v14
+    rem-long v11, v11, p3
 
     invoke-static {v11, v12}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     move-result-object v11
 
-    filled-new-array {v2, v11}, [Ljava/lang/Object;
+    filled-new-array {v14, v11}, [Ljava/lang/Object;
 
-    move-result-object v2
+    move-result-object v11
 
-    const-string v11, "\u0413\u043e\u043b\u043e\u0441\u043e\u0432\u043e\u0435 \u00b7 %d:%02d"
+    const-string v12, "\u0413\u043e\u043b\u043e\u0441\u043e\u0432\u043e\u0435 \u00b7 %d:%02d"
 
-    invoke-static {v13, v11, v2}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {v13, v12, v11}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v11
 
     goto :goto_0
 
     :cond_0
-    const-string v2, "\u0413\u043e\u043b\u043e\u0441\u043e\u0432\u043e\u0435 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435"
+    const-string v11, "\u0413\u043e\u043b\u043e\u0441\u043e\u0432\u043e\u0435 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435"
 
     :goto_0
-    invoke-virtual {v4, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v4, v11}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget v2, v3, Lher/mod/HerTheme;->textPrimary:I
+    iget v11, v3, Lher/mod/HerTheme;->textPrimary:I
 
-    invoke-virtual {v4, v2}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v4, v11}, Landroid/widget/TextView;->setTextColor(I)V
 
-    const/high16 v2, 0x41500000    # 13.0f
+    const/high16 v11, 0x41500000    # 13.0f
 
-    invoke-virtual {v4, v2}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v4, v11}, Landroid/widget/TextView;->setTextSize(F)V
 
-    const-string v2, "sans-serif-medium"
+    const-string v11, "sans-serif-medium"
 
-    invoke-static {v2, v9}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+    invoke-static {v11, v9}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
-    move-result-object v2
+    move-result-object v11
 
-    invoke-virtual {v4, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    invoke-virtual {v4, v11}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
     invoke-virtual {v6, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    new-instance v11, Landroid/widget/ProgressBar;
+    move-object v4, v5
 
-    const/4 v2, 0x0
+    new-instance v5, Landroid/widget/ProgressBar;
 
-    const v4, 0x1010078
+    const/4 v11, 0x0
 
-    invoke-direct {v11, v0, v2, v4}, Landroid/widget/ProgressBar;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+    const v12, 0x1010078
+
+    invoke-direct {v5, v0, v11, v12}, Landroid/widget/ProgressBar;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
 
     const/16 v0, 0x3e8
 
-    invoke-virtual {v11, v0}, Landroid/widget/ProgressBar;->setMax(I)V
+    invoke-virtual {v5, v0}, Landroid/widget/ProgressBar;->setMax(I)V
 
-    const/4 v0, 0x0
-
-    invoke-virtual {v11, v0}, Landroid/widget/ProgressBar;->setProgress(I)V
+    invoke-virtual {v5, v2}, Landroid/widget/ProgressBar;->setProgress(I)V
 
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -970,7 +972,7 @@
 
     invoke-direct {v0, v2, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v6, v11, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v6, v5, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     invoke-virtual {v7, v6, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
@@ -978,75 +980,342 @@
 
     new-instance v6, Lher/mod/HerAyuPro$11;
 
-    invoke-direct {v6, v1, v11}, Lher/mod/HerAyuPro$11;-><init>([Landroid/media/MediaPlayer;Landroid/widget/ProgressBar;)V
+    invoke-direct {v6, v1, v5}, Lher/mod/HerAyuPro$11;-><init>([Landroid/media/MediaPlayer;Landroid/widget/ProgressBar;)V
 
     invoke-static {v8}, Lher/mod/HerMotion;->touch(Landroid/view/View;)V
 
-    new-instance v9, Lher/mod/HerAyuPro$12;
+    new-instance v0, Lher/mod/HerAyuPro$12;
 
-    move-object v0, v9
-
-    move-object v2, v5
-
-    move-object/from16 v3, p1
+    move-object v2, v4
 
     move-object/from16 v4, p2
 
-    move-object v5, v11
-
     invoke-direct/range {v0 .. v6}, Lher/mod/HerAyuPro$12;-><init>([Landroid/media/MediaPlayer;Landroid/widget/ImageView;Lher/mod/HerTheme;Ljava/io/File;Landroid/widget/ProgressBar;Ljava/lang/Runnable;)V
 
-    invoke-virtual {v8, v9}, Landroid/widget/FrameLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v8, v0}, Landroid/widget/FrameLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     return-object v7
 .end method
 
-.method public static clearMediaVault(Landroid/content/Context;)V
-    .locals 4
+.method public static declared-synchronized cleanOldVaultMedia(Landroid/content/Context;I)J
+    .locals 14
 
-    invoke-static {}, Lher/mod/HerAyuPro;->stopActiveVoice()V
+    const-class v0, Lher/mod/HerAyuPro;
 
-    sget-object v0, Lher/mod/HerAyuPro;->MEDIA_VAULT:Ljava/util/concurrent/ConcurrentHashMap;
+    monitor-enter v0
 
-    invoke-virtual {v0}, Ljava/util/concurrent/ConcurrentHashMap;->clear()V
+    :try_start_0
+    invoke-static {p0}, Lher/mod/ModPrefs;->ctx(Landroid/content/Context;)Landroid/content/Context;
+
+    move-result-object p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    const-wide/16 v1, 0x0
+
+    if-nez p0, :cond_0
+
+    monitor-exit v0
+
+    return-wide v1
+
+    :cond_0
+    :try_start_1
+    invoke-static {p0}, Lher/mod/HerAyuPro;->ensureLoaded(Landroid/content/Context;)V
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v3
+
+    const/4 v5, 0x1
+
+    invoke-static {v5, p1}, Ljava/lang/Math;->max(II)I
+
+    move-result p1
+
+    int-to-long v5, p1
+
+    const-wide/32 v7, 0x5265c00
+
+    mul-long/2addr v5, v7
+
+    sub-long/2addr v3, v5
+
+    nop
+
+    new-instance p1, Ljava/util/HashSet;
+
+    invoke-direct {p1}, Ljava/util/HashSet;-><init>()V
 
     invoke-static {p0}, Lher/mod/HerAyuPro;->vaultDir(Landroid/content/Context;)Ljava/io/File;
 
-    move-result-object v0
+    move-result-object v5
 
-    invoke-virtual {v0}, Ljava/io/File;->listFiles()[Ljava/io/File;
+    invoke-virtual {v5}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
-    move-result-object v0
+    move-result-object v5
 
-    if-eqz v0, :cond_1
+    if-eqz v5, :cond_3
 
-    array-length v1, v0
+    array-length v6, v5
 
-    const/4 v2, 0x0
+    const/4 v7, 0x0
+
+    move-wide v8, v1
 
     :goto_0
-    if-ge v2, v1, :cond_1
+    if-ge v7, v6, :cond_2
 
-    aget-object v3, v0, v2
+    aget-object v10, v5, v7
 
-    if-eqz v3, :cond_0
+    if-eqz v10, :cond_1
 
-    invoke-virtual {v3}, Ljava/io/File;->delete()Z
+    invoke-virtual {v10}, Ljava/io/File;->isFile()Z
+
+    move-result v11
+
+    if-eqz v11, :cond_1
+
+    invoke-virtual {v10}, Ljava/io/File;->lastModified()J
+
+    move-result-wide v11
+
+    cmp-long v11, v11, v1
+
+    if-lez v11, :cond_1
+
+    invoke-virtual {v10}, Ljava/io/File;->lastModified()J
+
+    move-result-wide v11
+
+    cmp-long v11, v11, v3
+
+    if-gez v11, :cond_1
+
+    invoke-virtual {v10}, Ljava/io/File;->length()J
+
+    move-result-wide v11
+
+    invoke-virtual {v10}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v13
+
+    invoke-virtual {v10}, Ljava/io/File;->delete()Z
+
+    move-result v10
+
+    if-eqz v10, :cond_1
+
+    add-long/2addr v8, v11
+
+    invoke-virtual {p1, v13}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    :cond_1
+    add-int/lit8 v7, v7, 0x1
+
+    goto :goto_0
+
+    :cond_2
+    move-wide v1, v8
+
+    :cond_3
+    invoke-virtual {p1}, Ljava/util/HashSet;->isEmpty()Z
+
+    move-result v3
+
+    if-nez v3, :cond_8
+
+    sget-object v3, Lher/mod/HerAyuPro;->MEDIA_VAULT:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v3}, Ljava/util/concurrent/ConcurrentHashMap;->entrySet()Ljava/util/Set;
+
+    move-result-object v3
+
+    invoke-interface {v3}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object v3
+
+    :goto_1
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_7
+
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/util/Map$Entry;
+
+    invoke-interface {v4}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Lher/mod/HerAyuPro$MediaVaultItem;
+
+    if-nez v4, :cond_4
+
+    invoke-interface {v3}, Ljava/util/Iterator;->remove()V
+
+    goto :goto_1
+
+    :cond_4
+    iget-object v5, v4, Lher/mod/HerAyuPro$MediaVaultItem;->localFilePath:Ljava/lang/String;
+
+    if-eqz v5, :cond_6
+
+    iget-object v5, v4, Lher/mod/HerAyuPro$MediaVaultItem;->localFilePath:Ljava/lang/String;
+
+    invoke-virtual {p1, v5}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_6
+
+    const-string v5, ""
+
+    iput-object v5, v4, Lher/mod/HerAyuPro$MediaVaultItem;->localFilePath:Ljava/lang/String;
+
+    iget-object v5, v4, Lher/mod/HerAyuPro$MediaVaultItem;->sourceUrl:Ljava/lang/String;
+
+    if-eqz v5, :cond_5
+
+    iget-object v4, v4, Lher/mod/HerAyuPro$MediaVaultItem;->sourceUrl:Ljava/lang/String;
+
+    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_6
+
+    :cond_5
+    invoke-interface {v3}, Ljava/util/Iterator;->remove()V
+
+    :cond_6
+    goto :goto_1
+
+    :cond_7
+    invoke-static {p0}, Lher/mod/HerAyuPro;->saveVaultMetaLocked(Landroid/content/Context;)V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    :cond_8
+    monitor-exit v0
+
+    return-wide v1
+
+    :catchall_0
+    move-exception p0
+
+    :try_start_2
+    monitor-exit v0
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    throw p0
+.end method
+
+.method public static declared-synchronized clearAllVaultMedia(Landroid/content/Context;)J
+    .locals 3
+
+    const-class v0, Lher/mod/HerAyuPro;
+
+    monitor-enter v0
+
+    :try_start_0
+    invoke-static {p0}, Lher/mod/ModPrefs;->ctx(Landroid/content/Context;)Landroid/content/Context;
+
+    move-result-object p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    if-nez p0, :cond_0
+
+    monitor-exit v0
+
+    const-wide/16 v0, 0x0
+
+    return-wide v0
 
     :cond_0
-    add-int/lit8 v2, v2, 0x1
+    :try_start_1
+    invoke-static {p0}, Lher/mod/HerAyuPro;->measureVaultBytes(Landroid/content/Context;)J
+
+    move-result-wide v1
+
+    invoke-static {p0}, Lher/mod/HerAyuPro;->clearMediaVault(Landroid/content/Context;)V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    monitor-exit v0
+
+    return-wide v1
+
+    :catchall_0
+    move-exception p0
+
+    :try_start_2
+    monitor-exit v0
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    throw p0
+.end method
+
+.method public static declared-synchronized clearMediaVault(Landroid/content/Context;)V
+    .locals 5
+
+    const-class v0, Lher/mod/HerAyuPro;
+
+    monitor-enter v0
+
+    :try_start_0
+    invoke-static {}, Lher/mod/HerAyuPro;->stopActiveVoice()V
+
+    sget-object v1, Lher/mod/HerAyuPro;->MEDIA_VAULT:Ljava/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v1}, Ljava/util/concurrent/ConcurrentHashMap;->clear()V
+
+    invoke-static {p0}, Lher/mod/HerAyuPro;->vaultDir(Landroid/content/Context;)Ljava/io/File;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/io/File;->listFiles()[Ljava/io/File;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_1
+
+    array-length v2, v1
+
+    const/4 v3, 0x0
+
+    :goto_0
+    if-ge v3, v2, :cond_1
+
+    aget-object v4, v1, v3
+
+    if-eqz v4, :cond_0
+
+    invoke-virtual {v4}, Ljava/io/File;->delete()Z
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
+
+    :cond_0
+    add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 
     :cond_1
-    :try_start_0
+    :try_start_1
     invoke-static {p0}, Lher/mod/HerAyuPro;->vaultMetaFile(Landroid/content/Context;)Ljava/io/File;
 
     move-result-object p0
 
     invoke-virtual {p0}, Ljava/io/File;->delete()Z
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
     goto :goto_1
 
@@ -1054,7 +1323,19 @@
     move-exception p0
 
     :goto_1
+    monitor-exit v0
+
     return-void
+
+    :catchall_1
+    move-exception p0
+
+    :try_start_2
+    monitor-exit v0
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+
+    throw p0
 .end method
 
 .method private static copyFile(Ljava/io/File;Ljava/io/File;)Z
@@ -1888,15 +2169,11 @@
 .end method
 
 .method private static extractAndSaveSingleAttach(Landroid/content/Context;Ljava/lang/Object;JJJJI)V
-    .locals 22
-
-    move-object/from16 v0, p0
+    .locals 20
 
     move-object/from16 v1, p1
 
-    move-wide/from16 v7, p6
-
-    const-string v9, "_"
+    const-string v7, "_"
 
     const-string v2, "a"
 
@@ -1905,7 +2182,7 @@
     const-string v4, "b"
 
     :try_start_0
-    invoke-virtual/range {p1 .. p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v5
 
@@ -1917,9 +2194,9 @@
 
     invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
 
-    move-result v10
+    move-result v8
 
-    if-eqz v10, :cond_0
+    if-eqz v8, :cond_0
 
     const-string v6, "u"
 
@@ -1928,17 +2205,17 @@
     move-result-object v6
 
     :cond_0
-    move-object v10, v6
+    move-object v8, v6
 
     invoke-static {v5, v1, v4}, Lher/mod/HerAyuPro;->optObjField(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v6
 
-    const-string v11, "d"
+    const-string v9, "d"
 
-    invoke-static {v5, v1, v11}, Lher/mod/HerAyuPro;->optObjField(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+    invoke-static {v5, v1, v9}, Lher/mod/HerAyuPro;->optObjField(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
-    move-result-object v11
+    move-result-object v9
 
     invoke-static {v5, v1, v3}, Lher/mod/HerAyuPro;->optObjField(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
@@ -1954,11 +2231,11 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    const-string v12, "h"
+    const-string v10, "h"
 
-    const-string v13, ""
+    const-string v11, ""
 
-    const/4 v14, 0x1
+    const/4 v12, 0x1
 
     const-wide/16 v16, 0x0
 
@@ -1995,7 +2272,7 @@
 
     move-result-object v4
 
-    invoke-static {v4, v6, v12}, Lher/mod/HerAyuPro;->optStrField(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v4, v6, v10}, Lher/mod/HerAyuPro;->optStrField(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
@@ -2009,13 +2286,11 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    move-object v11, v5
+    move-object v13, v1
 
-    move v12, v14
+    move-object v9, v5
 
-    move-wide/from16 v18, v16
-
-    move-object v14, v1
+    move-wide/from16 v14, v16
 
     goto/16 :goto_3
 
@@ -2035,7 +2310,7 @@
 
     invoke-static {v6, v1, v2}, Lher/mod/HerAyuPro;->optLongField(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;)J
 
-    move-result-wide v11
+    move-result-wide v9
 
     nop
 
@@ -2073,47 +2348,45 @@
 
     move-result-object v1
 
-    const/4 v2, 0x2
+    const/4 v12, 0x2
 
-    move-object v14, v1
+    move-object v13, v1
 
-    move-wide/from16 v18, v11
+    move-wide v14, v9
 
-    move v12, v2
-
-    move-object v11, v5
+    move-object v9, v5
 
     goto/16 :goto_3
 
     :cond_2
     const/4 v1, 0x0
 
-    if-eqz v11, :cond_6
+    if-eqz v9, :cond_6
 
-    invoke-virtual {v11}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual {v9}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v5
 
-    invoke-static {v5, v11, v12}, Lher/mod/HerAyuPro;->optBoolField(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;)Z
+    invoke-static {v5, v9, v10}, Lher/mod/HerAyuPro;->optBoolField(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;)Z
 
     move-result v5
 
     if-nez v5, :cond_4
 
-    invoke-virtual {v11}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual {v9}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v5
 
-    invoke-static {v5, v11, v4}, Lher/mod/HerAyuPro;->optIntField(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;)I
+    invoke-static {v5, v9, v4}, Lher/mod/HerAyuPro;->optIntField(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;)I
 
     move-result v4
 
-    if-ne v4, v14, :cond_3
+    if-ne v4, v12, :cond_3
 
     goto :goto_0
 
     :cond_3
-    move v14, v1
+    move v12, v1
 
     goto :goto_1
 
@@ -2122,7 +2395,7 @@
     nop
 
     :goto_1
-    if-eqz v14, :cond_5
+    if-eqz v12, :cond_5
 
     const/4 v1, 0x4
 
@@ -2132,82 +2405,82 @@
     const/4 v1, 0x3
 
     :goto_2
+    move v12, v1
+
     const-string v5, ".mp4"
 
-    invoke-virtual {v11}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual {v9}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    move-result-object v4
+    move-result-object v1
 
-    invoke-static {v4, v11, v2}, Lher/mod/HerAyuPro;->optLongField(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;)J
+    invoke-static {v1, v9, v2}, Lher/mod/HerAyuPro;->optLongField(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;)J
 
-    move-result-wide v14
+    move-result-wide v1
 
     nop
 
-    invoke-virtual {v11}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object v2
-
-    const-string v4, "i"
-
-    invoke-static {v2, v11, v4}, Lher/mod/HerAyuPro;->optStrField(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v11}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual {v9}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v4
 
-    invoke-static {v4, v11, v3}, Lher/mod/HerAyuPro;->optStrField(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+    const-string v6, "i"
+
+    invoke-static {v4, v9, v6}, Lher/mod/HerAyuPro;->optStrField(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v9}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v6
+
+    invoke-static {v6, v9, v3}, Lher/mod/HerAyuPro;->optStrField(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    invoke-virtual {v11}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object v4
-
-    const-string v6, "j"
-
-    invoke-static {v4, v11, v6}, Lher/mod/HerAyuPro;->optStrField(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v11}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual {v9}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v6
 
-    const-string v12, "o"
+    const-string v10, "j"
 
-    invoke-static {v6, v11, v12}, Lher/mod/HerAyuPro;->optStrField(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v6, v9, v10}, Lher/mod/HerAyuPro;->optStrField(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v6
 
-    filled-new-array {v2, v3, v4, v6}, [Ljava/lang/String;
+    invoke-virtual {v9}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    move-result-object v2
+    move-result-object v10
 
-    invoke-static {v2}, Lher/mod/HerAyuPro;->firstNonEmpty([Ljava/lang/String;)Ljava/lang/String;
+    const-string v13, "o"
 
-    move-result-object v2
+    invoke-static {v10, v9, v13}, Lher/mod/HerAyuPro;->optStrField(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 
-    move v12, v1
+    move-result-object v9
 
-    move-object v11, v5
+    filled-new-array {v4, v3, v6, v9}, [Ljava/lang/String;
 
-    move-wide/from16 v18, v14
+    move-result-object v3
 
-    move-object v14, v2
+    invoke-static {v3}, Lher/mod/HerAyuPro;->firstNonEmpty([Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    move-wide v14, v1
+
+    move-object v13, v3
+
+    move-object v9, v5
 
     goto :goto_3
 
     :cond_6
     move v12, v1
 
-    move-object v11, v5
+    move-object v9, v5
 
-    move-object v14, v13
+    move-object v13, v11
 
-    move-wide/from16 v18, v16
+    move-wide/from16 v14, v16
 
     :goto_3
     if-nez v12, :cond_7
@@ -2217,91 +2490,93 @@
     :cond_7
     move-wide/from16 v1, p2
 
-    move-wide/from16 v3, p6
-
     move-wide/from16 v5, p4
+
+    move-wide/from16 v3, p6
 
     invoke-static/range {v1 .. v6}, Lher/mod/HerAyuPro;->msgKey(JJJ)Ljava/lang/String;
 
-    move-result-object v15
+    move-result-object v10
 
     move-wide/from16 v5, p4
 
-    invoke-static {v7, v8, v5, v6}, Lher/mod/HerAyuPro;->fallbackKey(JJ)Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-static/range {p0 .. p0}, Lher/mod/HerAyuPro;->vaultDir(Landroid/content/Context;)Ljava/io/File;
+    invoke-static {v3, v4, v5, v6}, Lher/mod/HerAyuPro;->fallbackKey(JJ)Ljava/lang/String;
 
     move-result-object v1
 
-    new-instance v4, Ljava/io/File;
-
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    move-object/from16 p1, v3
-
-    const-string v3, "m_"
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static/range {p0 .. p0}, Lher/mod/HerAyuPro;->vaultDir(Landroid/content/Context;)Ljava/io/File;
 
     move-result-object v2
+
+    new-instance v0, Ljava/io/File;
 
     invoke-static/range {p2 .. p3}, Ljava/lang/Math;->abs(J)J
 
-    move-result-wide v5
+    move-result-wide v3
 
-    invoke-virtual {v2, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    cmp-long v18, p6, v16
 
-    move-result-object v2
+    if-eqz v18, :cond_8
 
-    invoke-virtual {v2, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    cmp-long v3, v7, v16
-
-    if-eqz v3, :cond_8
-
-    move-wide v5, v7
+    move-wide/from16 v18, p6
 
     goto :goto_4
 
     :cond_8
-    move-wide/from16 v5, p4
+    move-wide/from16 v18, v5
 
     :goto_4
-    invoke-static {v5, v6}, Ljava/lang/Math;->abs(J)J
+    invoke-static/range {v18 .. v19}, Ljava/lang/Math;->abs(J)J
 
     move-result-wide v5
 
-    invoke-virtual {v2, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    move-object/from16 p1, v1
 
-    move-result-object v2
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-virtual {v2, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    move-result-object v2
+    move-object/from16 v18, v10
+
+    const-string v10, "m_"
+
+    invoke-virtual {v1, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v3, v4}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
 
     move/from16 v3, p10
 
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    move-result-object v2
+    move-result-object v1
 
-    invoke-virtual {v2, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v2
+    move-result-object v1
 
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v1
 
-    invoke-direct {v4, v1, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+    invoke-direct {v0, v2, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    invoke-virtual {v10}, Ljava/lang/String;->isEmpty()Z
+    invoke-virtual {v8}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
 
@@ -2309,7 +2584,7 @@
 
     new-instance v1, Ljava/io/File;
 
-    invoke-direct {v1, v10}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+    invoke-direct {v1, v8}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v1}, Ljava/io/File;->exists()Z
 
@@ -2319,7 +2594,7 @@
 
     const-string v2, "file://"
 
-    invoke-virtual {v10, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    invoke-virtual {v8, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v2
 
@@ -2327,7 +2602,7 @@
 
     new-instance v1, Ljava/io/File;
 
-    invoke-static {v10}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+    invoke-static {v8}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
 
     move-result-object v2
 
@@ -2358,31 +2633,27 @@
 
     if-lez v2, :cond_a
 
-    invoke-static {v1, v4}, Lher/mod/HerAyuPro;->copyFile(Ljava/io/File;Ljava/io/File;)Z
+    invoke-static {v1, v0}, Lher/mod/HerAyuPro;->copyFile(Ljava/io/File;Ljava/io/File;)Z
 
     :cond_a
-    new-instance v11, Lher/mod/HerAyuPro$MediaVaultItem;
+    new-instance v1, Lher/mod/HerAyuPro$MediaVaultItem;
 
-    invoke-virtual {v4}, Ljava/io/File;->exists()Z
+    invoke-virtual {v0}, Ljava/io/File;->exists()Z
 
-    move-result v1
+    move-result v2
 
-    if-eqz v1, :cond_b
+    if-eqz v2, :cond_b
 
-    invoke-virtual {v4}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+    invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
-    move-result-object v1
-
-    move-object v13, v1
+    move-result-object v11
 
     :cond_b
-    move-object v1, v11
+    move v2, v12
 
-    move-object v2, v15
+    move-object v12, v11
 
-    move-object/from16 v9, p1
-
-    move-object v10, v4
+    move v11, v2
 
     move-wide/from16 v3, p2
 
@@ -2390,99 +2661,79 @@
 
     move-wide/from16 v7, p6
 
-    move-object v0, v9
-
-    move-object/from16 p1, v10
-
     move-wide/from16 v9, p8
 
-    move-object/from16 p2, v0
+    move-object/from16 v19, v0
 
-    move-object v0, v11
+    move-object/from16 v2, v18
 
-    move v11, v12
-
-    move-object v12, v13
-
-    move-object v13, v14
-
-    move-object/from16 v21, v14
-
-    move-object/from16 v20, v15
-
-    move-wide/from16 v14, v18
+    move-object/from16 v0, p1
 
     invoke-direct/range {v1 .. v15}, Lher/mod/HerAyuPro$MediaVaultItem;-><init>(Ljava/lang/String;JJJJILjava/lang/String;Ljava/lang/String;J)V
 
-    sget-object v1, Lher/mod/HerAyuPro;->MEDIA_VAULT:Ljava/util/concurrent/ConcurrentHashMap;
+    sget-object v3, Lher/mod/HerAyuPro;->MEDIA_VAULT:Ljava/util/concurrent/ConcurrentHashMap;
 
-    move-object/from16 v2, v20
+    invoke-virtual {v3, v2, v1}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-virtual {v1, v2, v0}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    sget-object v2, Lher/mod/HerAyuPro;->MEDIA_VAULT:Ljava/util/concurrent/ConcurrentHashMap;
 
-    sget-object v1, Lher/mod/HerAyuPro;->MEDIA_VAULT:Ljava/util/concurrent/ConcurrentHashMap;
-
-    move-object/from16 v2, p2
-
-    invoke-virtual {v1, v2, v0}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v2, v0, v1}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     invoke-static/range {p0 .. p0}, Lher/mod/HerAyuPro;->saveVaultMetaAsync(Landroid/content/Context;)V
 
-    invoke-virtual/range {p1 .. p1}, Ljava/io/File;->exists()Z
+    invoke-virtual/range {v19 .. v19}, Ljava/io/File;->exists()Z
 
-    move-result v1
+    move-result v0
 
-    if-eqz v1, :cond_d
+    if-eqz v0, :cond_d
 
-    invoke-virtual/range {p1 .. p1}, Ljava/io/File;->length()J
+    invoke-virtual/range {v19 .. v19}, Ljava/io/File;->length()J
 
-    move-result-wide v1
+    move-result-wide v2
 
-    cmp-long v1, v1, v16
+    cmp-long v0, v2, v16
 
-    if-nez v1, :cond_c
+    if-nez v0, :cond_c
 
     goto :goto_5
 
     :cond_c
     move-object/from16 v3, p0
 
-    move-object/from16 v4, p1
+    move-object/from16 v4, v19
 
     goto :goto_6
 
     :cond_d
     :goto_5
-    const-string v1, "http"
+    const-string v0, "http"
 
-    move-object/from16 v13, v21
+    invoke-virtual {v13, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
-    invoke-virtual {v13, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    move-result v0
 
-    move-result v1
-
-    if-eqz v1, :cond_e
+    if-eqz v0, :cond_e
 
     nop
 
-    sget-object v1, Lher/mod/HerAyuPro;->VAULT_POOL:Ljava/util/concurrent/ExecutorService;
+    sget-object v0, Lher/mod/HerAyuPro;->VAULT_POOL:Ljava/util/concurrent/ExecutorService;
 
     new-instance v2, Lher/mod/HerAyuPro$2;
 
     move-object/from16 v3, p0
 
-    move-object/from16 v4, p1
+    move-object/from16 v4, v19
 
-    invoke-direct {v2, v13, v4, v0, v3}, Lher/mod/HerAyuPro$2;-><init>(Ljava/lang/String;Ljava/io/File;Lher/mod/HerAyuPro$MediaVaultItem;Landroid/content/Context;)V
+    invoke-direct {v2, v13, v4, v1, v3}, Lher/mod/HerAyuPro$2;-><init>(Ljava/lang/String;Ljava/io/File;Lher/mod/HerAyuPro$MediaVaultItem;Landroid/content/Context;)V
 
-    invoke-interface {v1, v2}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
+    invoke-interface {v0, v2}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
     goto :goto_7
 
     :cond_e
     move-object/from16 v3, p0
 
-    move-object/from16 v4, p1
+    move-object/from16 v4, v19
 
     :goto_6
     invoke-virtual {v4}, Ljava/io/File;->exists()Z
@@ -2710,19 +2961,19 @@
 .end method
 
 .method public static findMediaForEntry(Landroid/content/Context;JJJ)Lher/mod/HerAyuPro$MediaVaultItem;
-    .locals 6
+    .locals 2
 
     invoke-static {p0}, Lher/mod/HerAyuPro;->ensureLoaded(Landroid/content/Context;)V
 
     sget-object p0, Lher/mod/HerAyuPro;->MEDIA_VAULT:Ljava/util/concurrent/ConcurrentHashMap;
 
-    move-wide v0, p1
+    move-wide v0, p5
 
-    move-wide v2, p5
+    move-wide p5, p3
 
-    move-wide v4, p3
+    move-wide p3, v0
 
-    invoke-static/range {v0 .. v5}, Lher/mod/HerAyuPro;->msgKey(JJJ)Ljava/lang/String;
+    invoke-static/range {p1 .. p6}, Lher/mod/HerAyuPro;->msgKey(JJJ)Ljava/lang/String;
 
     move-result-object p1
 
@@ -2736,7 +2987,7 @@
 
     sget-object p0, Lher/mod/HerAyuPro;->MEDIA_VAULT:Ljava/util/concurrent/ConcurrentHashMap;
 
-    invoke-static {p5, p6, p3, p4}, Lher/mod/HerAyuPro;->fallbackKey(JJ)Ljava/lang/String;
+    invoke-static {p3, p4, p5, p6}, Lher/mod/HerAyuPro;->fallbackKey(JJ)Ljava/lang/String;
 
     move-result-object p1
 
@@ -2985,7 +3236,7 @@
 .end method
 
 .method public static getEditHistory(Landroid/content/Context;JJJ)Ljava/util/List;
-    .locals 6
+    .locals 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -3001,13 +3252,13 @@
 
     sget-object p0, Lher/mod/HerAyuPro;->EDIT_HISTORY:Ljava/util/concurrent/ConcurrentHashMap;
 
-    move-wide v0, p1
+    move-wide v0, p5
 
-    move-wide v2, p5
+    move-wide p5, p3
 
-    move-wide v4, p3
+    move-wide p3, v0
 
-    invoke-static/range {v0 .. v5}, Lher/mod/HerAyuPro;->msgKey(JJJ)Ljava/lang/String;
+    invoke-static/range {p1 .. p6}, Lher/mod/HerAyuPro;->msgKey(JJJ)Ljava/lang/String;
 
     move-result-object p1
 
@@ -3021,7 +3272,7 @@
 
     sget-object p0, Lher/mod/HerAyuPro;->EDIT_HISTORY:Ljava/util/concurrent/ConcurrentHashMap;
 
-    invoke-static {p5, p6, p3, p4}, Lher/mod/HerAyuPro;->fallbackKey(JJ)Ljava/lang/String;
+    invoke-static {p3, p4, p5, p6}, Lher/mod/HerAyuPro;->fallbackKey(JJ)Ljava/lang/String;
 
     move-result-object p1
 
@@ -3472,7 +3723,7 @@
 .end method
 
 .method private static loadVaultMetaLocked(Landroid/content/Context;)V
-    .locals 19
+    .locals 18
 
     :try_start_0
     invoke-static/range {p0 .. p0}, Lher/mod/HerAyuPro;->vaultMetaFile(Landroid/content/Context;)Ljava/io/File;
@@ -3511,97 +3762,93 @@
 
     if-nez v2, :cond_1
 
+    move/from16 p0, v0
+
     goto :goto_1
 
     :cond_1
-    new-instance v15, Lher/mod/HerAyuPro$MediaVaultItem;
+    new-instance v3, Lher/mod/HerAyuPro$MediaVaultItem;
 
-    const-string v3, "k"
+    const-string v4, "k"
 
-    invoke-virtual {v2, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v2, v4}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
-    const-string v3, "c"
+    const-string v5, "c"
 
-    invoke-virtual {v2, v3}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;)J
+    invoke-virtual {v2, v5}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;)J
 
     move-result-wide v5
 
-    const-string v3, "l"
+    const-string v7, "l"
 
-    invoke-virtual {v2, v3}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;)J
+    invoke-virtual {v2, v7}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;)J
 
     move-result-wide v7
 
-    const-string v3, "s"
+    const-string v9, "s"
 
-    invoke-virtual {v2, v3}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;)J
+    invoke-virtual {v2, v9}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;)J
 
     move-result-wide v9
 
-    const-string v3, "t"
+    const-string v11, "t"
 
-    invoke-virtual {v2, v3}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;)J
+    invoke-virtual {v2, v11}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;)J
 
     move-result-wide v11
 
-    const-string v3, "m"
+    const-string v13, "m"
 
-    invoke-virtual {v2, v3}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
+    invoke-virtual {v2, v13}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
 
     move-result v13
 
-    const-string v3, "p"
+    const-string v14, "p"
 
-    invoke-virtual {v2, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v2, v14}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v14
 
-    const-string v3, "u"
+    const-string v15, "u"
 
-    invoke-virtual {v2, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v2, v15}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v16
+    move-result-object v15
 
-    const-string v3, "d"
+    move/from16 p0, v0
 
-    invoke-virtual {v2, v3}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;)J
+    const-string v0, "d"
 
-    move-result-wide v17
+    invoke-virtual {v2, v0}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;)J
 
-    move-object v3, v15
-
-    move-object v2, v15
-
-    move-object/from16 v15, v16
-
-    move-wide/from16 v16, v17
+    move-result-wide v16
 
     invoke-direct/range {v3 .. v17}, Lher/mod/HerAyuPro$MediaVaultItem;-><init>(Ljava/lang/String;JJJJILjava/lang/String;Ljava/lang/String;J)V
 
-    sget-object v3, Lher/mod/HerAyuPro;->MEDIA_VAULT:Ljava/util/concurrent/ConcurrentHashMap;
+    sget-object v0, Lher/mod/HerAyuPro;->MEDIA_VAULT:Ljava/util/concurrent/ConcurrentHashMap;
 
-    iget-object v4, v2, Lher/mod/HerAyuPro$MediaVaultItem;->key:Ljava/lang/String;
+    iget-object v2, v3, Lher/mod/HerAyuPro$MediaVaultItem;->key:Ljava/lang/String;
 
-    invoke-virtual {v3, v4, v2}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v0, v2, v3}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    sget-object v3, Lher/mod/HerAyuPro;->MEDIA_VAULT:Ljava/util/concurrent/ConcurrentHashMap;
+    sget-object v0, Lher/mod/HerAyuPro;->MEDIA_VAULT:Ljava/util/concurrent/ConcurrentHashMap;
 
-    iget-wide v4, v2, Lher/mod/HerAyuPro$MediaVaultItem;->serverId:J
+    iget-wide v4, v3, Lher/mod/HerAyuPro$MediaVaultItem;->serverId:J
 
-    iget-wide v6, v2, Lher/mod/HerAyuPro$MediaVaultItem;->localId:J
+    iget-wide v6, v3, Lher/mod/HerAyuPro$MediaVaultItem;->localId:J
 
     invoke-static {v4, v5, v6, v7}, Lher/mod/HerAyuPro;->fallbackKey(JJ)Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v2
 
-    invoke-virtual {v3, v4, v2}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v0, v2, v3}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     :goto_1
-    add-int/lit8 v0, v0, 0x1
+    add-int/lit8 v0, p0, 0x1
 
     goto :goto_0
 
@@ -3750,7 +3997,7 @@
 
     if-eqz v0, :cond_0
 
-    goto/16 :goto_5
+    goto/16 :goto_4
 
     :cond_0
     const/4 v0, 0x0
@@ -3758,162 +4005,165 @@
     :try_start_0
     invoke-static {v0}, Lher/mod/ModPrefs;->ctx(Landroid/content/Context;)Landroid/content/Context;
 
-    move-result-object v0
+    move-result-object v1
 
-    if-eqz v0, :cond_9
+    if-eqz v1, :cond_9
 
-    invoke-static {v0}, Lher/mod/ModAyu;->isAntiDelete(Landroid/content/Context;)Z
+    invoke-static {v1}, Lher/mod/ModAyu;->isAntiDelete(Landroid/content/Context;)Z
 
-    move-result v1
+    move-result v0
 
-    if-nez v1, :cond_1
+    if-nez v0, :cond_1
 
-    goto/16 :goto_3
+    goto/16 :goto_2
 
     :cond_1
-    invoke-static {v0}, Lher/mod/HerAyuPro;->ensureLoaded(Landroid/content/Context;)V
+    invoke-static {v1}, Lher/mod/HerAyuPro;->ensureLoaded(Landroid/content/Context;)V
 
     nop
 
     invoke-interface/range {p2 .. p2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
-    move-result-object v11
+    move-result-object v0
 
-    const/4 v1, 0x0
+    const/4 v2, 0x0
 
     :goto_0
-    invoke-interface {v11}, Ljava/util/Iterator;->hasNext()Z
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
-    move-result v2
+    move-result v3
 
-    if-eqz v2, :cond_8
+    if-eqz v3, :cond_8
 
-    invoke-interface {v11}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move v3, v2
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v2
 
     if-nez v2, :cond_2
+
+    move v2, v3
 
     goto :goto_0
 
     :cond_2
     invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    move-result-object v3
+    move-result-object v4
 
-    invoke-static {v3}, Lher/mod/HerAyuPro;->initK5bReflection(Ljava/lang/Class;)V
+    invoke-static {v4}, Lher/mod/HerAyuPro;->initK5bReflection(Ljava/lang/Class;)V
 
-    sget-object v3, Lher/mod/HerAyuPro;->fK5bLocal:Ljava/lang/reflect/Field;
+    sget-object v4, Lher/mod/HerAyuPro;->fK5bLocal:Ljava/lang/reflect/Field;
 
-    invoke-static {v3, v2}, Lher/mod/HerAyuPro;->getLong(Ljava/lang/reflect/Field;Ljava/lang/Object;)J
+    invoke-static {v4, v2}, Lher/mod/HerAyuPro;->getLong(Ljava/lang/reflect/Field;Ljava/lang/Object;)J
 
     move-result-wide v5
 
-    sget-object v3, Lher/mod/HerAyuPro;->fK5bServer:Ljava/lang/reflect/Field;
+    sget-object v4, Lher/mod/HerAyuPro;->fK5bServer:Ljava/lang/reflect/Field;
 
-    invoke-static {v3, v2}, Lher/mod/HerAyuPro;->getLong(Ljava/lang/reflect/Field;Ljava/lang/Object;)J
+    invoke-static {v4, v2}, Lher/mod/HerAyuPro;->getLong(Ljava/lang/reflect/Field;Ljava/lang/Object;)J
 
     move-result-wide v7
 
-    sget-object v3, Lher/mod/HerAyuPro;->fK5bChat:Ljava/lang/reflect/Field;
+    sget-object v4, Lher/mod/HerAyuPro;->fK5bChat:Ljava/lang/reflect/Field;
 
-    invoke-static {v3, v2}, Lher/mod/HerAyuPro;->getLong(Ljava/lang/reflect/Field;Ljava/lang/Object;)J
-
-    move-result-wide v3
-
-    const-wide/16 v9, 0x0
-
-    cmp-long v12, v3, v9
-
-    if-gtz v12, :cond_3
-
-    move-wide v3, p0
-
-    :cond_3
-    sget-object v12, Lher/mod/HerAyuPro;->fK5bTime:Ljava/lang/reflect/Field;
-
-    invoke-static {v12, v2}, Lher/mod/HerAyuPro;->getLong(Ljava/lang/reflect/Field;Ljava/lang/Object;)J
-
-    move-result-wide v12
-
-    cmp-long v9, v12, v9
-
-    if-gtz v9, :cond_4
-
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+    invoke-static {v4, v2}, Lher/mod/HerAyuPro;->getLong(Ljava/lang/reflect/Field;Ljava/lang/Object;)J
 
     move-result-wide v9
 
-    goto :goto_1
+    const-wide/16 v11, 0x0
+
+    cmp-long v4, v9, v11
+
+    if-gtz v4, :cond_3
+
+    move-wide v9, p0
+
+    :cond_3
+    sget-object v4, Lher/mod/HerAyuPro;->fK5bTime:Ljava/lang/reflect/Field;
+
+    invoke-static {v4, v2}, Lher/mod/HerAyuPro;->getLong(Ljava/lang/reflect/Field;Ljava/lang/Object;)J
+
+    move-result-wide v13
+
+    cmp-long v4, v13, v11
+
+    if-gtz v4, :cond_4
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v13
 
     :cond_4
-    move-wide v9, v12
+    sget-object v4, Lher/mod/HerAyuPro;->fK5bText:Ljava/lang/reflect/Field;
 
-    :goto_1
-    sget-object v12, Lher/mod/HerAyuPro;->fK5bText:Ljava/lang/reflect/Field;
+    invoke-static {v4, v2}, Lher/mod/HerAyuPro;->getStr(Ljava/lang/reflect/Field;Ljava/lang/Object;)Ljava/lang/String;
 
-    invoke-static {v12, v2}, Lher/mod/HerAyuPro;->getStr(Ljava/lang/reflect/Field;Ljava/lang/Object;)Ljava/lang/String;
+    move-result-object v4
 
-    move-result-object v12
+    invoke-static {v4}, Lher/mod/HerAyuPro;->stripModMarkers(Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-static {v12}, Lher/mod/HerAyuPro;->stripModMarkers(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
-    move-result-object v12
+    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
 
-    invoke-virtual {v12}, Ljava/lang/String;->isEmpty()Z
+    move-result v11
 
-    move-result v13
+    const/4 v12, 0x1
 
-    const/4 v14, 0x1
+    if-nez v11, :cond_6
 
-    if-nez v13, :cond_6
+    sget-object v3, Lher/mod/HerAyuPro;->LIVE_DELETED_SNIPPETS:Ljava/util/Set;
 
-    sget-object v1, Lher/mod/HerAyuPro;->LIVE_DELETED_SNIPPETS:Ljava/util/Set;
+    invoke-interface {v3}, Ljava/util/Set;->size()I
 
-    invoke-interface {v1}, Ljava/util/Set;->size()I
+    move-result v3
 
-    move-result v1
+    const/16 v11, 0xa0
 
-    const/16 v13, 0xa0
+    if-le v3, v11, :cond_5
 
-    if-le v1, v13, :cond_5
+    sget-object v3, Lher/mod/HerAyuPro;->LIVE_DELETED_SNIPPETS:Ljava/util/Set;
 
-    sget-object v1, Lher/mod/HerAyuPro;->LIVE_DELETED_SNIPPETS:Ljava/util/Set;
-
-    invoke-interface {v1}, Ljava/util/Set;->clear()V
+    invoke-interface {v3}, Ljava/util/Set;->clear()V
 
     :cond_5
-    sget-object v1, Lher/mod/HerAyuPro;->LIVE_DELETED_SNIPPETS:Ljava/util/Set;
+    sget-object v3, Lher/mod/HerAyuPro;->LIVE_DELETED_SNIPPETS:Ljava/util/Set;
 
-    invoke-interface {v1, v12}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+    invoke-interface {v3, v4}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    move v12, v14
+    move v11, v12
 
-    goto :goto_2
+    goto :goto_1
 
     :cond_6
-    move v12, v1
+    move v11, v3
 
-    :goto_2
-    const-string v1, "ayu_save_media"
+    :goto_1
+    const-string v3, "ayu_save_media"
 
-    invoke-static {v0, v1, v14}, Lher/mod/ModPrefs;->getBool(Landroid/content/Context;Ljava/lang/String;Z)Z
+    invoke-static {v1, v3, v12}, Lher/mod/ModPrefs;->getBool(Landroid/content/Context;Ljava/lang/String;Z)Z
 
-    move-result v1
+    move-result v3
 
-    if-eqz v1, :cond_7
+    if-eqz v3, :cond_7
 
-    move-object v1, v0
+    move-wide v3, v9
+
+    move-wide v9, v13
 
     invoke-static/range {v1 .. v10}, Lher/mod/HerAyuPro;->preserveMessageAttachments(Landroid/content/Context;Ljava/lang/Object;JJJJ)V
 
     :cond_7
-    move v1, v12
+    move v2, v11
 
     goto :goto_0
 
     :cond_8
-    if-eqz v1, :cond_a
+    move v3, v2
+
+    if-eqz v3, :cond_a
 
     sget-object v0, Lher/mod/HerAyuPro;->MAIN:Landroid/os/Handler;
 
@@ -3925,23 +4175,23 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    goto :goto_4
+    goto :goto_3
 
     :cond_9
-    :goto_3
+    :goto_2
     return-void
 
     :catchall_0
     move-exception v0
 
     :cond_a
-    :goto_4
+    :goto_3
     nop
 
     return-void
 
     :cond_b
-    :goto_5
+    :goto_4
     return-void
 .end method
 
@@ -4480,20 +4730,20 @@
     return-void
 
     :cond_2
-    nop
+    move v14, v3
 
     :goto_0
-    if-ge v3, v1, :cond_4
+    if-ge v14, v1, :cond_4
 
-    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static {v14}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    move-result-object v4
+    move-result-object v3
 
-    filled-new-array {v4}, [Ljava/lang/Object;
+    filled-new-array {v3}, [Ljava/lang/Object;
 
-    move-result-object v4
+    move-result-object v3
 
-    invoke-virtual {v2, v0, v4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v2, v0, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v5
 
@@ -4512,14 +4762,12 @@
 
     move-wide/from16 v12, p8
 
-    move v14, v3
-
     invoke-static/range {v4 .. v14}, Lher/mod/HerAyuPro;->extractAndSaveSingleAttach(Landroid/content/Context;Ljava/lang/Object;JJJJI)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     :goto_1
-    add-int/lit8 v3, v3, 0x1
+    add-int/lit8 v14, v14, 0x1
 
     goto :goto_0
 
@@ -4685,205 +4933,203 @@
 .end method
 
 .method public static recordEditRevision(Landroid/content/Context;JJJJLjava/lang/String;Ljava/lang/String;)V
-    .locals 10
+    .locals 9
 
     :try_start_0
     invoke-static {p0}, Lher/mod/ModPrefs;->ctx(Landroid/content/Context;)Landroid/content/Context;
 
-    move-result-object v0
+    move-result-object p0
 
-    if-nez v0, :cond_0
+    if-nez p0, :cond_0
 
     return-void
 
     :cond_0
-    invoke-static {v0}, Lher/mod/HerAyuPro;->ensureLoaded(Landroid/content/Context;)V
+    invoke-static {p0}, Lher/mod/HerAyuPro;->ensureLoaded(Landroid/content/Context;)V
 
     invoke-static/range {p9 .. p9}, Lher/mod/HerAyuPro;->stripModMarkers(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v0
 
     invoke-static/range {p10 .. p10}, Lher/mod/HerAyuPro;->stripModMarkers(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v1
 
-    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
-    move-result v3
+    move-result v2
 
-    if-nez v3, :cond_7
+    if-nez v2, :cond_7
 
-    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v3
+    move-result v2
 
-    if-eqz v3, :cond_1
+    if-eqz v2, :cond_1
 
     goto/16 :goto_3
 
     :cond_1
     move-wide v3, p1
 
-    move-wide v5, p5
-
     move-wide v7, p3
+
+    move-wide v5, p5
 
     invoke-static/range {v3 .. v8}, Lher/mod/HerAyuPro;->msgKey(JJJ)Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object p1
 
-    const-class v4, Lher/mod/HerAyuPro;
+    const-class p2, Lher/mod/HerAyuPro;
 
-    monitor-enter v4
+    monitor-enter p2
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
     :try_start_1
-    sget-object v5, Lher/mod/HerAyuPro;->EDIT_HISTORY:Ljava/util/concurrent/ConcurrentHashMap;
+    sget-object v2, Lher/mod/HerAyuPro;->EDIT_HISTORY:Ljava/util/concurrent/ConcurrentHashMap;
 
-    invoke-virtual {v5, v3}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v2, p1}, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v5
+    move-result-object v2
 
-    check-cast v5, Ljava/util/List;
+    check-cast v2, Ljava/util/List;
 
-    if-nez v5, :cond_2
+    if-nez v2, :cond_2
 
-    new-instance v5, Ljava/util/ArrayList;
+    new-instance v2, Ljava/util/ArrayList;
 
-    invoke-direct {v5}, Ljava/util/ArrayList;-><init>()V
+    invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
-    sget-object v6, Lher/mod/HerAyuPro;->EDIT_HISTORY:Ljava/util/concurrent/ConcurrentHashMap;
+    sget-object v3, Lher/mod/HerAyuPro;->EDIT_HISTORY:Ljava/util/concurrent/ConcurrentHashMap;
 
-    invoke-virtual {v6, v3, v5}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v3, p1, v2}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     :cond_2
-    invoke-interface {v5}, Ljava/util/List;->isEmpty()Z
+    invoke-interface {v2}, Ljava/util/List;->isEmpty()Z
 
-    move-result v3
+    move-result p1
 
-    const-wide/16 v6, 0x1
+    const-wide/16 v3, 0x1
 
-    if-eqz v3, :cond_3
+    if-eqz p1, :cond_3
 
-    new-instance v3, Lher/mod/HerAyuPro$EditRevision;
+    new-instance p1, Lher/mod/HerAyuPro$EditRevision;
 
-    const-wide/16 v8, 0x3e8
+    const-wide/16 v5, 0x3e8
 
-    sub-long v8, p7, v8
+    sub-long v5, p7, v5
 
-    invoke-static {v6, v7, v8, v9}, Ljava/lang/Math;->max(JJ)J
+    invoke-static {v3, v4, v5, v6}, Ljava/lang/Math;->max(JJ)J
 
-    move-result-wide v6
+    move-result-wide v3
 
-    invoke-direct {v3, v6, v7, v1}, Lher/mod/HerAyuPro$EditRevision;-><init>(JLjava/lang/String;)V
+    invoke-direct {p1, v3, v4, v0}, Lher/mod/HerAyuPro$EditRevision;-><init>(JLjava/lang/String;)V
 
-    invoke-interface {v5, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v2, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto :goto_0
 
     :cond_3
-    invoke-interface {v5}, Ljava/util/List;->size()I
+    invoke-interface {v2}, Ljava/util/List;->size()I
 
-    move-result v3
+    move-result p1
 
-    add-int/lit8 v3, v3, -0x1
+    add-int/lit8 p1, p1, -0x1
 
-    invoke-interface {v5, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    invoke-interface {v2, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    move-result-object v3
+    move-result-object p1
 
-    check-cast v3, Lher/mod/HerAyuPro$EditRevision;
+    check-cast p1, Lher/mod/HerAyuPro$EditRevision;
 
-    iget-object v3, v3, Lher/mod/HerAyuPro$EditRevision;->text:Ljava/lang/String;
+    iget-object p1, p1, Lher/mod/HerAyuPro$EditRevision;->text:Ljava/lang/String;
 
-    invoke-virtual {v3, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v3
+    move-result p1
 
-    if-nez v3, :cond_4
+    if-nez p1, :cond_4
 
-    new-instance v3, Lher/mod/HerAyuPro$EditRevision;
+    new-instance p1, Lher/mod/HerAyuPro$EditRevision;
 
-    const-wide/16 v8, 0x1f4
+    const-wide/16 v5, 0x1f4
 
-    sub-long v8, p7, v8
+    sub-long v5, p7, v5
 
-    invoke-static {v6, v7, v8, v9}, Ljava/lang/Math;->max(JJ)J
+    invoke-static {v3, v4, v5, v6}, Ljava/lang/Math;->max(JJ)J
 
-    move-result-wide v6
+    move-result-wide v3
 
-    invoke-direct {v3, v6, v7, v1}, Lher/mod/HerAyuPro$EditRevision;-><init>(JLjava/lang/String;)V
+    invoke-direct {p1, v3, v4, v0}, Lher/mod/HerAyuPro$EditRevision;-><init>(JLjava/lang/String;)V
 
-    invoke-interface {v5, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v2, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     :cond_4
     :goto_0
-    new-instance v1, Lher/mod/HerAyuPro$EditRevision;
+    new-instance p1, Lher/mod/HerAyuPro$EditRevision;
 
-    const-wide/16 v6, 0x0
+    const-wide/16 v3, 0x0
 
-    cmp-long v3, p7, v6
+    cmp-long v0, p7, v3
 
-    if-lez v3, :cond_5
+    if-lez v0, :cond_5
 
-    move-wide/from16 v6, p7
+    move-wide/from16 v3, p7
 
     goto :goto_1
 
     :cond_5
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
-    move-result-wide v6
+    move-result-wide v3
 
     :goto_1
-    invoke-direct {v1, v6, v7, v2}, Lher/mod/HerAyuPro$EditRevision;-><init>(JLjava/lang/String;)V
+    invoke-direct {p1, v3, v4, v1}, Lher/mod/HerAyuPro$EditRevision;-><init>(JLjava/lang/String;)V
 
-    invoke-interface {v5, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v2, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     :goto_2
-    invoke-interface {v5}, Ljava/util/List;->size()I
+    invoke-interface {v2}, Ljava/util/List;->size()I
 
-    move-result v1
+    move-result p1
 
-    const/16 v2, 0x19
+    const/16 v0, 0x19
 
-    if-le v1, v2, :cond_6
+    if-le p1, v0, :cond_6
 
-    const/4 v1, 0x0
+    const/4 p1, 0x0
 
-    invoke-interface {v5, v1}, Ljava/util/List;->remove(I)Ljava/lang/Object;
+    invoke-interface {v2, p1}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
     goto :goto_2
 
     :cond_6
-    sget-object v1, Lher/mod/HerAyuPro;->EDIT_HISTORY:Ljava/util/concurrent/ConcurrentHashMap;
+    sget-object p1, Lher/mod/HerAyuPro;->EDIT_HISTORY:Ljava/util/concurrent/ConcurrentHashMap;
 
-    move-wide v2, p3
+    invoke-static {p5, p6, p3, p4}, Lher/mod/HerAyuPro;->fallbackKey(JJ)Ljava/lang/String;
 
-    move-wide v6, p5
+    move-result-object p3
 
-    invoke-static {v6, v7, p3, p4}, Lher/mod/HerAyuPro;->fallbackKey(JJ)Ljava/lang/String;
+    invoke-virtual {p1, p3, v2}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v2
+    invoke-static {p0}, Lher/mod/HerAyuPro;->saveEditsLocked(Landroid/content/Context;)V
 
-    invoke-virtual {v1, v2, v5}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    invoke-static {v0}, Lher/mod/HerAyuPro;->saveEditsLocked(Landroid/content/Context;)V
-
-    monitor-exit v4
+    monitor-exit p2
 
     goto :goto_4
 
     :catchall_0
     move-exception v0
 
-    monitor-exit v4
+    move-object p0, v0
+
+    monitor-exit p2
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
     :try_start_2
-    throw v0
+    throw p0
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
@@ -5311,7 +5557,7 @@
 .end method
 
 .method public static showEditHistorySheet(Landroid/app/Activity;JJJLjava/lang/String;Ljava/lang/String;J)V
-    .locals 19
+    .locals 18
 
     move-object/from16 v0, p0
 
@@ -5323,20 +5569,20 @@
 
     if-eqz v0, :cond_b
 
-    invoke-virtual/range {p0 .. p0}, Landroid/app/Activity;->isFinishing()Z
+    invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
 
     move-result v5
 
     if-eqz v5, :cond_0
 
-    goto/16 :goto_5
+    goto/16 :goto_6
 
     :cond_0
-    invoke-static/range {p0 .. p0}, Lher/mod/HerTheme;->resolve(Landroid/content/Context;)Lher/mod/HerTheme;
+    invoke-static {v0}, Lher/mod/HerTheme;->resolve(Landroid/content/Context;)Lher/mod/HerTheme;
 
     move-result-object v5
 
-    invoke-virtual/range {p0 .. p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+    invoke-virtual {v0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v6
 
@@ -5376,7 +5622,7 @@
 
     if-eqz v1, :cond_1
 
-    invoke-virtual/range {p7 .. p7}, Ljava/lang/String;->isEmpty()Z
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v10
 
@@ -5391,7 +5637,7 @@
     :cond_1
     if-eqz v2, :cond_2
 
-    invoke-virtual/range {p8 .. p8}, Ljava/lang/String;->isEmpty()Z
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
 
@@ -5485,287 +5731,298 @@
 
     move-result v2
 
-    move-object/from16 v18, v9
+    move/from16 p7, v4
 
     invoke-static/range {v16 .. v16}, Ljava/lang/Math;->round(F)I
 
-    move-result v9
+    move-result v4
 
-    move-object/from16 v16, v1
+    move/from16 v16, v6
 
     invoke-static/range {v17 .. v17}, Ljava/lang/Math;->round(F)I
 
-    move-result v1
+    move-result v6
 
-    invoke-virtual {v7, v10, v2, v9, v1}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v7, v10, v2, v4, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    const/4 v1, 0x1
+    const/4 v2, 0x1
 
-    invoke-virtual {v7, v1}, Landroid/widget/LinearLayout;->setClickable(Z)V
+    invoke-virtual {v7, v2}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
     nop
 
-    iget v1, v5, Lher/mod/HerTheme;->surfaceElevated:I
+    iget v2, v5, Lher/mod/HerTheme;->surfaceElevated:I
 
     if-eqz v15, :cond_5
 
-    iget v2, v5, Lher/mod/HerTheme;->primaryContainer:I
+    iget v4, v5, Lher/mod/HerTheme;->primaryContainer:I
 
-    const/high16 v9, 0x3e800000    # 0.25f
+    const/high16 v6, 0x3e800000    # 0.25f
 
-    invoke-static {v1, v2, v9}, Lher/mod/HerTheme;->blend(IIF)I
+    invoke-static {v2, v4, v6}, Lher/mod/HerTheme;->blend(IIF)I
 
-    move-result v1
+    move-result v2
 
     :cond_5
-    iget v2, v5, Lher/mod/HerTheme;->primaryAccent:I
+    iget v4, v5, Lher/mod/HerTheme;->primaryAccent:I
 
-    iget v9, v5, Lher/mod/HerTheme;->strokeSubtle:I
+    iget v6, v5, Lher/mod/HerTheme;->strokeSubtle:I
 
     const/high16 v10, 0x41b00000    # 22.0f
 
-    mul-float/2addr v10, v6
+    mul-float v10, v10, v16
 
     const/high16 v17, 0x40c00000    # 6.0f
 
-    mul-float v17, v17, v6
+    mul-float v17, v17, v16
+
+    move/from16 p2, v2
+
+    move/from16 p3, v4
+
+    move/from16 p4, v6
 
     move-object/from16 p1, v7
 
-    move/from16 p2, v1
-
-    move/from16 p3, v2
-
-    move/from16 p4, v9
-
     move/from16 p5, v8
 
-    move/from16 p6, v11
-
-    move/from16 p7, v4
-
     move/from16 p8, v10
+
+    move/from16 p6, v11
 
     move/from16 p9, v17
 
     invoke-static/range {p1 .. p9}, Lher/mod/HerShapes;->applyExpressiveIslandRow(Landroid/view/View;IIIIIIFF)Landroid/graphics/drawable/Drawable;
 
-    new-instance v1, Landroid/widget/LinearLayout;
+    move-object/from16 v6, p1
 
-    invoke-direct {v1, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    move/from16 v2, p5
 
-    const/4 v2, 0x0
+    move/from16 v10, p6
 
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    move/from16 v4, p7
 
-    const/16 v2, 0x10
+    move/from16 v7, p9
 
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
+    new-instance v8, Landroid/widget/LinearLayout;
 
-    new-instance v2, Landroid/widget/TextView;
+    invoke-direct {v8, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    invoke-direct {v2, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    const/4 v11, 0x0
+
+    invoke-virtual {v8, v11}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    const/16 v11, 0x10
+
+    invoke-virtual {v8, v11}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    new-instance v11, Landroid/widget/TextView;
+
+    invoke-direct {v11, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     if-eqz v13, :cond_6
 
-    const-string v9, "\u041e\u0440\u0438\u0433\u0438\u043d\u0430\u043b"
+    const-string v13, "\u041e\u0440\u0438\u0433\u0438\u043d\u0430\u043b"
 
-    goto :goto_3
+    :goto_3
+    move/from16 p5, v2
+
+    goto :goto_4
 
     :cond_6
     if-eqz v15, :cond_7
 
-    const-string v9, "\u0410\u043a\u0442\u0443\u0430\u043b\u044c\u043d\u0430\u044f \u0432\u0435\u0440\u0441\u0438\u044f"
+    const-string v13, "\u0410\u043a\u0442\u0443\u0430\u043b\u044c\u043d\u0430\u044f \u0432\u0435\u0440\u0441\u0438\u044f"
 
     goto :goto_3
 
     :cond_7
-    new-instance v9, Ljava/lang/StringBuilder;
+    new-instance v13, Ljava/lang/StringBuilder;
 
-    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v13}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v10, "\u041f\u0440\u0430\u0432\u043a\u0430 #"
+    move/from16 p5, v2
 
-    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v2, "\u041f\u0440\u0430\u0432\u043a\u0430 #"
 
-    move-result-object v9
+    invoke-virtual {v13, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v9, v11}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    move-result-object v2
 
-    move-result-object v9
+    invoke-virtual {v2, v10}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v9}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v2
 
-    move-result-object v9
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    :goto_3
-    invoke-virtual {v2, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    move-result-object v13
 
-    const/high16 v9, 0x41380000    # 11.5f
+    :goto_4
+    invoke-virtual {v11, v13}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    invoke-virtual {v2, v9}, Landroid/widget/TextView;->setTextSize(F)V
+    const/high16 v2, 0x41380000    # 11.5f
+
+    invoke-virtual {v11, v2}, Landroid/widget/TextView;->setTextSize(F)V
 
     if-eqz v15, :cond_8
 
-    iget v9, v5, Lher/mod/HerTheme;->primaryAccent:I
+    iget v2, v5, Lher/mod/HerTheme;->primaryAccent:I
 
-    goto :goto_4
+    goto :goto_5
 
     :cond_8
-    iget v9, v5, Lher/mod/HerTheme;->textSecondary:I
+    iget v2, v5, Lher/mod/HerTheme;->textSecondary:I
 
-    :goto_4
-    invoke-virtual {v2, v9}, Landroid/widget/TextView;->setTextColor(I)V
+    :goto_5
+    invoke-virtual {v11, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    const-string v9, "sans-serif-medium"
+    const-string v2, "sans-serif-medium"
 
-    const/4 v10, 0x1
+    const/4 v13, 0x1
 
-    invoke-static {v9, v10}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+    invoke-static {v2, v13}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
-    move-result-object v9
+    move-result-object v2
 
-    invoke-virtual {v2, v9}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    invoke-virtual {v11, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v13, -0x2
+    const/4 v15, -0x2
 
-    const/4 v10, 0x0
+    move/from16 p9, v7
 
-    const/high16 v15, 0x3f800000    # 1.0f
+    const/4 v7, 0x0
 
-    invoke-direct {v9, v10, v13, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    const/high16 v13, 0x3f800000    # 1.0f
 
-    invoke-virtual {v1, v2, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-direct {v2, v7, v15, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v8, v11, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     new-instance v2, Landroid/widget/TextView;
 
     invoke-direct {v2, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    new-instance v9, Ljava/util/Date;
+    new-instance v7, Ljava/util/Date;
 
     move/from16 p1, v14
 
     iget-wide v13, v12, Lher/mod/HerAyuPro$EditRevision;->timeMs:J
 
-    invoke-direct {v9, v13, v14}, Ljava/util/Date;-><init>(J)V
+    invoke-direct {v7, v13, v14}, Ljava/util/Date;-><init>(J)V
 
-    invoke-virtual {v3, v9}, Ljava/text/SimpleDateFormat;->format(Ljava/util/Date;)Ljava/lang/String;
+    invoke-virtual {v3, v7}, Ljava/text/SimpleDateFormat;->format(Ljava/util/Date;)Ljava/lang/String;
 
-    move-result-object v9
+    move-result-object v7
 
-    invoke-virtual {v2, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    const/high16 v9, 0x41300000    # 11.0f
+    const/high16 v7, 0x41300000    # 11.0f
 
-    invoke-virtual {v2, v9}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setTextSize(F)V
 
-    iget v9, v5, Lher/mod/HerTheme;->textSecondary:I
+    iget v7, v5, Lher/mod/HerTheme;->textSecondary:I
 
-    invoke-virtual {v2, v9}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setTextColor(I)V
 
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v8, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    invoke-virtual {v7, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v6, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    new-instance v1, Landroid/widget/TextView;
+    new-instance v2, Landroid/widget/TextView;
 
-    invoke-direct {v1, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v2, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    iget-object v2, v12, Lher/mod/HerAyuPro$EditRevision;->text:Ljava/lang/String;
+    iget-object v7, v12, Lher/mod/HerAyuPro$EditRevision;->text:Ljava/lang/String;
 
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget v2, v5, Lher/mod/HerTheme;->textPrimary:I
+    iget v7, v5, Lher/mod/HerTheme;->textPrimary:I
 
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setTextColor(I)V
 
-    const/high16 v2, 0x41680000    # 14.5f
+    const/high16 v7, 0x41680000    # 14.5f
 
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setTextSize(F)V
 
-    invoke-static/range {v17 .. v17}, Ljava/lang/Math;->round(F)I
+    invoke-static/range {p9 .. p9}, Ljava/lang/Math;->round(F)I
 
-    move-result v2
+    move-result v7
 
-    const/4 v9, 0x0
+    const/4 v11, 0x0
 
-    invoke-virtual {v1, v9, v2, v9, v9}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v2, v11, v7, v11, v11}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    invoke-virtual {v7, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v6, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    new-instance v1, Lher/mod/HerAyuPro$5;
+    new-instance v2, Lher/mod/HerAyuPro$5;
 
-    invoke-direct {v1, v0, v12}, Lher/mod/HerAyuPro$5;-><init>(Landroid/app/Activity;Lher/mod/HerAyuPro$EditRevision;)V
+    invoke-direct {v2, v0, v12}, Lher/mod/HerAyuPro$5;-><init>(Landroid/app/Activity;Lher/mod/HerAyuPro$EditRevision;)V
 
-    invoke-virtual {v7, v1}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v6, v2}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v2, -0x1
+    const/4 v7, -0x1
 
-    const/4 v10, -0x2
+    invoke-direct {v2, v7, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-direct {v1, v2, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    move/from16 v7, p1
 
-    move/from16 v2, p1
+    if-ge v10, v7, :cond_9
 
-    if-ge v11, v2, :cond_9
+    const/high16 v7, 0x40200000    # 2.5f
 
-    const/high16 v2, 0x40200000    # 2.5f
+    mul-float v7, v7, v16
 
-    mul-float/2addr v2, v6
+    invoke-static {v7}, Ljava/lang/Math;->round(F)I
 
-    invoke-static {v2}, Ljava/lang/Math;->round(F)I
+    move-result v7
 
-    move-result v2
-
-    iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+    iput v7, v2, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
     :cond_9
-    move-object/from16 v2, v16
+    invoke-virtual {v1, v6, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-virtual {v2, v7, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    add-int/lit8 v2, v10, 0x1
 
-    add-int/lit8 v11, v11, 0x1
+    move/from16 v8, p5
 
-    move-object v1, v2
+    move v11, v2
 
-    move v7, v15
-
-    move-object/from16 v9, v18
+    move/from16 v6, v16
 
     const/4 v2, 0x1
+
+    const/high16 v7, 0x3f800000    # 1.0f
 
     goto/16 :goto_0
 
     :cond_a
-    move-object v2, v1
+    new-instance v2, Ljava/lang/StringBuilder;
 
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
     const-string v3, "\u0412\u0435\u0440\u0441\u0438\u0439 \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u043e: "
 
-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v1
+    move-result-object v2
 
-    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    move-result-object v1
+    move-result-object v2
 
     const-string v3, " \u00b7 \u043d\u0430\u0436\u043c\u0438\u0442\u0435 \u043d\u0430 \u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0443, \u0447\u0442\u043e\u0431\u044b \u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c"
 
-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v1
+    move-result-object v2
 
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -5777,28 +6034,30 @@
 
     const/4 v8, 0x0
 
-    move-object/from16 p1, v5
+    move-object/from16 p1, v0
 
-    move-object/from16 p2, v6
-
-    move-object/from16 p3, v1
+    move-object/from16 p5, v1
 
     move-object/from16 p4, v2
 
-    move-object/from16 p5, v7
+    move-object/from16 p8, v3
 
-    move-object/from16 p6, v8
+    move-object/from16 p9, v4
 
-    move-object/from16 p7, v3
+    move-object/from16 p2, v5
 
-    move-object/from16 p8, v4
+    move-object/from16 p3, v6
 
-    invoke-static/range {p0 .. p8}, Lher/mod/HerSheet;->showBottomSheet(Landroid/content/Context;Lher/mod/HerTheme;Ljava/lang/String;Ljava/lang/String;Landroid/view/View;Ljava/lang/String;Landroid/view/View$OnClickListener;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/app/Dialog;
+    move-object/from16 p6, v7
+
+    move-object/from16 p7, v8
+
+    invoke-static/range {p1 .. p9}, Lher/mod/HerSheet;->showBottomSheet(Landroid/content/Context;Lher/mod/HerTheme;Ljava/lang/String;Ljava/lang/String;Landroid/view/View;Ljava/lang/String;Landroid/view/View$OnClickListener;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/app/Dialog;
 
     return-void
 
     :cond_b
-    :goto_5
+    :goto_6
     return-void
 .end method
 

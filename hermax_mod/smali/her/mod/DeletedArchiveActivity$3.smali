@@ -26,17 +26,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/DeletedArchiveActivity;Ljava/lang/String;)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010,
-            0x1010
-        }
-        names = {
-            null,
-            null
-        }
-    .end annotation
-
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -61,7 +50,7 @@
 
     iget-object v1, p0, Lher/mod/DeletedArchiveActivity$3;->this$0:Lher/mod/DeletedArchiveActivity;
 
-    invoke-static {v1}, Lher/mod/DeletedArchiveActivity;->access$100(Lher/mod/DeletedArchiveActivity;)Ljava/lang/String;
+    invoke-static {v1}, Lher/mod/DeletedArchiveActivity;->-$$Nest$fgetfilter(Lher/mod/DeletedArchiveActivity;)Ljava/lang/String;
 
     move-result-object v1
 
@@ -82,19 +71,19 @@
 
     iget-object v0, p0, Lher/mod/DeletedArchiveActivity$3;->val$key:Ljava/lang/String;
 
-    invoke-static {p1, v0}, Lher/mod/DeletedArchiveActivity;->access$102(Lher/mod/DeletedArchiveActivity;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p1, v0}, Lher/mod/DeletedArchiveActivity;->-$$Nest$fputfilter(Lher/mod/DeletedArchiveActivity;Ljava/lang/String;)V
 
     iget-object p1, p0, Lher/mod/DeletedArchiveActivity$3;->this$0:Lher/mod/DeletedArchiveActivity;
 
-    invoke-static {p1}, Lher/mod/DeletedArchiveActivity;->access$200(Lher/mod/DeletedArchiveActivity;)V
+    invoke-static {p1}, Lher/mod/DeletedArchiveActivity;->-$$Nest$mrenderFilters(Lher/mod/DeletedArchiveActivity;)V
 
     iget-object p1, p0, Lher/mod/DeletedArchiveActivity$3;->this$0:Lher/mod/DeletedArchiveActivity;
 
-    invoke-static {p1}, Lher/mod/DeletedArchiveActivity;->access$300(Lher/mod/DeletedArchiveActivity;)V
+    invoke-static {p1}, Lher/mod/DeletedArchiveActivity;->-$$Nest$mrenderList(Lher/mod/DeletedArchiveActivity;)V
 
     iget-object p1, p0, Lher/mod/DeletedArchiveActivity$3;->this$0:Lher/mod/DeletedArchiveActivity;
 
-    invoke-static {p1}, Lher/mod/DeletedArchiveActivity;->access$400(Lher/mod/DeletedArchiveActivity;)Landroid/widget/LinearLayout;
+    invoke-static {p1}, Lher/mod/DeletedArchiveActivity;->-$$Nest$fgetlistHost(Lher/mod/DeletedArchiveActivity;)Landroid/widget/LinearLayout;
 
     move-result-object p1
 

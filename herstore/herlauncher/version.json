@@ -1,11 +1,11 @@
 {
-  "version": "1.5.0",
+  "version": "1.7.0",
   "baseVersion": "Android 13",
   "publishedAt": "2026-12-22",
-  "sizeMb": "2.09 МБ",
+  "sizeMb": "2.20 МБ",
   "url": "https://herstore.pages.dev/download/HerLauncher.apk",
   "apkUrl": "https://herstore.pages.dev/download/HerLauncher.apk",
   "repoUrl": "https://github.com/10dlz/HerLauncher",
-  "sha256": "416d2675bc71e0f22dabff4089ed473fa28fc0bb4fb32d878943fa8cfc9219f9",
-  "notes": "HerLauncher 1.5.0: Жидкое стекло 3.0 (режим «Два стекла» с оптическим преломлением обоев и хроматической дисперсией RGB, слияние капель, обновлённый ИИ Котик HerMax, размытый Drawer и сегментированные настройки Material 3 Expressive + форма значков «Лепесток»)."
+  "sha256": "c5daf61fbe84e02c4873601a21c78170c642ae3d77288bea3bfff009b64b7dc0",
+  "notes": "HerLauncher 1.7.0: крупные папки 2×2 с запуском в 1 тап, стеклянные виджеты (Погода, Медиаплеер, Быстрые тумблеры), 3D-эффекты перелистывания страниц, настройка двойного касания, поиск со связкой «Спросить HerAi» и команды HerAi (таймер, будильник, смена темы)."
 }

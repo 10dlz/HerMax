@@ -26,17 +26,6 @@
 # direct methods
 .method constructor <init>(Lher/mod/HerAddonsStore$4;Z)V
     .locals 0
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010,
-            0x1010
-        }
-        names = {
-            null,
-            null
-        }
-    .end annotation
-
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -55,7 +44,7 @@
 
 # virtual methods
 .method public run()V
-    .locals 3
+    .locals 4
 
     iget-object v0, p0, Lher/mod/HerAddonsStore$4$1;->this$0:Lher/mod/HerAddonsStore$4;
 
@@ -91,23 +80,23 @@
 
     if-eqz v1, :cond_1
 
-    new-instance v1, Ljava/lang/StringBuilder;
+    iget-object v1, p0, Lher/mod/HerAddonsStore$4$1;->this$0:Lher/mod/HerAddonsStore$4;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    iget-object v1, v1, Lher/mod/HerAddonsStore$4;->val$item:Lher/mod/HerAddonsStore$AddonEntry;
 
-    const-string v2, "\u0428\u0440\u0438\u0444\u0442 "
+    iget-object v1, v1, Lher/mod/HerAddonsStore$AddonEntry;->title:Ljava/lang/String;
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    new-instance v2, Ljava/lang/StringBuilder;
 
-    move-result-object v1
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    iget-object v2, p0, Lher/mod/HerAddonsStore$4$1;->this$0:Lher/mod/HerAddonsStore$4;
+    const-string v3, "\u0428\u0440\u0438\u0444\u0442 "
 
-    iget-object v2, v2, Lher/mod/HerAddonsStore$4;->val$item:Lher/mod/HerAddonsStore$AddonEntry;
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v2, v2, Lher/mod/HerAddonsStore$AddonEntry;->title:Ljava/lang/String;
+    move-result-object v2
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v1
 
