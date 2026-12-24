@@ -12,7 +12,7 @@ INDEX_PATH = HERSTORE / "index.html"
 SITEMAP_PATH = HERSTORE / "sitemap.xml"
 BASE_URL = "https://herstore.fun"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "42"
+ASSET_VER = "45"
 
 SEO_META = {
     "hermax": {
@@ -81,12 +81,12 @@ SEO_META = {
         ],
     },
     "herlauncher": {
-        "title": "Скачать HerLauncher 1.7.0 APK — Pixel лаунчер Liquid Glass + HerAi | HerStore",
-        "h1": "HerLauncher 1.7.0 — скачать APK",
-        "meta_desc": "Скачать HerLauncher 1.7.0 APK (2.20 МБ) для Android 8.0+: Pixel-лаунчер Apple Liquid Glass (AGSL), крупные папки 2×2, стеклянные виджеты (Погода, Медиаплеер, Тумблеры), 3D-переходы 120 Гц и HerAi с голосом Gemini.",
-        "keywords": "HerLauncher, скачать HerLauncher, HerLauncher 1.7.0, Pixel лаунчер APK, Liquid Glass лаунчер Android, Material You лаунчер, HerAi, com.herlauncher.app, dlz10",
+        "title": "Скачать HerLauncher 1.7.1 APK — Pixel лаунчер Liquid Glass + HerAi | HerStore",
+        "h1": "HerLauncher 1.7.1 — скачать APK",
+        "meta_desc": "Скачать HerLauncher 1.7.1 APK (2.20 МБ) для Android 8.0+: исправлен Drag-and-Drop по страницам и ячейкам с сохранением раскладки, Apple Liquid Glass (AGSL), крупные папки 2×2, стеклянные виджеты, 3D-переходы и HerAi с голосом Gemini.",
+        "keywords": "HerLauncher, скачать HerLauncher, HerLauncher 1.7.1, Pixel лаунчер APK, Liquid Glass лаунчер Android, Material You лаунчер, HerAi, com.herlauncher.app, dlz10",
         "category_schema": "UtilitiesApplication",
-        "lead": "Лёгкий Pixel-лаунчер Apple Liquid Glass + Material 3 Expressive (2.20 МБ): перетаскиваемый док с преломлением и физикой капель, крупные папки 2×2 с запуском в 1 тап, стеклянные виджеты, 3D-перелистывание 120 Гц и HerAi (котик HerMax) с реальным голосом Gemini.",
+        "lead": "Лёгкий Pixel-лаунчер Apple Liquid Glass + Material 3 Expressive (2.20 МБ): стабильный Drag-and-Drop по страницам и ячейкам, перетаскиваемый док с преломлением, крупные папки 2×2, стеклянные виджеты, 3D-перелистывание 120 Гц и HerAi (котик HerMax) с реальным голосом Gemini.",
         "faq": [
             ("Как сделать HerLauncher основным рабочим столом?", "Откройте настройки лаунчера и нажмите на верхний баннер «Завершите настройку», чтобы выбрать HerLauncher по умолчанию."),
             ("Как сделать большую папку 2×2 или включить 3D Куб?", "Удерживайте папку на рабочем столе и выберите «Большая папка 2×2». Эффекты перелистывания страниц (3D Куб, Карусель, Карточки, Глубина) настраиваются в Настройки → Анимации."),
@@ -269,9 +269,12 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
         }}
         var seed = localStorage.getItem("herstore_seed");
         var mode = localStorage.getItem("herstore_mode");
+        var surf = localStorage.getItem("herstore_surface");
+        if (surf !== "glass" && surf !== "md3") surf = "glass";
         if (!mode && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) mode = "dark";
         if (seed) d.setAttribute("data-seed", seed);
         if (mode) d.setAttribute("data-mode", mode);
+        d.setAttribute("data-surface", surf);
       }} catch (e) {{}}
     }})();
   </script>
@@ -302,7 +305,7 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
     .screens-row {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }}
     .screens-row img {{ width: 100%; height: auto; display: block; border-radius: 16px; }}
     .sha-row {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 8px; }}
-    .sha-code {{ font-family: 'JetBrains Mono', monospace; font-size: 12px; overflow-wrap: anywhere; }}
+    .sha-code {{ font-family: 'JetBrains Mono', monospace; font-size: 12px; overflow-wrap: anywhere; word-break: break-all; white-space: normal; max-width: 100%; min-width: 0; }}
   </style>
   <script type="application/ld+json">{json.dumps(schema_app, ensure_ascii=False)}</script>
   <script type="application/ld+json">{json.dumps(schema_bc, ensure_ascii=False)}</script>
@@ -327,6 +330,10 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
         <a href="../herlauncher/"{' aria-current="page"' if aid == 'herlauncher' else ''}>HerLauncher</a>
       </nav>
       <div class="bar-actions">
+        <div id="surfaceSwitch" class="surface-switch" role="group" aria-label="Стиль оформления: Liquid Glass или Material You">
+          <button type="button" class="surface-opt is-active" data-surface-opt="glass" aria-pressed="true" title="Liquid Glass"><span class="ss-full">Liquid Glass</span><span class="ss-short">Glass</span></button>
+          <button type="button" class="surface-opt" data-surface-opt="md3" aria-pressed="false" title="Material You"><span class="ss-full">Material You</span><span class="ss-short">MD3</span></button>
+        </div>
         <button id="modeBtn" class="icon-btn" type="button" aria-label="Переключить тему">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2" /></svg>
         </button>
@@ -437,6 +444,7 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
       }}
     }})();
   </script>
+  <script src="../surface.js?v={ASSET_VER}"></script>
 </body>
 </html>
 """
@@ -598,7 +606,7 @@ def main() -> None:
         idx_text = idx_text.replace(f'<a href="#app={aid}">{a["name"]}</a>', f'<a href="{aid}/">{a["name"]}</a>')
 
     # Bump ONLY local CSS/JS ?v= query strings (never clobber .apk?v=270r2!)
-    idx_text = re.sub(r'((?:styles|storefront)\.css|(?:ui|messages|account-tools|app)\.js)\?v=\d+', rf'\1?v={ASSET_VER}', idx_text)
+    idx_text = re.sub(r'((?:styles|storefront)\.css|(?:surface|ui|messages|account-tools|app)\.js)\?v=\d+', rf'\1?v={ASSET_VER}', idx_text)
 
     # Remove unused eager Turnstile script from landing page head/body to improve Core Web Vitals
     idx_text = idx_text.replace('  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>\n', '')

@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Скачать HerLauncher 1.7.0 APK — Pixel лаунчер Liquid Glass + HerAi | HerStore</title>
-  <meta name="description" content="Скачать HerLauncher 1.7.0 APK (2.20 МБ) для Android 8.0+: Pixel-лаунчер Apple Liquid Glass (AGSL), крупные папки 2×2, стеклянные виджеты (Погода, Медиаплеер, Тумблеры), 3D-переходы 120 Гц и HerAi с голосом Gemini." />
-  <meta name="keywords" content="HerLauncher, скачать HerLauncher, HerLauncher 1.7.0, Pixel лаунчер APK, Liquid Glass лаунчер Android, Material You лаунчер, HerAi, com.herlauncher.app, dlz10" />
+  <title>Скачать HerLauncher 1.7.1 APK — Pixel лаунчер Liquid Glass + HerAi | HerStore</title>
+  <meta name="description" content="Скачать HerLauncher 1.7.1 APK (2.20 МБ) для Android 8.0+: исправлен Drag-and-Drop по страницам и ячейкам с сохранением раскладки, Apple Liquid Glass (AGSL), крупные папки 2×2, стеклянные виджеты, 3D-переходы и HerAi с голосом Gemini." />
+  <meta name="keywords" content="HerLauncher, скачать HerLauncher, HerLauncher 1.7.1, Pixel лаунчер APK, Liquid Glass лаунчер Android, Material You лаунчер, HerAi, com.herlauncher.app, dlz10" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://herstore.fun/herlauncher/" />
   <meta property="og:site_name" content="HerStore" />
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://herstore.fun/herlauncher/" />
-  <meta property="og:title" content="Скачать HerLauncher 1.7.0 APK — Pixel лаунчер Liquid Glass + HerAi | HerStore" />
-  <meta property="og:description" content="Скачать HerLauncher 1.7.0 APK (2.20 МБ) для Android 8.0+: Pixel-лаунчер Apple Liquid Glass (AGSL), крупные папки 2×2, стеклянные виджеты (Погода, Медиаплеер, Тумблеры), 3D-переходы 120 Гц и HerAi с голосом Gemini." />
+  <meta property="og:title" content="Скачать HerLauncher 1.7.1 APK — Pixel лаунчер Liquid Glass + HerAi | HerStore" />
+  <meta property="og:description" content="Скачать HerLauncher 1.7.1 APK (2.20 МБ) для Android 8.0+: исправлен Drag-and-Drop по страницам и ячейкам с сохранением раскладки, Apple Liquid Glass (AGSL), крупные папки 2×2, стеклянные виджеты, 3D-переходы и HerAi с голосом Gemini." />
   <meta property="og:image" content="https://herstore.fun/assets/og_herstore.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Скачать HerLauncher 1.7.0 APK — Pixel лаунчер Liquid Glass + HerAi | HerStore" />
-  <meta name="twitter:description" content="Скачать HerLauncher 1.7.0 APK (2.20 МБ) для Android 8.0+: Pixel-лаунчер Apple Liquid Glass (AGSL), крупные папки 2×2, стеклянные виджеты (Погода, Медиаплеер, Тумблеры), 3D-переходы 120 Гц и HerAi с голосом Gemini." />
+  <meta name="twitter:title" content="Скачать HerLauncher 1.7.1 APK — Pixel лаунчер Liquid Glass + HerAi | HerStore" />
+  <meta name="twitter:description" content="Скачать HerLauncher 1.7.1 APK (2.20 МБ) для Android 8.0+: исправлен Drag-and-Drop по страницам и ячейкам с сохранением раскладки, Apple Liquid Glass (AGSL), крупные папки 2×2, стеклянные виджеты, 3D-переходы и HerAi с голосом Gemini." />
   <meta name="twitter:image" content="https://herstore.fun/assets/og_herstore.png" />
   <meta name="theme-color" content="#F7F2FA" />
   <meta name="color-scheme" content="light dark" />
@@ -38,17 +38,20 @@
         }
         var seed = localStorage.getItem("herstore_seed");
         var mode = localStorage.getItem("herstore_mode");
+        var surf = localStorage.getItem("herstore_surface");
+        if (surf !== "glass" && surf !== "md3") surf = "glass";
         if (!mode && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) mode = "dark";
         if (seed) d.setAttribute("data-seed", seed);
         if (mode) d.setAttribute("data-mode", mode);
+        d.setAttribute("data-surface", surf);
       } catch (e) {}
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400..800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=42" />
-  <link rel="stylesheet" href="../storefront.css?v=42" />
+  <link rel="stylesheet" href="../styles.css?v=45" />
+  <link rel="stylesheet" href="../storefront.css?v=45" />
   <style>
     .seo-main { padding-block: 28px 64px; max-width: 980px; }
     .seo-crumb { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--md-ink-muted); margin-bottom: 18px; }
@@ -71,9 +74,9 @@
     .screens-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
     .screens-row img { width: 100%; height: auto; display: block; border-radius: 16px; }
     .sha-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 8px; }
-    .sha-code { font-family: 'JetBrains Mono', monospace; font-size: 12px; overflow-wrap: anywhere; }
+    .sha-code { font-family: 'JetBrains Mono', monospace; font-size: 12px; overflow-wrap: anywhere; word-break: break-all; white-space: normal; max-width: 100%; min-width: 0; }
   </style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "HerLauncher", "operatingSystem": "Android 8.0+", "applicationCategory": "UtilitiesApplication", "softwareVersion": "1.7.0", "fileSize": "2.20 МБ", "datePublished": "2026-12-22", "description": "Лаунчер Apple Liquid Glass + Material 3 Expressive: перетаскиваемый док с преломлением и слиянием капель, крупные папки 2×2, стеклянные виджеты, 3D-переходы страниц и HerAi (котик HerMax) с реальным голосом Gemini.", "url": "https://herstore.fun/herlauncher/", "downloadUrl": "https://herstore.fun/download/HerLauncher.apk", "author": {"@type": "Person", "name": "dlz10", "url": "https://github.com/10dlz"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "HerLauncher", "operatingSystem": "Android 8.0+", "applicationCategory": "UtilitiesApplication", "softwareVersion": "1.7.1", "fileSize": "2.20 МБ", "datePublished": "2026-12-23", "description": "Лаунчер Apple Liquid Glass + Material 3 Expressive: стабильный Drag-and-Drop по страницам и ячейкам, перетаскиваемый док с преломлением, крупные папки 2×2, стеклянные виджеты, 3D-переходы и HerAi (котик HerMax) с голосом Gemini.", "url": "https://herstore.fun/herlauncher/", "downloadUrl": "https://herstore.fun/download/HerLauncher.apk", "author": {"@type": "Person", "name": "dlz10", "url": "https://github.com/10dlz"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "HerStore", "item": "https://herstore.fun/"}, {"@type": "ListItem", "position": 2, "name": "HerLauncher", "item": "https://herstore.fun/herlauncher/"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как сделать HerLauncher основным рабочим столом?", "acceptedAnswer": {"@type": "Answer", "text": "Откройте настройки лаунчера и нажмите на верхний баннер «Завершите настройку», чтобы выбрать HerLauncher по умолчанию."}}, {"@type": "Question", "name": "Как сделать большую папку 2×2 или включить 3D Куб?", "acceptedAnswer": {"@type": "Answer", "text": "Удерживайте папку на рабочем столе и выберите «Большая папка 2×2». Эффекты перелистывания страниц (3D Куб, Карусель, Карточки, Глубина) настраиваются в Настройки → Анимации."}}, {"@type": "Question", "name": "Как работает голосовой ассистент HerAi?", "acceptedAnswer": {"@type": "Answer", "text": "Нажмите на котика HerMax или микрофон в доке. Встроенный пробный режим (150 запросов) и озвучка голосами Gemini TTS работают сразу без ключа; при желании можно вставить свой API-ключ в Настройки → HerAi."}}]}</script>
 </head>
@@ -96,6 +99,10 @@
         <a href="../herlauncher/" aria-current="page">HerLauncher</a>
       </nav>
       <div class="bar-actions">
+        <div id="surfaceSwitch" class="surface-switch" role="group" aria-label="Стиль оформления: Liquid Glass или Material You">
+          <button type="button" class="surface-opt is-active" data-surface-opt="glass" aria-pressed="true" title="Liquid Glass"><span class="ss-full">Liquid Glass</span><span class="ss-short">Glass</span></button>
+          <button type="button" class="surface-opt" data-surface-opt="md3" aria-pressed="false" title="Material You"><span class="ss-full">Material You</span><span class="ss-short">MD3</span></button>
+        </div>
         <button id="modeBtn" class="icon-btn" type="button" aria-label="Переключить тему">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2" /></svg>
         </button>
@@ -115,8 +122,8 @@
       <div class="seo-head">
         <img src="../assets/icons/icon_herlauncher.svg" alt="HerLauncher" width="72" height="72" />
         <div>
-          <h1>HerLauncher 1.7.0 — скачать APK</h1>
-          <p class="seo-lead">Лёгкий Pixel-лаунчер Apple Liquid Glass + Material 3 Expressive (2.20 МБ): перетаскиваемый док с преломлением и физикой капель, крупные папки 2×2 с запуском в 1 тап, стеклянные виджеты, 3D-перелистывание 120 Гц и HerAi (котик HerMax) с реальным голосом Gemini.</p>
+          <h1>HerLauncher 1.7.1 — скачать APK</h1>
+          <p class="seo-lead">Лёгкий Pixel-лаунчер Apple Liquid Glass + Material 3 Expressive (2.20 МБ): стабильный Drag-and-Drop по страницам и ячейкам, перетаскиваемый док с преломлением, крупные папки 2×2, стеклянные виджеты, 3D-перелистывание 120 Гц и HerAi (котик HerMax) с реальным голосом Gemini.</p>
         </div>
       </div>
       <div class="seo-actions">
@@ -124,19 +131,19 @@
         
         <a class="m3-btn m3-btn-tonal" href="../#app=herlauncher">Открыть отзывы в каталоге</a>
         
-        <a class="m3-btn m3-btn-tonal" href="https://github.com/10dlz/HerLauncher/releases/download/v1.7.0/HerLauncher.apk" target="_blank" rel="noopener noreferrer">Зеркало GitHub</a>
+        <a class="m3-btn m3-btn-tonal" href="https://github.com/10dlz/HerLauncher/releases/download/v1.7.1/HerLauncher.apk" target="_blank" rel="noopener noreferrer">Зеркало GitHub</a>
         <a class="m3-btn m3-btn-outlined" href="https://github.com/10dlz/HerLauncher" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a class="m3-btn m3-btn-outlined" href="https://t.me/HerLauncher" target="_blank" rel="noopener noreferrer">Канал @HerLauncher</a>
       </div>
     </section>
 
     <section class="seo-stats" aria-label="Характеристики сборки">
-      <div class="surface-card stat-card"><span class="stat-label">Версия</span><strong class="stat-val">v1.7.0</strong></div>
+      <div class="surface-card stat-card"><span class="stat-label">Версия</span><strong class="stat-val">v1.7.1</strong></div>
 <div class="surface-card stat-card"><span class="stat-label">База</span><strong class="stat-val">Pixel Style · Android 13</strong></div>
 <div class="surface-card stat-card"><span class="stat-label">Пакет</span><strong class="stat-val">com.herlauncher.app</strong></div>
 <div class="surface-card stat-card"><span class="stat-label">Размер</span><strong class="stat-val">2.20 МБ</strong></div>
 <div class="surface-card stat-card"><span class="stat-label">Система</span><strong class="stat-val">Android 8.0+</strong></div>
-<div class="surface-card stat-card"><span class="stat-label">Обновлено</span><strong class="stat-val">2026-12-22</strong></div>
+<div class="surface-card stat-card"><span class="stat-label">Обновлено</span><strong class="stat-val">2026-12-23</strong></div>
     </section>
 
     <section class="seo-section">
@@ -148,9 +155,9 @@
     
     <section class="seo-section">
       <h2>История изменений</h2>
-      <div class="seo-stack"><article class="surface-card"><h3>v1.7.0 <span class="badge-pill">2026-12-22</span></h3><ul class="plain-list"><li>Крупные папки 2×2 на рабочем столе (долгое нажатие на папку → «Большая папка 2×2»): запуск первых 3 приложений в 1 тап прямо с рабочего стола + мини-кластер остальных значков</li><li>3 новых встроенных виджета Liquid Glass: Погода (с городом и быстрым обновлением), Медиаплеер (обложка трека, пауза и переключение) и Быстрые тумблеры (Фонарик, Интернет, Bluetooth, Громкость)</li><li>5 эффектов перелистывания страниц рабочего стола 120 Гц: Обычный, Глубина, 3D Куб, Карусель и Карточки (в Настройки → Анимации)</li><li>Настройка действия по двойному касанию экрана (Блокировка, Открыть HerAi, Поиск, Шторка или Откл.), связка универсального поиска с «Спросить HerAi» и Play Маркетом, плюс новые единицы в конвертере</li><li>Новые команды HerAi: установка таймера, будильника, переключение светлой/тёмной темы и открытие «Обои и стиль» + быстрый резервный каскад Gemini без простоев</li></ul></article>
-<article class="surface-card"><h3>v1.6.0 <span class="badge-pill">2026-12-22</span></h3><ul class="plain-list"><li>Настоящая озвучка HerAi через нейросеть Google Gemini 2.5 Flash TTS (/api/tts, 24 кГц WAV) вместо системного робота Android TTS</li><li>6 фирменных голосов Gemini (Kore, Aoede, Zephyr, Puck, Charon, Fenrir) с прослушиванием прямо в Настройки → HerAi, кэшем повторов и регулировкой скорости 0.85×–1.4×</li><li>Чистый минималистичный UI без громоздких плавающих плееров, выбор режима озвучки (На голос / Всегда / Вручную) и чистка Markdown перед озвучкой</li></ul></article>
-<article class="surface-card"><h3>v1.5.8 <span class="badge-pill">2026-12-22</span></h3><ul class="plain-list"><li>Ребрендинг ИИ-ассистента в HerAi (с маскотом-котиком HerMax) на сервере и в интерфейсе лаунчера</li><li>Обучение HerAi реальным настройкам всех 6 приложений экосистемы Her (HerLauncher, HerMax, HerGram, HerTok, HerTube, HerStore): точные пути меню, названия тумблеров, форматы кодов и советы без заглушек</li><li>Флагманская модель GPT-OSS 120B (150 бесплатных запросов), умное копирование готового фрагмента/кода в 1 тап, шторка выбора фрагментов, чистый голосовой ввод без дублей и защита выхода в 2 нажатия</li><li>Интерактивный Liquid Glass док: перетаскивание панели и кнопки поиска пальцем с пружиной, слияние капель и перетекающая стеклянная капля под активной вкладкой</li></ul></article></div>
+      <div class="seo-stack"><article class="surface-card"><h3>v1.7.1 <span class="badge-pill">2026-12-23</span></h3><ul class="plain-list"><li>Полностью исправлено перетаскивание значков, папок и виджетов на главном экране: обновлены колбэки жестов и корневое окно-независимое отслеживание пальца (больше не сбрасывает иконку обратно)</li><li>Исправлен перенос приложений на соседние и новые страницы рабочего стола: автоперелистывание у края экрана (52 dp) не сбрасывает таймер при движении пальца, а выгрузка страницы HorizontalPager не прерывает drag</li><li>Надёжное сохранение раскладки после перезапуска: синхронное обновление памяти в HomeLayoutReducer и сериализованная запись на диск с fsync (Mutex + NonCancellable)</li></ul></article>
+<article class="surface-card"><h3>v1.7.0 <span class="badge-pill">2026-12-22</span></h3><ul class="plain-list"><li>Крупные папки 2×2 на рабочем столе (долгое нажатие на папку → «Большая папка 2×2»): запуск первых 3 приложений в 1 тап прямо с рабочего стола + мини-кластер остальных значков</li><li>3 новых встроенных виджета Liquid Glass: Погода (с городом и быстрым обновлением), Медиаплеер (обложка трека, пауза и переключение) и Быстрые тумблеры (Фонарик, Интернет, Bluetooth, Громкость)</li><li>5 эффектов перелистывания страниц рабочего стола 120 Гц: Обычный, Глубина, 3D Куб, Карусель и Карточки (в Настройки → Анимации)</li><li>Настройка действия по двойному касанию экрана (Блокировка, Открыть HerAi, Поиск, Шторка или Откл.), связка универсального поиска с «Спросить HerAi» и Play Маркетом, плюс новые единицы в конвертере</li><li>Новые команды HerAi: установка таймера, будильника, переключение светлой/тёмной темы и открытие «Обои и стиль» + быстрый резервный каскад Gemini без простоев</li></ul></article>
+<article class="surface-card"><h3>v1.6.0 <span class="badge-pill">2026-12-22</span></h3><ul class="plain-list"><li>Настоящая озвучка HerAi через нейросеть Google Gemini 2.5 Flash TTS (/api/tts, 24 кГц WAV) вместо системного робота Android TTS</li><li>6 фирменных голосов Gemini (Kore, Aoede, Zephyr, Puck, Charon, Fenrir) с прослушиванием прямо в Настройки → HerAi, кэшем повторов и регулировкой скорости 0.85×–1.4×</li><li>Чистый минималистичный UI без громоздких плавающих плееров, выбор режима озвучки (На голос / Всегда / Вручную) и чистка Markdown перед озвучкой</li></ul></article></div>
     </section>
 
     <section class="seo-section">
@@ -166,7 +173,7 @@
       <h2>Контрольная сумма SHA-256</h2>
       <div class="surface-card">
         <div class="sha-row">
-          <code id="shaVal" class="sha-code">c5daf61fbe84e02c4873601a21c78170c642ae3d77288bea3bfff009b64b7dc0</code>
+          <code id="shaVal" class="sha-code">8359cbfedd351276f564361747213a0f675ec32c57db88e0e101caf7b3ab5078</code>
           <button id="copyShaBtn" class="m3-btn m3-btn-tonal" type="button">Копировать SHA-256</button>
         </div>
       </div>
@@ -223,5 +230,6 @@
       }
     })();
   </script>
+  <script src="../surface.js?v=45"></script>
 </body>
 </html>

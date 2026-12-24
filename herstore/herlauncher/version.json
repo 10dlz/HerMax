@@ -1,11 +1,11 @@
 {
-  "version": "1.7.0",
+  "version": "1.7.1",
   "baseVersion": "Android 13",
-  "publishedAt": "2026-12-22",
+  "publishedAt": "2026-12-23",
   "sizeMb": "2.20 МБ",
-  "url": "https://herstore.pages.dev/download/HerLauncher.apk",
-  "apkUrl": "https://herstore.pages.dev/download/HerLauncher.apk",
+  "url": "https://herstore.fun/download/HerLauncher.apk",
+  "apkUrl": "https://herstore.fun/download/HerLauncher.apk",
   "repoUrl": "https://github.com/10dlz/HerLauncher",
-  "sha256": "c5daf61fbe84e02c4873601a21c78170c642ae3d77288bea3bfff009b64b7dc0",
-  "notes": "HerLauncher 1.7.0: крупные папки 2×2 с запуском в 1 тап, стеклянные виджеты (Погода, Медиаплеер, Быстрые тумблеры), 3D-эффекты перелистывания страниц, настройка двойного касания, поиск со связкой «Спросить HerAi» и команды HerAi (таймер, будильник, смена темы)."
+  "sha256": "8359cbfedd351276f564361747213a0f675ec32c57db88e0e101caf7b3ab5078",
+  "notes": "HerLauncher 1.7.1: полностью починено перетаскивание значков, папок и виджетов на главном экране, перенос на другие и новые страницы без сбросов и надёжное сохранение раскладки после перезапуска."
 }

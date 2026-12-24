@@ -38,9 +38,12 @@
         }
         var seed = localStorage.getItem("herstore_seed");
         var mode = localStorage.getItem("herstore_mode");
+        var surf = localStorage.getItem("herstore_surface");
+        if (surf !== "glass" && surf !== "md3") surf = "glass";
         if (!mode && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) mode = "dark";
         if (seed) d.setAttribute("data-seed", seed);
         if (mode) d.setAttribute("data-mode", mode);
+        d.setAttribute("data-surface", surf);
         if (localStorage.getItem("herstore_motion") === "reduced") d.classList.add("reduce-motion");
       } catch (e) {}
     })();
@@ -48,8 +51,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400..800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=42" />
-  <link rel="stylesheet" href="storefront.css?v=42" />
+  <link rel="stylesheet" href="styles.css?v=45" />
+  <link rel="stylesheet" href="storefront.css?v=45" />
 
   <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "WebSite", "name": "HerStore", "alternateName": ["ХерСтор", "HerStore APK", "Сборки @HerDlz10"], "url": "https://herstore.fun/", "inLanguage": "ru", "publisher": {"@type": "Organization", "name": "HerStore", "url": "https://herstore.fun/", "logo": "https://herstore.fun/assets/icons/icon_hermax_1024.png", "sameAs": ["https://t.me/HerDlz10", "https://github.com/10dlz", "https://herstore-app.web.app/", "https://herstore.pages.dev/"]}}
@@ -89,6 +92,11 @@
           <button class="seed-btn" type="button" data-seed="ocean" title="Океан" aria-label="Цвет: Океан"></button>
           <button class="seed-btn" type="button" data-seed="sage" title="Шалфей" aria-label="Цвет: Шалфей"></button>
           <button class="seed-btn" type="button" data-seed="mono" title="Моно" aria-label="Цвет: Моно"></button>
+        </div>
+
+        <div id="surfaceSwitch" class="surface-switch" role="group" aria-label="Стиль оформления: Liquid Glass или Material You">
+          <button type="button" class="surface-opt is-active" data-surface-opt="glass" aria-pressed="true" title="Liquid Glass"><span class="ss-full">Liquid Glass</span><span class="ss-short">Glass</span></button>
+          <button type="button" class="surface-opt" data-surface-opt="md3" aria-pressed="false" title="Material You"><span class="ss-full">Material You</span><span class="ss-short">MD3</span></button>
         </div>
 
         <button id="modeBtn" class="icon-btn" type="button" title="Переключить светлую и тёмную тему" aria-label="Переключить тему">
@@ -172,7 +180,7 @@
         <div class="catalog-tools">
           <div class="filter-chips" role="tablist" aria-label="Фильтр приложений" data-indicator-group="filter">
           <button class="m3-chip active" type="button" role="tab" aria-selected="true" aria-controls="appsGrid" data-filter="all">Все <span class="chip-count">6</span></button>
-          <button class="m3-chip" type="button" role="tab" aria-selected="false" aria-controls="appsGrid" tabindex="-1" data-filter="official">Официальные ✓ <span class="chip-count">6</span></button>
+          <button class="m3-chip" type="button" role="tab" aria-selected="false" aria-controls="appsGrid" tabindex="-1" data-filter="official">Официальные <span class="chip-count">6</span></button>
           <button class="m3-chip" type="button" role="tab" aria-selected="false" aria-controls="appsGrid" tabindex="-1" data-filter="community">От авторов <span class="chip-count">0</span></button>
           <button class="m3-chip" type="button" role="tab" aria-selected="false" aria-controls="appsGrid" tabindex="-1" data-filter="messenger">Мессенджеры <span class="chip-count">3</span></button>
           <button class="m3-chip" type="button" role="tab" aria-selected="false" aria-controls="appsGrid" tabindex="-1" data-filter="media">Медиа <span class="chip-count">2</span></button>
@@ -365,9 +373,10 @@
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="ui.js?v=42"></script>
-  <script src="messages.js?v=42"></script>
-  <script src="account-tools.js?v=42"></script>
-  <script src="app.js?v=42"></script>
+  <script src="surface.js?v=45"></script>
+  <script src="ui.js?v=45"></script>
+  <script src="messages.js?v=45"></script>
+  <script src="account-tools.js?v=45"></script>
+  <script src="app.js?v=45"></script>
 </body>
 </html>

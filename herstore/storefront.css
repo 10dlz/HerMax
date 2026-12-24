@@ -178,7 +178,7 @@ html[data-seed="mono"] [data-app-card],html[data-seed="mono"] [data-app-theme] {
   .top-bar .search-field { max-width:none; border-radius:15px; height:44px; background:var(--md-surface); }
   .top-bar .brand-name { font-size:19px; }
   .top-bar .bar-actions .tg-chip { display:none; }
-  .top-bar .bar-actions #accountBtn { display:inline-flex; }
+  .top-bar .bar-actions #accountBtn { display:inline-flex; align-items:center; justify-content:center; }
   .hero { min-height:0; grid-template-columns:minmax(0,1fr); padding:24px 21px 18px; gap:17px; border-radius:26px; margin-bottom:26px; }
   .hero-copy { gap:13px; }
   .hero-eyebrow { font-size:9px; padding:5px 9px; }
@@ -758,4 +758,548 @@ html[data-mode="dark"] .verify-chip.is-ok {
 }
 html[data-mode="dark"] .verify-chip.is-warn {
   color: #ffd599;
+}
+
+/* ==========================================================================
+   Surface Switcher (Liquid Glass vs Material You) — zero layout redesign
+   ========================================================================== */
+.surface-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--md-surface-high);
+  flex-shrink: 0;
+}
+.surface-opt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--md-ink-muted);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, transform 0.2s ease;
+}
+.surface-opt:hover {
+  color: var(--md-ink);
+}
+.surface-opt.is-active {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+.surface-opt:active {
+  transform: scale(0.95);
+}
+.surface-opt .ss-short {
+  display: none;
+}
+@media (max-width: 1180px) {
+  .surface-opt {
+    padding: 0 9px;
+    font-size: 11.5px;
+  }
+  .surface-opt .ss-full {
+    display: none;
+  }
+  .surface-opt .ss-short {
+    display: inline;
+  }
+}
+@media (max-width: 720px) {
+  .surface-switch {
+    padding: 2px;
+  }
+  .surface-opt {
+    height: 34px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 390px) {
+  .top-bar .brand-domain {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Liquid Glass cleanup only (Material You stays 100% untouched):
+   Straighten hero collection card, hide stars/circles/card background motifs
+   ========================================================================== */
+html[data-surface="glass"] .hero-orbit,
+html[data-surface="glass"] .scene-spark,
+html[data-surface="glass"] .hero-collection::before,
+html[data-surface="glass"] .app-cover-motif,
+html[data-surface="glass"] .card-art {
+  display: none !important;
+}
+html[data-surface="glass"] .hero-collection {
+  rotate: 0deg;
+  background: var(--lg-surface);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-glint), var(--lg-shadow);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+}
+html[data-surface="glass"] .collection-app {
+  background: var(--lg-surface-btn);
+  border: 1px solid var(--lg-border-soft);
+  box-shadow: var(--lg-glint);
+  color: var(--lg-text);
+}
+html[data-surface="glass"] .collection-copy strong,
+html[data-surface="glass"] .collection-copy > span,
+html[data-surface="glass"] .collection-version,
+html[data-surface="glass"] .collection-heading,
+html[data-surface="glass"] .collection-footer,
+html[data-surface="glass"] .scene-label {
+  color: var(--lg-text);
+  text-shadow: var(--lg-text-shadow);
+}
+html[data-surface="glass"] .collection-copy > span,
+html[data-surface="glass"] .collection-version,
+html[data-surface="glass"] .collection-footer,
+html[data-surface="glass"] .scene-label {
+  font-size: 14px;
+}
+html[data-surface="glass"] .collection-version,
+html[data-surface="glass"] .scene-label,
+html[data-surface="glass"] .scene-sticker {
+  background: var(--lg-surface-btn);
+  border: 1px solid var(--lg-border-soft);
+  box-shadow: var(--lg-glint);
+  color: var(--lg-text);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+}
+
+/* ==========================================================================
+   Mode 1: LIQUID GLASS (data-surface="glass")
+   - Sharp fixed vivid wallpaper background
+   - Card & button fill <= 12%, backdrop blur 4-6px, top-left glint
+   - Visible 20px edge refraction via SVG feDisplacementMap (Chromium only)
+   - High contrast >=14px readable typography
+   ========================================================================== */
+html[data-surface="glass"] {
+  --lg-surface: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 48%, rgba(255, 255, 255, 0.09) 100%);
+  --lg-surface-btn: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.06) 100%);
+  --lg-surface-accent: linear-gradient(135deg, color-mix(in srgb, var(--md-primary) 12%, rgba(255, 255, 255, 0.10)), color-mix(in srgb, var(--md-primary) 10%, rgba(255, 255, 255, 0.04)));
+  --lg-border: rgba(255, 255, 255, 0.52);
+  --lg-border-soft: rgba(255, 255, 255, 0.36);
+  --lg-glint: inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.78), inset -1px -1px 0 rgba(255, 255, 255, 0.18);
+  --lg-shadow: 0 14px 34px -14px rgba(14, 8, 32, 0.28);
+  --lg-blur: blur(5px) saturate(165%);
+  --lg-text: #110b1f;
+  --lg-text-muted: #24193c;
+  --lg-text-shadow: 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+html[data-surface="glass"][data-mode="dark"] {
+  --lg-surface: linear-gradient(135deg, rgba(255, 255, 255, 0.11) 0%, rgba(18, 12, 34, 0.12) 52%, rgba(255, 255, 255, 0.07) 100%);
+  --lg-surface-btn: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(16, 10, 32, 0.12) 100%);
+  --lg-surface-accent: linear-gradient(135deg, color-mix(in srgb, var(--md-primary) 12%, rgba(255, 255, 255, 0.11)), rgba(18, 12, 36, 0.12));
+  --lg-border: rgba(255, 255, 255, 0.34);
+  --lg-border-soft: rgba(255, 255, 255, 0.20);
+  --lg-glint: inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.56), inset -1px -1px 0 rgba(255, 255, 255, 0.10);
+  --lg-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.55);
+  --lg-text: #ffffff;
+  --lg-text-muted: #efe9ff;
+  --lg-text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 8px rgba(0, 0, 0, 0.45);
+}
+
+/* Sharp vibrant colorful fixed wallpaper image (does not move on scroll) */
+html[data-surface="glass"] body {
+  position: relative;
+  background-color: #f1e8fe;
+  color: var(--lg-text);
+}
+html[data-surface="glass"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: #f1e8fe url("/assets/lg_bg_light.jpg?v=45") center / cover no-repeat;
+}
+html[data-surface="glass"][data-mode="dark"] body {
+  background-color: #120d1f;
+}
+html[data-surface="glass"][data-mode="dark"] body::before {
+  background: #120d1f url("/assets/lg_bg_dark.jpg?v=45") center / cover no-repeat;
+}
+@media (max-width: 720px) {
+  html[data-surface="glass"] body::before {
+    background: #f1e8fe url("/assets/lg_bg_mobile_light.jpg?v=45") center / cover no-repeat;
+  }
+  html[data-surface="glass"][data-mode="dark"] body::before {
+    background: #120d1f url("/assets/lg_bg_mobile_dark.jpg?v=45") center / cover no-repeat;
+  }
+}
+
+/* Primary glass cards & panels (<= 12% fill, blur 5px, top-left gleam) */
+html[data-surface="glass"] :is(
+  .top-bar-shell,
+  .hero,
+  .surface-card,
+  .app-card,
+  .detail-hero-card,
+  .detail-panel,
+  .info-card,
+  .settings-card,
+  .app-promo-banner,
+  .download-dock,
+  .chat-shell,
+  .hs-dialog,
+  .lightbox-dialog,
+  .mobile-nav
+) {
+  background: var(--lg-surface);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-glint), var(--lg-shadow);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  color: var(--lg-text);
+}
+html[data-surface="glass"] .top-bar-shell {
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+}
+html[data-surface="glass"] .top-bar-shell.is-scrolled {
+  background: var(--lg-surface);
+  border-bottom-color: var(--lg-border);
+}
+
+/* Keep top area of app cards transparent <= 12% too so optical refraction spans the full rim */
+html[data-surface="glass"] .app-card-top {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  border-bottom: 1px solid var(--lg-border-soft);
+}
+html[data-surface="glass"][data-mode="dark"] .app-card-top {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.08));
+}
+
+/* Nested glass controls, nav pills, chips, dialogs, badges (<= 12% fill, blur 5px) */
+html[data-surface="glass"] :is(
+  .desktop-nav,
+  .search-field,
+  .filter-chips,
+  .layout-picker,
+  .detail-tabs,
+  .feature-tile,
+  .timeline-item,
+  .stat-item,
+  .message-start,
+  .conversation-row,
+  .chat-header,
+  .surface-switch,
+  .hero-eyebrow,
+  .catalog-count,
+  .app-meta-row .meta-pill,
+  .app-card-top .status-badge,
+  .detail-icon,
+  .stat-icon,
+  .verify-chip,
+  .trust-pill,
+  .badge-pill,
+  .snackbar
+) {
+  background: var(--lg-surface-btn);
+  border: 1px solid var(--lg-border-soft);
+  box-shadow: var(--lg-glint);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  color: var(--lg-text);
+}
+
+/* Glass buttons (<= 12% fill + blur 5px + top-left glint) */
+html[data-surface="glass"] :is(.m3-btn, .icon-btn, .tg-chip, .fab-top, .share-app-btn) {
+  background: var(--lg-surface-btn);
+  color: var(--lg-text);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-glint);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  text-shadow: var(--lg-text-shadow);
+}
+html[data-surface="glass"] .m3-btn-filled,
+html[data-surface="glass"] .tg-chip-accent,
+html[data-surface="glass"] .surface-opt.is-active {
+  background: var(--lg-surface-accent);
+  color: var(--lg-text);
+  border: 1px solid var(--lg-border);
+  font-weight: 750;
+  box-shadow: inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.90), 0 0 0 1px color-mix(in srgb, var(--md-primary) 45%, transparent), inset -1px -1px 0 color-mix(in srgb, var(--md-primary) 45%, transparent);
+}
+html[data-surface="glass"] .app-base,
+html[data-surface="glass"] .detail-sub {
+  opacity: 1;
+}
+html[data-surface="glass"] .hero-accent {
+  color: #3b1782;
+  text-shadow: var(--lg-text-shadow);
+}
+html[data-surface="glass"][data-mode="dark"] .hero-accent {
+  color: #f3e8ff;
+}
+html[data-surface="glass"] .m3-chip.active {
+  color: var(--lg-text);
+}
+html[data-surface="glass"] [data-indicator-group]::after {
+  background: var(--lg-surface-btn);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-glint);
+}
+html[data-surface="glass"] .desktop-nav a[aria-current] {
+  background: var(--lg-surface-btn);
+  box-shadow: var(--lg-glint);
+  color: var(--lg-text);
+}
+html[data-surface="glass"] .app-promo-banner .section-eyebrow,
+html[data-surface="glass"] .app-promo-title,
+html[data-surface="glass"] .app-promo-sub {
+  color: var(--lg-text);
+}
+
+/* Readability in Liquid Glass: all text >= 14px + crisp contrast anywhere on wallpaper */
+html[data-surface="glass"] :is(
+  .hero-sub,
+  .hero-stats span,
+  .hero-eyebrow,
+  .section-eyebrow,
+  .catalog-header .page-subtitle,
+  .catalog-count,
+  .desktop-nav a,
+  .surface-opt,
+  .m3-chip,
+  .chip-count,
+  .app-cover-category,
+  .app-card-top .status-badge,
+  .app-caption,
+  .app-base,
+  .app-desc,
+  .app-meta-row .meta-pill,
+  .m3-btn,
+  .trust-pill,
+  .badge-pill,
+  .info-card .info-text,
+  .detail-sub,
+  .detail-summary,
+  .stat-label,
+  .stat-val,
+  .feature-tile p,
+  .seo-lead,
+  .plain-list,
+  .download-dock-copy small,
+  .site-footer
+) {
+  font-size: 14px;
+  color: var(--lg-text);
+  text-shadow: var(--lg-text-shadow);
+}
+html[data-surface="glass"] .hero-sub,
+html[data-surface="glass"] .detail-summary,
+html[data-surface="glass"] .seo-lead {
+  font-size: 15px;
+}
+html[data-surface="glass"] .hero-title,
+html[data-surface="glass"] .app-name,
+html[data-surface="glass"] .detail-title,
+html[data-surface="glass"] .section-title,
+html[data-surface="glass"] h1,
+html[data-surface="glass"] h2,
+html[data-surface="glass"] h3,
+html[data-surface="glass"] h4 {
+  color: var(--lg-text);
+  text-shadow: var(--lg-text-shadow);
+}
+html[data-surface="glass"] .search-field input,
+html[data-surface="glass"] .search-field input::placeholder,
+html[data-surface="glass"] .surface-opt {
+  color: var(--lg-text);
+  opacity: 1;
+}
+
+/* Mobile Liquid Glass overrides */
+@media (max-width: 720px) {
+  html[data-surface="glass"] .top-bar-shell,
+  html[data-surface="glass"] .top-bar-shell.is-scrolled {
+    background: var(--lg-surface);
+    -webkit-backdrop-filter: var(--lg-blur);
+    backdrop-filter: var(--lg-blur);
+  }
+  html[data-surface="glass"] .mobile-nav {
+    background: var(--lg-surface);
+    border: 1px solid var(--lg-border);
+    box-shadow: var(--lg-glint), var(--lg-shadow);
+    -webkit-backdrop-filter: var(--lg-blur);
+    backdrop-filter: var(--lg-blur);
+  }
+  html[data-surface="glass"] .mobile-nav-item {
+    font-size: 14px;
+    color: var(--lg-text);
+    text-shadow: var(--lg-text-shadow);
+  }
+  html[data-surface="glass"] .surface-opt {
+    font-size: 14px;
+  }
+}
+
+/* Visible 20px Edge Refraction via SVG feDisplacementMap (Chromium only; never Safari/Firefox) */
+html[data-surface="glass"][data-refract="1"] :is(
+  .app-card,
+  .detail-panel,
+  .info-card,
+  .settings-card
+) {
+  -webkit-backdrop-filter: url(#hs-lg-refract) var(--lg-blur);
+  backdrop-filter: url(#hs-lg-refract) var(--lg-blur);
+}
+html[data-surface="glass"][data-refract="1"] :is(
+  .hero,
+  .detail-hero-card,
+  .app-promo-banner,
+  .download-dock,
+  .desktop-nav,
+  .mobile-nav
+) {
+  -webkit-backdrop-filter: url(#hs-lg-refract-wide) var(--lg-blur);
+  backdrop-filter: url(#hs-lg-refract-wide) var(--lg-blur);
+}
+html[data-surface="glass"][data-refract="1"] :is(.hero-actions .m3-btn, .app-actions .m3-btn, .detail-actions .m3-btn, .surface-switch) {
+  -webkit-backdrop-filter: url(#hs-lg-refract-btn) var(--lg-blur);
+  backdrop-filter: url(#hs-lg-refract-btn) var(--lg-blur);
+}
+
+/* ==========================================================================
+   Mode 2: MATERIAL YOU (data-surface="md3")
+   Pure MD3 tonal surfaces, soft rounding, zero outlines/borders, zero glass
+   ========================================================================== */
+html[data-surface="md3"] body {
+  background-color: var(--md-bg);
+}
+html[data-surface="md3"] body::before {
+  display: none;
+}
+html[data-surface="md3"] :is(
+  .top-bar-shell,
+  .top-bar-shell.is-scrolled,
+  .desktop-nav,
+  .search-field,
+  .hero,
+  .hero-eyebrow,
+  .hero-collection,
+  .hero-collection::before,
+  .collection-app,
+  .catalog-count,
+  .filter-chips,
+  .layout-picker,
+  .surface-card,
+  .app-card,
+  .app-card:hover,
+  .app-meta-row .meta-pill,
+  .app-card-top .status-badge,
+  .detail-hero-card,
+  .detail-tabs,
+  .detail-panel,
+  .detail-stats,
+  .stat-item,
+  .feature-tile,
+  .timeline-item,
+  .info-card,
+  .settings-card,
+  .app-promo-banner,
+  .download-dock,
+  .chat-shell,
+  .hs-dialog,
+  .lightbox-dialog,
+  .mobile-nav,
+  .surface-switch,
+  .verify-chip,
+  .m3-btn,
+  .m3-btn-outlined,
+  .m3-btn-source,
+  .icon-btn,
+  .tg-chip
+) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+html[data-surface="md3"] .top-bar-shell,
+html[data-surface="md3"] .top-bar-shell.is-scrolled {
+  background: var(--md-surface-low);
+  border-bottom: 0;
+}
+html[data-surface="md3"] .desktop-nav,
+html[data-surface="md3"] .layout-picker,
+html[data-surface="md3"] .detail-tabs,
+html[data-surface="md3"] .surface-switch,
+html[data-surface="md3"] .filter-chips,
+html[data-surface="md3"] .search-field {
+  background: var(--md-surface-high);
+}
+html[data-surface="md3"] .hero {
+  background: var(--md-surface-low);
+  border-radius: 36px;
+}
+html[data-surface="md3"] .app-card,
+html[data-surface="md3"] .surface-card,
+html[data-surface="md3"] .info-card,
+html[data-surface="md3"] .settings-card,
+html[data-surface="md3"] .detail-panel,
+html[data-surface="md3"] .detail-hero-card {
+  background: var(--md-surface-low);
+  border-radius: 28px;
+}
+html[data-surface="md3"] .app-card-top {
+  background: var(--app-wash);
+  border-bottom: 0;
+}
+html[data-surface="md3"] .app-meta-row .meta-pill,
+html[data-surface="md3"] .catalog-count,
+html[data-surface="md3"] .hero-eyebrow,
+html[data-surface="md3"] .feature-tile,
+html[data-surface="md3"] .timeline-item,
+html[data-surface="md3"] .stat-item,
+html[data-surface="md3"] .collection-app {
+  background: var(--md-surface-high);
+}
+html[data-surface="md3"] .m3-btn-tonal,
+html[data-surface="md3"] .m3-btn-outlined,
+html[data-surface="md3"] .m3-btn-source,
+html[data-surface="md3"] .icon-btn {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+html[data-surface="md3"] .m3-btn-filled,
+html[data-surface="md3"] .tg-chip-accent {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+html[data-surface="md3"] .app-promo-banner {
+  background: var(--md-primary-container);
+  border-radius: 28px;
+}
+html[data-surface="md3"] .download-dock,
+html[data-surface="md3"] .mobile-nav {
+  background: var(--md-surface-high);
+  box-shadow: 0 6px 20px -10px color-mix(in srgb, var(--md-ink) 20%, transparent);
+}
+html[data-surface="md3"] .liquid-glass-lens {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--md-secondary-container);
+  box-shadow: none;
+}
+html[data-surface="md3"] .liquid-glass-lens::before {
+  display: none;
 }

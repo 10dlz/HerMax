@@ -810,22 +810,22 @@
       "name": "HerLauncher",
       "base": "Pixel Style · Android 13",
       "baseVersion": "Android 13",
-      "version": "1.7.0",
+      "version": "1.7.1",
       "packageName": "com.herlauncher.app",
       "minAndroid": "Android 8.0+",
       "sizeMb": "2.20 МБ",
-      "publishedAt": "2026-12-22",
+      "publishedAt": "2026-12-23",
       "available": true,
       "statusType": "available",
-      "statusLabel": "v1.7.0 · Скачать",
+      "statusLabel": "v1.7.1 · Скачать",
       "icon": "assets/icons/icon_herlauncher.svg",
       "apkUrl": "https://herstore.fun/download/HerLauncher.apk",
-      "mirrorUrl": "https://github.com/10dlz/HerLauncher/releases/download/v1.7.0/HerLauncher.apk",
+      "mirrorUrl": "https://github.com/10dlz/HerLauncher/releases/download/v1.7.1/HerLauncher.apk",
       "repoUrl": "https://github.com/10dlz/HerLauncher",
       "telegramUrl": "https://t.me/HerLauncher",
       "telegramLabel": "@HerLauncher",
-      "sha256": "c5daf61fbe84e02c4873601a21c78170c642ae3d77288bea3bfff009b64b7dc0",
-      "shortDesc": "Лаунчер Apple Liquid Glass + Material 3 Expressive: перетаскиваемый док с преломлением и слиянием капель, крупные папки 2×2, стеклянные виджеты, 3D-переходы страниц и HerAi (котик HerMax) с реальным голосом Gemini.",
+      "sha256": "8359cbfedd351276f564361747213a0f675ec32c57db88e0e101caf7b3ab5078",
+      "shortDesc": "Лаунчер Apple Liquid Glass + Material 3 Expressive: стабильный Drag-and-Drop по страницам и ячейкам, перетаскиваемый док с преломлением, крупные папки 2×2, стеклянные виджеты, 3D-переходы и HerAi (котик HerMax) с голосом Gemini.",
       "tags": [
         "Android 13",
         "2.20 МБ",
@@ -848,6 +848,15 @@
       ],
       "screens": [],
       "changelog": [
+        {
+          "tag": "v1.7.1",
+          "date": "2026-12-23",
+          "items": [
+            "Полностью исправлено перетаскивание значков, папок и виджетов на главном экране: обновлены колбэки жестов и корневое окно-независимое отслеживание пальца (больше не сбрасывает иконку обратно)",
+            "Исправлен перенос приложений на соседние и новые страницы рабочего стола: автоперелистывание у края экрана (52 dp) не сбрасывает таймер при движении пальца, а выгрузка страницы HorizontalPager не прерывает drag",
+            "Надёжное сохранение раскладки после перезапуска: синхронное обновление памяти в HomeLayoutReducer и сериализованная запись на диск с fsync (Mutex + NonCancellable)"
+          ]
+        },
         {
           "tag": "v1.7.0",
           "date": "2026-12-22",

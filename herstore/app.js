@@ -89,9 +89,9 @@
     }
     return escapeHtml(String(label || "H").charAt(0).toUpperCase());
   }
-  function authorHtml(handle, name, avatar) {
+  function authorHtml(handle, name, avatar, showBadge) {
     const h = String(handle || "").toLowerCase();
-    const isDev = h === "dlz10";
+    const isDev = h === "dlz10" && showBadge !== false;
     const av = name ? `<span class="mini-avatar">${avatarInnerHtml(avatar, name)}</span>` : "";
     const label = name ? `${av}${escapeHtml(name)} <span class="review-meta">@${escapeHtml(h)}</span>` : `@${escapeHtml(h)}`;
     return `<a href="#u=${encodeURIComponent(h)}" data-stop-card style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">${label}${isDev ? VERIFIED_BADGE : ""}</a>`;
@@ -1096,7 +1096,7 @@
   function trustPillHtml(app) {
     const trust = (app && app.trust) || (app && !app.isCommunity ? "official" : "unverified");
     if (trust === "official") {
-      return `<span class="trust-pill is-official" title="Официальная сборка с галочкой">${svgIcon("verifiedCheck", 13)}<span>Официальный ✓</span></span>`;
+      return `<span class="trust-pill is-official" title="Официальная сборка">${svgIcon("verifiedCheck", 14)}<span>Официальный</span></span>`;
     }
     if (trust === "community_verified") {
       return `<span class="trust-pill is-community-verified" title="Сторонний мод проверен без вирусов">${svgIcon("shieldCheck", 13)}<span>Неофициальный · без вирусов</span></span>`;
@@ -1304,9 +1304,10 @@
         `;
 
       const authorHandle = app.authorHandle || (app.isCommunity ? "unknown" : "dlz10");
+      const showAuthorBadge = trust !== "official";
       const authorBlock = app.isCommunity
-        ? authorHtml(authorHandle, app.authorName, app.authorAvatar)
-        : authorHtml("dlz10");
+        ? authorHtml(authorHandle, app.authorName, app.authorAvatar, showAuthorBadge)
+        : authorHtml("dlz10", "", "", showAuthorBadge);
 
       const riskStrip = trust === "unverified"
         ? `<div class="card-risk-note">${svgIcon("alertTriangle", 14)}<span>Не проверен · сторонний APK может содержать вирусы</span></div>`
@@ -1579,9 +1580,10 @@
     const prevTabsScroll = isRerender && prevTabs ? prevTabs.scrollLeft : 0;
     const presentation = getAppPresentation(app);
     const authorHandle = app.authorHandle || (app.isCommunity ? "unknown" : "dlz10");
+    const showDetailAuthorBadge = (app.trust || (app.isCommunity ? "unverified" : "official")) !== "official";
     const authorBlock = app.isCommunity
-      ? authorHtml(authorHandle, app.authorName, app.authorAvatar)
-      : authorHtml("dlz10");
+      ? authorHtml(authorHandle, app.authorName, app.authorAvatar, showDetailAuthorBadge)
+      : authorHtml("dlz10", "", "", showDetailAuthorBadge);
     const me = getUser();
     const isAdminUser = Boolean(me && me.handle === "dlz10");
     const isOwnerUser = Boolean(me && app.isCommunity && me.handle === authorHandle);
