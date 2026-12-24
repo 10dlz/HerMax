@@ -3522,13 +3522,6 @@
     }
   }
 
-  function initBotGate() {
-    // Do not block initial catalog or landing pages with a full-screen overlay
-    // so users and search crawlers open the storefront immediately without friction.
-    const gate = document.getElementById("botGate");
-    if (gate) gate.classList.add("hidden");
-  }
-
   async function storeApiRequest(body, query = "") {
     if (window.HSMessages && typeof window.HSMessages.request === "function") {
       return window.HSMessages.request(body, query, undefined, "store");
@@ -3951,7 +3944,6 @@
   if(window.HSMessages) window.HSMessages.configure({getUser,waitAuth:()=>authReady,getToken:async()=>{await authReady;return fbUser?fbUser.getIdToken():null;},notify:showSnackbar});
   if(window.HSAccount) window.HSAccount.configure({getUser,notify:showSnackbar});
   initTheme();
-  initBotGate();
   initControls();
   initKittyEasterEggs();
   handleRoute();
