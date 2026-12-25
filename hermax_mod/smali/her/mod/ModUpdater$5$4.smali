@@ -26,6 +26,17 @@
 # direct methods
 .method constructor <init>(Lher/mod/ModUpdater$5;Ljava/lang/Throwable;)V
     .locals 0
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010
+        }
+        names = {
+            null,
+            null
+        }
+    .end annotation
+
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -56,6 +67,21 @@
 
     iget-object v0, p0, Lher/mod/ModUpdater$5$4;->this$0:Lher/mod/ModUpdater$5;
 
+    iget-object v0, v0, Lher/mod/ModUpdater$5;->val$spinner:Landroid/view/View;
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lher/mod/ModUpdater$5$4;->this$0:Lher/mod/ModUpdater$5;
+
+    iget-object v0, v0, Lher/mod/ModUpdater$5;->val$spinner:Landroid/view/View;
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_0
+    iget-object v0, p0, Lher/mod/ModUpdater$5$4;->this$0:Lher/mod/ModUpdater$5;
+
     iget-object v0, v0, Lher/mod/ModUpdater$5;->val$btn:Landroid/widget/TextView;
 
     const/4 v1, 0x1
@@ -76,7 +102,7 @@
 
     iget-object v1, p0, Lher/mod/ModUpdater$5$4;->val$finalErr:Ljava/lang/Throwable;
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_1
 
     iget-object v1, p0, Lher/mod/ModUpdater$5$4;->val$finalErr:Ljava/lang/Throwable;
 
@@ -86,7 +112,7 @@
 
     goto :goto_0
 
-    :cond_0
+    :cond_1
     const-string v1, "\u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u043e"
 
     :goto_0

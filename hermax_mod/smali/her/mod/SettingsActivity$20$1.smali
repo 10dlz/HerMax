@@ -24,6 +24,14 @@
 # direct methods
 .method constructor <init>(Lher/mod/SettingsActivity$20;)V
     .locals 0
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010
+        }
+        names = {
+            null
+        }
+    .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$20$1;->this$1:Lher/mod/SettingsActivity$20;
 

@@ -24,6 +24,14 @@
 # direct methods
 .method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010
+        }
+        names = {
+            null
+        }
+    .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$44;->this$0:Lher/mod/SettingsActivity;
 
@@ -35,7 +43,7 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 2
+    .locals 1
 
     iget-object p1, p0, Lher/mod/SettingsActivity$44;->this$0:Lher/mod/SettingsActivity;
 
@@ -43,11 +51,7 @@
 
     invoke-direct {v0, p0}, Lher/mod/SettingsActivity$44$1;-><init>(Lher/mod/SettingsActivity$44;)V
 
-    new-instance v1, Lher/mod/SettingsActivity$44$2;
-
-    invoke-direct {v1, p0}, Lher/mod/SettingsActivity$44$2;-><init>(Lher/mod/SettingsActivity$44;)V
-
-    invoke-static {p1, v0, v1}, Lher/mod/HerWallpaper;->showWallpaperSheet(Landroid/app/Activity;Ljava/lang/Runnable;Ljava/lang/Runnable;)V
+    invoke-static {p1, v0}, Lher/mod/HerLayoutEditor;->show(Landroid/app/Activity;Ljava/lang/Runnable;)V
 
     return-void
 .end method

@@ -20,21 +20,20 @@
 # instance fields
 .field final synthetic this$0:Lher/mod/SettingsActivity;
 
-.field final synthetic val$bubbles:[I
-
 
 # direct methods
-.method constructor <init>(Lher/mod/SettingsActivity;[I)V
+.method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010
+        }
+        names = {
+            null
         }
     .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$57;->this$0:Lher/mod/SettingsActivity;
-
-    iput-object p2, p0, Lher/mod/SettingsActivity$57;->val$bubbles:[I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -48,13 +47,11 @@
 
     iget-object v0, p0, Lher/mod/SettingsActivity$57;->this$0:Lher/mod/SettingsActivity;
 
-    iget-object v1, p0, Lher/mod/SettingsActivity$57;->val$bubbles:[I
-
-    aget p1, v1, p1
-
-    const-string v1, "bubble_radius_dp"
+    const-string v1, "bubble_style"
 
     invoke-static {v0, v1, p1}, Lher/mod/ModPrefs;->putInt(Landroid/content/Context;Ljava/lang/String;I)V
+
+    invoke-static {}, Lher/mod/ModPrefs;->bumpConfigVersion()V
 
     iget-object p1, p0, Lher/mod/SettingsActivity$57;->this$0:Lher/mod/SettingsActivity;
 

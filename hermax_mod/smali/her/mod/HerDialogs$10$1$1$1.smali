@@ -28,6 +28,19 @@
 # direct methods
 .method constructor <init>(Lher/mod/HerDialogs$10$1$1;Ljava/lang/String;Landroid/widget/ImageView;)V
     .locals 0
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010,
+            0x1010
+        }
+        names = {
+            null,
+            null,
+            null
+        }
+    .end annotation
+
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"

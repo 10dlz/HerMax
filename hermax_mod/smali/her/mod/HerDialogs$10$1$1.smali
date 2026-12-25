@@ -26,6 +26,17 @@
 # direct methods
 .method constructor <init>(Lher/mod/HerDialogs$10$1;Ljava/util/List;)V
     .locals 0
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010
+        }
+        names = {
+            null,
+            null
+        }
+    .end annotation
+
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -44,7 +55,7 @@
 
 # virtual methods
 .method public run()V
-    .locals 17
+    .locals 16
 
     move-object/from16 v0, p0
 
@@ -294,54 +305,52 @@
 
     move-result v14
 
-    move/from16 v16, v12
+    iget-object v10, v0, Lher/mod/HerDialogs$10$1$1;->this$1:Lher/mod/HerDialogs$10$1;
 
-    iget-object v12, v0, Lher/mod/HerDialogs$10$1$1;->this$1:Lher/mod/HerDialogs$10$1;
+    iget-object v10, v10, Lher/mod/HerDialogs$10$1;->this$0:Lher/mod/HerDialogs$10;
 
-    iget-object v12, v12, Lher/mod/HerDialogs$10$1;->this$0:Lher/mod/HerDialogs$10;
+    iget v10, v10, Lher/mod/HerDialogs$10;->val$d:F
 
-    iget v12, v12, Lher/mod/HerDialogs$10;->val$d:F
+    mul-float/2addr v10, v15
 
-    mul-float/2addr v12, v15
+    invoke-static {v10}, Ljava/lang/Math;->round(F)I
 
-    invoke-static {v12}, Ljava/lang/Math;->round(F)I
-
-    move-result v12
+    move-result v10
 
     const/16 v15, 0x11
 
-    invoke-direct {v13, v14, v12, v15}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+    invoke-direct {v13, v14, v10, v15}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
     invoke-virtual {v9, v11, v13}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
-    move-result v12
+    move-result v10
 
-    if-nez v12, :cond_1
+    if-nez v10, :cond_1
 
-    new-instance v12, Lher/mod/HerDialogs$10$1$1$1;
+    new-instance v10, Lher/mod/HerDialogs$10$1$1$1;
 
-    invoke-direct {v12, v0, v2, v11}, Lher/mod/HerDialogs$10$1$1$1;-><init>(Lher/mod/HerDialogs$10$1$1;Ljava/lang/String;Landroid/widget/ImageView;)V
+    invoke-direct {v10, v0, v2, v11}, Lher/mod/HerDialogs$10$1$1$1;-><init>(Lher/mod/HerDialogs$10$1$1;Ljava/lang/String;Landroid/widget/ImageView;)V
 
-    invoke-virtual {v9, v12}, Landroid/widget/FrameLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v9, v10}, Landroid/widget/FrameLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     :cond_1
-    new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
 
-    iget-object v12, v0, Lher/mod/HerDialogs$10$1$1;->this$1:Lher/mod/HerDialogs$10$1;
+    iget-object v11, v0, Lher/mod/HerDialogs$10$1$1;->this$1:Lher/mod/HerDialogs$10$1;
 
-    iget-object v12, v12, Lher/mod/HerDialogs$10$1;->this$0:Lher/mod/HerDialogs$10;
+    iget-object v11, v11, Lher/mod/HerDialogs$10$1;->this$0:Lher/mod/HerDialogs$10;
 
-    iget v12, v12, Lher/mod/HerDialogs$10;->val$d:F
+    iget v11, v11, Lher/mod/HerDialogs$10;->val$d:F
 
     const/high16 v13, 0x42180000    # 38.0f
 
-    mul-float/2addr v12, v13
+    mul-float/2addr v11, v13
 
-    invoke-static {v12}, Ljava/lang/Math;->round(F)I
+    invoke-static {v11}, Ljava/lang/Math;->round(F)I
 
-    move-result v12
+    move-result v11
 
     iget-object v14, v0, Lher/mod/HerDialogs$10$1$1;->this$1:Lher/mod/HerDialogs$10$1;
 
@@ -355,61 +364,103 @@
 
     move-result v13
 
-    invoke-direct {v11, v12, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v10, v11, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v8, v9, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v8, v9, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     new-instance v9, Landroid/widget/LinearLayout;
+
+    iget-object v10, v0, Lher/mod/HerDialogs$10$1$1;->this$1:Lher/mod/HerDialogs$10$1;
+
+    iget-object v10, v10, Lher/mod/HerDialogs$10$1;->this$0:Lher/mod/HerDialogs$10;
+
+    iget-object v10, v10, Lher/mod/HerDialogs$10;->val$act:Landroid/app/Activity;
+
+    invoke-direct {v9, v10}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v9, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v11, 0x3f800000    # 1.0f
+
+    const/4 v13, -0x2
+
+    invoke-direct {v10, v3, v13, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     iget-object v11, v0, Lher/mod/HerDialogs$10$1$1;->this$1:Lher/mod/HerDialogs$10$1;
 
     iget-object v11, v11, Lher/mod/HerDialogs$10$1;->this$0:Lher/mod/HerDialogs$10;
 
-    iget-object v11, v11, Lher/mod/HerDialogs$10;->val$act:Landroid/app/Activity;
+    iget v11, v11, Lher/mod/HerDialogs$10;->val$d:F
 
-    invoke-direct {v9, v11}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    mul-float/2addr v11, v12
 
-    invoke-virtual {v9, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-static {v11}, Ljava/lang/Math;->round(F)I
 
-    new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
+    move-result v11
 
-    const/high16 v12, 0x3f800000    # 1.0f
+    iput v11, v10, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    const/4 v13, -0x2
+    iget-object v11, v0, Lher/mod/HerDialogs$10$1$1;->this$1:Lher/mod/HerDialogs$10$1;
 
-    invoke-direct {v11, v3, v13, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    iget-object v11, v11, Lher/mod/HerDialogs$10$1;->this$0:Lher/mod/HerDialogs$10;
+
+    iget v11, v11, Lher/mod/HerDialogs$10;->val$d:F
+
+    const/high16 v12, 0x41000000    # 8.0f
+
+    mul-float/2addr v11, v12
+
+    invoke-static {v11}, Ljava/lang/Math;->round(F)I
+
+    move-result v11
+
+    iput v11, v10, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+
+    new-instance v11, Landroid/widget/TextView;
 
     iget-object v12, v0, Lher/mod/HerDialogs$10$1$1;->this$1:Lher/mod/HerDialogs$10$1;
 
     iget-object v12, v12, Lher/mod/HerDialogs$10$1;->this$0:Lher/mod/HerDialogs$10;
 
-    iget v12, v12, Lher/mod/HerDialogs$10;->val$d:F
+    iget-object v12, v12, Lher/mod/HerDialogs$10;->val$act:Landroid/app/Activity;
 
-    mul-float v12, v12, v16
+    invoke-direct {v11, v12}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    invoke-static {v12}, Ljava/lang/Math;->round(F)I
-
-    move-result v12
-
-    iput v12, v11, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    invoke-virtual {v11, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     iget-object v12, v0, Lher/mod/HerDialogs$10$1$1;->this$1:Lher/mod/HerDialogs$10$1;
 
     iget-object v12, v12, Lher/mod/HerDialogs$10$1;->this$0:Lher/mod/HerDialogs$10;
 
-    iget v12, v12, Lher/mod/HerDialogs$10;->val$d:F
+    iget-object v12, v12, Lher/mod/HerDialogs$10;->val$theme:Lher/mod/HerTheme;
 
-    const/high16 v14, 0x41000000    # 8.0f
+    iget v12, v12, Lher/mod/HerTheme;->textPrimary:I
 
-    mul-float/2addr v12, v14
+    invoke-virtual {v11, v12}, Landroid/widget/TextView;->setTextColor(I)V
 
-    invoke-static {v12}, Ljava/lang/Math;->round(F)I
+    const/high16 v12, 0x41600000    # 14.0f
 
-    move-result v12
+    invoke-virtual {v11, v12}, Landroid/widget/TextView;->setTextSize(F)V
 
-    iput v12, v11, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+    invoke-virtual {v11, v7}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    new-instance v12, Landroid/widget/TextView;
+    sget-object v7, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {v11, v7}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    const-string v7, "sans-serif-medium"
+
+    invoke-static {v7, v5}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+    move-result-object v14
+
+    invoke-virtual {v11, v14}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    invoke-virtual {v9, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    new-instance v11, Landroid/widget/TextView;
 
     iget-object v14, v0, Lher/mod/HerDialogs$10$1$1;->this$1:Lher/mod/HerDialogs$10$1;
 
@@ -417,9 +468,9 @@
 
     iget-object v14, v14, Lher/mod/HerDialogs$10;->val$act:Landroid/app/Activity;
 
-    invoke-direct {v12, v14}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v11, v14}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v12, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v11, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     iget-object v14, v0, Lher/mod/HerDialogs$10$1$1;->this$1:Lher/mod/HerDialogs$10$1;
 
@@ -427,87 +478,49 @@
 
     iget-object v14, v14, Lher/mod/HerDialogs$10;->val$theme:Lher/mod/HerTheme;
 
-    iget v14, v14, Lher/mod/HerTheme;->textPrimary:I
+    iget v14, v14, Lher/mod/HerTheme;->textSecondary:I
 
-    invoke-virtual {v12, v14}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v11, v14}, Landroid/widget/TextView;->setTextColor(I)V
 
-    const/high16 v14, 0x41600000    # 14.0f
+    const/high16 v14, 0x41400000    # 12.0f
 
-    invoke-virtual {v12, v14}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v11, v14}, Landroid/widget/TextView;->setTextSize(F)V
 
-    invoke-virtual {v12, v7}, Landroid/widget/TextView;->setMaxLines(I)V
+    invoke-virtual {v11, v5}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    sget-object v7, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+    sget-object v14, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
-    invoke-virtual {v12, v7}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+    invoke-virtual {v11, v14}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    const-string v7, "sans-serif-medium"
+    invoke-virtual {v9, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    invoke-static {v7, v5}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
-
-    move-result-object v15
-
-    invoke-virtual {v12, v15}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    invoke-virtual {v9, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    new-instance v12, Landroid/widget/TextView;
-
-    iget-object v15, v0, Lher/mod/HerDialogs$10$1$1;->this$1:Lher/mod/HerDialogs$10$1;
-
-    iget-object v15, v15, Lher/mod/HerDialogs$10$1;->this$0:Lher/mod/HerDialogs$10;
-
-    iget-object v15, v15, Lher/mod/HerDialogs$10;->val$act:Landroid/app/Activity;
-
-    invoke-direct {v12, v15}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    invoke-virtual {v12, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    iget-object v15, v0, Lher/mod/HerDialogs$10$1$1;->this$1:Lher/mod/HerDialogs$10$1;
-
-    iget-object v15, v15, Lher/mod/HerDialogs$10$1;->this$0:Lher/mod/HerDialogs$10;
-
-    iget-object v15, v15, Lher/mod/HerDialogs$10;->val$theme:Lher/mod/HerTheme;
-
-    iget v15, v15, Lher/mod/HerTheme;->textSecondary:I
-
-    invoke-virtual {v12, v15}, Landroid/widget/TextView;->setTextColor(I)V
-
-    invoke-virtual {v12, v10}, Landroid/widget/TextView;->setTextSize(F)V
-
-    invoke-virtual {v12, v5}, Landroid/widget/TextView;->setSingleLine(Z)V
-
-    sget-object v15, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
-
-    invoke-virtual {v12, v15}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
-
-    invoke-virtual {v9, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    invoke-virtual {v8, v9, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v8, v9, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     new-instance v9, Landroid/widget/TextView;
 
-    iget-object v11, v0, Lher/mod/HerDialogs$10$1$1;->this$1:Lher/mod/HerDialogs$10$1;
+    iget-object v10, v0, Lher/mod/HerDialogs$10$1$1;->this$1:Lher/mod/HerDialogs$10$1;
 
-    iget-object v11, v11, Lher/mod/HerDialogs$10$1;->this$0:Lher/mod/HerDialogs$10;
+    iget-object v10, v10, Lher/mod/HerDialogs$10$1;->this$0:Lher/mod/HerDialogs$10;
 
-    iget-object v11, v11, Lher/mod/HerDialogs$10;->val$act:Landroid/app/Activity;
+    iget-object v10, v10, Lher/mod/HerDialogs$10;->val$act:Landroid/app/Activity;
 
-    invoke-direct {v9, v11}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v9, v10}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    const-string v11, "\u0412\u044b\u0431\u0440\u0430\u0442\u044c"
+    const-string v10, "\u0412\u044b\u0431\u0440\u0430\u0442\u044c"
 
-    invoke-virtual {v9, v11}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v9, v10}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object v11, v0, Lher/mod/HerDialogs$10$1$1;->this$1:Lher/mod/HerDialogs$10$1;
+    iget-object v10, v0, Lher/mod/HerDialogs$10$1$1;->this$1:Lher/mod/HerDialogs$10$1;
 
-    iget-object v11, v11, Lher/mod/HerDialogs$10$1;->this$0:Lher/mod/HerDialogs$10;
+    iget-object v10, v10, Lher/mod/HerDialogs$10$1;->this$0:Lher/mod/HerDialogs$10;
 
-    iget-object v11, v11, Lher/mod/HerDialogs$10;->val$theme:Lher/mod/HerTheme;
+    iget-object v10, v10, Lher/mod/HerDialogs$10;->val$theme:Lher/mod/HerTheme;
 
-    iget v11, v11, Lher/mod/HerTheme;->onPrimaryAccent:I
+    iget v10, v10, Lher/mod/HerTheme;->onPrimaryAccent:I
 
-    invoke-virtual {v9, v11}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v9, v10}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/high16 v10, 0x41400000    # 12.0f
 
     invoke-virtual {v9, v10}, Landroid/widget/TextView;->setTextSize(F)V
 
@@ -543,31 +556,31 @@
 
     move-result v7
 
-    iget-object v12, v0, Lher/mod/HerDialogs$10$1$1;->this$1:Lher/mod/HerDialogs$10$1;
+    iget-object v14, v0, Lher/mod/HerDialogs$10$1$1;->this$1:Lher/mod/HerDialogs$10$1;
 
-    iget-object v12, v12, Lher/mod/HerDialogs$10$1;->this$0:Lher/mod/HerDialogs$10;
+    iget-object v14, v14, Lher/mod/HerDialogs$10$1;->this$0:Lher/mod/HerDialogs$10;
 
-    iget v12, v12, Lher/mod/HerDialogs$10;->val$d:F
+    iget v14, v14, Lher/mod/HerDialogs$10;->val$d:F
 
-    mul-float/2addr v12, v10
+    mul-float/2addr v14, v10
 
-    invoke-static {v12}, Ljava/lang/Math;->round(F)I
+    invoke-static {v14}, Ljava/lang/Math;->round(F)I
 
     move-result v10
 
-    iget-object v12, v0, Lher/mod/HerDialogs$10$1$1;->this$1:Lher/mod/HerDialogs$10$1;
+    iget-object v14, v0, Lher/mod/HerDialogs$10$1$1;->this$1:Lher/mod/HerDialogs$10$1;
 
-    iget-object v12, v12, Lher/mod/HerDialogs$10$1;->this$0:Lher/mod/HerDialogs$10;
+    iget-object v14, v14, Lher/mod/HerDialogs$10$1;->this$0:Lher/mod/HerDialogs$10;
 
-    iget v12, v12, Lher/mod/HerDialogs$10;->val$d:F
+    iget v14, v14, Lher/mod/HerDialogs$10;->val$d:F
 
-    mul-float/2addr v12, v11
+    mul-float/2addr v14, v11
 
-    invoke-static {v12}, Ljava/lang/Math;->round(F)I
+    invoke-static {v14}, Ljava/lang/Math;->round(F)I
 
-    move-result v12
+    move-result v14
 
-    invoke-virtual {v9, v5, v7, v10, v12}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v9, v5, v7, v10, v14}, Landroid/widget/TextView;->setPadding(IIII)V
 
     iget-object v5, v0, Lher/mod/HerDialogs$10$1$1;->this$1:Lher/mod/HerDialogs$10$1;
 
@@ -591,7 +604,7 @@
 
     iget v10, v10, Lher/mod/HerDialogs$10;->val$d:F
 
-    mul-float/2addr v10, v14
+    mul-float/2addr v10, v12
 
     invoke-static {v5, v7, v3, v10}, Lher/mod/HerShapes;->rippleSquircle(IIIF)Landroid/graphics/drawable/Drawable;
 

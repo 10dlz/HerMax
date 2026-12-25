@@ -24,6 +24,14 @@
 # direct methods
 .method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010
+        }
+        names = {
+            null
+        }
+    .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$46;->this$0:Lher/mod/SettingsActivity;
 
@@ -43,7 +51,7 @@
 
     invoke-direct {v0, p0}, Lher/mod/SettingsActivity$46$1;-><init>(Lher/mod/SettingsActivity$46;)V
 
-    invoke-static {p1, v0}, Lher/mod/HerSceneFX;->showGlowSheet(Landroid/app/Activity;Ljava/lang/Runnable;)V
+    invoke-static {p1, v0}, Lher/mod/HerAvatarShape;->showSheet(Landroid/app/Activity;Ljava/lang/Runnable;)V
 
     return-void
 .end method

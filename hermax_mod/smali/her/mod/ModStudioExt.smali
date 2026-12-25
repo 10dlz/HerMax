@@ -16,21 +16,21 @@
     .locals 8
 
     .line 33
-    const-string v6, "\u2764\ufe0f \u0420\u044f\u0434\u043e\u043c"
+    const-string v6, "\u0420\u044f\u0434\u043e\u043c"
 
-    const-string v7, "\u2728 \u041c\u0435\u0447\u0442\u0430\u044e"
+    const-string v7, "\u041c\u0435\u0447\u0442\u0430\u044e"
 
     const-string v0, ""
 
-    const-string v1, "\ud83d\udd25 \u041d\u0430 \u0432\u0430\u0439\u0431\u0435"
+    const-string v1, "\u041d\u0430 \u0432\u0430\u0439\u0431\u0435"
 
-    const-string v2, "\ud83c\udfa7 \u0412 \u043d\u0430\u0443\u0448\u043d\u0438\u043a\u0430\u0445"
+    const-string v2, "\u0412 \u043d\u0430\u0443\u0448\u043d\u0438\u043a\u0430\u0445"
 
-    const-string v3, "\u26a1 \u0417\u0430\u043d\u044f\u0442"
+    const-string v3, "\u0417\u0430\u043d\u044f\u0442"
 
-    const-string v4, "\ud83c\udf19 \u041d\u043e\u0447\u043d\u043e\u0439"
+    const-string v4, "\u041d\u043e\u0447\u043d\u043e\u0439"
 
-    const-string v5, "\ud83d\udc8e \u041f\u0440\u043e"
+    const-string v5, "\u041f\u0440\u043e"
 
     filled-new-array/range {v0 .. v7}, [Ljava/lang/String;
 
@@ -260,6 +260,10 @@
 
     .line 592
     invoke-static {p0, p2, p3, p4}, Lher/mod/ModCloud;->getUserVibe(Landroid/content/Context;JZ)Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-static {p2}, Lher/mod/HerDialogs;->cleanVibeText(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p2
 
@@ -812,7 +816,7 @@
 
     invoke-direct {v9}, Lher/mod/ModStudioExt$$ExternalSyntheticLambda1;-><init>()V
 
-    const-string v5, "\u041f\u043b\u0430\u0448\u043a\u0430 \u00ab\ud83d\udd25 \u041e\u0433\u043e\u043d\u044c\u043a\u0438\u00bb \u0432 \u0447\u0430\u0442\u0430\u0445"
+    const-string v5, "\u041f\u043b\u0430\u0448\u043a\u0430 \u00ab\u041e\u0433\u043e\u043d\u044c\u043a\u0438\u00bb \u0432 \u0447\u0430\u0442\u0430\u0445"
 
     const-string v6, "\u041f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0442\u044c \u0431\u0430\u043d\u043d\u0435\u0440 \u0441 \u0441\u0435\u0440\u0438\u044f\u043c\u0438 \u0432 \u0441\u043f\u0438\u0441\u043a\u0435 \u0447\u0430\u0442\u043e\u0432"
 
@@ -849,7 +853,7 @@
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "\ud83d\uddc2 \u041e\u0442\u043a\u0440\u044b\u0442\u044c \u0430\u0440\u0445\u0438\u0432 \u0443\u0434\u0430\u043b\u0451\u043d\u043d\u044b\u0445 \u0438 \u043f\u0440\u0430\u0432\u043e\u043a ("
+    const-string v4, "\u041e\u0442\u043a\u0440\u044b\u0442\u044c \u0430\u0440\u0445\u0438\u0432 \u0443\u0434\u0430\u043b\u0451\u043d\u043d\u044b\u0445 \u0438 \u043f\u0440\u0430\u0432\u043e\u043a ("
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -969,7 +973,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v7, "\ud83d\udd25 \u0426\u0435\u043d\u0442\u0440 \u043e\u0433\u043e\u043d\u044c\u043a\u043e\u0432 \u0438 \u0437\u0430\u043c\u043e\u0440\u043e\u0437\u043e\u043a ("
+    const-string v7, "\u0426\u0435\u043d\u0442\u0440 \u043e\u0433\u043e\u043d\u044c\u043a\u043e\u0432 \u0438 \u0437\u0430\u043c\u043e\u0440\u043e\u0437\u043e\u043a ("
 
     invoke-virtual {v2, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -983,7 +987,7 @@
 
     move-result-object v2
 
-    const-string v7, " \u2744\ufe0f)"
+    const-string v7, ")"
 
     invoke-virtual {v2, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1262,7 +1266,7 @@
     invoke-direct {v3, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 457
-    const-string v7, "\ud83d\udc51 \u0411\u044b\u0441\u0442\u0440\u0430\u044f \u0432\u044b\u0434\u0430\u0447\u0430 \u0437\u043d\u0430\u0447\u043a\u0430 \u0434\u0440\u0443\u0433\u0443 \u0432 \u043e\u0431\u043b\u0430\u043a\u043e (\u0431\u0435\u0437 \u0442\u043e\u043a\u0435\u043d\u0430)"
+    const-string v7, "\u0411\u044b\u0441\u0442\u0440\u0430\u044f \u0432\u044b\u0434\u0430\u0447\u0430 \u0437\u043d\u0430\u0447\u043a\u0430 \u0434\u0440\u0443\u0433\u0443 \u0432 \u043e\u0431\u043b\u0430\u043a\u043e (\u0431\u0435\u0437 \u0442\u043e\u043a\u0435\u043d\u0430)"
 
     invoke-virtual {v3, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -1378,11 +1382,11 @@
     move-result-object v9
 
     .line 479
-    const-string v11, "\u2605 \u0414\u0440\u0443\u0433"
+    const-string v11, "\u0414\u0440\u0443\u0433"
 
-    const-string v13, "\u2713+\u2605 \u0412\u0441\u0451"
+    const-string v13, "\u2713+\u0412\u0441\u0451"
 
-    const-string v14, "\u2713 \u0413\u0430\u043b\u043e\u0447\u043a\u0430"
+    const-string v14, "\u0413\u0430\u043b\u043e\u0447\u043a\u0430"
 
     filled-new-array {v14, v11, v13}, [Ljava/lang/String;
 
@@ -1531,7 +1535,7 @@
     invoke-direct {v3, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 287
-    const-string v4, "\ud83c\udfb5 \u041d\u0430\u0439\u0442\u0438 \u0438 \u043f\u043e\u0441\u0442\u0430\u0432\u0438\u0442\u044c \u043f\u0435\u0441\u043d\u044e \u0438\u0437 \u0441\u0435\u0442\u0438 (\u043f\u0440\u0435\u0432\u044c\u044e 30\u0441)"
+    const-string v4, "\u041d\u0430\u0439\u0442\u0438 \u0438 \u043f\u043e\u0441\u0442\u0430\u0432\u0438\u0442\u044c \u043f\u0435\u0441\u043d\u044e \u0438\u0437 \u0441\u0435\u0442\u0438 (\u043f\u0440\u0435\u0432\u044c\u044e 30\u0441)"
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -3054,7 +3058,7 @@
     :cond_b
     if-eqz v11, :cond_c
 
-    const-string v11, "\u2713"
+    const-string v11, "OK"
 
     goto :goto_a
 

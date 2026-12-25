@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/SettingsActivity;->renderFontsSection(Ljava/lang/String;)V
+    value = Lher/mod/SettingsActivity;->renderThemeSection(Ljava/lang/String;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -24,6 +24,14 @@
 # direct methods
 .method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010
+        }
+        names = {
+            null
+        }
+    .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$65;->this$0:Lher/mod/SettingsActivity;
 
@@ -39,11 +47,9 @@
 
     iget-object v0, p0, Lher/mod/SettingsActivity$65;->this$0:Lher/mod/SettingsActivity;
 
-    const-string v1, "nick_style"
+    const-string v1, "padding_mode"
 
     invoke-static {v0, v1, p1}, Lher/mod/ModPrefs;->putInt(Landroid/content/Context;Ljava/lang/String;I)V
-
-    invoke-static {}, Lher/mod/ModFonts;->invalidateCache()V
 
     iget-object p1, p0, Lher/mod/SettingsActivity$65;->this$0:Lher/mod/SettingsActivity;
 

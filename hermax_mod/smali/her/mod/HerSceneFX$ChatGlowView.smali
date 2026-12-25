@@ -15,17 +15,21 @@
 
 
 # instance fields
-.field private final bulbPaint:Landroid/graphics/Paint;
+.field private botGrad:Landroid/graphics/LinearGradient;
+
+.field private cachedBotCol:I
+
+.field private cachedH:I
+
+.field private cachedSpan:I
+
+.field private cachedTopCol:I
 
 .field private color:I
 
 .field private garland:Z
 
-.field private final glintPaint:Landroid/graphics/Paint;
-
 .field private final gradPaint:Landroid/graphics/Paint;
-
-.field private final haloPaint:Landroid/graphics/Paint;
 
 .field private heightPct:I
 
@@ -41,13 +45,13 @@
 
 .field private previewMode:Z
 
-.field private final socketPaint:Landroid/graphics/Paint;
+.field private final renderer:Lher/mod/HerSceneFX$GarlandRenderer;
 
 .field private startMs:J
 
-.field private final wirePaint:Landroid/graphics/Paint;
+.field private style:I
 
-.field private final wirePath:Landroid/graphics/Path;
+.field private topGrad:Landroid/graphics/LinearGradient;
 
 
 # direct methods
@@ -60,7 +64,7 @@
 .end method
 
 .method constructor <init>(Landroid/content/Context;)V
-    .locals 2
+    .locals 4
 
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
@@ -72,41 +76,11 @@
 
     iput-object p1, p0, Lher/mod/HerSceneFX$ChatGlowView;->gradPaint:Landroid/graphics/Paint;
 
-    new-instance p1, Landroid/graphics/Paint;
+    new-instance p1, Lher/mod/HerSceneFX$GarlandRenderer;
 
-    invoke-direct {p1, v0}, Landroid/graphics/Paint;-><init>(I)V
+    invoke-direct {p1}, Lher/mod/HerSceneFX$GarlandRenderer;-><init>()V
 
-    iput-object p1, p0, Lher/mod/HerSceneFX$ChatGlowView;->wirePaint:Landroid/graphics/Paint;
-
-    new-instance p1, Landroid/graphics/Paint;
-
-    invoke-direct {p1, v0}, Landroid/graphics/Paint;-><init>(I)V
-
-    iput-object p1, p0, Lher/mod/HerSceneFX$ChatGlowView;->socketPaint:Landroid/graphics/Paint;
-
-    new-instance p1, Landroid/graphics/Paint;
-
-    invoke-direct {p1, v0}, Landroid/graphics/Paint;-><init>(I)V
-
-    iput-object p1, p0, Lher/mod/HerSceneFX$ChatGlowView;->bulbPaint:Landroid/graphics/Paint;
-
-    new-instance p1, Landroid/graphics/Paint;
-
-    invoke-direct {p1, v0}, Landroid/graphics/Paint;-><init>(I)V
-
-    iput-object p1, p0, Lher/mod/HerSceneFX$ChatGlowView;->haloPaint:Landroid/graphics/Paint;
-
-    new-instance p1, Landroid/graphics/Paint;
-
-    invoke-direct {p1, v0}, Landroid/graphics/Paint;-><init>(I)V
-
-    iput-object p1, p0, Lher/mod/HerSceneFX$ChatGlowView;->glintPaint:Landroid/graphics/Paint;
-
-    new-instance p1, Landroid/graphics/Path;
-
-    invoke-direct {p1}, Landroid/graphics/Path;-><init>()V
-
-    iput-object p1, p0, Lher/mod/HerSceneFX$ChatGlowView;->wirePath:Landroid/graphics/Path;
+    iput-object p1, p0, Lher/mod/HerSceneFX$ChatGlowView;->renderer:Lher/mod/HerSceneFX$GarlandRenderer;
 
     const/4 p1, 0x3
 
@@ -134,6 +108,8 @@
 
     iput v0, p0, Lher/mod/HerSceneFX$ChatGlowView;->mode:I
 
+    iput v1, p0, Lher/mod/HerSceneFX$ChatGlowView;->style:I
+
     iput-boolean v0, p0, Lher/mod/HerSceneFX$ChatGlowView;->garland:Z
 
     iput-boolean v0, p0, Lher/mod/HerSceneFX$ChatGlowView;->multiColor:Z
@@ -142,21 +118,19 @@
 
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
-    move-result-wide v0
+    move-result-wide v2
 
-    iput-wide v0, p0, Lher/mod/HerSceneFX$ChatGlowView;->startMs:J
+    iput-wide v2, p0, Lher/mod/HerSceneFX$ChatGlowView;->startMs:J
 
-    iget-object p1, p0, Lher/mod/HerSceneFX$ChatGlowView;->wirePaint:Landroid/graphics/Paint;
+    const/4 p1, -0x1
 
-    sget-object v0, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
+    iput p1, p0, Lher/mod/HerSceneFX$ChatGlowView;->cachedH:I
 
-    invoke-virtual {p1, v0}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+    iput p1, p0, Lher/mod/HerSceneFX$ChatGlowView;->cachedSpan:I
 
-    iget-object p1, p0, Lher/mod/HerSceneFX$ChatGlowView;->wirePaint:Landroid/graphics/Paint;
+    iput v1, p0, Lher/mod/HerSceneFX$ChatGlowView;->cachedTopCol:I
 
-    sget-object v0, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
-
-    invoke-virtual {p1, v0}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
+    iput v1, p0, Lher/mod/HerSceneFX$ChatGlowView;->cachedBotCol:I
 
     invoke-virtual {p0}, Lher/mod/HerSceneFX$ChatGlowView;->reloadConfig()V
 
@@ -166,401 +140,362 @@
 
 # virtual methods
 .method protected onDraw(Landroid/graphics/Canvas;)V
-    .locals 27
+    .locals 32
 
     move-object/from16 v0, p0
 
     invoke-virtual {v0}, Lher/mod/HerSceneFX$ChatGlowView;->getWidth()I
 
-    move-result v2
+    move-result v3
 
     invoke-virtual {v0}, Lher/mod/HerSceneFX$ChatGlowView;->getHeight()I
 
     move-result v1
 
-    if-lez v2, :cond_10
+    if-lez v3, :cond_17
 
     if-gtz v1, :cond_0
 
-    goto/16 :goto_5
+    goto/16 :goto_c
 
     :cond_0
     invoke-virtual {v0}, Lher/mod/HerSceneFX$ChatGlowView;->getContext()Landroid/content/Context;
 
-    move-result-object v3
+    move-result-object v13
 
-    invoke-static {v3}, Lher/mod/HerSceneFX;->isGlowEnabled(Landroid/content/Context;)Z
+    invoke-static {v13}, Lher/mod/HerSceneFX;->isGlowEnabled(Landroid/content/Context;)Z
 
-    move-result v4
+    move-result v2
 
-    iget-boolean v5, v0, Lher/mod/HerSceneFX$ChatGlowView;->garland:Z
+    iget-boolean v4, v0, Lher/mod/HerSceneFX$ChatGlowView;->garland:Z
 
-    const/4 v6, 0x0
+    const/4 v5, 0x0
 
-    const/4 v7, 0x1
+    const/4 v6, 0x1
 
-    if-eqz v5, :cond_2
+    if-eqz v4, :cond_2
 
-    iget-boolean v5, v0, Lher/mod/HerSceneFX$ChatGlowView;->previewMode:Z
-
-    if-nez v5, :cond_1
+    iget-boolean v4, v0, Lher/mod/HerSceneFX$ChatGlowView;->previewMode:Z
 
     if-nez v4, :cond_1
 
-    invoke-static {v3}, Lher/mod/HerSceneFX;->isGarlandTopOn(Landroid/content/Context;)Z
+    invoke-static {v13}, Lher/mod/HerSceneFX;->isGarlandTopOn(Landroid/content/Context;)Z
 
-    move-result v5
+    move-result v4
 
-    if-nez v5, :cond_2
+    if-nez v4, :cond_2
 
     :cond_1
-    move v5, v7
+    move v4, v6
 
     goto :goto_0
 
     :cond_2
-    move v5, v6
+    move v4, v5
 
     :goto_0
-    if-nez v4, :cond_3
+    if-nez v2, :cond_3
 
-    if-nez v5, :cond_3
+    if-nez v4, :cond_3
 
     return-void
 
     :cond_3
     invoke-virtual {v0}, Lher/mod/HerSceneFX$ChatGlowView;->getResources()Landroid/content/res/Resources;
 
-    move-result-object v8
+    move-result-object v7
 
-    invoke-virtual {v8}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+    invoke-virtual {v7}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
 
-    move-result-object v8
+    move-result-object v7
 
-    iget v9, v8, Landroid/util/DisplayMetrics;->density:F
+    iget v7, v7, Landroid/util/DisplayMetrics;->density:F
 
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
-    move-result-wide v10
+    move-result-wide v8
 
-    iget-wide v12, v0, Lher/mod/HerSceneFX$ChatGlowView;->startMs:J
+    iget-wide v10, v0, Lher/mod/HerSceneFX$ChatGlowView;->startMs:J
 
-    sub-long/2addr v10, v12
+    sub-long/2addr v8, v10
 
-    long-to-float v8, v10
+    long-to-float v8, v8
 
-    const/high16 v10, 0x447a0000    # 1000.0f
+    const/high16 v9, 0x447a0000    # 1000.0f
 
-    div-float/2addr v8, v10
+    div-float/2addr v8, v9
 
-    iget v10, v0, Lher/mod/HerSceneFX$ChatGlowView;->mode:I
+    iget v9, v0, Lher/mod/HerSceneFX$ChatGlowView;->mode:I
 
-    if-nez v10, :cond_4
+    if-nez v9, :cond_4
 
-    if-eqz v5, :cond_5
+    if-eqz v4, :cond_5
 
     :cond_4
-    invoke-static {v3}, Lher/mod/ModPrefs;->reduceAnim(Landroid/content/Context;)Z
+    invoke-static {v13}, Lher/mod/ModPrefs;->reduceAnim(Landroid/content/Context;)Z
 
-    move-result v3
+    move-result v9
 
-    if-nez v3, :cond_5
+    if-nez v9, :cond_5
 
     invoke-virtual {v0}, Lher/mod/HerSceneFX$ChatGlowView;->isAttachedToWindow()Z
 
-    move-result v3
+    move-result v9
 
-    if-eqz v3, :cond_5
+    if-eqz v9, :cond_5
 
-    move/from16 v17, v7
+    move v12, v6
 
     goto :goto_1
 
     :cond_5
-    move/from16 v17, v6
+    move v12, v5
 
     :goto_1
-    iget v3, v0, Lher/mod/HerSceneFX$ChatGlowView;->color:I
+    iget v9, v0, Lher/mod/HerSceneFX$ChatGlowView;->color:I
 
     iget v10, v0, Lher/mod/HerSceneFX$ChatGlowView;->mode:I
 
     const/high16 v11, 0x3f800000    # 1.0f
 
-    const/4 v12, 0x2
+    const/4 v14, 0x2
 
-    if-ne v10, v12, :cond_6
+    if-ne v10, v14, :cond_6
 
-    iget-object v3, v0, Lher/mod/HerSceneFX$ChatGlowView;->hsv:[F
+    iget-object v9, v0, Lher/mod/HerSceneFX$ChatGlowView;->hsv:[F
 
     const/high16 v10, 0x41e00000    # 28.0f
 
     mul-float/2addr v10, v8
 
-    const/high16 v13, 0x43b40000    # 360.0f
+    const/high16 v15, 0x43b40000    # 360.0f
 
-    rem-float/2addr v10, v13
+    rem-float/2addr v10, v15
 
-    aput v10, v3, v6
+    aput v10, v9, v5
 
-    iget-object v3, v0, Lher/mod/HerSceneFX$ChatGlowView;->hsv:[F
+    iget-object v5, v0, Lher/mod/HerSceneFX$ChatGlowView;->hsv:[F
 
-    const v6, 0x3f3851ec    # 0.72f
+    const v9, 0x3f3851ec    # 0.72f
 
-    aput v6, v3, v7
+    aput v9, v5, v6
 
-    iget-object v3, v0, Lher/mod/HerSceneFX$ChatGlowView;->hsv:[F
+    iget-object v5, v0, Lher/mod/HerSceneFX$ChatGlowView;->hsv:[F
 
-    aput v11, v3, v12
+    aput v11, v5, v14
 
-    iget-object v3, v0, Lher/mod/HerSceneFX$ChatGlowView;->hsv:[F
+    iget-object v5, v0, Lher/mod/HerSceneFX$ChatGlowView;->hsv:[F
 
-    invoke-static {v3}, Landroid/graphics/Color;->HSVToColor([F)I
+    invoke-static {v5}, Landroid/graphics/Color;->HSVToColor([F)I
 
-    move-result v3
+    move-result v9
 
     :cond_6
-    if-eqz v4, :cond_b
+    const/high16 v5, 0x42c80000    # 100.0f
 
-    iget v6, v0, Lher/mod/HerSceneFX$ChatGlowView;->mode:I
+    if-eqz v2, :cond_10
 
-    if-ne v6, v7, :cond_7
+    iget v2, v0, Lher/mod/HerSceneFX$ChatGlowView;->mode:I
 
-    const v6, 0x3fb33333    # 1.4f
+    if-ne v2, v6, :cond_7
 
-    mul-float/2addr v6, v8
+    const v2, 0x3fb33333    # 1.4f
 
-    float-to-double v10, v6
+    mul-float/2addr v2, v8
 
-    invoke-static {v10, v11}, Ljava/lang/Math;->sin(D)D
+    move v10, v12
 
-    move-result-wide v10
+    float-to-double v11, v2
 
-    double-to-float v6, v10
+    invoke-static {v11, v12}, Ljava/lang/Math;->sin(D)D
 
-    const v10, 0x3e6147ae    # 0.22f
+    move-result-wide v11
 
-    mul-float/2addr v6, v10
+    double-to-float v2, v11
 
-    const v10, 0x3f47ae14    # 0.78f
+    const v11, 0x3e4ccccd    # 0.2f
 
-    add-float v11, v6, v10
+    mul-float/2addr v2, v11
+
+    const v11, 0x3f4ccccd    # 0.8f
+
+    add-float/2addr v2, v11
+
+    goto :goto_2
 
     :cond_7
-    iget v6, v0, Lher/mod/HerSceneFX$ChatGlowView;->power:I
+    move v10, v12
 
-    int-to-float v6, v6
+    const/high16 v2, 0x3f800000    # 1.0f
 
-    const/high16 v10, 0x42c80000    # 100.0f
+    :goto_2
+    iget-boolean v11, v0, Lher/mod/HerSceneFX$ChatGlowView;->previewMode:Z
 
-    div-float/2addr v6, v10
+    if-eqz v11, :cond_8
 
-    const/high16 v13, 0x43110000    # 145.0f
+    const/high16 v11, 0x43110000    # 145.0f
 
-    mul-float/2addr v6, v13
+    goto :goto_3
 
-    mul-float/2addr v6, v11
+    :cond_8
+    const/high16 v11, 0x42980000    # 76.0f
 
-    const/high16 v11, 0x43390000    # 185.0f
+    :goto_3
+    iget v12, v0, Lher/mod/HerSceneFX$ChatGlowView;->power:I
 
-    invoke-static {v11, v6}, Ljava/lang/Math;->min(FF)F
+    int-to-float v12, v12
 
-    move-result v6
+    div-float/2addr v12, v5
 
-    invoke-static {v6}, Ljava/lang/Math;->round(F)I
+    move/from16 v16, v5
 
-    move-result v6
+    iget-boolean v5, v0, Lher/mod/HerSceneFX$ChatGlowView;->previewMode:Z
 
-    int-to-float v11, v6
+    if-eqz v5, :cond_9
 
-    const v13, 0x3ee147ae    # 0.44f
+    const/high16 v5, 0x42ec0000    # 118.0f
 
-    mul-float/2addr v11, v13
+    goto :goto_4
+
+    :cond_9
+    const/high16 v5, 0x42780000    # 62.0f
+
+    :goto_4
+    mul-float/2addr v12, v5
+
+    mul-float/2addr v12, v2
+
+    invoke-static {v11, v12}, Ljava/lang/Math;->min(FF)F
+
+    move-result v2
+
+    invoke-static {v2}, Ljava/lang/Math;->round(F)I
+
+    move-result v2
+
+    const v5, 0xffffff
+
+    and-int/2addr v5, v9
+
+    int-to-float v9, v1
+
+    iget v11, v0, Lher/mod/HerSceneFX$ChatGlowView;->heightPct:I
+
+    int-to-float v11, v11
+
+    div-float v11, v11, v16
+
+    mul-float/2addr v11, v9
 
     invoke-static {v11}, Ljava/lang/Math;->round(F)I
 
     move-result v11
 
-    const v13, 0xffffff
+    const/high16 v12, -0x12000000
 
-    and-int/2addr v3, v13
+    or-int/2addr v12, v5
 
-    int-to-float v13, v1
+    iget v15, v0, Lher/mod/HerSceneFX$ChatGlowView;->cachedH:I
 
-    iget v14, v0, Lher/mod/HerSceneFX$ChatGlowView;->heightPct:I
+    if-ne v15, v1, :cond_b
 
-    int-to-float v14, v14
+    iget v15, v0, Lher/mod/HerSceneFX$ChatGlowView;->cachedSpan:I
 
-    div-float/2addr v14, v10
+    if-ne v15, v11, :cond_b
 
-    mul-float/2addr v14, v13
+    iget v15, v0, Lher/mod/HerSceneFX$ChatGlowView;->cachedTopCol:I
 
-    invoke-static {v14}, Ljava/lang/Math;->round(F)I
+    if-eq v15, v12, :cond_a
 
-    move-result v10
+    goto :goto_5
 
-    iget v14, v0, Lher/mod/HerSceneFX$ChatGlowView;->pos:I
+    :cond_a
+    move/from16 v25, v1
 
-    const/4 v7, 0x3
+    move/from16 v19, v9
 
-    if-eqz v14, :cond_9
+    goto :goto_6
 
-    iget v14, v0, Lher/mod/HerSceneFX$ChatGlowView;->pos:I
+    :cond_b
+    :goto_5
+    iput v1, v0, Lher/mod/HerSceneFX$ChatGlowView;->cachedH:I
 
-    if-ne v14, v12, :cond_8
+    iput v11, v0, Lher/mod/HerSceneFX$ChatGlowView;->cachedSpan:I
 
-    goto :goto_2
+    iput v12, v0, Lher/mod/HerSceneFX$ChatGlowView;->cachedTopCol:I
 
-    :cond_8
-    move/from16 v26, v1
+    iput v12, v0, Lher/mod/HerSceneFX$ChatGlowView;->cachedBotCol:I
 
-    goto :goto_3
+    new-instance v17, Landroid/graphics/LinearGradient;
 
-    :cond_9
-    :goto_2
-    iget-object v14, v0, Lher/mod/HerSceneFX$ChatGlowView;->gradPaint:Landroid/graphics/Paint;
+    int-to-float v15, v11
 
-    new-instance v18, Landroid/graphics/LinearGradient;
+    const/high16 v18, 0x44000000    # 512.0f
 
-    int-to-float v12, v10
+    or-int v6, v5, v18
 
-    shl-int/lit8 v19, v6, 0x18
+    filled-new-array {v12, v6, v5}, [I
 
-    or-int v15, v19, v3
+    move-result-object v22
 
-    shl-int/lit8 v19, v11, 0x18
+    const/4 v14, 0x3
 
-    move/from16 v26, v1
+    move/from16 v25, v1
 
-    or-int v1, v19, v3
-
-    filled-new-array {v15, v1, v3}, [I
-
-    move-result-object v23
-
-    new-array v1, v7, [F
+    new-array v1, v14, [F
 
     fill-array-data v1, :array_0
 
-    sget-object v25, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+    sget-object v24, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+
+    const/16 v18, 0x0
 
     const/16 v19, 0x0
 
     const/16 v20, 0x0
 
-    const/16 v21, 0x0
+    move-object/from16 v23, v1
 
-    move-object/from16 v24, v1
+    move/from16 v21, v15
 
-    move/from16 v22, v12
+    invoke-direct/range {v17 .. v24}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    invoke-direct/range {v18 .. v25}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
+    move-object/from16 v1, v17
 
-    move-object/from16 v1, v18
+    iput-object v1, v0, Lher/mod/HerSceneFX$ChatGlowView;->topGrad:Landroid/graphics/LinearGradient;
 
-    invoke-virtual {v14, v1}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    new-instance v17, Landroid/graphics/LinearGradient;
 
-    int-to-float v1, v2
+    sub-int v1, v25, v11
 
-    iget-object v12, v0, Lher/mod/HerSceneFX$ChatGlowView;->gradPaint:Landroid/graphics/Paint;
+    int-to-float v1, v1
 
-    move-object/from16 v19, p1
+    filled-new-array {v12, v6, v5}, [I
 
-    move-object/from16 v24, v12
+    move-result-object v22
 
-    move/from16 v23, v22
+    new-array v5, v14, [F
 
-    move/from16 v22, v1
+    fill-array-data v5, :array_1
 
-    invoke-virtual/range {v19 .. v24}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
-
-    iget-object v1, v0, Lher/mod/HerSceneFX$ChatGlowView;->gradPaint:Landroid/graphics/Paint;
-
-    const/4 v12, 0x0
-
-    invoke-virtual {v1, v12}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
-
-    :goto_3
-    iget v1, v0, Lher/mod/HerSceneFX$ChatGlowView;->pos:I
-
-    const/4 v12, 0x1
-
-    if-eq v1, v12, :cond_a
-
-    iget v1, v0, Lher/mod/HerSceneFX$ChatGlowView;->pos:I
-
-    const/4 v12, 0x2
-
-    if-ne v1, v12, :cond_b
-
-    :cond_a
-    iget-object v1, v0, Lher/mod/HerSceneFX$ChatGlowView;->gradPaint:Landroid/graphics/Paint;
-
-    new-instance v18, Landroid/graphics/LinearGradient;
-
-    sub-int v10, v26, v10
-
-    int-to-float v10, v10
-
-    shl-int/lit8 v6, v6, 0x18
-
-    or-int/2addr v6, v3
-
-    shl-int/lit8 v11, v11, 0x18
-
-    or-int/2addr v11, v3
-
-    filled-new-array {v6, v11, v3}, [I
-
-    move-result-object v23
-
-    new-array v3, v7, [F
-
-    fill-array-data v3, :array_1
-
-    sget-object v25, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
-
-    const/16 v19, 0x0
-
-    const/16 v21, 0x0
-
-    move-object/from16 v24, v3
-
-    move/from16 v22, v10
-
-    move/from16 v20, v13
-
-    invoke-direct/range {v18 .. v25}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
-
-    move-object/from16 v3, v18
-
-    invoke-virtual {v1, v3}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
-
-    int-to-float v1, v2
-
-    iget-object v3, v0, Lher/mod/HerSceneFX$ChatGlowView;->gradPaint:Landroid/graphics/Paint;
-
-    move/from16 v18, v22
-
-    move/from16 v22, v20
-
-    move/from16 v20, v18
-
-    move-object/from16 v18, p1
+    sget-object v24, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
     move/from16 v21, v1
 
-    move-object/from16 v23, v3
+    move-object/from16 v23, v5
 
-    invoke-virtual/range {v18 .. v23}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
+    move/from16 v19, v9
 
+    invoke-direct/range {v17 .. v24}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
+
+    move-object/from16 v1, v17
+
+    iput-object v1, v0, Lher/mod/HerSceneFX$ChatGlowView;->botGrad:Landroid/graphics/LinearGradient;
+
+    :goto_6
     iget-object v1, v0, Lher/mod/HerSceneFX$ChatGlowView;->gradPaint:Landroid/graphics/Paint;
 
-    const/4 v12, 0x0
-
-    invoke-virtual {v1, v12}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
-
-    :cond_b
-    if-eqz v5, :cond_e
+    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setAlpha(I)V
 
     iget v1, v0, Lher/mod/HerSceneFX$ChatGlowView;->pos:I
 
@@ -568,114 +503,195 @@
 
     iget v1, v0, Lher/mod/HerSceneFX$ChatGlowView;->pos:I
 
-    const/4 v12, 0x2
+    const/4 v2, 0x2
 
-    if-eq v1, v12, :cond_c
-
-    if-nez v4, :cond_e
+    if-ne v1, v2, :cond_d
 
     :cond_c
-    const/high16 v1, 0x40000000    # 2.0f
+    iget-object v1, v0, Lher/mod/HerSceneFX$ChatGlowView;->gradPaint:Landroid/graphics/Paint;
 
-    mul-float/2addr v1, v9
+    iget-object v2, v0, Lher/mod/HerSceneFX$ChatGlowView;->topGrad:Landroid/graphics/LinearGradient;
 
-    invoke-virtual {v0}, Lher/mod/HerSceneFX$ChatGlowView;->getParent()Landroid/view/ViewParent;
+    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    move-result-object v3
+    int-to-float v1, v3
 
-    instance-of v3, v3, Landroid/view/ViewGroup;
+    int-to-float v2, v11
 
-    if-eqz v3, :cond_d
+    iget-object v5, v0, Lher/mod/HerSceneFX$ChatGlowView;->gradPaint:Landroid/graphics/Paint;
 
-    invoke-virtual {v0}, Lher/mod/HerSceneFX$ChatGlowView;->getParent()Landroid/view/ViewParent;
+    const/16 v27, 0x0
 
-    move-result-object v3
+    const/16 v28, 0x0
 
-    check-cast v3, Landroid/view/ViewGroup;
+    move-object/from16 v26, p1
 
-    const v4, 0x7f610098
+    move/from16 v29, v1
 
-    invoke-virtual {v3, v4}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
+    move/from16 v30, v2
 
-    move-result-object v3
+    move-object/from16 v31, v5
 
-    if-eqz v3, :cond_d
+    invoke-virtual/range {v26 .. v31}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    invoke-virtual {v3}, Landroid/view/View;->getVisibility()I
+    :cond_d
+    iget v1, v0, Lher/mod/HerSceneFX$ChatGlowView;->pos:I
 
-    move-result v4
+    const/4 v2, 0x1
 
-    if-nez v4, :cond_d
+    if-eq v1, v2, :cond_e
 
-    invoke-virtual {v3}, Landroid/view/View;->getBottom()I
+    iget v1, v0, Lher/mod/HerSceneFX$ChatGlowView;->pos:I
 
-    move-result v4
+    const/4 v2, 0x2
 
-    if-lez v4, :cond_d
+    if-ne v1, v2, :cond_f
 
-    invoke-virtual {v3}, Landroid/view/View;->getBottom()I
+    :cond_e
+    iget-object v1, v0, Lher/mod/HerSceneFX$ChatGlowView;->gradPaint:Landroid/graphics/Paint;
 
-    move-result v3
+    iget-object v2, v0, Lher/mod/HerSceneFX$ChatGlowView;->botGrad:Landroid/graphics/LinearGradient;
 
-    int-to-float v3, v3
+    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    sub-float/2addr v3, v1
+    sub-int v1, v25, v11
 
-    invoke-static {v1, v3}, Ljava/lang/Math;->max(FF)F
+    int-to-float v1, v1
+
+    int-to-float v2, v3
+
+    iget-object v5, v0, Lher/mod/HerSceneFX$ChatGlowView;->gradPaint:Landroid/graphics/Paint;
+
+    const/16 v18, 0x0
+
+    move-object/from16 v17, p1
+
+    move/from16 v20, v2
+
+    move-object/from16 v22, v5
+
+    move/from16 v21, v19
+
+    move/from16 v19, v1
+
+    invoke-virtual/range {v17 .. v22}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
+
+    :cond_f
+    iget-object v1, v0, Lher/mod/HerSceneFX$ChatGlowView;->gradPaint:Landroid/graphics/Paint;
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    goto :goto_7
+
+    :cond_10
+    move/from16 v16, v5
+
+    move v10, v12
+
+    :goto_7
+    if-eqz v4, :cond_14
+
+    iget v1, v0, Lher/mod/HerSceneFX$ChatGlowView;->pos:I
+
+    if-eqz v1, :cond_12
+
+    iget v1, v0, Lher/mod/HerSceneFX$ChatGlowView;->pos:I
+
+    const/4 v2, 0x2
+
+    if-eq v1, v2, :cond_12
+
+    iget-boolean v1, v0, Lher/mod/HerSceneFX$ChatGlowView;->previewMode:Z
+
+    if-eqz v1, :cond_11
+
+    goto :goto_8
+
+    :cond_11
+    move v12, v10
+
+    goto :goto_a
+
+    :cond_12
+    :goto_8
+    iget-boolean v1, v0, Lher/mod/HerSceneFX$ChatGlowView;->previewMode:Z
+
+    if-eqz v1, :cond_13
+
+    const/high16 v11, 0x3f800000    # 1.0f
+
+    goto :goto_9
+
+    :cond_13
+    invoke-static {v13}, Lher/mod/HerLayoutEditor;->getGarlandScalePct(Landroid/content/Context;)I
 
     move-result v1
 
-    move v3, v1
+    int-to-float v1, v1
 
-    goto :goto_4
+    div-float v11, v1, v16
 
-    :cond_d
-    move v3, v1
+    :goto_9
+    iget-object v1, v0, Lher/mod/HerSceneFX$ChatGlowView;->renderer:Lher/mod/HerSceneFX$GarlandRenderer;
 
-    :goto_4
-    iget v5, v0, Lher/mod/HerSceneFX$ChatGlowView;->color:I
+    iget v6, v0, Lher/mod/HerSceneFX$ChatGlowView;->color:I
 
-    iget v6, v0, Lher/mod/HerSceneFX$ChatGlowView;->mode:I
+    move v2, v7
 
-    iget v7, v0, Lher/mod/HerSceneFX$ChatGlowView;->power:I
+    iget v7, v0, Lher/mod/HerSceneFX$ChatGlowView;->mode:I
 
-    move v4, v8
+    move v5, v8
 
-    iget-boolean v8, v0, Lher/mod/HerSceneFX$ChatGlowView;->multiColor:Z
+    iget v8, v0, Lher/mod/HerSceneFX$ChatGlowView;->power:I
 
-    iget-object v10, v0, Lher/mod/HerSceneFX$ChatGlowView;->wirePaint:Landroid/graphics/Paint;
+    iget-boolean v9, v0, Lher/mod/HerSceneFX$ChatGlowView;->multiColor:Z
 
-    iget-object v11, v0, Lher/mod/HerSceneFX$ChatGlowView;->socketPaint:Landroid/graphics/Paint;
+    move v12, v10
 
-    iget-object v12, v0, Lher/mod/HerSceneFX$ChatGlowView;->haloPaint:Landroid/graphics/Paint;
+    iget v10, v0, Lher/mod/HerSceneFX$ChatGlowView;->style:I
 
-    iget-object v13, v0, Lher/mod/HerSceneFX$ChatGlowView;->bulbPaint:Landroid/graphics/Paint;
+    mul-float/2addr v11, v2
 
-    iget-object v14, v0, Lher/mod/HerSceneFX$ChatGlowView;->glintPaint:Landroid/graphics/Paint;
+    const/4 v4, 0x0
 
-    iget-object v15, v0, Lher/mod/HerSceneFX$ChatGlowView;->wirePath:Landroid/graphics/Path;
+    move-object/from16 v2, p1
 
-    iget-object v1, v0, Lher/mod/HerSceneFX$ChatGlowView;->hsv:[F
+    invoke-virtual/range {v1 .. v12}, Lher/mod/HerSceneFX$GarlandRenderer;->draw(Landroid/graphics/Canvas;IFFIIIZIFZ)V
 
-    move-object/from16 v16, v1
+    goto :goto_a
 
-    move-object/from16 v1, p1
+    :cond_14
+    move v12, v10
 
-    invoke-static/range {v1 .. v16}, Lher/mod/HerSceneFX;->-$$Nest$smdrawFestiveGarland(Landroid/graphics/Canvas;IFFIIIZFLandroid/graphics/Paint;Landroid/graphics/Paint;Landroid/graphics/Paint;Landroid/graphics/Paint;Landroid/graphics/Paint;Landroid/graphics/Path;[F)V
+    :goto_a
+    if-eqz v12, :cond_16
 
-    :cond_e
-    if-eqz v17, :cond_f
+    invoke-static {v13}, Lher/mod/HerLayoutEditor;->isEcoMode(Landroid/content/Context;)Z
 
-    const-wide/16 v1, 0x28
+    move-result v1
+
+    if-eqz v1, :cond_15
+
+    const-wide/16 v1, 0x21
 
     invoke-virtual {v0, v1, v2}, Lher/mod/HerSceneFX$ChatGlowView;->postInvalidateDelayed(J)V
 
-    :cond_f
+    goto :goto_b
+
+    :cond_15
+    invoke-virtual {v0}, Lher/mod/HerSceneFX$ChatGlowView;->postInvalidateOnAnimation()V
+
+    :cond_16
+    :goto_b
     return-void
 
-    :cond_10
-    :goto_5
+    :cond_17
+    :goto_c
     return-void
+
+    nop
 
     :array_0
     .array-data 4
@@ -772,6 +788,12 @@
     move-result v1
 
     iput v1, p0, Lher/mod/HerSceneFX$ChatGlowView;->mode:I
+
+    invoke-static {v0}, Lher/mod/HerSceneFX;->getGarlandStyle(Landroid/content/Context;)I
+
+    move-result v1
+
+    iput v1, p0, Lher/mod/HerSceneFX$ChatGlowView;->style:I
 
     invoke-static {v0}, Lher/mod/HerSceneFX;->isGarlandOn(Landroid/content/Context;)Z
 

@@ -26,6 +26,17 @@
 # direct methods
 .method constructor <init>(Lher/mod/ModUpdater$5;Ljava/io/File;)V
     .locals 0
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010
+        }
+        names = {
+            null,
+            null
+        }
+    .end annotation
+
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -64,6 +75,21 @@
 
     iget-object v0, p0, Lher/mod/ModUpdater$5$2;->this$0:Lher/mod/ModUpdater$5;
 
+    iget-object v0, v0, Lher/mod/ModUpdater$5;->val$spinner:Landroid/view/View;
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lher/mod/ModUpdater$5$2;->this$0:Lher/mod/ModUpdater$5;
+
+    iget-object v0, v0, Lher/mod/ModUpdater$5;->val$spinner:Landroid/view/View;
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_0
+    iget-object v0, p0, Lher/mod/ModUpdater$5$2;->this$0:Lher/mod/ModUpdater$5;
+
     iget-object v0, v0, Lher/mod/ModUpdater$5;->val$statusTv:Landroid/widget/TextView;
 
     const-string v1, "\u0417\u0430\u0433\u0440\u0443\u0437\u043a\u0430 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0430, \u0437\u0430\u043f\u0443\u0441\u043a\u0430\u0435\u043c \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0443..."
@@ -74,7 +100,7 @@
 
     iget-object v0, v0, Lher/mod/ModUpdater$5;->val$dlg:Landroid/app/Dialog;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1
 
     iget-object v0, p0, Lher/mod/ModUpdater$5$2;->this$0:Lher/mod/ModUpdater$5;
 
@@ -84,7 +110,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1
 
     iget-object v0, p0, Lher/mod/ModUpdater$5$2;->this$0:Lher/mod/ModUpdater$5;
 
@@ -92,7 +118,7 @@
 
     invoke-virtual {v0}, Landroid/app/Dialog;->dismiss()V
 
-    :cond_0
+    :cond_1
     iget-object v0, p0, Lher/mod/ModUpdater$5$2;->this$0:Lher/mod/ModUpdater$5;
 
     iget-object v0, v0, Lher/mod/ModUpdater$5;->val$act:Landroid/app/Activity;

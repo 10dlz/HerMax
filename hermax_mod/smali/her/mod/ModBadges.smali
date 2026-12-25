@@ -44,7 +44,7 @@
     .end annotation
 .end field
 
-.field private static final OFFICIAL_REGISTRY_URL:Ljava/lang/String; = "https://hermax-dihz.vercel.app/badges.json"
+.field private static final OFFICIAL_REGISTRY_URL:Ljava/lang/String; = ""
 
 .field public static final OWNER_UID:J = 0x7c638e2L
 
@@ -1831,7 +1831,7 @@
     sput-boolean v1, Lher/mod/ModBadges;->remoteLoaded:Z
 
     .line 126
-    const-string v0, "https://hermax-dihz.vercel.app/badges.json"
+    const-string v0, ""
 
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
@@ -2850,7 +2850,7 @@
     :try_start_0
     new-instance v1, Ljava/net/URL;
 
-    const-string v2, "https://hermax-dihz.vercel.app/badges.json"
+    const-string v2, ""
 
     invoke-direct {v1, v2}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
 
@@ -3411,7 +3411,7 @@
 
     if-eqz p0, :cond_2
 
-    const-string v0, "https://hermax-dihz.vercel.app/badges.json"
+    const-string v0, ""
 
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 

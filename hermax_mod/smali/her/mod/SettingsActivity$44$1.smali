@@ -24,6 +24,14 @@
 # direct methods
 .method constructor <init>(Lher/mod/SettingsActivity$44;)V
     .locals 0
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010
+        }
+        names = {
+            null
+        }
+    .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$44$1;->this$1:Lher/mod/SettingsActivity$44;
 
@@ -35,13 +43,15 @@
 
 # virtual methods
 .method public run()V
-    .locals 1
+    .locals 2
 
     iget-object v0, p0, Lher/mod/SettingsActivity$44$1;->this$1:Lher/mod/SettingsActivity$44;
 
     iget-object v0, v0, Lher/mod/SettingsActivity$44;->this$0:Lher/mod/SettingsActivity;
 
-    invoke-static {v0}, Lher/mod/SettingsActivity;->-$$Nest$mlaunchWallpaperPicker(Lher/mod/SettingsActivity;)V
+    const/4 v1, 0x0
+
+    invoke-static {v0, v1}, Lher/mod/SettingsActivity;->-$$Nest$mrenderStageImmediate(Lher/mod/SettingsActivity;Z)V
 
     return-void
 .end method

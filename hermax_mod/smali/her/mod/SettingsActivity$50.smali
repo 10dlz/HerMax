@@ -24,6 +24,14 @@
 # direct methods
 .method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010
+        }
+        names = {
+            null
+        }
+    .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$50;->this$0:Lher/mod/SettingsActivity;
 
@@ -35,11 +43,15 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 0
+    .locals 1
 
     iget-object p1, p0, Lher/mod/SettingsActivity$50;->this$0:Lher/mod/SettingsActivity;
 
-    invoke-static {p1}, Lher/mod/HerThemeShare;->showShareSheet(Landroid/app/Activity;)V
+    new-instance v0, Lher/mod/SettingsActivity$50$1;
+
+    invoke-direct {v0, p0}, Lher/mod/SettingsActivity$50$1;-><init>(Lher/mod/SettingsActivity$50;)V
+
+    invoke-static {p1, v0}, Lher/mod/HerSceneFX;->showGlowSheet(Landroid/app/Activity;Ljava/lang/Runnable;)V
 
     return-void
 .end method

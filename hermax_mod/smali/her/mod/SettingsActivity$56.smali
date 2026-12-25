@@ -3,7 +3,7 @@
 .source "SettingsActivity.java"
 
 # interfaces
-.implements Lher/mod/SettingsActivity$OnPickIntListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -20,21 +20,20 @@
 # instance fields
 .field final synthetic this$0:Lher/mod/SettingsActivity;
 
-.field final synthetic val$alphas:[I
-
 
 # direct methods
-.method constructor <init>(Lher/mod/SettingsActivity;[I)V
+.method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010
+        }
+        names = {
+            null
         }
     .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$56;->this$0:Lher/mod/SettingsActivity;
-
-    iput-object p2, p0, Lher/mod/SettingsActivity$56;->val$alphas:[I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -43,28 +42,12 @@
 
 
 # virtual methods
-.method public onPick(I)V
-    .locals 2
-
-    iget-object v0, p0, Lher/mod/SettingsActivity$56;->this$0:Lher/mod/SettingsActivity;
-
-    iget-object v1, p0, Lher/mod/SettingsActivity$56;->val$alphas:[I
-
-    aget p1, v1, p1
-
-    const-string v1, "card_alpha"
-
-    invoke-static {v0, v1, p1}, Lher/mod/ModPrefs;->putInt(Landroid/content/Context;Ljava/lang/String;I)V
+.method public onClick(Landroid/view/View;)V
+    .locals 0
 
     iget-object p1, p0, Lher/mod/SettingsActivity$56;->this$0:Lher/mod/SettingsActivity;
 
-    invoke-static {p1}, Lher/mod/SettingsActivity;->-$$Nest$mmarkNeedsRestart(Lher/mod/SettingsActivity;)V
-
-    iget-object p1, p0, Lher/mod/SettingsActivity$56;->this$0:Lher/mod/SettingsActivity;
-
-    const/4 v0, 0x0
-
-    invoke-static {p1, v0}, Lher/mod/SettingsActivity;->-$$Nest$mrenderStageImmediate(Lher/mod/SettingsActivity;Z)V
+    invoke-static {p1}, Lher/mod/HerThemeShare;->showShareSheet(Landroid/app/Activity;)V
 
     return-void
 .end method

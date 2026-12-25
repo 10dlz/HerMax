@@ -91,13 +91,14 @@
 
     packed-switch v3, :pswitch_data_0
 
-    iget-object v3, v0, Lher/mod/HerWallpaper$4;->val$theme:Lher/mod/HerTheme;
-
-    iget v4, v3, Lher/mod/HerTheme;->bgCanvas:I
-
+    :pswitch_0
     iget-object v3, v0, Lher/mod/HerWallpaper$4;->val$theme:Lher/mod/HerTheme;
 
     iget v3, v3, Lher/mod/HerTheme;->bgCanvas:I
+
+    iget-object v4, v0, Lher/mod/HerWallpaper$4;->val$theme:Lher/mod/HerTheme;
+
+    iget v4, v4, Lher/mod/HerTheme;->bgCanvas:I
 
     iget-object v5, v0, Lher/mod/HerWallpaper$4;->val$theme:Lher/mod/HerTheme;
 
@@ -113,33 +114,54 @@
 
     goto/16 :goto_0
 
-    :pswitch_0
-    nop
-
-    nop
-
-    const/4 v3, 0x0
-
-    const/high16 v4, -0x1000000
-
-    move/from16 v17, v3
-
-    move/from16 v22, v17
-
-    move v3, v4
-
-    move v5, v3
-
-    goto/16 :goto_2
-
     :pswitch_1
     nop
 
     nop
 
-    const v4, -0xf1e4ea
+    const v3, -0xebf2ee
 
-    const v3, -0xe8ccd8
+    const v4, -0xd7e9e9    # -2.23425E38f
+
+    const v5, -0xe6efeb
+
+    const v6, 0x4dffae52    # 5.36201792E8f
+
+    const v9, 0x3bd86c44
+
+    move/from16 v17, v6
+
+    move/from16 v22, v9
+
+    goto/16 :goto_2
+
+    :pswitch_2
+    nop
+
+    nop
+
+    const/4 v6, 0x0
+
+    const/high16 v3, -0x1000000
+
+    move v4, v3
+
+    move v5, v4
+
+    move/from16 v17, v6
+
+    move/from16 v22, v17
+
+    goto/16 :goto_2
+
+    :pswitch_3
+    nop
+
+    nop
+
+    const v3, -0xf1e4ea
+
+    const v4, -0xe8ccd8
 
     const v5, -0xf5edf1
 
@@ -153,14 +175,14 @@
 
     goto/16 :goto_2
 
-    :pswitch_2
+    :pswitch_4
     nop
 
     nop
 
-    const v4, -0xd7ecda
+    const v3, -0xd7ecda
 
-    const v3, -0xb8dfc8
+    const v4, -0xb8dfc8
 
     const v5, -0xe7eee2
 
@@ -174,14 +196,14 @@
 
     goto :goto_2
 
-    :pswitch_3
+    :pswitch_5
     nop
 
     nop
 
-    const v4, -0xf7ebdf
+    const v3, -0xf7ebdf
 
-    const v3, -0xecccbe
+    const v4, -0xecccbe
 
     const v5, -0xe3e9cb
 
@@ -195,14 +217,14 @@
 
     goto :goto_2
 
-    :pswitch_4
+    :pswitch_6
     nop
 
     nop
 
-    const v4, -0xf5ebda
+    const v3, -0xf5ebda
 
-    const v3, -0xefdbbe
+    const v4, -0xefdbbe
 
     const v5, -0xf7f1e4
 
@@ -220,9 +242,9 @@
     const v6, 0x3f266666    # 0.65f
 
     :goto_0
-    invoke-static {v3, v5, v6}, Lher/mod/HerTheme;->blend(IIF)I
+    invoke-static {v4, v5, v6}, Lher/mod/HerTheme;->blend(IIF)I
 
-    move-result v3
+    move-result v4
 
     iget-object v5, v0, Lher/mod/HerWallpaper$4;->val$theme:Lher/mod/HerTheme;
 
@@ -279,7 +301,7 @@
 
     new-instance v6, Landroid/graphics/LinearGradient;
 
-    filled-new-array {v4, v3, v5}, [I
+    filled-new-array {v3, v4, v5}, [I
 
     move-result-object v9
 
@@ -380,13 +402,17 @@
     :cond_3
     return-void
 
+    nop
+
     :pswitch_data_0
     .packed-switch 0x2
+        :pswitch_6
+        :pswitch_5
         :pswitch_4
         :pswitch_3
         :pswitch_2
-        :pswitch_1
         :pswitch_0
+        :pswitch_1
     .end packed-switch
 .end method
 

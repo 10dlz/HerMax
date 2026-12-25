@@ -15,6 +15,8 @@
 
 
 # static fields
+.field public static final ACC_NAMES:[Ljava/lang/String;
+
 .field public static final PREF_CATS_MODE:Ljava/lang/String; = "her_cats_mode"
 
 .field public static final PREF_CATS_ON:Ljava/lang/String; = "her_cats_enabled"
@@ -25,7 +27,13 @@
 
 .field public static final PREF_CATS_SOUND:Ljava/lang/String; = "her_cats_sound"
 
+.field public static final PREF_CAT_ACC:Ljava/lang/String; = "her_cat_acc"
+
+.field public static final PREF_CAT_ROAM:Ljava/lang/String; = "her_cat_roam"
+
 .field public static final PREF_CAT_X:Ljava/lang/String; = "her_cat_pos_x_frac"
+
+.field public static final PREF_CAT_XP:Ljava/lang/String; = "her_cat_xp"
 
 .field public static final PREF_CAT_Y:Ljava/lang/String; = "her_cat_pos_y_frac"
 
@@ -73,25 +81,43 @@
 .method static constructor <clinit>()V
     .locals 10
 
-    const-string v7, "rainbow"
+    const-string v4, "\u041e\u0447\u043a\u0438"
 
-    const-string v8, "gold"
+    const-string v5, "\u041a\u043e\u0440\u043e\u043d\u0430*"
 
-    const-string v0, "classic"
+    const-string v0, "\u041d\u0435\u0442"
 
-    const-string v1, "purple"
+    const-string v1, "\u041a\u043e\u043b\u043f\u0430\u043a"
 
-    const-string v2, "music"
+    const-string v2, "\u0428\u0430\u0440\u0444"
 
-    const-string v3, "send"
+    const-string v3, "\u041d\u0430\u0443\u0448\u043d\u0438\u043a\u0438"
 
-    const-string v4, "mint"
+    filled-new-array/range {v0 .. v5}, [Ljava/lang/String;
 
-    const-string v5, "rose"
+    move-result-object v0
 
-    const-string v6, "ice"
+    sput-object v0, Lher/mod/HerCatsOverlay;->ACC_NAMES:[Ljava/lang/String;
 
-    filled-new-array/range {v0 .. v8}, [Ljava/lang/String;
+    const-string v8, "rainbow"
+
+    const-string v9, "gold"
+
+    const-string v1, "classic"
+
+    const-string v2, "purple"
+
+    const-string v3, "music"
+
+    const-string v4, "send"
+
+    const-string v5, "mint"
+
+    const-string v6, "rose"
+
+    const-string v7, "ice"
+
+    filled-new-array/range {v1 .. v9}, [Ljava/lang/String;
 
     move-result-object v0
 
@@ -139,6 +165,132 @@
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
+    return-void
+.end method
+
+.method private static addQuickBtn(Landroid/app/Activity;Lher/mod/HerTheme;FLandroid/widget/LinearLayout;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-static {p0, p1, p4, v0, p5}, Lher/mod/HerSheet;->makePillBtn(Landroid/content/Context;Lher/mod/HerTheme;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/widget/TextView;
+
+    move-result-object p0
+
+    new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 p4, -0x1
+
+    const/4 p5, -0x2
+
+    invoke-direct {p1, p4, p5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    const/high16 p4, 0x40e00000    # 7.0f
+
+    mul-float/2addr p2, p4
+
+    invoke-static {p2}, Ljava/lang/Math;->round(F)I
+
+    move-result p2
+
+    iput p2, p1, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    invoke-virtual {p3, p0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    return-void
+.end method
+
+.method static addXp(Landroid/content/Context;I)V
+    .locals 3
+
+    invoke-static {p0}, Lher/mod/ModPrefs;->ctx(Landroid/content/Context;)Landroid/content/Context;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_2
+
+    if-gtz p1, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    invoke-static {p0}, Lher/mod/HerCatsOverlay;->getLevel(Landroid/content/Context;)I
+
+    move-result v0
+
+    invoke-static {p0}, Lher/mod/HerCatsOverlay;->getXp(Landroid/content/Context;)I
+
+    move-result v1
+
+    add-int/2addr v1, p1
+
+    const-string p1, "her_cat_xp"
+
+    invoke-static {p0, p1, v1}, Lher/mod/ModPrefs;->putInt(Landroid/content/Context;Ljava/lang/String;I)V
+
+    div-int/lit8 v1, v1, 0x19
+
+    add-int/lit8 v1, v1, 0x1
+
+    const/16 p1, 0x63
+
+    invoke-static {p1, v1}, Ljava/lang/Math;->min(II)I
+
+    move-result p1
+
+    if-le p1, v0, :cond_1
+
+    invoke-static {p0}, Lher/mod/HerCatsOverlay;->getFriendshipTitle(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "\u041a\u043e\u0442\u0438\u043a Her \u0432\u044b\u0440\u043e\u0441 \u0434\u043e Lv."
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string v1, " \u00b7 "
+
+    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string v0, "!"
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    const/4 v0, 0x0
+
+    invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/widget/Toast;->show()V
+
+    :cond_1
+    return-void
+
+    :cond_2
+    :goto_0
     return-void
 .end method
 
@@ -212,6 +364,128 @@
     const/4 p0, 0x0
 
     return-object p0
+.end method
+
+.method public static getAccessory(Landroid/content/Context;)I
+    .locals 4
+
+    invoke-static {p0}, Lher/mod/ModPrefs;->ctx(Landroid/content/Context;)Landroid/content/Context;
+
+    move-result-object v0
+
+    const-string v1, "her_cat_acc"
+
+    const/4 v2, 0x0
+
+    invoke-static {v0, v1, v2}, Lher/mod/ModPrefs;->getInt(Landroid/content/Context;Ljava/lang/String;I)I
+
+    move-result v0
+
+    const/4 v1, 0x5
+
+    if-ne v0, v1, :cond_0
+
+    invoke-static {p0}, Lher/mod/HerBadgePerks;->hasKittyPerk(Landroid/content/Context;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_0
+
+    invoke-static {p0}, Lher/mod/HerBadgePerks;->hasVipCosmetics(Landroid/content/Context;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_0
+
+    return v2
+
+    :cond_0
+    invoke-static {v1, v0}, Ljava/lang/Math;->min(II)I
+
+    move-result p0
+
+    invoke-static {v2, p0}, Ljava/lang/Math;->max(II)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public static getFriendshipTitle(Landroid/content/Context;)Ljava/lang/String;
+    .locals 1
+
+    invoke-static {p0}, Lher/mod/HerCatsOverlay;->getLevel(Landroid/content/Context;)I
+
+    move-result p0
+
+    const/16 v0, 0x14
+
+    if-lt p0, v0, :cond_0
+
+    const-string p0, "\u041b\u0435\u0433\u0435\u043d\u0434\u0430 Her"
+
+    return-object p0
+
+    :cond_0
+    const/16 v0, 0xc
+
+    if-lt p0, v0, :cond_1
+
+    const-string p0, "\u0425\u0440\u0430\u043d\u0438\u0442\u0435\u043b\u044c"
+
+    return-object p0
+
+    :cond_1
+    const/4 v0, 0x7
+
+    if-lt p0, v0, :cond_2
+
+    const-string p0, "\u041c\u0443\u0440\u043b\u044b\u043a\u0430"
+
+    return-object p0
+
+    :cond_2
+    const/4 v0, 0x4
+
+    if-lt p0, v0, :cond_3
+
+    const-string p0, "\u041f\u0443\u0448\u0438\u0441\u0442\u0438\u043a"
+
+    return-object p0
+
+    :cond_3
+    const/4 v0, 0x2
+
+    if-lt p0, v0, :cond_4
+
+    const-string p0, "\u0414\u0440\u0443\u0436\u043e\u043a"
+
+    return-object p0
+
+    :cond_4
+    const-string p0, "\u041a\u043e\u0442\u0451\u043d\u043e\u043a"
+
+    return-object p0
+.end method
+
+.method public static getLevel(Landroid/content/Context;)I
+    .locals 1
+
+    invoke-static {p0}, Lher/mod/HerCatsOverlay;->getXp(Landroid/content/Context;)I
+
+    move-result p0
+
+    div-int/lit8 p0, p0, 0x19
+
+    add-int/lit8 p0, p0, 0x1
+
+    const/16 v0, 0x63
+
+    invoke-static {v0, p0}, Ljava/lang/Math;->min(II)I
+
+    move-result p0
+
+    return p0
 .end method
 
 .method public static getMode(Landroid/content/Context;)I
@@ -327,6 +601,28 @@
     return-object v2
 .end method
 
+.method public static getXp(Landroid/content/Context;)I
+    .locals 2
+
+    invoke-static {p0}, Lher/mod/ModPrefs;->ctx(Landroid/content/Context;)Landroid/content/Context;
+
+    move-result-object p0
+
+    const-string v0, "her_cat_xp"
+
+    const/4 v1, 0x0
+
+    invoke-static {p0, v0, v1}, Lher/mod/ModPrefs;->getInt(Landroid/content/Context;Ljava/lang/String;I)I
+
+    move-result p0
+
+    invoke-static {v1, p0}, Ljava/lang/Math;->max(II)I
+
+    move-result p0
+
+    return p0
+.end method
+
 .method public static isEnabled(Landroid/content/Context;)Z
     .locals 2
 
@@ -337,6 +633,24 @@
     const-string v0, "her_cats_enabled"
 
     const/4 v1, 0x0
+
+    invoke-static {p0, v0, v1}, Lher/mod/ModPrefs;->getBool(Landroid/content/Context;Ljava/lang/String;Z)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public static isRoamOn(Landroid/content/Context;)Z
+    .locals 2
+
+    invoke-static {p0}, Lher/mod/ModPrefs;->ctx(Landroid/content/Context;)Landroid/content/Context;
+
+    move-result-object p0
+
+    const-string v0, "her_cat_roam"
+
+    const/4 v1, 0x1
 
     invoke-static {p0, v0, v1}, Lher/mod/ModPrefs;->getBool(Landroid/content/Context;Ljava/lang/String;Z)Z
 
@@ -680,13 +994,13 @@
     :goto_1
     invoke-static {v11, p1, v5, v6, v2}, Lher/mod/HerCatsOverlay;->styleChip(Landroid/widget/TextView;Lher/mod/HerTheme;IFZ)V
 
-    new-instance v2, Lher/mod/HerCatsOverlay$9;
+    new-instance v2, Lher/mod/HerCatsOverlay$17;
 
     move-object v4, p1
 
     move-object/from16 v8, p4
 
-    invoke-direct/range {v2 .. v8}, Lher/mod/HerCatsOverlay$9;-><init>([Landroid/widget/TextView;Lher/mod/HerTheme;IFILher/mod/HerSheet$OnPickListener;)V
+    invoke-direct/range {v2 .. v8}, Lher/mod/HerCatsOverlay$17;-><init>([Landroid/widget/TextView;Lher/mod/HerTheme;IFILher/mod/HerSheet$OnPickListener;)V
 
     invoke-virtual {v11, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -1485,9 +1799,69 @@
 
     move-result-object v12
 
-    const-string v2, "\u041a\u043e\u0442\u0438\u043a\u0438 \u0432 \u0447\u0430\u0442\u0430\u0445"
+    invoke-static {v0}, Lher/mod/HerCatsOverlay;->getLevel(Landroid/content/Context;)I
 
-    const-string v3, "\u0422\u0430\u043f \u2014 \u043f\u043e\u0433\u043b\u0430\u0434\u0438\u0442\u044c, \u0434\u0432\u043e\u0439\u043d\u043e\u0439 \u0442\u0430\u043f \u2014 \u0440\u044b\u0431\u043a\u0430, \u0437\u0430\u0436\u0430\u0442\u0438\u0435 \u2014 \u043f\u0435\u0440\u0435\u0442\u0430\u0449\u0438\u0442\u044c \u0438\u043b\u0438 \u043a\u0438\u043d\u0443\u0442\u044c."
+    move-result v2
+
+    invoke-static {v0}, Lher/mod/HerCatsOverlay;->getFriendshipTitle(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v3
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v5, "\u041a\u043e\u0442\u0438\u043a\u0438 \u0432 \u0447\u0430\u0442\u0430\u0445 \u00b7 Lv."
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v4, " "
+
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v0}, Lher/mod/HerCatsOverlay;->getXp(Landroid/content/Context;)I
+
+    move-result v3
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v5, "\u0422\u0430\u043f \u2014 \u043f\u043e\u0433\u043b\u0430\u0434\u0438\u0442\u044c, \u0434\u0432\u043e\u0439\u043d\u043e\u0439 \u2014 \u0440\u044b\u0431\u043a\u0430, \u0437\u0430\u0436\u0430\u0442\u0438\u0435 \u2014 \u043c\u0435\u043d\u044e, \u043f\u0435\u0440\u0435\u0442\u0430\u0449\u0438\u0442\u044c \u0438\u043b\u0438 \u043a\u0438\u043d\u0443\u0442\u044c. \u041e\u043f\u044b\u0442: "
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const-string v4, " XP."
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-static {v12, v1, v2, v3}, Lher/mod/HerSheet;->addHeader(Landroid/widget/LinearLayout;Lher/mod/HerTheme;Ljava/lang/String;Ljava/lang/String;)V
 
@@ -1511,9 +1885,9 @@
 
     move-result v4
 
-    new-instance v5, Lher/mod/HerCatsOverlay$3;
+    new-instance v5, Lher/mod/HerCatsOverlay$8;
 
-    invoke-direct {v5, v0, v9}, Lher/mod/HerCatsOverlay$3;-><init>(Landroid/app/Activity;Ljava/lang/Runnable;)V
+    invoke-direct {v5, v0, v9}, Lher/mod/HerCatsOverlay$8;-><init>(Landroid/app/Activity;Ljava/lang/Runnable;)V
 
     const-string v2, "\u0412\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u043a\u043e\u0442\u0438\u043a\u0430"
 
@@ -1531,15 +1905,79 @@
 
     move-result v4
 
-    new-instance v5, Lher/mod/HerCatsOverlay$4;
+    new-instance v5, Lher/mod/HerCatsOverlay$9;
 
-    invoke-direct {v5, v0}, Lher/mod/HerCatsOverlay$4;-><init>(Landroid/app/Activity;)V
+    invoke-direct {v5, v0}, Lher/mod/HerCatsOverlay$9;-><init>(Landroid/app/Activity;)V
 
     const-string v2, "\u0417\u0432\u0443\u043a \u00ab\u043c\u044f\u0443\u00bb"
 
     const-string v3, "\u041a\u043e\u0440\u043e\u0442\u043a\u043e\u0435 \u043c\u044f\u0443\u043a\u0430\u043d\u044c\u0435 \u043f\u0440\u0438 \u043d\u0430\u0436\u0430\u0442\u0438\u0438"
 
     invoke-static/range {v0 .. v5}, Lher/mod/HerCatsOverlay;->makeSwitchRow(Landroid/content/Context;Lher/mod/HerTheme;Ljava/lang/String;Ljava/lang/String;ZLher/mod/HerSwitch$OnCheckedChangeListener;)Landroid/view/View;
+
+    move-result-object v2
+
+    invoke-virtual {v15, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    nop
+
+    invoke-static {v0}, Lher/mod/HerCatsOverlay;->isRoamOn(Landroid/content/Context;)Z
+
+    move-result v4
+
+    new-instance v5, Lher/mod/HerCatsOverlay$10;
+
+    invoke-direct {v5, v0}, Lher/mod/HerCatsOverlay$10;-><init>(Landroid/app/Activity;)V
+
+    const-string v2, "\u0416\u0438\u0432\u044b\u0435 \u043f\u0440\u043e\u0433\u0443\u043b\u043a\u0438"
+
+    const-string v3, "\u041a\u043e\u0442\u0438\u043a \u0441\u0430\u043c \u0433\u0443\u043b\u044f\u0435\u0442 \u0438 \u0437\u0430\u0441\u044b\u043f\u0430\u0435\u0442 (zZ) \u043f\u0440\u0438 \u043f\u0440\u043e\u0441\u0442\u043e\u0435"
+
+    invoke-static/range {v0 .. v5}, Lher/mod/HerCatsOverlay;->makeSwitchRow(Landroid/content/Context;Lher/mod/HerTheme;Ljava/lang/String;Ljava/lang/String;ZLher/mod/HerSwitch$OnCheckedChangeListener;)Landroid/view/View;
+
+    move-result-object v2
+
+    invoke-virtual {v15, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    nop
+
+    invoke-static {v0}, Lher/mod/HerLayoutEditor;->isCatLocked(Landroid/content/Context;)Z
+
+    move-result v4
+
+    new-instance v5, Lher/mod/HerCatsOverlay$11;
+
+    invoke-direct {v5, v0}, Lher/mod/HerCatsOverlay$11;-><init>(Landroid/app/Activity;)V
+
+    const-string v2, "\u0417\u0430\u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u043f\u043e\u0437\u0438\u0446\u0438\u044e"
+
+    const-string v3, "\u0421\u043b\u0443\u0447\u0430\u0439\u043d\u044b\u0439 \u0441\u043a\u0440\u043e\u043b\u043b \u043d\u0435 \u0441\u0434\u0432\u0438\u043d\u0435\u0442 \u043a\u043e\u0442\u0438\u043a\u0430"
+
+    invoke-static/range {v0 .. v5}, Lher/mod/HerCatsOverlay;->makeSwitchRow(Landroid/content/Context;Lher/mod/HerTheme;Ljava/lang/String;Ljava/lang/String;ZLher/mod/HerSwitch$OnCheckedChangeListener;)Landroid/view/View;
+
+    move-result-object v2
+
+    invoke-virtual {v15, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v2, "\u0410\u043a\u0441\u0435\u0441\u0441\u0443\u0430\u0440"
+
+    invoke-static {v0, v1, v2}, Lher/mod/HerCatsOverlay;->makeLabel(Landroid/content/Context;Lher/mod/HerTheme;Ljava/lang/String;)Landroid/widget/TextView;
+
+    move-result-object v2
+
+    invoke-virtual {v15, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    sget-object v2, Lher/mod/HerCatsOverlay;->ACC_NAMES:[Ljava/lang/String;
+
+    invoke-static {v0}, Lher/mod/HerCatsOverlay;->getAccessory(Landroid/content/Context;)I
+
+    move-result v3
+
+    new-instance v4, Lher/mod/HerCatsOverlay$12;
+
+    invoke-direct {v4, v0}, Lher/mod/HerCatsOverlay$12;-><init>(Landroid/app/Activity;)V
+
+    invoke-static {v0, v1, v2, v3, v4}, Lher/mod/HerCatsOverlay;->makeChips(Landroid/content/Context;Lher/mod/HerTheme;[Ljava/lang/String;ILher/mod/HerSheet$OnPickListener;)Landroid/view/View;
 
     move-result-object v2
 
@@ -1565,9 +2003,9 @@
 
     move-result v3
 
-    new-instance v4, Lher/mod/HerCatsOverlay$5;
+    new-instance v4, Lher/mod/HerCatsOverlay$13;
 
-    invoke-direct {v4, v0}, Lher/mod/HerCatsOverlay$5;-><init>(Landroid/app/Activity;)V
+    invoke-direct {v4, v0}, Lher/mod/HerCatsOverlay$13;-><init>(Landroid/app/Activity;)V
 
     invoke-static {v0, v1, v2, v3, v4}, Lher/mod/HerCatsOverlay;->makeChips(Landroid/content/Context;Lher/mod/HerTheme;[Ljava/lang/String;ILher/mod/HerSheet$OnPickListener;)Landroid/view/View;
 
@@ -1597,9 +2035,9 @@
 
     move-result v3
 
-    new-instance v4, Lher/mod/HerCatsOverlay$6;
+    new-instance v4, Lher/mod/HerCatsOverlay$14;
 
-    invoke-direct {v4, v0}, Lher/mod/HerCatsOverlay$6;-><init>(Landroid/app/Activity;)V
+    invoke-direct {v4, v0}, Lher/mod/HerCatsOverlay$14;-><init>(Landroid/app/Activity;)V
 
     invoke-static {v0, v1, v2, v3, v4}, Lher/mod/HerCatsOverlay;->makeChips(Landroid/content/Context;Lher/mod/HerTheme;[Ljava/lang/String;ILher/mod/HerSheet$OnPickListener;)Landroid/view/View;
 
@@ -1755,7 +2193,7 @@
     invoke-virtual {v10, v0}, Landroid/widget/TextView;->setAlpha(F)V
 
     :cond_4
-    new-instance v0, Lher/mod/HerCatsOverlay$7;
+    new-instance v0, Lher/mod/HerCatsOverlay$15;
 
     move-object/from16 v2, p0
 
@@ -1773,7 +2211,7 @@
 
     move-object/from16 v4, v18
 
-    invoke-direct/range {v0 .. v8}, Lher/mod/HerCatsOverlay$7;-><init>(ZLandroid/app/Activity;Ljava/lang/String;[Landroid/widget/TextView;Lher/mod/HerTheme;IFI)V
+    invoke-direct/range {v0 .. v8}, Lher/mod/HerCatsOverlay$15;-><init>(ZLandroid/app/Activity;Ljava/lang/String;[Landroid/widget/TextView;Lher/mod/HerTheme;IFI)V
 
     move-object v1, v2
 
@@ -1858,11 +2296,11 @@
 
     invoke-virtual {v12, v13, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    new-instance v2, Lher/mod/HerCatsOverlay$8;
+    new-instance v2, Lher/mod/HerCatsOverlay$16;
 
     move-object/from16 v9, p1
 
-    invoke-direct {v2, v11, v9}, Lher/mod/HerCatsOverlay$8;-><init>(Landroid/app/Dialog;Ljava/lang/Runnable;)V
+    invoke-direct {v2, v11, v9}, Lher/mod/HerCatsOverlay$16;-><init>(Landroid/app/Dialog;Ljava/lang/Runnable;)V
 
     const-string v3, "\u0413\u043e\u0442\u043e\u0432\u043e"
 
@@ -1882,6 +2320,215 @@
 
     :cond_6
     :goto_2
+    return-void
+.end method
+
+.method public static showQuickMenu(Landroid/app/Activity;)V
+    .locals 9
+
+    if-eqz p0, :cond_4
+
+    invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    goto/16 :goto_3
+
+    :cond_0
+    invoke-static {p0}, Lher/mod/HerTheme;->resolve(Landroid/content/Context;)Lher/mod/HerTheme;
+
+    move-result-object v2
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v0
+
+    iget v3, v0, Landroid/util/DisplayMetrics;->density:F
+
+    const/4 v0, 0x1
+
+    invoke-static {p0, v0}, Lher/mod/HerSheet;->createDialog(Landroid/content/Context;Z)Landroid/app/Dialog;
+
+    move-result-object v7
+
+    invoke-static {p0, v2, v0}, Lher/mod/HerSheet;->makeSheetSurface(Landroid/content/Context;Lher/mod/HerTheme;Z)Landroid/widget/LinearLayout;
+
+    move-result-object v8
+
+    nop
+
+    invoke-static {p0}, Lher/mod/HerCatsOverlay;->getLevel(Landroid/content/Context;)I
+
+    move-result v1
+
+    invoke-static {p0}, Lher/mod/HerCatsOverlay;->getFriendshipTitle(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v4
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v6, "\u041a\u043e\u0442\u0438\u043a Her \u00b7 Lv."
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v5, " "
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {p0}, Lher/mod/HerCatsOverlay;->getXp(Landroid/content/Context;)I
+
+    move-result v4
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v6, "\u041e\u043f\u044b\u0442 \u0434\u0440\u0443\u0436\u0431\u044b: "
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v5, " XP \u00b7 \u0431\u044b\u0441\u0442\u0440\u044b\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044f."
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-static {v8, v2, v1, v4}, Lher/mod/HerSheet;->addHeader(Landroid/widget/LinearLayout;Lher/mod/HerTheme;Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v4, Landroid/widget/LinearLayout;
+
+    invoke-direct {v4, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v4, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    invoke-static {p0}, Lher/mod/HerMusicIsland;->isAnyPlaying(Landroid/content/Context;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    const-string v1, "\u041f\u0430\u0443\u0437\u0430 \u043c\u0443\u0437\u044b\u043a\u0438"
+
+    goto :goto_0
+
+    :cond_1
+    const-string v1, "\u0412\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u043c\u0443\u0437\u044b\u043a\u0443"
+
+    :goto_0
+    move-object v5, v1
+
+    new-instance v6, Lher/mod/HerCatsOverlay$3;
+
+    invoke-direct {v6, p0, v7}, Lher/mod/HerCatsOverlay$3;-><init>(Landroid/app/Activity;Landroid/app/Dialog;)V
+
+    move-object v1, p0
+
+    invoke-static/range {v1 .. v6}, Lher/mod/HerCatsOverlay;->addQuickBtn(Landroid/app/Activity;Lher/mod/HerTheme;FLandroid/widget/LinearLayout;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
+
+    invoke-static {v1}, Lher/mod/HerSceneFX;->isGarlandOn(Landroid/content/Context;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_2
+
+    const-string p0, "\u0421\u043a\u0440\u044b\u0442\u044c \u0433\u0438\u0440\u043b\u044f\u043d\u0434\u0443"
+
+    goto :goto_1
+
+    :cond_2
+    const-string p0, "\u0412\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u0433\u0438\u0440\u043b\u044f\u043d\u0434\u0443"
+
+    :goto_1
+    move-object v5, p0
+
+    new-instance v6, Lher/mod/HerCatsOverlay$4;
+
+    invoke-direct {v6, v1, v7}, Lher/mod/HerCatsOverlay$4;-><init>(Landroid/app/Activity;Landroid/app/Dialog;)V
+
+    invoke-static/range {v1 .. v6}, Lher/mod/HerCatsOverlay;->addQuickBtn(Landroid/app/Activity;Lher/mod/HerTheme;FLandroid/widget/LinearLayout;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
+
+    invoke-static {v1}, Lher/mod/HerSceneFX;->isSnowEnabled(Landroid/content/Context;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_3
+
+    const-string p0, "\u0412\u044b\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u0441\u043d\u0435\u0433"
+
+    goto :goto_2
+
+    :cond_3
+    const-string p0, "\u0412\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u0441\u043d\u0435\u0433"
+
+    :goto_2
+    move-object v5, p0
+
+    new-instance v6, Lher/mod/HerCatsOverlay$5;
+
+    invoke-direct {v6, v1, v7}, Lher/mod/HerCatsOverlay$5;-><init>(Landroid/app/Activity;Landroid/app/Dialog;)V
+
+    invoke-static/range {v1 .. v6}, Lher/mod/HerCatsOverlay;->addQuickBtn(Landroid/app/Activity;Lher/mod/HerTheme;FLandroid/widget/LinearLayout;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
+
+    new-instance v6, Lher/mod/HerCatsOverlay$6;
+
+    invoke-direct {v6, v7, v1}, Lher/mod/HerCatsOverlay$6;-><init>(Landroid/app/Dialog;Landroid/app/Activity;)V
+
+    const-string v5, "\u0420\u0435\u0434\u0430\u043a\u0442\u043e\u0440 \u0440\u0430\u0441\u043a\u043b\u0430\u0434\u043a\u0438 (\u0434\u0432\u0438\u0433\u0430\u0442\u044c \u0432\u0441\u0451)"
+
+    invoke-static/range {v1 .. v6}, Lher/mod/HerCatsOverlay;->addQuickBtn(Landroid/app/Activity;Lher/mod/HerTheme;FLandroid/widget/LinearLayout;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
+
+    new-instance v6, Lher/mod/HerCatsOverlay$7;
+
+    invoke-direct {v6, v7, v1}, Lher/mod/HerCatsOverlay$7;-><init>(Landroid/app/Dialog;Landroid/app/Activity;)V
+
+    const-string v5, "\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 \u043a\u043e\u0442\u0438\u043a\u0430 \u0438 \u0430\u043a\u0441\u0435\u0441\u0441\u0443\u0430\u0440\u044b"
+
+    invoke-static/range {v1 .. v6}, Lher/mod/HerCatsOverlay;->addQuickBtn(Landroid/app/Activity;Lher/mod/HerTheme;FLandroid/widget/LinearLayout;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
+
+    invoke-virtual {v8, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    invoke-static {v8}, Lher/mod/HerMotion;->rise(Landroid/view/View;)V
+
+    invoke-static {v7, v8, v0}, Lher/mod/HerSheet;->present(Landroid/app/Dialog;Landroid/view/View;Z)V
+
+    return-void
+
+    :cond_4
+    :goto_3
     return-void
 .end method
 

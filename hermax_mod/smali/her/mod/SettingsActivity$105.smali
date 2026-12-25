@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/SettingsActivity;->makeCircleIconBtn(IIILandroid/view/View$OnClickListener;)Landroid/widget/FrameLayout;
+    value = Lher/mod/SettingsActivity;->addHubRow(Landroid/widget/LinearLayout;ILjava/lang/String;ILjava/lang/String;Ljava/lang/String;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,12 +20,23 @@
 # instance fields
 .field final synthetic this$0:Lher/mod/SettingsActivity;
 
-.field final synthetic val$click:Landroid/view/View$OnClickListener;
+.field final synthetic val$secId:Ljava/lang/String;
 
 
 # direct methods
-.method constructor <init>(Lher/mod/SettingsActivity;Landroid/view/View$OnClickListener;)V
+.method constructor <init>(Lher/mod/SettingsActivity;Ljava/lang/String;)V
     .locals 0
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010
+        }
+        names = {
+            null,
+            null
+        }
+    .end annotation
+
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -34,7 +45,7 @@
 
     iput-object p1, p0, Lher/mod/SettingsActivity$105;->this$0:Lher/mod/SettingsActivity;
 
-    iput-object p2, p0, Lher/mod/SettingsActivity$105;->val$click:Landroid/view/View$OnClickListener;
+    iput-object p2, p0, Lher/mod/SettingsActivity$105;->val$secId:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -48,14 +59,11 @@
 
     invoke-static {p1}, Lher/mod/HerMotion;->hapticTick(Landroid/view/View;)V
 
-    iget-object v0, p0, Lher/mod/SettingsActivity$105;->val$click:Landroid/view/View$OnClickListener;
+    iget-object p1, p0, Lher/mod/SettingsActivity$105;->this$0:Lher/mod/SettingsActivity;
 
-    if-eqz v0, :cond_0
+    iget-object v0, p0, Lher/mod/SettingsActivity$105;->val$secId:Ljava/lang/String;
 
-    iget-object v0, p0, Lher/mod/SettingsActivity$105;->val$click:Landroid/view/View$OnClickListener;
+    invoke-static {p1, v0}, Lher/mod/SettingsActivity;->-$$Nest$mnavigateToSection(Lher/mod/SettingsActivity;Ljava/lang/String;)V
 
-    invoke-interface {v0, p1}, Landroid/view/View$OnClickListener;->onClick(Landroid/view/View;)V
-
-    :cond_0
     return-void
 .end method

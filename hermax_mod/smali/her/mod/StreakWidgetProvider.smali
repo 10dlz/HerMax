@@ -671,7 +671,7 @@
 
     iget v9, v11, Lher/mod/HerTheme;->textSecondary:I
 
-    const-string v7, "HerMax 2.6"
+    const-string v7, "HerMax 2.7.0"
 
     invoke-static/range {v2 .. v9}, Lher/mod/StreakWidgetProvider;->drawMiniPill(Landroid/graphics/Canvas;FFFFLjava/lang/String;II)V
 

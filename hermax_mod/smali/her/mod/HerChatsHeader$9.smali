@@ -3,12 +3,12 @@
 .source "HerChatsHeader.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/HerChatsHeader;->showUnreadPeekSheet(Landroid/app/Activity;Ljava/lang/Object;[Landroid/widget/TextView;[[Ljava/lang/String;Landroid/view/View;)V
+    value = Lher/mod/HerChatsHeader;->filterChatList(Ljava/lang/Object;Ljava/util/List;)Ljava/util/List;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,15 +18,13 @@
 
 
 # instance fields
-.field final synthetic val$act:Landroid/app/Activity;
+.field final synthetic val$sc:I
 
-.field final synthetic val$preview:Ljava/lang/String;
-
-.field final synthetic val$title:Ljava/lang/String;
+.field final synthetic val$uc:I
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
+.method constructor <init>(II)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -34,11 +32,9 @@
         }
     .end annotation
 
-    iput-object p1, p0, Lher/mod/HerChatsHeader$9;->val$act:Landroid/app/Activity;
+    iput p1, p0, Lher/mod/HerChatsHeader$9;->val$uc:I
 
-    iput-object p2, p0, Lher/mod/HerChatsHeader$9;->val$title:Ljava/lang/String;
-
-    iput-object p3, p0, Lher/mod/HerChatsHeader$9;->val$preview:Ljava/lang/String;
+    iput p2, p0, Lher/mod/HerChatsHeader$9;->val$sc:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -47,32 +43,106 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .locals 3
+.method public run()V
+    .locals 5
 
-    invoke-static {p1}, Lher/mod/HerMotion;->hapticTick(Landroid/view/View;)V
+    invoke-static {}, Lher/mod/HerChatsHeader;->-$$Nest$sfgetunreadChipRef()Ljava/lang/ref/WeakReference;
 
-    iget-object p1, p0, Lher/mod/HerChatsHeader$9;->val$act:Landroid/app/Activity;
+    move-result-object v0
 
-    iget-object v0, p0, Lher/mod/HerChatsHeader$9;->val$title:Ljava/lang/String;
+    const/4 v1, 0x0
 
-    iget-object v1, p0, Lher/mod/HerChatsHeader$9;->val$preview:Ljava/lang/String;
+    if-eqz v0, :cond_0
+
+    invoke-static {}, Lher/mod/HerChatsHeader;->-$$Nest$sfgetunreadChipRef()Ljava/lang/ref/WeakReference;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/TextView;
+
+    goto :goto_0
+
+    :cond_0
+    move-object v0, v1
+
+    :goto_0
+    if-eqz v0, :cond_2
+
+    iget v2, p0, Lher/mod/HerChatsHeader$9;->val$uc:I
+
+    if-lez v2, :cond_1
+
+    iget v2, p0, Lher/mod/HerChatsHeader$9;->val$uc:I
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "\u041d\u0435\u043f\u0440\u043e\u0447\u0438\u0442\u0430\u043d\u043d\u044b\u0435 \u00b7 "
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    goto :goto_1
+
+    :cond_1
+    const-string v2, "\u041d\u0435\u043f\u0440\u043e\u0447\u0438\u0442\u0430\u043d\u043d\u044b\u0435"
+
+    :goto_1
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    :cond_2
+    invoke-static {}, Lher/mod/HerChatsHeader;->-$$Nest$sfgetstreakChipRef()Ljava/lang/ref/WeakReference;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_3
+
+    invoke-static {}, Lher/mod/HerChatsHeader;->-$$Nest$sfgetstreakChipRef()Ljava/lang/ref/WeakReference;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    move-object v1, v0
+
+    check-cast v1, Landroid/widget/TextView;
+
+    :cond_3
+    if-eqz v1, :cond_5
+
+    iget v0, p0, Lher/mod/HerChatsHeader$9;->val$sc:I
+
+    if-lez v0, :cond_4
+
+    iget v0, p0, Lher/mod/HerChatsHeader$9;->val$sc:I
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v3, "\u041e\u0433\u043e\u043d\u044c\u043a\u0438 \u00b7 "
 
-    move-result-object v0
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, ": "
+    move-result-object v2
 
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -80,11 +150,14 @@
 
     move-result-object v0
 
-    const-string v1, "\u0422\u0435\u043a\u0441\u0442 \u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d \u0431\u0435\u0437 \u043f\u0440\u043e\u0447\u0442\u0435\u043d\u0438\u044f"
+    goto :goto_2
 
-    const-string v2, "\u041d\u0435\u043f\u0440\u043e\u0447\u0438\u0442\u0430\u043d\u043d\u043e\u0435"
+    :cond_4
+    const-string v0, "\u041e\u0433\u043e\u043d\u044c\u043a\u0438"
 
-    invoke-static {p1, v2, v0, v1}, Lher/mod/ModCore;->copyToClipboard(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    :goto_2
+    invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
+    :cond_5
     return-void
 .end method

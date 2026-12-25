@@ -20,7 +20,7 @@
 # instance fields
 .field final synthetic val$dlg:Landroid/app/Dialog;
 
-.field final synthetic val$onChanged:Ljava/lang/Runnable;
+.field final synthetic val$onPickImage:Ljava/lang/Runnable;
 
 
 # direct methods
@@ -34,7 +34,7 @@
 
     iput-object p1, p0, Lher/mod/HerWallpaper$11;->val$dlg:Landroid/app/Dialog;
 
-    iput-object p2, p0, Lher/mod/HerWallpaper$11;->val$onChanged:Ljava/lang/Runnable;
+    iput-object p2, p0, Lher/mod/HerWallpaper$11;->val$onPickImage:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -50,11 +50,11 @@
 
     invoke-virtual {p1}, Landroid/app/Dialog;->dismiss()V
 
-    iget-object p1, p0, Lher/mod/HerWallpaper$11;->val$onChanged:Ljava/lang/Runnable;
+    iget-object p1, p0, Lher/mod/HerWallpaper$11;->val$onPickImage:Ljava/lang/Runnable;
 
     if-eqz p1, :cond_0
 
-    iget-object p1, p0, Lher/mod/HerWallpaper$11;->val$onChanged:Ljava/lang/Runnable;
+    iget-object p1, p0, Lher/mod/HerWallpaper$11;->val$onPickImage:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 

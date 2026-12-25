@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/SettingsActivity;->renderAyuSection(Ljava/lang/String;)V
+    value = Lher/mod/SettingsActivity;->renderStreaksSection(Ljava/lang/String;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -24,6 +24,14 @@
 # direct methods
 .method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010
+        }
+        names = {
+            null
+        }
+    .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$77;->this$0:Lher/mod/SettingsActivity;
 
@@ -39,13 +47,19 @@
 
     iget-object p1, p0, Lher/mod/SettingsActivity$77;->this$0:Lher/mod/SettingsActivity;
 
-    new-instance v0, Lher/mod/SettingsActivity$77$1;
+    invoke-static {p1}, Lher/mod/StreakWidgetProvider;->requestUpdate(Landroid/content/Context;)V
 
-    invoke-direct {v0, p0}, Lher/mod/SettingsActivity$77$1;-><init>(Lher/mod/SettingsActivity$77;)V
+    iget-object p1, p0, Lher/mod/SettingsActivity$77;->this$0:Lher/mod/SettingsActivity;
+
+    const-string v0, "\u0412\u0438\u0434\u0436\u0435\u0442 \u043e\u0431\u043d\u043e\u0432\u043b\u0451\u043d! \u0414\u043e\u0431\u0430\u0432\u044c\u0442\u0435 \u0435\u0433\u043e \u0447\u0435\u0440\u0435\u0437 \u043c\u0435\u043d\u044e \u0432\u0438\u0434\u0436\u0435\u0442\u043e\u0432 \u043b\u0430\u0443\u043d\u0447\u0435\u0440\u0430"
 
     const/4 v1, 0x1
 
-    invoke-static {p1, v1, v0}, Lher/mod/HerPrivacy;->showPinSetupOrVerifySheet(Landroid/app/Activity;ZLjava/lang/Runnable;)V
+    invoke-static {p1, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
     return-void
 .end method

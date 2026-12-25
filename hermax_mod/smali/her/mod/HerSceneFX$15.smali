@@ -48,7 +48,7 @@
 
     iget-object v0, p0, Lher/mod/HerSceneFX$15;->val$act:Landroid/app/Activity;
 
-    const-string v1, "her_glow_mode"
+    const-string v1, "her_garland_style"
 
     invoke-static {v0, v1, p1}, Lher/mod/ModPrefs;->putInt(Landroid/content/Context;Ljava/lang/String;I)V
 

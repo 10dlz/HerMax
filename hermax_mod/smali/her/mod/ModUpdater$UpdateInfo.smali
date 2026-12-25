@@ -82,7 +82,7 @@
 
     iput-object v0, p0, Lher/mod/ModUpdater$UpdateInfo;->modVersionName:Ljava/lang/String;
 
-    const-string v1, "https://herstore.pages.dev/#app=hermax"
+    const-string v1, "https://herstore.fun/#app=hermax"
 
     iput-object v1, p0, Lher/mod/ModUpdater$UpdateInfo;->pageUrl:Ljava/lang/String;
 
@@ -94,7 +94,7 @@
 
     iput-object v0, p0, Lher/mod/ModUpdater$UpdateInfo;->subtitle:Ljava/lang/String;
 
-    const-string v1, "https://t.me/HerDlz10"
+    const-string v1, "https://t.me/HerMaxs"
 
     iput-object v1, p0, Lher/mod/ModUpdater$UpdateInfo;->telegramUrl:Ljava/lang/String;
 

@@ -3,7 +3,7 @@
 .source "HerSceneFX.java"
 
 # interfaces
-.implements Lher/mod/HerSheet$OnPickListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -20,11 +20,13 @@
 # instance fields
 .field final synthetic val$act:Landroid/app/Activity;
 
-.field final synthetic val$miniGlow:Lher/mod/HerSceneFX$ChatGlowView;
+.field final synthetic val$dlg:Landroid/app/Dialog;
+
+.field final synthetic val$onChanged:Ljava/lang/Runnable;
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;Lher/mod/HerSceneFX$ChatGlowView;)V
+.method constructor <init>(Landroid/app/Dialog;Landroid/app/Activity;Ljava/lang/Runnable;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -32,9 +34,11 @@
         }
     .end annotation
 
-    iput-object p1, p0, Lher/mod/HerSceneFX$14;->val$act:Landroid/app/Activity;
+    iput-object p1, p0, Lher/mod/HerSceneFX$14;->val$dlg:Landroid/app/Dialog;
 
-    iput-object p2, p0, Lher/mod/HerSceneFX$14;->val$miniGlow:Lher/mod/HerSceneFX$ChatGlowView;
+    iput-object p2, p0, Lher/mod/HerSceneFX$14;->val$act:Landroid/app/Activity;
+
+    iput-object p3, p0, Lher/mod/HerSceneFX$14;->val$onChanged:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -43,20 +47,18 @@
 
 
 # virtual methods
-.method public onPick(I)V
-    .locals 2
+.method public onClick(Landroid/view/View;)V
+    .locals 1
 
-    iget-object v0, p0, Lher/mod/HerSceneFX$14;->val$act:Landroid/app/Activity;
+    iget-object p1, p0, Lher/mod/HerSceneFX$14;->val$dlg:Landroid/app/Dialog;
 
-    const-string v1, "her_glow_pos"
+    invoke-virtual {p1}, Landroid/app/Dialog;->dismiss()V
 
-    invoke-static {v0, v1, p1}, Lher/mod/ModPrefs;->putInt(Landroid/content/Context;Ljava/lang/String;I)V
+    iget-object p1, p0, Lher/mod/HerSceneFX$14;->val$act:Landroid/app/Activity;
 
-    iget-object p1, p0, Lher/mod/HerSceneFX$14;->val$miniGlow:Lher/mod/HerSceneFX$ChatGlowView;
+    iget-object v0, p0, Lher/mod/HerSceneFX$14;->val$onChanged:Ljava/lang/Runnable;
 
-    invoke-virtual {p1}, Lher/mod/HerSceneFX$ChatGlowView;->reloadConfig()V
-
-    invoke-static {}, Lher/mod/HerSceneFX;->refreshAll()V
+    invoke-static {p1, v0}, Lher/mod/HerLayoutEditor;->show(Landroid/app/Activity;Ljava/lang/Runnable;)V
 
     return-void
 .end method

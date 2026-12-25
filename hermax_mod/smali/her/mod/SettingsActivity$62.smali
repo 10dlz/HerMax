@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/SettingsActivity;->renderFontsSection(Ljava/lang/String;)V
+    value = Lher/mod/SettingsActivity;->renderThemeSection(Ljava/lang/String;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,12 +20,23 @@
 # instance fields
 .field final synthetic this$0:Lher/mod/SettingsActivity;
 
-.field final synthetic val$scales:[I
+.field final synthetic val$alphas:[I
 
 
 # direct methods
 .method constructor <init>(Lher/mod/SettingsActivity;[I)V
     .locals 0
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010
+        }
+        names = {
+            null,
+            null
+        }
+    .end annotation
+
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -34,7 +45,7 @@
 
     iput-object p1, p0, Lher/mod/SettingsActivity$62;->this$0:Lher/mod/SettingsActivity;
 
-    iput-object p2, p0, Lher/mod/SettingsActivity$62;->val$scales:[I
+    iput-object p2, p0, Lher/mod/SettingsActivity$62;->val$alphas:[I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -48,15 +59,13 @@
 
     iget-object v0, p0, Lher/mod/SettingsActivity$62;->this$0:Lher/mod/SettingsActivity;
 
-    iget-object v1, p0, Lher/mod/SettingsActivity$62;->val$scales:[I
+    iget-object v1, p0, Lher/mod/SettingsActivity$62;->val$alphas:[I
 
     aget p1, v1, p1
 
-    const-string v1, "font_scale"
+    const-string v1, "card_alpha"
 
     invoke-static {v0, v1, p1}, Lher/mod/ModPrefs;->putInt(Landroid/content/Context;Ljava/lang/String;I)V
-
-    invoke-static {}, Lher/mod/ModFonts;->invalidateCache()V
 
     iget-object p1, p0, Lher/mod/SettingsActivity$62;->this$0:Lher/mod/SettingsActivity;
 

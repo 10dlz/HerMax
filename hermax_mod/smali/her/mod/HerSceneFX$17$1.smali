@@ -1,4 +1,4 @@
-.class Lher/mod/HerSceneFX$13$1;
+.class Lher/mod/HerSceneFX$17$1;
 .super Ljava/lang/Object;
 .source "HerSceneFX.java"
 
@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/HerSceneFX$13;->onClick(Landroid/view/View;)V
+    value = Lher/mod/HerSceneFX$17;->onClick(Landroid/view/View;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,14 +18,14 @@
 
 
 # instance fields
-.field final synthetic this$0:Lher/mod/HerSceneFX$13;
+.field final synthetic this$0:Lher/mod/HerSceneFX$17;
 
 
 # direct methods
-.method constructor <init>(Lher/mod/HerSceneFX$13;)V
+.method constructor <init>(Lher/mod/HerSceneFX$17;)V
     .locals 0
 
-    iput-object p1, p0, Lher/mod/HerSceneFX$13$1;->this$0:Lher/mod/HerSceneFX$13;
+    iput-object p1, p0, Lher/mod/HerSceneFX$17$1;->this$0:Lher/mod/HerSceneFX$17;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -75,17 +75,17 @@
 
     or-int/2addr p2, v0
 
-    iget-object v0, p0, Lher/mod/HerSceneFX$13$1;->this$0:Lher/mod/HerSceneFX$13;
+    iget-object v0, p0, Lher/mod/HerSceneFX$17$1;->this$0:Lher/mod/HerSceneFX$17;
 
-    iget-object v0, v0, Lher/mod/HerSceneFX$13;->val$act:Landroid/app/Activity;
+    iget-object v0, v0, Lher/mod/HerSceneFX$17;->val$act:Landroid/app/Activity;
 
     const-string v1, "her_glow_color"
 
     invoke-static {v0, v1, p2}, Lher/mod/ModPrefs;->putInt(Landroid/content/Context;Ljava/lang/String;I)V
 
-    iget-object p2, p0, Lher/mod/HerSceneFX$13$1;->this$0:Lher/mod/HerSceneFX$13;
+    iget-object p2, p0, Lher/mod/HerSceneFX$17$1;->this$0:Lher/mod/HerSceneFX$17;
 
-    iget-object p2, p2, Lher/mod/HerSceneFX$13;->val$act:Landroid/app/Activity;
+    iget-object p2, p2, Lher/mod/HerSceneFX$17;->val$act:Landroid/app/Activity;
 
     invoke-static {p2}, Lher/mod/HerSceneFX;->getGlowMode(Landroid/content/Context;)I
 
@@ -95,9 +95,9 @@
 
     if-ne p2, v0, :cond_1
 
-    iget-object p2, p0, Lher/mod/HerSceneFX$13$1;->this$0:Lher/mod/HerSceneFX$13;
+    iget-object p2, p0, Lher/mod/HerSceneFX$17$1;->this$0:Lher/mod/HerSceneFX$17;
 
-    iget-object p2, p2, Lher/mod/HerSceneFX$13;->val$act:Landroid/app/Activity;
+    iget-object p2, p2, Lher/mod/HerSceneFX$17;->val$act:Landroid/app/Activity;
 
     const-string v0, "her_glow_mode"
 
@@ -108,9 +108,9 @@
     :cond_1
     invoke-virtual {p1}, Landroid/app/Dialog;->dismiss()V
 
-    iget-object p1, p0, Lher/mod/HerSceneFX$13$1;->this$0:Lher/mod/HerSceneFX$13;
+    iget-object p1, p0, Lher/mod/HerSceneFX$17$1;->this$0:Lher/mod/HerSceneFX$17;
 
-    iget-object p1, p1, Lher/mod/HerSceneFX$13;->val$miniGlow:Lher/mod/HerSceneFX$ChatGlowView;
+    iget-object p1, p1, Lher/mod/HerSceneFX$17;->val$miniGlow:Lher/mod/HerSceneFX$ChatGlowView;
 
     invoke-virtual {p1}, Lher/mod/HerSceneFX$ChatGlowView;->reloadConfig()V
 
@@ -123,9 +123,9 @@
     :catchall_0
     move-exception p1
 
-    iget-object p1, p0, Lher/mod/HerSceneFX$13$1;->this$0:Lher/mod/HerSceneFX$13;
+    iget-object p1, p0, Lher/mod/HerSceneFX$17$1;->this$0:Lher/mod/HerSceneFX$17;
 
-    iget-object p1, p1, Lher/mod/HerSceneFX$13;->val$act:Landroid/app/Activity;
+    iget-object p1, p1, Lher/mod/HerSceneFX$17;->val$act:Landroid/app/Activity;
 
     const-string p2, "\u041d\u0435\u0432\u0435\u0440\u043d\u044b\u0439 HEX-\u0446\u0432\u0435\u0442"
 

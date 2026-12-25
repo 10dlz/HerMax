@@ -86,7 +86,7 @@
     goto :goto_0
 
     :cond_1
-    const-string v0, "https://herstore.pages.dev/#app=hermax"
+    const-string v0, "https://herstore.fun/#app=hermax"
 
     :goto_0
     invoke-static {p1, v0}, Lher/mod/ModUpdater;->openUrl(Landroid/content/Context;Ljava/lang/String;)V

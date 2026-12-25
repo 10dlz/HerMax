@@ -3,7 +3,7 @@
 .source "HerSceneFX.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Lher/mod/HerSwitch$OnCheckedChangeListener;
 
 
 # annotations
@@ -20,13 +20,11 @@
 # instance fields
 .field final synthetic val$act:Landroid/app/Activity;
 
-.field final synthetic val$col:I
-
 .field final synthetic val$miniGlow:Lher/mod/HerSceneFX$ChatGlowView;
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;ILher/mod/HerSceneFX$ChatGlowView;)V
+.method constructor <init>(Landroid/app/Activity;Lher/mod/HerSceneFX$ChatGlowView;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -36,9 +34,7 @@
 
     iput-object p1, p0, Lher/mod/HerSceneFX$12;->val$act:Landroid/app/Activity;
 
-    iput p2, p0, Lher/mod/HerSceneFX$12;->val$col:I
-
-    iput-object p3, p0, Lher/mod/HerSceneFX$12;->val$miniGlow:Lher/mod/HerSceneFX$ChatGlowView;
+    iput-object p2, p0, Lher/mod/HerSceneFX$12;->val$miniGlow:Lher/mod/HerSceneFX$ChatGlowView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -47,38 +43,15 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .locals 2
-
-    invoke-static {p1}, Lher/mod/HerMotion;->hapticTick(Landroid/view/View;)V
+.method public onCheckedChanged(Lher/mod/HerSwitch;Z)V
+    .locals 1
 
     iget-object p1, p0, Lher/mod/HerSceneFX$12;->val$act:Landroid/app/Activity;
 
-    const-string v0, "her_glow_color"
+    const-string v0, "her_garland_beat"
 
-    iget v1, p0, Lher/mod/HerSceneFX$12;->val$col:I
+    invoke-static {p1, v0, p2}, Lher/mod/ModPrefs;->putBool(Landroid/content/Context;Ljava/lang/String;Z)V
 
-    invoke-static {p1, v0, v1}, Lher/mod/ModPrefs;->putInt(Landroid/content/Context;Ljava/lang/String;I)V
-
-    iget-object p1, p0, Lher/mod/HerSceneFX$12;->val$act:Landroid/app/Activity;
-
-    invoke-static {p1}, Lher/mod/HerSceneFX;->getGlowMode(Landroid/content/Context;)I
-
-    move-result p1
-
-    const/4 v0, 0x2
-
-    if-ne p1, v0, :cond_0
-
-    iget-object p1, p0, Lher/mod/HerSceneFX$12;->val$act:Landroid/app/Activity;
-
-    const-string v0, "her_glow_mode"
-
-    const/4 v1, 0x1
-
-    invoke-static {p1, v0, v1}, Lher/mod/ModPrefs;->putInt(Landroid/content/Context;Ljava/lang/String;I)V
-
-    :cond_0
     iget-object p1, p0, Lher/mod/HerSceneFX$12;->val$miniGlow:Lher/mod/HerSceneFX$ChatGlowView;
 
     invoke-virtual {p1}, Lher/mod/HerSceneFX$ChatGlowView;->reloadConfig()V

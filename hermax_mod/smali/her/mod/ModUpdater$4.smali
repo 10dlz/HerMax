@@ -28,13 +28,17 @@
 
 .field final synthetic val$installBtn:Landroid/widget/TextView;
 
+.field final synthetic val$m3Spin:Landroid/view/View;
+
 .field final synthetic val$pb:Landroid/widget/ProgressBar;
+
+.field final synthetic val$progRow:Landroid/widget/LinearLayout;
 
 .field final synthetic val$progTv:Landroid/widget/TextView;
 
 
 # direct methods
-.method constructor <init>(Ljava/util/concurrent/atomic/AtomicBoolean;Landroid/widget/TextView;Landroid/widget/ProgressBar;Landroid/widget/TextView;Landroid/app/Activity;Lher/mod/ModUpdater$UpdateInfo;Landroid/app/Dialog;)V
+.method constructor <init>(Ljava/util/concurrent/atomic/AtomicBoolean;Landroid/widget/TextView;Landroid/widget/ProgressBar;Landroid/view/View;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/app/Activity;Lher/mod/ModUpdater$UpdateInfo;Landroid/app/Dialog;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -48,13 +52,17 @@
 
     iput-object p3, p0, Lher/mod/ModUpdater$4;->val$pb:Landroid/widget/ProgressBar;
 
-    iput-object p4, p0, Lher/mod/ModUpdater$4;->val$progTv:Landroid/widget/TextView;
+    iput-object p4, p0, Lher/mod/ModUpdater$4;->val$m3Spin:Landroid/view/View;
 
-    iput-object p5, p0, Lher/mod/ModUpdater$4;->val$act:Landroid/app/Activity;
+    iput-object p5, p0, Lher/mod/ModUpdater$4;->val$progRow:Landroid/widget/LinearLayout;
 
-    iput-object p6, p0, Lher/mod/ModUpdater$4;->val$info:Lher/mod/ModUpdater$UpdateInfo;
+    iput-object p6, p0, Lher/mod/ModUpdater$4;->val$progTv:Landroid/widget/TextView;
 
-    iput-object p7, p0, Lher/mod/ModUpdater$4;->val$dlg:Landroid/app/Dialog;
+    iput-object p7, p0, Lher/mod/ModUpdater$4;->val$act:Landroid/app/Activity;
+
+    iput-object p8, p0, Lher/mod/ModUpdater$4;->val$info:Lher/mod/ModUpdater$UpdateInfo;
+
+    iput-object p9, p0, Lher/mod/ModUpdater$4;->val$dlg:Landroid/app/Dialog;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -64,7 +72,7 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 8
+    .locals 9
 
     iget-object p1, p0, Lher/mod/ModUpdater$4;->val$downloading:Ljava/util/concurrent/atomic/AtomicBoolean;
 
@@ -89,9 +97,13 @@
 
     invoke-virtual {p1, v1}, Landroid/widget/ProgressBar;->setVisibility(I)V
 
-    iget-object p1, p0, Lher/mod/ModUpdater$4;->val$progTv:Landroid/widget/TextView;
+    iget-object p1, p0, Lher/mod/ModUpdater$4;->val$m3Spin:Landroid/view/View;
 
-    invoke-virtual {p1, v1}, Landroid/widget/TextView;->setVisibility(I)V
+    invoke-virtual {p1, v1}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object p1, p0, Lher/mod/ModUpdater$4;->val$progRow:Landroid/widget/LinearLayout;
+
+    invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
     iget-object p1, p0, Lher/mod/ModUpdater$4;->val$progTv:Landroid/widget/TextView;
 
@@ -107,13 +119,15 @@
 
     iget-object v4, p0, Lher/mod/ModUpdater$4;->val$progTv:Landroid/widget/TextView;
 
-    iget-object v5, p0, Lher/mod/ModUpdater$4;->val$downloading:Ljava/util/concurrent/atomic/AtomicBoolean;
+    iget-object v5, p0, Lher/mod/ModUpdater$4;->val$m3Spin:Landroid/view/View;
 
-    iget-object v6, p0, Lher/mod/ModUpdater$4;->val$dlg:Landroid/app/Dialog;
+    iget-object v6, p0, Lher/mod/ModUpdater$4;->val$downloading:Ljava/util/concurrent/atomic/AtomicBoolean;
 
-    iget-object v7, p0, Lher/mod/ModUpdater$4;->val$installBtn:Landroid/widget/TextView;
+    iget-object v7, p0, Lher/mod/ModUpdater$4;->val$dlg:Landroid/app/Dialog;
 
-    invoke-static/range {v1 .. v7}, Lher/mod/ModUpdater;->-$$Nest$smdownloadAndInstall(Landroid/app/Activity;Lher/mod/ModUpdater$UpdateInfo;Landroid/widget/ProgressBar;Landroid/widget/TextView;Ljava/util/concurrent/atomic/AtomicBoolean;Landroid/app/Dialog;Landroid/widget/TextView;)V
+    iget-object v8, p0, Lher/mod/ModUpdater$4;->val$installBtn:Landroid/widget/TextView;
+
+    invoke-static/range {v1 .. v8}, Lher/mod/ModUpdater;->-$$Nest$smdownloadAndInstall(Landroid/app/Activity;Lher/mod/ModUpdater$UpdateInfo;Landroid/widget/ProgressBar;Landroid/widget/TextView;Landroid/view/View;Ljava/util/concurrent/atomic/AtomicBoolean;Landroid/app/Dialog;Landroid/widget/TextView;)V
 
     return-void
 .end method

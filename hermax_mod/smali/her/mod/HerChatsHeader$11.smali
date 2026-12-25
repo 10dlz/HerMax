@@ -18,17 +18,15 @@
 
 
 # instance fields
-.field final synthetic val$chipViews:[Landroid/widget/TextView;
+.field final synthetic val$act:Landroid/app/Activity;
 
-.field final synthetic val$defs:[[Ljava/lang/String;
+.field final synthetic val$preview:Ljava/lang/String;
 
-.field final synthetic val$indicatorPill:Landroid/view/View;
-
-.field final synthetic val$theme:Lher/mod/HerTheme;
+.field final synthetic val$title:Ljava/lang/String;
 
 
 # direct methods
-.method constructor <init>([Landroid/widget/TextView;[[Ljava/lang/String;Lher/mod/HerTheme;Landroid/view/View;)V
+.method constructor <init>(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -36,13 +34,11 @@
         }
     .end annotation
 
-    iput-object p1, p0, Lher/mod/HerChatsHeader$11;->val$chipViews:[Landroid/widget/TextView;
+    iput-object p1, p0, Lher/mod/HerChatsHeader$11;->val$act:Landroid/app/Activity;
 
-    iput-object p2, p0, Lher/mod/HerChatsHeader$11;->val$defs:[[Ljava/lang/String;
+    iput-object p2, p0, Lher/mod/HerChatsHeader$11;->val$title:Ljava/lang/String;
 
-    iput-object p3, p0, Lher/mod/HerChatsHeader$11;->val$theme:Lher/mod/HerTheme;
-
-    iput-object p4, p0, Lher/mod/HerChatsHeader$11;->val$indicatorPill:Landroid/view/View;
+    iput-object p3, p0, Lher/mod/HerChatsHeader$11;->val$preview:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -52,104 +48,43 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 4
+    .locals 3
 
-    const-string p1, "unread"
+    invoke-static {p1}, Lher/mod/HerMotion;->hapticTick(Landroid/view/View;)V
 
-    invoke-static {p1}, Lher/mod/HerChatsHeader;->-$$Nest$sfputactiveFilter(Ljava/lang/String;)V
+    iget-object p1, p0, Lher/mod/HerChatsHeader$11;->val$act:Landroid/app/Activity;
 
-    const/4 p1, 0x0
+    iget-object v0, p0, Lher/mod/HerChatsHeader$11;->val$title:Ljava/lang/String;
 
-    move v0, p1
+    iget-object v1, p0, Lher/mod/HerChatsHeader$11;->val$preview:Ljava/lang/String;
 
-    :goto_0
-    iget-object v1, p0, Lher/mod/HerChatsHeader$11;->val$chipViews:[Landroid/widget/TextView;
+    new-instance v2, Ljava/lang/StringBuilder;
 
-    array-length v1, v1
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    if-ge v0, v1, :cond_1
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v1, p0, Lher/mod/HerChatsHeader$11;->val$defs:[[Ljava/lang/String;
+    move-result-object v0
 
-    aget-object v1, v1, v0
+    const-string v2, ": "
 
-    aget-object v1, v1, p1
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {}, Lher/mod/HerChatsHeader;->-$$Nest$sfgetactiveFilter()Ljava/lang/String;
+    move-result-object v0
 
-    move-result-object v2
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result-object v0
 
-    move-result v1
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    iget-object v2, p0, Lher/mod/HerChatsHeader$11;->val$chipViews:[Landroid/widget/TextView;
+    move-result-object v0
 
-    aget-object v2, v2, v0
+    const-string v1, "\u0422\u0435\u043a\u0441\u0442 \u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d \u0431\u0435\u0437 \u043f\u0440\u043e\u0447\u0442\u0435\u043d\u0438\u044f"
 
-    iget-object v3, p0, Lher/mod/HerChatsHeader$11;->val$theme:Lher/mod/HerTheme;
+    const-string v2, "\u041d\u0435\u043f\u0440\u043e\u0447\u0438\u0442\u0430\u043d\u043d\u043e\u0435"
 
-    if-eqz v1, :cond_0
-
-    iget v3, v3, Lher/mod/HerTheme;->onPrimaryAccent:I
-
-    goto :goto_1
-
-    :cond_0
-    iget v3, v3, Lher/mod/HerTheme;->textSecondary:I
-
-    :goto_1
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V
-
-    iget-object v2, p0, Lher/mod/HerChatsHeader$11;->val$chipViews:[Landroid/widget/TextView;
-
-    aget-object v2, v2, v0
-
-    const-string v3, "sans-serif-medium"
-
-    invoke-static {v3, v1}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
-
-    move-result-object v1
-
-    invoke-virtual {v2, v1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    add-int/lit8 v0, v0, 0x1
-
-    goto :goto_0
-
-    :cond_1
-    iget-object p1, p0, Lher/mod/HerChatsHeader$11;->val$chipViews:[Landroid/widget/TextView;
-
-    array-length p1, p1
-
-    const/4 v0, 0x1
-
-    if-le p1, v0, :cond_2
-
-    iget-object p1, p0, Lher/mod/HerChatsHeader$11;->val$indicatorPill:Landroid/view/View;
-
-    iget-object v1, p0, Lher/mod/HerChatsHeader$11;->val$chipViews:[Landroid/widget/TextView;
-
-    aget-object v1, v1, v0
-
-    invoke-virtual {v1}, Landroid/widget/TextView;->getLeft()I
-
-    move-result v1
-
-    int-to-float v1, v1
-
-    iget-object v2, p0, Lher/mod/HerChatsHeader$11;->val$chipViews:[Landroid/widget/TextView;
-
-    aget-object v2, v2, v0
-
-    invoke-virtual {v2}, Landroid/widget/TextView;->getWidth()I
-
-    move-result v2
-
-    invoke-static {p1, v1, v2, v0}, Lher/mod/HerMotion;->animateIndicatorPill(Landroid/view/View;FIZ)V
-
-    :cond_2
-    invoke-static {}, Lher/mod/HerChatsHeader;->requestRefreshActiveList()V
+    invoke-static {p1, v2, v0, v1}, Lher/mod/ModCore;->copyToClipboard(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     return-void
 .end method

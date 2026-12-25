@@ -3,12 +3,12 @@
 .source "HerWallpaper.java"
 
 # interfaces
-.implements Landroid/widget/SeekBar$OnSeekBarChangeListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/HerWallpaper;->makeSlider(Landroid/content/Context;Lher/mod/HerTheme;Ljava/lang/String;IILjava/lang/String;Lher/mod/HerWallpaper$OnVal;I)Landroid/view/View;
+    value = Lher/mod/HerWallpaper;->makeWrapChips(Landroid/content/Context;Lher/mod/HerTheme;[Ljava/lang/String;ILher/mod/HerSheet$OnPickListener;)Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,19 +18,21 @@
 
 
 # instance fields
-.field final synthetic val$cb:Lher/mod/HerWallpaper$OnVal;
+.field final synthetic val$d:F
 
-.field final synthetic val$label:Ljava/lang/String;
+.field final synthetic val$hairline:I
 
-.field final synthetic val$offset:I
+.field final synthetic val$idx:I
 
-.field final synthetic val$suffix:Ljava/lang/String;
+.field final synthetic val$onPick:Lher/mod/HerSheet$OnPickListener;
 
-.field final synthetic val$tv:Landroid/widget/TextView;
+.field final synthetic val$theme:Lher/mod/HerTheme;
+
+.field final synthetic val$views:[Landroid/widget/TextView;
 
 
 # direct methods
-.method constructor <init>(Landroid/widget/TextView;Ljava/lang/String;ILjava/lang/String;Lher/mod/HerWallpaper$OnVal;)V
+.method constructor <init>([Landroid/widget/TextView;Lher/mod/HerTheme;IFILher/mod/HerSheet$OnPickListener;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -38,15 +40,17 @@
         }
     .end annotation
 
-    iput-object p1, p0, Lher/mod/HerWallpaper$13;->val$tv:Landroid/widget/TextView;
+    iput-object p1, p0, Lher/mod/HerWallpaper$13;->val$views:[Landroid/widget/TextView;
 
-    iput-object p2, p0, Lher/mod/HerWallpaper$13;->val$label:Ljava/lang/String;
+    iput-object p2, p0, Lher/mod/HerWallpaper$13;->val$theme:Lher/mod/HerTheme;
 
-    iput p3, p0, Lher/mod/HerWallpaper$13;->val$offset:I
+    iput p3, p0, Lher/mod/HerWallpaper$13;->val$hairline:I
 
-    iput-object p4, p0, Lher/mod/HerWallpaper$13;->val$suffix:Ljava/lang/String;
+    iput p4, p0, Lher/mod/HerWallpaper$13;->val$d:F
 
-    iput-object p5, p0, Lher/mod/HerWallpaper$13;->val$cb:Lher/mod/HerWallpaper$OnVal;
+    iput p5, p0, Lher/mod/HerWallpaper$13;->val$idx:I
+
+    iput-object p6, p0, Lher/mod/HerWallpaper$13;->val$onPick:Lher/mod/HerSheet$OnPickListener;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -55,65 +59,56 @@
 
 
 # virtual methods
-.method public onProgressChanged(Landroid/widget/SeekBar;IZ)V
-    .locals 4
+.method public onClick(Landroid/view/View;)V
+    .locals 6
 
-    iget-object p1, p0, Lher/mod/HerWallpaper$13;->val$tv:Landroid/widget/TextView;
+    invoke-static {p1}, Lher/mod/HerMotion;->hapticTick(Landroid/view/View;)V
 
-    iget-object v0, p0, Lher/mod/HerWallpaper$13;->val$label:Ljava/lang/String;
+    const/4 p1, 0x0
 
-    iget v1, p0, Lher/mod/HerWallpaper$13;->val$offset:I
+    move v0, p1
 
-    add-int/2addr v1, p2
+    :goto_0
+    iget-object v1, p0, Lher/mod/HerWallpaper$13;->val$views:[Landroid/widget/TextView;
 
-    iget-object v2, p0, Lher/mod/HerWallpaper$13;->val$suffix:Ljava/lang/String;
+    array-length v1, v1
 
-    new-instance v3, Ljava/lang/StringBuilder;
+    if-ge v0, v1, :cond_1
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+    iget-object v1, p0, Lher/mod/HerWallpaper$13;->val$views:[Landroid/widget/TextView;
 
-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aget-object v1, v1, v0
 
-    move-result-object v0
+    iget-object v2, p0, Lher/mod/HerWallpaper$13;->val$theme:Lher/mod/HerTheme;
 
-    const-string v3, ": "
+    iget v3, p0, Lher/mod/HerWallpaper$13;->val$hairline:I
 
-    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iget v4, p0, Lher/mod/HerWallpaper$13;->val$d:F
 
-    move-result-object v0
+    iget v5, p0, Lher/mod/HerWallpaper$13;->val$idx:I
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    if-ne v0, v5, :cond_0
 
-    move-result-object v0
+    const/4 v5, 0x1
 
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    if-eqz p3, :cond_0
-
-    iget-object p1, p0, Lher/mod/HerWallpaper$13;->val$cb:Lher/mod/HerWallpaper$OnVal;
-
-    invoke-interface {p1, p2}, Lher/mod/HerWallpaper$OnVal;->onVal(I)V
+    goto :goto_1
 
     :cond_0
-    return-void
-.end method
+    move v5, p1
 
-.method public onStartTrackingTouch(Landroid/widget/SeekBar;)V
-    .locals 0
+    :goto_1
+    invoke-static {v1, v2, v3, v4, v5}, Lher/mod/HerWallpaper;->-$$Nest$smstyleChip(Landroid/widget/TextView;Lher/mod/HerTheme;IFZ)V
 
-    return-void
-.end method
+    add-int/lit8 v0, v0, 0x1
 
-.method public onStopTrackingTouch(Landroid/widget/SeekBar;)V
-    .locals 0
+    goto :goto_0
+
+    :cond_1
+    iget-object p1, p0, Lher/mod/HerWallpaper$13;->val$onPick:Lher/mod/HerSheet$OnPickListener;
+
+    iget v0, p0, Lher/mod/HerWallpaper$13;->val$idx:I
+
+    invoke-interface {p1, v0}, Lher/mod/HerSheet$OnPickListener;->onPick(I)V
 
     return-void
 .end method

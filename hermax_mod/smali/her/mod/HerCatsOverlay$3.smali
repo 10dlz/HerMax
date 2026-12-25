@@ -3,12 +3,12 @@
 .source "HerCatsOverlay.java"
 
 # interfaces
-.implements Lher/mod/HerSwitch$OnCheckedChangeListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/HerCatsOverlay;->showCatsSheet(Landroid/app/Activity;Ljava/lang/Runnable;)V
+    value = Lher/mod/HerCatsOverlay;->showQuickMenu(Landroid/app/Activity;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,11 +20,11 @@
 # instance fields
 .field final synthetic val$act:Landroid/app/Activity;
 
-.field final synthetic val$onChanged:Ljava/lang/Runnable;
+.field final synthetic val$dlg:Landroid/app/Dialog;
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;Ljava/lang/Runnable;)V
+.method constructor <init>(Landroid/app/Activity;Landroid/app/Dialog;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -34,7 +34,7 @@
 
     iput-object p1, p0, Lher/mod/HerCatsOverlay$3;->val$act:Landroid/app/Activity;
 
-    iput-object p2, p0, Lher/mod/HerCatsOverlay$3;->val$onChanged:Ljava/lang/Runnable;
+    iput-object p2, p0, Lher/mod/HerCatsOverlay$3;->val$dlg:Landroid/app/Dialog;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -43,25 +43,29 @@
 
 
 # virtual methods
-.method public onCheckedChanged(Lher/mod/HerSwitch;Z)V
-    .locals 1
+.method public onClick(Landroid/view/View;)V
+    .locals 0
 
+    :try_start_0
     iget-object p1, p0, Lher/mod/HerCatsOverlay$3;->val$act:Landroid/app/Activity;
 
-    const-string v0, "her_cats_enabled"
+    invoke-static {p1}, Lher/mod/ModMusic;->togglePlay(Landroid/content/Context;)Z
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    invoke-static {p1, v0, p2}, Lher/mod/ModPrefs;->putBool(Landroid/content/Context;Ljava/lang/String;Z)V
+    goto :goto_0
 
-    invoke-static {}, Lher/mod/HerCatsOverlay;->refreshAll()V
+    :catchall_0
+    move-exception p1
 
-    iget-object p1, p0, Lher/mod/HerCatsOverlay$3;->val$onChanged:Ljava/lang/Runnable;
+    :goto_0
+    invoke-static {}, Lher/mod/HerMusicIsland;->refreshAll()V
 
-    if-eqz p1, :cond_0
+    invoke-static {}, Lher/mod/HerSceneFX;->refreshAll()V
 
-    iget-object p1, p0, Lher/mod/HerCatsOverlay$3;->val$onChanged:Ljava/lang/Runnable;
+    iget-object p1, p0, Lher/mod/HerCatsOverlay$3;->val$dlg:Landroid/app/Dialog;
 
-    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
+    invoke-virtual {p1}, Landroid/app/Dialog;->dismiss()V
 
-    :cond_0
     return-void
 .end method

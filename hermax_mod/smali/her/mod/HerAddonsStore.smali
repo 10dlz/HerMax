@@ -12,7 +12,7 @@
 
 
 # static fields
-.field public static final ADDONS_URL:Ljava/lang/String; = "https://herstore.pages.dev/addons.json"
+.field public static final ADDONS_URL:Ljava/lang/String; = "https://herstore.fun/addons.json"
 
 .field private static final MAIN:Landroid/os/Handler;
 
@@ -343,82 +343,80 @@
 
     nop
 
-    const/4 v1, 0x0
+    const/4 v0, 0x0
 
     :try_start_0
-    new-instance v0, Ljava/net/URL;
+    new-instance v1, Ljava/net/URL;
 
-    const-string v2, "https://herstore.pages.dev/addons.json"
+    const-string v2, "https://herstore.fun/addons.json"
 
-    invoke-direct {v0, v2}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
+    invoke-direct {v1, v2}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {v0}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+    invoke-virtual {v1}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
 
-    move-result-object v0
+    move-result-object v1
 
-    move-object v2, v0
-
-    check-cast v2, Ljava/net/HttpURLConnection;
+    check-cast v1, Ljava/net/HttpURLConnection;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_9
 
-    const/16 v0, 0x1388
+    const/16 v2, 0x1388
 
     :try_start_1
-    invoke-virtual {v2, v0}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
+    invoke-virtual {v1, v2}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
-    const/16 v0, 0x1964
+    const/16 v2, 0x1964
 
-    invoke-virtual {v2, v0}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
+    invoke-virtual {v1, v2}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
-    invoke-virtual {v2}, Ljava/net/HttpURLConnection;->getResponseCode()I
+    invoke-virtual {v1}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
-    move-result v0
+    move-result v2
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_8
 
     const/16 v3, 0xc8
 
-    if-eq v0, v3, :cond_1
+    if-eq v2, v3, :cond_1
 
-    if-eqz v2, :cond_0
+    if-eqz v1, :cond_0
 
     :try_start_2
-    invoke-virtual {v2}, Ljava/net/HttpURLConnection;->disconnect()V
+    invoke-virtual {v1}, Ljava/net/HttpURLConnection;->disconnect()V
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
     goto :goto_0
 
     :catchall_0
-    move-exception v0
+    move-exception v1
 
     :cond_0
     :goto_0
-    return-object v1
+    return-object v0
 
     :cond_1
     :try_start_3
-    invoke-virtual {v2}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+    invoke-virtual {v1}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
-    move-result-object v3
+    move-result-object v2
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_8
 
     :try_start_4
-    new-instance v4, Ljava/io/ByteArrayOutputStream;
+    new-instance v3, Ljava/io/ByteArrayOutputStream;
 
-    invoke-direct {v4}, Ljava/io/ByteArrayOutputStream;-><init>()V
+    invoke-direct {v3}, Ljava/io/ByteArrayOutputStream;-><init>()V
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_6
 
-    const/16 v0, 0x1000
+    const/16 v4, 0x1000
 
     :try_start_5
-    new-array v0, v0, [B
+    new-array v4, v4, [B
 
     :goto_1
-    invoke-virtual {v3, v0}, Ljava/io/InputStream;->read([B)I
+    invoke-virtual {v2, v4}, Ljava/io/InputStream;->read([B)I
 
     move-result v5
 
@@ -426,75 +424,75 @@
 
     if-lez v5, :cond_2
 
-    invoke-virtual {v4, v0, v6, v5}, Ljava/io/ByteArrayOutputStream;->write([BII)V
+    invoke-virtual {v3, v4, v6, v5}, Ljava/io/ByteArrayOutputStream;->write([BII)V
 
     goto :goto_1
 
     :cond_2
-    invoke-virtual {v4}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
+    invoke-virtual {v3}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
-    move-result-object v0
+    move-result-object v4
     :try_end_5
     .catchall {:try_start_5 .. :try_end_5} :catchall_4
 
     :try_start_6
-    invoke-virtual {v4}, Ljava/io/ByteArrayOutputStream;->close()V
+    invoke-virtual {v3}, Ljava/io/ByteArrayOutputStream;->close()V
     :try_end_6
     .catchall {:try_start_6 .. :try_end_6} :catchall_6
 
-    if-eqz v3, :cond_3
+    if-eqz v2, :cond_3
 
     :try_start_7
-    invoke-virtual {v3}, Ljava/io/InputStream;->close()V
+    invoke-virtual {v2}, Ljava/io/InputStream;->close()V
 
     :cond_3
-    new-instance v3, Lorg/json/JSONObject;
+    new-instance v2, Lorg/json/JSONObject;
 
-    new-instance v4, Ljava/lang/String;
+    new-instance v3, Ljava/lang/String;
 
     sget-object v5, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
 
-    invoke-direct {v4, v0, v5}, Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V
+    invoke-direct {v3, v4, v5}, Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V
 
-    invoke-direct {v3, v4}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+    invoke-direct {v2, v3}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 
-    const-string v0, "addons"
+    const-string v3, "addons"
 
-    invoke-virtual {v3, v0}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+    invoke-virtual {v2, v3}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 
-    move-result-object v3
+    move-result-object v2
 
-    if-eqz v3, :cond_8
+    if-eqz v2, :cond_8
 
-    invoke-virtual {v3}, Lorg/json/JSONArray;->length()I
+    invoke-virtual {v2}, Lorg/json/JSONArray;->length()I
 
-    move-result v0
+    move-result v3
 
-    if-nez v0, :cond_4
+    if-nez v3, :cond_4
 
     goto :goto_6
 
     :cond_4
-    new-instance v4, Ljava/util/ArrayList;
+    new-instance v3, Ljava/util/ArrayList;
 
-    invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
+    invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
 
     nop
 
     :goto_2
-    invoke-virtual {v3}, Lorg/json/JSONArray;->length()I
+    invoke-virtual {v2}, Lorg/json/JSONArray;->length()I
 
-    move-result v0
+    move-result v4
 
-    if-ge v6, v0, :cond_6
+    if-ge v6, v4, :cond_6
 
-    invoke-virtual {v3, v6}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+    invoke-virtual {v2, v6}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
-    move-result-object v5
+    move-result-object v4
     :try_end_7
     .catchall {:try_start_7 .. :try_end_7} :catchall_8
 
-    if-nez v5, :cond_5
+    if-nez v4, :cond_5
 
     goto :goto_4
 
@@ -502,74 +500,76 @@
     nop
 
     :try_start_8
-    const-string v0, "color"
+    const-string v5, "color"
 
     const-string v7, "#D0BCFF"
 
-    invoke-virtual {v5, v0, v7}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v4, v5, v7}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object v5
 
-    invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
+    invoke-static {v5}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
-    move-result v0
+    move-result v5
     :try_end_8
     .catchall {:try_start_8 .. :try_end_8} :catchall_1
 
     goto :goto_3
 
     :catchall_1
-    move-exception v0
+    move-exception v5
 
-    const v0, -0x2f4301
+    const v5, -0x2f4301
 
     :goto_3
-    move v13, v0
+    move v13, v5
 
     :try_start_9
-    new-instance v7, Lher/mod/HerAddonsStore$AddonEntry;
+    new-instance v5, Lher/mod/HerAddonsStore$AddonEntry;
 
-    const-string v0, "id"
+    const-string v7, "id"
 
-    invoke-virtual {v5, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v4, v7}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v8
 
-    const-string v0, "kind"
+    const-string v7, "kind"
 
-    invoke-virtual {v5, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v4, v7}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v9
 
-    const-string v0, "title"
+    const-string v7, "title"
 
-    invoke-virtual {v5, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v4, v7}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v10
 
-    const-string v0, "subtitle"
+    const-string v7, "subtitle"
 
-    invoke-virtual {v5, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v4, v7}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v11
 
-    const-string v0, "tag"
+    const-string v7, "tag"
 
     const-string v12, "\u0414\u043e\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u0435"
 
-    invoke-virtual {v5, v0, v12}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v4, v7, v12}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v12
 
-    const-string v0, "payload"
+    const-string v7, "payload"
 
-    invoke-virtual {v5, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v4, v7}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v14
 
+    move-object v7, v5
+
     invoke-direct/range {v7 .. v14}, Lher/mod/HerAddonsStore$AddonEntry;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
 
-    invoke-interface {v4, v7}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v3, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
     :try_end_9
     .catchall {:try_start_9 .. :try_end_9} :catchall_8
 
@@ -581,10 +581,10 @@
     :cond_6
     nop
 
-    if-eqz v2, :cond_7
+    if-eqz v1, :cond_7
 
     :try_start_a
-    invoke-virtual {v2}, Ljava/net/HttpURLConnection;->disconnect()V
+    invoke-virtual {v1}, Ljava/net/HttpURLConnection;->disconnect()V
     :try_end_a
     .catchall {:try_start_a .. :try_end_a} :catchall_2
 
@@ -595,107 +595,103 @@
 
     :cond_7
     :goto_5
-    return-object v4
+    return-object v3
 
     :cond_8
     :goto_6
-    if-eqz v2, :cond_9
+    if-eqz v1, :cond_9
 
     :try_start_b
-    invoke-virtual {v2}, Ljava/net/HttpURLConnection;->disconnect()V
+    invoke-virtual {v1}, Ljava/net/HttpURLConnection;->disconnect()V
     :try_end_b
     .catchall {:try_start_b .. :try_end_b} :catchall_3
 
     goto :goto_7
 
     :catchall_3
-    move-exception v0
+    move-exception v1
 
     :cond_9
     :goto_7
-    return-object v1
+    return-object v0
 
     :catchall_4
-    move-exception v0
-
-    move-object v5, v0
+    move-exception v4
 
     :try_start_c
-    invoke-virtual {v4}, Ljava/io/ByteArrayOutputStream;->close()V
+    invoke-virtual {v3}, Ljava/io/ByteArrayOutputStream;->close()V
     :try_end_c
     .catchall {:try_start_c .. :try_end_c} :catchall_5
 
     goto :goto_8
 
     :catchall_5
-    move-exception v0
+    move-exception v3
 
     :try_start_d
-    invoke-virtual {v5, v0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+    invoke-virtual {v4, v3}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     :goto_8
-    throw v5
+    throw v4
     :try_end_d
     .catchall {:try_start_d .. :try_end_d} :catchall_6
 
     :catchall_6
-    move-exception v0
+    move-exception v3
 
-    move-object v4, v0
-
-    if-eqz v3, :cond_a
+    if-eqz v2, :cond_a
 
     :try_start_e
-    invoke-virtual {v3}, Ljava/io/InputStream;->close()V
+    invoke-virtual {v2}, Ljava/io/InputStream;->close()V
     :try_end_e
     .catchall {:try_start_e .. :try_end_e} :catchall_7
 
     goto :goto_9
 
     :catchall_7
-    move-exception v0
+    move-exception v2
 
     :try_start_f
-    invoke-virtual {v4, v0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+    invoke-virtual {v3, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
     :cond_a
     :goto_9
-    throw v4
+    throw v3
     :try_end_f
     .catchall {:try_start_f .. :try_end_f} :catchall_8
 
     :catchall_8
-    move-exception v0
+    move-exception v2
 
     goto :goto_a
 
     :catchall_9
-    move-exception v0
+    move-exception v1
 
-    move-object v2, v1
+    move-object v1, v0
 
     :goto_a
     nop
 
-    if-eqz v2, :cond_b
+    if-eqz v1, :cond_b
 
     :try_start_10
-    invoke-virtual {v2}, Ljava/net/HttpURLConnection;->disconnect()V
+    invoke-virtual {v1}, Ljava/net/HttpURLConnection;->disconnect()V
     :try_end_10
     .catchall {:try_start_10 .. :try_end_10} :catchall_a
 
     goto :goto_b
 
     :catchall_a
-    move-exception v0
+    move-exception v1
 
     :cond_b
     :goto_b
-    return-object v1
+    return-object v0
 .end method
 
 .method public static getCuratedCatalog()Ljava/util/List;
-    .locals 17
+    .locals 18
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()",
@@ -726,7 +722,7 @@
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    new-instance v1, Lher/mod/HerAddonsStore$AddonEntry;
+    new-instance v9, Lher/mod/HerAddonsStore$AddonEntry;
 
     const v7, -0x2f4301
 
@@ -742,169 +738,187 @@
 
     const-string v6, "\u0422\u0435\u043c\u0430"
 
+    move-object v1, v9
+
     invoke-direct/range {v1 .. v8}, Lher/mod/HerAddonsStore$AddonEntry;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
+
+    invoke-interface {v0, v9}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    new-instance v1, Lher/mod/HerAddonsStore$AddonEntry;
+
+    const v16, -0x733401
+
+    const-string v17, "{\"tm\":\"ocean\",\"dk\":true,\"am\":false,\"hx\":\"#6BB8FF\",\"bs\":2,\"fs\":5,\"br\":20,\"by\":2,\"bt\":false,\"li\":true}"
+
+    const-string v11, "theme_nordic_glacier"
+
+    const-string v12, "theme"
+
+    const-string v13, "Nordic Glacier \u00b7 Aurora"
+
+    const-string v14, "\u0425\u043e\u043b\u043e\u0434\u043d\u044b\u0439 \u043e\u043a\u0435\u0430\u043d\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0442\u043e\u043d, \u043f\u0435\u0440\u0435\u043b\u0438\u0432\u0430\u044e\u0449\u0438\u0435\u0441\u044f Aurora-\u043f\u0443\u0437\u044b\u0440\u0438 \u0431\u0435\u0437 \u0445\u0432\u043e\u0441\u0442\u0438\u043a\u043e\u0432"
+
+    const-string v15, "\u0422\u0435\u043c\u0430"
+
+    move-object v10, v1
+
+    invoke-direct/range {v10 .. v17}, Lher/mod/HerAddonsStore$AddonEntry;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
 
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    new-instance v2, Lher/mod/HerAddonsStore$AddonEntry;
+    new-instance v1, Lher/mod/HerAddonsStore$AddonEntry;
 
-    const v8, -0x733401
+    const v8, -0xd194b2
 
-    const-string v9, "{\"tm\":\"ocean\",\"dk\":true,\"am\":false,\"hx\":\"#6BB8FF\",\"bs\":2,\"fs\":5,\"br\":20,\"by\":2,\"bt\":false,\"li\":true}"
+    const-string v9, "{\"tm\":\"emerald\",\"dk\":false,\"am\":false,\"hx\":\"#2E6B4E\",\"bs\":2,\"fs\":2,\"br\":21,\"by\":1,\"bt\":true,\"li\":true}"
 
-    const-string v3, "theme_nordic_glacier"
+    const-string v3, "theme_matcha_paper"
 
     const-string v4, "theme"
 
-    const-string v5, "Nordic Glacier \u00b7 Aurora"
+    const-string v5, "Matcha Paper \u00b7 \u0421\u0432\u0435\u0442\u043b\u0430\u044f"
 
-    const-string v6, "\u0425\u043e\u043b\u043e\u0434\u043d\u044b\u0439 \u043e\u043a\u0435\u0430\u043d\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0442\u043e\u043d, \u043f\u0435\u0440\u0435\u043b\u0438\u0432\u0430\u044e\u0449\u0438\u0435\u0441\u044f Aurora-\u043f\u0443\u0437\u044b\u0440\u0438 \u0431\u0435\u0437 \u0445\u0432\u043e\u0441\u0442\u0438\u043a\u043e\u0432"
+    const-string v6, "\u041c\u044f\u0433\u043a\u0430\u044f \u0431\u0443\u043c\u0430\u0436\u043d\u0430\u044f \u0441\u0432\u0435\u0442\u043b\u0430\u044f \u043f\u0430\u043b\u0438\u0442\u0440\u0430 Sage \u0441 \u0442\u043e\u043d\u0430\u043b\u044c\u043d\u044b\u043c\u0438 \u0441\u043a\u0440\u0443\u0433\u043b\u0451\u043d\u043d\u044b\u043c\u0438 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f\u043c\u0438"
 
     const-string v7, "\u0422\u0435\u043c\u0430"
 
+    move-object v2, v1
+
     invoke-direct/range {v2 .. v9}, Lher/mod/HerAddonsStore$AddonEntry;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
 
-    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    new-instance v3, Lher/mod/HerAddonsStore$AddonEntry;
+    new-instance v1, Lher/mod/HerAddonsStore$AddonEntry;
 
-    const v9, -0xd194b2
+    const/16 v16, -0x4e38
 
-    const-string v10, "{\"tm\":\"emerald\",\"dk\":false,\"am\":false,\"hx\":\"#2E6B4E\",\"bs\":2,\"fs\":2,\"br\":21,\"by\":1,\"bt\":true,\"li\":true}"
+    const-string v17, "{\"tm\":\"blossom\",\"dk\":true,\"am\":false,\"hx\":\"#FF8EB2\",\"bs\":2,\"fs\":4,\"br\":23,\"by\":2,\"bt\":true,\"li\":true}"
 
-    const-string v4, "theme_matcha_paper"
+    const-string v11, "theme_rose_quartz"
 
-    const-string v5, "theme"
+    const-string v12, "theme"
 
-    const-string v6, "Matcha Paper \u00b7 \u0421\u0432\u0435\u0442\u043b\u0430\u044f"
+    const-string v13, "Rose Quartz \u00b7 Expressive"
 
-    const-string v7, "\u041c\u044f\u0433\u043a\u0430\u044f \u0431\u0443\u043c\u0430\u0436\u043d\u0430\u044f \u0441\u0432\u0435\u0442\u043b\u0430\u044f \u043f\u0430\u043b\u0438\u0442\u0440\u0430 Sage \u0441 \u0442\u043e\u043d\u0430\u043b\u044c\u043d\u044b\u043c\u0438 \u0441\u043a\u0440\u0443\u0433\u043b\u0451\u043d\u043d\u044b\u043c\u0438 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f\u043c\u0438"
+    const-string v14, "\u0422\u0451\u043f\u043b\u044b\u0439 \u043a\u0432\u0430\u0440\u0446\u0435\u0432\u044b\u0439 \u0433\u0440\u0430\u0434\u0438\u0435\u043d\u0442 \u0434\u043b\u044f \u0447\u0430\u0442\u043e\u0432, \u0432\u043e\u043b\u043d\u0438\u0441\u0442\u0430\u044f \u0440\u0430\u043c\u043a\u0430 \u043f\u0440\u043e\u0444\u0438\u043b\u044f \u0438 \u043c\u044f\u0433\u043a\u043e\u0435 \u0441\u0442\u0435\u043a\u043b\u043e"
 
-    const-string v8, "\u0422\u0435\u043c\u0430"
+    const-string v15, "\u0422\u0435\u043c\u0430"
 
-    invoke-direct/range {v3 .. v10}, Lher/mod/HerAddonsStore$AddonEntry;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
+    move-object v10, v1
 
-    invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-direct/range {v10 .. v17}, Lher/mod/HerAddonsStore$AddonEntry;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
 
-    new-instance v4, Lher/mod/HerAddonsStore$AddonEntry;
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    const/16 v10, -0x4e38
+    new-instance v1, Lher/mod/HerAddonsStore$AddonEntry;
 
-    const-string v11, "{\"tm\":\"blossom\",\"dk\":true,\"am\":false,\"hx\":\"#FF8EB2\",\"bs\":2,\"fs\":4,\"br\":23,\"by\":2,\"bt\":true,\"li\":true}"
+    const v8, -0x634601
 
-    const-string v5, "theme_rose_quartz"
+    const-string v9, "https://raw.githubusercontent.com/google/fonts/main/ofl/manrope/Manrope%5Bwght%5D.ttf"
 
-    const-string v6, "theme"
+    const-string v3, "font_manrope"
 
-    const-string v7, "Rose Quartz \u00b7 Expressive"
+    const-string v4, "font"
 
-    const-string v8, "\u0422\u0451\u043f\u043b\u044b\u0439 \u043a\u0432\u0430\u0440\u0446\u0435\u0432\u044b\u0439 \u0433\u0440\u0430\u0434\u0438\u0435\u043d\u0442 \u0434\u043b\u044f \u0447\u0430\u0442\u043e\u0432, \u0432\u043e\u043b\u043d\u0438\u0441\u0442\u0430\u044f \u0440\u0430\u043c\u043a\u0430 \u043f\u0440\u043e\u0444\u0438\u043b\u044f \u0438 \u043c\u044f\u0433\u043a\u043e\u0435 \u0441\u0442\u0435\u043a\u043b\u043e"
+    const-string v5, "Manrope Medium"
 
-    const-string v9, "\u0422\u0435\u043c\u0430"
+    const-string v6, "\u0421\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u044b\u0439 \u0433\u0435\u043e\u043c\u0435\u0442\u0440\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0433\u0440\u043e\u0442\u0435\u0441\u043a \u0441 \u0432\u044b\u0441\u043e\u043a\u043e\u0439 \u0447\u0438\u0442\u0430\u0435\u043c\u043e\u0441\u0442\u044c\u044e \u0432 \u043f\u0435\u0440\u0435\u043f\u0438\u0441\u043a\u0435"
 
-    invoke-direct/range {v4 .. v11}, Lher/mod/HerAddonsStore$AddonEntry;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
+    const-string v7, "\u0428\u0440\u0438\u0444\u0442 .TTF"
 
-    invoke-interface {v0, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    move-object v2, v1
 
-    new-instance v5, Lher/mod/HerAddonsStore$AddonEntry;
+    invoke-direct/range {v2 .. v9}, Lher/mod/HerAddonsStore$AddonEntry;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
 
-    const v11, -0x634601
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    const-string v12, "https://raw.githubusercontent.com/google/fonts/main/ofl/manrope/Manrope%5Bwght%5D.ttf"
+    new-instance v1, Lher/mod/HerAddonsStore$AddonEntry;
 
-    const-string v6, "font_manrope"
+    const v16, -0x47178e
 
-    const-string v7, "font"
+    const-string v17, "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf"
 
-    const-string v8, "Manrope Medium"
+    const-string v11, "font_jetbrains_mono"
 
-    const-string v9, "\u0421\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u044b\u0439 \u0433\u0435\u043e\u043c\u0435\u0442\u0440\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0433\u0440\u043e\u0442\u0435\u0441\u043a \u0441 \u0432\u044b\u0441\u043e\u043a\u043e\u0439 \u0447\u0438\u0442\u0430\u0435\u043c\u043e\u0441\u0442\u044c\u044e \u0432 \u043f\u0435\u0440\u0435\u043f\u0438\u0441\u043a\u0435"
+    const-string v12, "font"
 
-    const-string v10, "\u0428\u0440\u0438\u0444\u0442 .TTF"
+    const-string v13, "JetBrains Mono"
 
-    invoke-direct/range {v5 .. v12}, Lher/mod/HerAddonsStore$AddonEntry;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
+    const-string v14, "\u0424\u0438\u0440\u043c\u0435\u043d\u043d\u044b\u0439 \u0438\u043d\u0436\u0435\u043d\u0435\u0440\u043d\u044b\u0439 \u043c\u043e\u043d\u043e\u0448\u0438\u0440\u0438\u043d\u043d\u044b\u0439 \u0448\u0440\u0438\u0444\u0442 \u0441 \u0447\u0451\u0442\u043a\u0438\u043c\u0438 \u0446\u0438\u0444\u0440\u0430\u043c\u0438 \u0438 \u043a\u0438\u0440\u0438\u043b\u043b\u0438\u0446\u0435\u0439"
 
-    invoke-interface {v0, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    const-string v15, "\u0428\u0440\u0438\u0444\u0442 .TTF"
 
-    new-instance v6, Lher/mod/HerAddonsStore$AddonEntry;
+    move-object v10, v1
 
-    const v12, -0x47178e
+    invoke-direct/range {v10 .. v17}, Lher/mod/HerAddonsStore$AddonEntry;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
 
-    const-string v13, "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf"
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    const-string v7, "font_jetbrains_mono"
+    new-instance v1, Lher/mod/HerAddonsStore$AddonEntry;
 
-    const-string v8, "font"
+    const/16 v8, -0x2a80
 
-    const-string v9, "JetBrains Mono"
+    const-string v9, "https://raw.githubusercontent.com/google/fonts/main/ofl/rubik/Rubik%5Bwght%5D.ttf"
 
-    const-string v10, "\u0424\u0438\u0440\u043c\u0435\u043d\u043d\u044b\u0439 \u0438\u043d\u0436\u0435\u043d\u0435\u0440\u043d\u044b\u0439 \u043c\u043e\u043d\u043e\u0448\u0438\u0440\u0438\u043d\u043d\u044b\u0439 \u0448\u0440\u0438\u0444\u0442 \u0441 \u0447\u0451\u0442\u043a\u0438\u043c\u0438 \u0446\u0438\u0444\u0440\u0430\u043c\u0438 \u0438 \u043a\u0438\u0440\u0438\u043b\u043b\u0438\u0446\u0435\u0439"
+    const-string v3, "font_rubik"
 
-    const-string v11, "\u0428\u0440\u0438\u0444\u0442 .TTF"
+    const-string v4, "font"
 
-    invoke-direct/range {v6 .. v13}, Lher/mod/HerAddonsStore$AddonEntry;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
+    const-string v5, "Rubik Rounded"
 
-    invoke-interface {v0, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    const-string v6, "\u0414\u0440\u0443\u0436\u0435\u043b\u044e\u0431\u043d\u044b\u0439 \u0448\u0440\u0438\u0444\u0442 \u0441\u043e \u0441\u043b\u0435\u0433\u043a\u0430 \u0441\u043a\u0440\u0443\u0433\u043b\u0451\u043d\u043d\u044b\u043c\u0438 \u0443\u0433\u043b\u0430\u043c\u0438 \u0448\u0442\u0440\u0438\u0445\u043e\u0432 \u043f\u043e\u0434 M3 Expressive"
 
-    new-instance v7, Lher/mod/HerAddonsStore$AddonEntry;
+    const-string v7, "\u0428\u0440\u0438\u0444\u0442 .TTF"
 
-    const/16 v13, -0x2a80
+    move-object v2, v1
 
-    const-string v14, "https://raw.githubusercontent.com/google/fonts/main/ofl/rubik/Rubik%5Bwght%5D.ttf"
+    invoke-direct/range {v2 .. v9}, Lher/mod/HerAddonsStore$AddonEntry;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
 
-    const-string v8, "font_rubik"
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    const-string v9, "font"
+    new-instance v1, Lher/mod/HerAddonsStore$AddonEntry;
 
-    const-string v10, "Rubik Rounded"
+    const v16, -0x1a4701
 
-    const-string v11, "\u0414\u0440\u0443\u0436\u0435\u043b\u044e\u0431\u043d\u044b\u0439 \u0448\u0440\u0438\u0444\u0442 \u0441\u043e \u0441\u043b\u0435\u0433\u043a\u0430 \u0441\u043a\u0440\u0443\u0433\u043b\u0451\u043d\u043d\u044b\u043c\u0438 \u0443\u0433\u043b\u0430\u043c\u0438 \u0448\u0442\u0440\u0438\u0445\u043e\u0432 \u043f\u043e\u0434 M3 Expressive"
+    const-string v17, "https://raw.githubusercontent.com/google/fonts/main/ofl/comfortaa/Comfortaa%5Bwght%5D.ttf"
 
-    const-string v12, "\u0428\u0440\u0438\u0444\u0442 .TTF"
+    const-string v11, "font_comfortaa"
 
-    invoke-direct/range {v7 .. v14}, Lher/mod/HerAddonsStore$AddonEntry;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
+    const-string v12, "font"
 
-    invoke-interface {v0, v7}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    const-string v13, "Comfortaa Geometric"
 
-    new-instance v8, Lher/mod/HerAddonsStore$AddonEntry;
+    const-string v14, "\u041c\u044f\u0433\u043a\u0438\u0439 \u043e\u043a\u0440\u0443\u0433\u043b\u044b\u0439 \u0430\u043a\u0446\u0435\u043d\u0442\u043d\u044b\u0439 \u0448\u0440\u0438\u0444\u0442 \u0434\u043b\u044f \u043d\u0435\u0441\u0442\u0430\u043d\u0434\u0430\u0440\u0442\u043d\u043e\u0433\u043e \u0432\u0438\u0434\u0430 \u0447\u0430\u0442\u043e\u0432 \u0438 \u0437\u0430\u0433\u043e\u043b\u043e\u0432\u043a\u043e\u0432"
 
-    const v14, -0x1a4701
+    const-string v15, "\u0428\u0440\u0438\u0444\u0442 .TTF"
 
-    const-string v15, "https://raw.githubusercontent.com/google/fonts/main/ofl/comfortaa/Comfortaa%5Bwght%5D.ttf"
+    move-object v10, v1
 
-    const-string v9, "font_comfortaa"
+    invoke-direct/range {v10 .. v17}, Lher/mod/HerAddonsStore$AddonEntry;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
 
-    const-string v10, "font"
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    const-string v11, "Comfortaa Geometric"
+    new-instance v1, Lher/mod/HerAddonsStore$AddonEntry;
 
-    const-string v12, "\u041c\u044f\u0433\u043a\u0438\u0439 \u043e\u043a\u0440\u0443\u0433\u043b\u044b\u0439 \u0430\u043a\u0446\u0435\u043d\u0442\u043d\u044b\u0439 \u0448\u0440\u0438\u0444\u0442 \u0434\u043b\u044f \u043d\u0435\u0441\u0442\u0430\u043d\u0434\u0430\u0440\u0442\u043d\u043e\u0433\u043e \u0432\u0438\u0434\u0430 \u0447\u0430\u0442\u043e\u0432 \u0438 \u0437\u0430\u0433\u043e\u043b\u043e\u0432\u043a\u043e\u0432"
+    const v8, -0x2f4301
 
-    const-string v13, "\u0428\u0440\u0438\u0444\u0442 .TTF"
+    const-string v9, "3:24:3"
 
-    invoke-direct/range {v8 .. v15}, Lher/mod/HerAddonsStore$AddonEntry;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
+    const-string v3, "pack_scallop_halo"
 
-    invoke-interface {v0, v8}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    const-string v4, "frame"
 
-    new-instance v9, Lher/mod/HerAddonsStore$AddonEntry;
+    const-string v5, "Scallop Halo \u00b7 12 \u043b\u0435\u043f\u0435\u0441\u0442\u043a\u043e\u0432"
 
-    const v15, -0x2f4301
+    const-string v6, "\u0424\u0438\u0433\u0443\u0440\u043d\u044b\u0439 \u043a\u043e\u043d\u0442\u0443\u0440 \u0430\u0432\u0430\u0442\u0430\u0440\u0430 \u0432 \u0441\u0442\u0438\u043b\u0435 Android 16 + \u0441\u043a\u0440\u0443\u0433\u043b\u0435\u043d\u0438\u0435 \u043f\u0443\u0437\u044b\u0440\u0435\u0439 24dp"
 
-    const-string v16, "3:24:3"
+    const-string v7, "\u0420\u0430\u043c\u043a\u0430 + \u0427\u0430\u0442"
 
-    const-string v10, "pack_scallop_halo"
+    move-object v2, v1
 
-    const-string v11, "frame"
+    invoke-direct/range {v2 .. v9}, Lher/mod/HerAddonsStore$AddonEntry;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
 
-    const-string v12, "Scallop Halo \u00b7 12 \u043b\u0435\u043f\u0435\u0441\u0442\u043a\u043e\u0432"
-
-    const-string v13, "\u0424\u0438\u0433\u0443\u0440\u043d\u044b\u0439 \u043a\u043e\u043d\u0442\u0443\u0440 \u0430\u0432\u0430\u0442\u0430\u0440\u0430 \u0432 \u0441\u0442\u0438\u043b\u0435 Android 16 + \u0441\u043a\u0440\u0443\u0433\u043b\u0435\u043d\u0438\u0435 \u043f\u0443\u0437\u044b\u0440\u0435\u0439 24dp"
-
-    const-string v14, "\u0420\u0430\u043c\u043a\u0430 + \u0427\u0430\u0442"
-
-    invoke-direct/range {v9 .. v16}, Lher/mod/HerAddonsStore$AddonEntry;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
-
-    invoke-interface {v0, v9}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     return-object v0
 .end method
@@ -1353,11 +1367,11 @@
 
     invoke-virtual/range {p1 .. p1}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    invoke-static {v0}, Lher/mod/HerTheme;->resolve(Landroid/content/Context;)Lher/mod/HerTheme;
+    invoke-static/range {p0 .. p0}, Lher/mod/HerTheme;->resolve(Landroid/content/Context;)Lher/mod/HerTheme;
 
     move-result-object v1
 
-    invoke-virtual {v0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+    invoke-virtual/range {p0 .. p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v2
 
@@ -1375,84 +1389,78 @@
 
     invoke-static {v4, v3}, Ljava/lang/Math;->max(II)I
 
-    move-result v9
+    move-result v3
 
     invoke-interface/range {p2 .. p2}, Ljava/util/List;->size()I
 
-    move-result v11
+    move-result v14
 
-    const/4 v3, 0x0
+    const/4 v15, 0x0
 
-    move v10, v3
+    move v13, v15
 
     :goto_0
-    if-ge v10, v11, :cond_4
+    if-ge v13, v14, :cond_4
 
-    move-object/from16 v14, p2
+    move-object/from16 v12, p2
 
-    invoke-interface {v14, v10}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    invoke-interface {v12, v13}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v5
 
-    move-object v15, v5
+    move-object v11, v5
 
-    check-cast v15, Lher/mod/HerAddonsStore$AddonEntry;
+    check-cast v11, Lher/mod/HerAddonsStore$AddonEntry;
 
-    new-instance v5, Landroid/widget/LinearLayout;
+    new-instance v10, Landroid/widget/LinearLayout;
 
-    invoke-direct {v5, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v10, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v5, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v10, v15}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    const/16 v6, 0x10
+    const/16 v5, 0x10
 
-    invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual {v10, v5}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    const/high16 v6, 0x41700000    # 15.0f
+    const/high16 v9, 0x41700000    # 15.0f
 
-    mul-float v7, v2, v6
+    mul-float v5, v2, v9
 
-    invoke-static {v7}, Ljava/lang/Math;->round(F)I
+    invoke-static {v5}, Ljava/lang/Math;->round(F)I
+
+    move-result v5
+
+    const/high16 v6, 0x41500000    # 13.0f
+
+    mul-float/2addr v6, v2
+
+    invoke-static {v6}, Ljava/lang/Math;->round(F)I
 
     move-result v7
 
-    const/high16 v8, 0x41500000    # 13.0f
+    const/high16 v8, 0x41600000    # 14.0f
 
     mul-float/2addr v8, v2
 
     invoke-static {v8}, Ljava/lang/Math;->round(F)I
 
-    move-result v12
-
-    const/high16 v13, 0x41600000    # 14.0f
-
-    mul-float/2addr v13, v2
-
-    invoke-static {v13}, Ljava/lang/Math;->round(F)I
-
-    move-result v13
-
-    invoke-static {v8}, Ljava/lang/Math;->round(F)I
-
     move-result v8
 
-    invoke-virtual {v5, v7, v12, v13, v8}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-static {v6}, Ljava/lang/Math;->round(F)I
 
-    const/4 v7, 0x1
+    move-result v6
 
-    invoke-virtual {v5, v7}, Landroid/widget/LinearLayout;->setClickable(Z)V
+    invoke-virtual {v10, v5, v7, v8, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    move v8, v6
+    const/4 v8, 0x1
+
+    invoke-virtual {v10, v8}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
     iget v6, v1, Lher/mod/HerTheme;->surfaceCard:I
 
-    move v12, v7
-
     iget v7, v1, Lher/mod/HerTheme;->primaryContainer:I
 
-    move v13, v8
-
-    iget v8, v1, Lher/mod/HerTheme;->strokeSubtle:I
+    iget v5, v1, Lher/mod/HerTheme;->strokeSubtle:I
 
     const/high16 v16, 0x41c00000    # 24.0f
 
@@ -1462,352 +1470,366 @@
 
     mul-float v17, v17, v2
 
-    move v4, v12
+    move/from16 v18, v5
+
+    move-object v5, v10
+
+    move v4, v8
+
+    move/from16 v8, v18
+
+    move v9, v3
+
+    move-object v4, v10
+
+    move v10, v13
+
+    move-object v15, v11
+
+    move v11, v14
 
     move/from16 v12, v16
+
+    move/from16 v16, v13
 
     move/from16 v13, v17
 
     invoke-static/range {v5 .. v13}, Lher/mod/HerShapes;->applyExpressiveIslandRow(Landroid/view/View;IIIIIIFF)Landroid/graphics/drawable/Drawable;
 
-    iget-object v6, v15, Lher/mod/HerAddonsStore$AddonEntry;->kind:Ljava/lang/String;
+    iget-object v5, v15, Lher/mod/HerAddonsStore$AddonEntry;->kind:Ljava/lang/String;
 
-    const-string v7, "font"
+    const-string v6, "font"
 
-    invoke-virtual {v7, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v6, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v6
+    move-result v5
 
-    if-eqz v6, :cond_0
+    if-eqz v5, :cond_0
 
-    const/16 v6, 0xc
+    const/16 v5, 0xc
 
     goto :goto_1
 
     :cond_0
-    const-string v6, "frame"
+    const-string v5, "frame"
 
-    iget-object v8, v15, Lher/mod/HerAddonsStore$AddonEntry;->kind:Ljava/lang/String;
+    iget-object v7, v15, Lher/mod/HerAddonsStore$AddonEntry;->kind:Ljava/lang/String;
 
-    invoke-virtual {v6, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v5, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v6
+    move-result v5
 
-    if-eqz v6, :cond_1
+    if-eqz v5, :cond_1
 
-    const/16 v6, 0x22
+    const/16 v5, 0x22
 
     goto :goto_1
 
     :cond_1
-    const/16 v6, 0xb
+    const/16 v5, 0xb
 
     :goto_1
-    new-instance v8, Landroid/widget/FrameLayout;
+    new-instance v7, Landroid/widget/FrameLayout;
 
-    invoke-direct {v8, v0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v7, v0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    iget v12, v1, Lher/mod/HerTheme;->surfaceElevated:I
+    iget v8, v1, Lher/mod/HerTheme;->surfaceElevated:I
 
-    iget v13, v15, Lher/mod/HerAddonsStore$AddonEntry;->accentColor:I
+    iget v9, v15, Lher/mod/HerAddonsStore$AddonEntry;->accentColor:I
 
-    iget-boolean v4, v1, Lher/mod/HerTheme;->isDark:Z
+    iget-boolean v10, v1, Lher/mod/HerTheme;->isDark:Z
 
-    if-eqz v4, :cond_2
+    if-eqz v10, :cond_2
 
-    const/high16 v4, 0x3e800000    # 0.25f
+    const/high16 v10, 0x3e800000    # 0.25f
 
     goto :goto_2
 
     :cond_2
-    const v4, 0x3e3851ec    # 0.18f
+    const v10, 0x3e3851ec    # 0.18f
 
     :goto_2
-    invoke-static {v12, v13, v4}, Lher/mod/HerTheme;->blend(IIF)I
+    invoke-static {v8, v9, v10}, Lher/mod/HerTheme;->blend(IIF)I
 
-    move-result v4
+    move-result v8
 
-    new-instance v12, Lher/mod/HerShapes$SoftEmblemDrawable;
+    new-instance v9, Lher/mod/HerShapes$SoftEmblemDrawable;
 
-    invoke-direct {v12, v4, v3, v3}, Lher/mod/HerShapes$SoftEmblemDrawable;-><init>(IIZ)V
+    const/4 v10, 0x0
 
-    invoke-virtual {v8, v12}, Landroid/widget/FrameLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-direct {v9, v8, v10, v10}, Lher/mod/HerShapes$SoftEmblemDrawable;-><init>(IIZ)V
 
-    new-instance v4, Landroid/widget/ImageView;
+    invoke-virtual {v7, v9}, Landroid/widget/FrameLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    invoke-direct {v4, v0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+    new-instance v8, Landroid/widget/ImageView;
 
-    new-instance v12, Lher/mod/HerShapes$GlyphDrawable;
+    invoke-direct {v8, v0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    iget v13, v15, Lher/mod/HerAddonsStore$AddonEntry;->accentColor:I
+    new-instance v9, Lher/mod/HerShapes$GlyphDrawable;
 
-    invoke-direct {v12, v6, v13}, Lher/mod/HerShapes$GlyphDrawable;-><init>(II)V
+    iget v10, v15, Lher/mod/HerAddonsStore$AddonEntry;->accentColor:I
 
-    invoke-virtual {v4, v12}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+    invoke-direct {v9, v5, v10}, Lher/mod/HerShapes$GlyphDrawable;-><init>(II)V
 
-    new-instance v6, Landroid/widget/FrameLayout$LayoutParams;
+    invoke-virtual {v8, v9}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    const/high16 v12, 0x41a00000    # 20.0f
+    new-instance v5, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/high16 v9, 0x41a00000    # 20.0f
+
+    mul-float/2addr v9, v2
+
+    invoke-static {v9}, Ljava/lang/Math;->round(F)I
+
+    move-result v10
+
+    invoke-static {v9}, Ljava/lang/Math;->round(F)I
+
+    move-result v9
+
+    const/16 v11, 0x11
+
+    invoke-direct {v5, v10, v9, v11}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+
+    invoke-virtual {v7, v8, v5}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v8, 0x42280000    # 42.0f
+
+    mul-float/2addr v8, v2
+
+    invoke-static {v8}, Ljava/lang/Math;->round(F)I
+
+    move-result v9
+
+    invoke-static {v8}, Ljava/lang/Math;->round(F)I
+
+    move-result v8
+
+    invoke-direct {v5, v9, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v4, v7, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    new-instance v5, Landroid/widget/LinearLayout;
+
+    invoke-direct {v5, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v7, 0x1
+
+    invoke-virtual {v5, v7}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v8, 0x3f800000    # 1.0f
+
+    const/4 v9, -0x2
+
+    const/4 v10, 0x0
+
+    invoke-direct {v7, v10, v9, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    const/high16 v8, 0x41400000    # 12.0f
+
+    mul-float v10, v2, v8
+
+    invoke-static {v10}, Ljava/lang/Math;->round(F)I
+
+    move-result v11
+
+    iput v11, v7, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    const/high16 v11, 0x41200000    # 10.0f
+
+    mul-float/2addr v11, v2
+
+    invoke-static {v11}, Ljava/lang/Math;->round(F)I
+
+    move-result v11
+
+    iput v11, v7, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+
+    new-instance v11, Landroid/widget/TextView;
+
+    invoke-direct {v11, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    iget-object v12, v15, Lher/mod/HerAddonsStore$AddonEntry;->title:Ljava/lang/String;
+
+    invoke-virtual {v11, v12}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    iget v12, v1, Lher/mod/HerTheme;->textPrimary:I
+
+    invoke-virtual {v11, v12}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/high16 v12, 0x41700000    # 15.0f
+
+    invoke-virtual {v11, v12}, Landroid/widget/TextView;->setTextSize(F)V
+
+    const/4 v12, 0x1
+
+    invoke-virtual {v11, v12}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    sget-object v13, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {v11, v13}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    const-string v13, "sans-serif-medium"
+
+    invoke-static {v13, v12}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+    move-result-object v9
+
+    invoke-virtual {v11, v9}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    invoke-virtual {v5, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    new-instance v9, Landroid/widget/TextView;
+
+    invoke-direct {v9, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    iget-object v11, v15, Lher/mod/HerAddonsStore$AddonEntry;->subtitle:Ljava/lang/String;
+
+    invoke-virtual {v9, v11}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    iget v11, v1, Lher/mod/HerTheme;->textSecondary:I
+
+    invoke-virtual {v9, v11}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const v11, 0x41433333    # 12.2f
+
+    invoke-virtual {v9, v11}, Landroid/widget/TextView;->setTextSize(F)V
+
+    const/4 v11, 0x2
+
+    invoke-virtual {v9, v11}, Landroid/widget/TextView;->setMaxLines(I)V
+
+    sget-object v12, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {v9, v12}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    const/high16 v12, 0x40000000    # 2.0f
 
     mul-float/2addr v12, v2
 
     invoke-static {v12}, Ljava/lang/Math;->round(F)I
 
-    move-result v13
-
-    invoke-static {v12}, Ljava/lang/Math;->round(F)I
-
     move-result v12
 
-    const/16 v3, 0x11
+    const/4 v11, 0x0
 
-    invoke-direct {v6, v13, v12, v3}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+    invoke-virtual {v9, v11, v12, v11, v11}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    invoke-virtual {v8, v4, v6}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v5, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-virtual {v4, v5, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    const/high16 v4, 0x42280000    # 42.0f
+    new-instance v5, Landroid/widget/TextView;
 
-    mul-float/2addr v4, v2
+    invoke-direct {v5, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    invoke-static {v4}, Ljava/lang/Math;->round(F)I
+    iget-object v7, v15, Lher/mod/HerAddonsStore$AddonEntry;->kind:Ljava/lang/String;
+
+    invoke-virtual {v6, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v6
 
-    invoke-static {v4}, Ljava/lang/Math;->round(F)I
+    if-eqz v6, :cond_3
 
-    move-result v4
-
-    invoke-direct {v3, v6, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v5, v8, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    new-instance v3, Landroid/widget/LinearLayout;
-
-    invoke-direct {v3, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    const/4 v12, 0x1
-
-    invoke-virtual {v3, v12}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/high16 v6, 0x3f800000    # 1.0f
-
-    const/4 v8, -0x2
-
-    const/4 v12, 0x0
-
-    invoke-direct {v4, v12, v8, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    const/high16 v6, 0x41400000    # 12.0f
-
-    mul-float v12, v2, v6
-
-    invoke-static {v12}, Ljava/lang/Math;->round(F)I
-
-    move-result v13
-
-    iput v13, v4, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
-
-    const/high16 v13, 0x41200000    # 10.0f
-
-    mul-float/2addr v13, v2
-
-    invoke-static {v13}, Ljava/lang/Math;->round(F)I
-
-    move-result v13
-
-    iput v13, v4, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
-
-    new-instance v13, Landroid/widget/TextView;
-
-    invoke-direct {v13, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    iget-object v8, v15, Lher/mod/HerAddonsStore$AddonEntry;->title:Ljava/lang/String;
-
-    invoke-virtual {v13, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    iget v8, v1, Lher/mod/HerTheme;->textPrimary:I
-
-    invoke-virtual {v13, v8}, Landroid/widget/TextView;->setTextColor(I)V
-
-    const/high16 v8, 0x41700000    # 15.0f
-
-    invoke-virtual {v13, v8}, Landroid/widget/TextView;->setTextSize(F)V
-
-    const/4 v8, 0x1
-
-    invoke-virtual {v13, v8}, Landroid/widget/TextView;->setSingleLine(Z)V
-
-    sget-object v6, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
-
-    invoke-virtual {v13, v6}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
-
-    const-string v6, "sans-serif-medium"
-
-    move/from16 v18, v2
-
-    invoke-static {v6, v8}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
-
-    move-result-object v2
-
-    invoke-virtual {v13, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    invoke-virtual {v3, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    new-instance v2, Landroid/widget/TextView;
-
-    invoke-direct {v2, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    iget-object v8, v15, Lher/mod/HerAddonsStore$AddonEntry;->subtitle:Ljava/lang/String;
-
-    invoke-virtual {v2, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    iget v8, v1, Lher/mod/HerTheme;->textSecondary:I
-
-    invoke-virtual {v2, v8}, Landroid/widget/TextView;->setTextColor(I)V
-
-    const v8, 0x41433333    # 12.2f
-
-    invoke-virtual {v2, v8}, Landroid/widget/TextView;->setTextSize(F)V
-
-    const/4 v8, 0x2
-
-    invoke-virtual {v2, v8}, Landroid/widget/TextView;->setMaxLines(I)V
-
-    sget-object v13, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
-
-    invoke-virtual {v2, v13}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
-
-    const/high16 v13, 0x40000000    # 2.0f
-
-    mul-float v13, v13, v18
-
-    invoke-static {v13}, Ljava/lang/Math;->round(F)I
-
-    move-result v13
-
-    const/4 v8, 0x0
-
-    invoke-virtual {v2, v8, v13, v8, v8}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    invoke-virtual {v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    invoke-virtual {v5, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    new-instance v2, Landroid/widget/TextView;
-
-    invoke-direct {v2, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    iget-object v3, v15, Lher/mod/HerAddonsStore$AddonEntry;->kind:Ljava/lang/String;
-
-    invoke-virtual {v7, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_3
-
-    const-string v3, "\u0421\u043a\u0430\u0447\u0430\u0442\u044c"
+    const-string v6, "\u0421\u043a\u0430\u0447\u0430\u0442\u044c"
 
     goto :goto_3
 
     :cond_3
-    const-string v3, "\u041f\u0440\u0438\u043c\u0435\u043d\u0438\u0442\u044c"
+    const-string v6, "\u041f\u0440\u0438\u043c\u0435\u043d\u0438\u0442\u044c"
 
     :goto_3
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    const/high16 v3, 0x41400000    # 12.0f
+    invoke-virtual {v5, v8}, Landroid/widget/TextView;->setTextSize(F)V
 
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextSize(F)V
+    iget v6, v1, Lher/mod/HerTheme;->onPrimaryAccent:I
 
-    iget v3, v1, Lher/mod/HerTheme;->onPrimaryAccent:I
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextColor(I)V
 
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V
+    const/4 v6, 0x1
 
-    const/4 v4, 0x1
+    invoke-static {v13, v6}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
-    invoke-static {v6, v4}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+    move-result-object v6
 
-    move-result-object v3
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    invoke-static {v12}, Ljava/lang/Math;->round(F)I
-
-    move-result v3
-
-    const/high16 v4, 0x40e00000    # 7.0f
-
-    mul-float v4, v4, v18
-
-    invoke-static {v4}, Ljava/lang/Math;->round(F)I
+    invoke-static {v10}, Ljava/lang/Math;->round(F)I
 
     move-result v6
 
-    invoke-static {v12}, Ljava/lang/Math;->round(F)I
+    const/high16 v7, 0x40e00000    # 7.0f
+
+    mul-float/2addr v7, v2
+
+    invoke-static {v7}, Ljava/lang/Math;->round(F)I
+
+    move-result v8
+
+    invoke-static {v10}, Ljava/lang/Math;->round(F)I
+
+    move-result v9
+
+    invoke-static {v7}, Ljava/lang/Math;->round(F)I
 
     move-result v7
 
-    invoke-static {v4}, Ljava/lang/Math;->round(F)I
+    invoke-virtual {v5, v6, v8, v9, v7}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    move-result v4
+    iget v6, v1, Lher/mod/HerTheme;->primaryAccent:I
 
-    invoke-virtual {v2, v3, v6, v7, v4}, Landroid/widget/TextView;->setPadding(IIII)V
+    const v7, 0x4479c000    # 999.0f
 
-    iget v3, v1, Lher/mod/HerTheme;->primaryAccent:I
+    mul-float/2addr v7, v2
 
-    const v4, 0x4479c000    # 999.0f
+    const/4 v8, 0x0
 
-    mul-float v4, v4, v18
+    invoke-static {v6, v8, v8, v7}, Lher/mod/HerShapes;->squircleCard(IIIF)Landroid/graphics/drawable/GradientDrawable;
 
-    const/4 v12, 0x0
+    move-result-object v6
 
-    invoke-static {v3, v12, v12, v4}, Lher/mod/HerShapes;->squircleCard(IIIF)Landroid/graphics/drawable/GradientDrawable;
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    move-result-object v3
+    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    new-instance v6, Lher/mod/HerAddonsStore$3;
 
-    invoke-virtual {v5, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    move-object/from16 v7, p3
 
-    new-instance v3, Lher/mod/HerAddonsStore$3;
+    invoke-direct {v6, v0, v15, v5, v7}, Lher/mod/HerAddonsStore$3;-><init>(Landroid/app/Activity;Lher/mod/HerAddonsStore$AddonEntry;Landroid/widget/TextView;Ljava/lang/Runnable;)V
 
-    move-object/from16 v4, p3
+    invoke-virtual {v4, v6}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-direct {v3, v0, v15, v2, v4}, Lher/mod/HerAddonsStore$3;-><init>(Landroid/app/Activity;Lher/mod/HerAddonsStore$AddonEntry;Landroid/widget/TextView;Ljava/lang/Runnable;)V
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-virtual {v5, v3}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    const/4 v6, -0x1
 
-    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v9, -0x2
 
-    const/4 v3, -0x1
+    invoke-direct {v5, v6, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    const/4 v6, -0x2
+    const/high16 v6, 0x40200000    # 2.5f
 
-    invoke-direct {v2, v3, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    mul-float/2addr v6, v2
 
-    const/high16 v3, 0x40200000    # 2.5f
+    invoke-static {v6}, Ljava/lang/Math;->round(F)I
 
-    mul-float v3, v3, v18
+    move-result v6
 
-    invoke-static {v3}, Ljava/lang/Math;->round(F)I
+    iput v6, v5, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
-    move-result v3
+    move-object/from16 v6, p1
 
-    iput v3, v2, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+    invoke-virtual {v6, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    move-object/from16 v3, p1
+    add-int/lit8 v13, v16, 0x1
 
-    invoke-virtual {v3, v5, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    add-int/lit8 v10, v10, 0x1
-
-    move v3, v12
-
-    move/from16 v2, v18
+    move v15, v8
 
     const/4 v4, 0x2
 

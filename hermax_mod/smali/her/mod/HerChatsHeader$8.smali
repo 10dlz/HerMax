@@ -3,12 +3,12 @@
 .source "HerChatsHeader.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnLayoutChangeListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/HerChatsHeader;->requestRefreshActiveList()V
+    value = Lher/mod/HerChatsHeader;->mountFilterStrip(Ljava/lang/Object;Landroid/view/ViewGroup;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -17,9 +17,32 @@
 .end annotation
 
 
+# instance fields
+.field final synthetic val$lastHadStreak:[Z
+
+.field final synthetic val$outer:Landroid/widget/LinearLayout;
+
+.field final synthetic val$rootView:Landroid/view/ViewGroup;
+
+.field final synthetic val$syncTopOffsets:Ljava/lang/Runnable;
+
+
 # direct methods
-.method constructor <init>()V
+.method constructor <init>(Landroid/view/ViewGroup;[ZLandroid/widget/LinearLayout;Ljava/lang/Runnable;)V
     .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
+
+    iput-object p1, p0, Lher/mod/HerChatsHeader$8;->val$rootView:Landroid/view/ViewGroup;
+
+    iput-object p2, p0, Lher/mod/HerChatsHeader$8;->val$lastHadStreak:[Z
+
+    iput-object p3, p0, Lher/mod/HerChatsHeader$8;->val$outer:Landroid/widget/LinearLayout;
+
+    iput-object p4, p0, Lher/mod/HerChatsHeader$8;->val$syncTopOffsets:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -28,97 +51,68 @@
 
 
 # virtual methods
-.method public run()V
-    .locals 5
+.method public onLayoutChange(Landroid/view/View;IIIIIIII)V
+    .locals 0
 
-    :try_start_0
-    invoke-static {}, Lher/mod/HerChatsHeader;->-$$Nest$sfgetactiveMainWidgetRef()Ljava/lang/ref/WeakReference;
+    iget-object p1, p0, Lher/mod/HerChatsHeader$8;->val$rootView:Landroid/view/ViewGroup;
 
-    move-result-object v0
+    const p2, 0x7f610035
 
-    if-eqz v0, :cond_0
+    invoke-virtual {p1, p2}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
 
-    invoke-static {}, Lher/mod/HerChatsHeader;->-$$Nest$sfgetactiveMainWidgetRef()Ljava/lang/ref/WeakReference;
+    move-result-object p1
 
-    move-result-object v0
+    const/4 p2, 0x1
 
-    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+    const/4 p3, 0x0
 
-    move-result-object v0
+    if-eqz p1, :cond_0
+
+    invoke-virtual {p1}, Landroid/view/View;->getVisibility()I
+
+    move-result p1
+
+    if-nez p1, :cond_0
+
+    move p1, p2
 
     goto :goto_0
 
     :cond_0
-    const/4 v0, 0x0
+    move p1, p3
 
     :goto_0
-    invoke-static {}, Lher/mod/HerChatsHeader;->-$$Nest$sfgetlastMainRawList()Ljava/util/List;
+    iget-object p4, p0, Lher/mod/HerChatsHeader$8;->val$lastHadStreak:[Z
 
-    move-result-object v1
+    aget-boolean p3, p4, p3
 
-    if-eqz v0, :cond_2
+    if-ne p1, p3, :cond_1
 
-    if-nez v1, :cond_1
+    iget-object p1, p0, Lher/mod/HerChatsHeader$8;->val$rootView:Landroid/view/ViewGroup;
 
-    goto :goto_1
+    iget-object p3, p0, Lher/mod/HerChatsHeader$8;->val$outer:Landroid/widget/LinearLayout;
+
+    invoke-virtual {p1, p3}, Landroid/view/ViewGroup;->indexOfChild(Landroid/view/View;)I
+
+    move-result p1
+
+    iget-object p3, p0, Lher/mod/HerChatsHeader$8;->val$rootView:Landroid/view/ViewGroup;
+
+    invoke-virtual {p3}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result p3
+
+    sub-int/2addr p3, p2
+
+    if-eq p1, p3, :cond_2
 
     :cond_1
-    invoke-static {v0, v1}, Lher/mod/HerChatsHeader;->filterChatList(Ljava/lang/Object;Ljava/util/List;)Ljava/util/List;
+    iget-object p1, p0, Lher/mod/HerChatsHeader$8;->val$outer:Landroid/widget/LinearLayout;
 
-    move-result-object v1
+    iget-object p2, p0, Lher/mod/HerChatsHeader$8;->val$syncTopOffsets:Ljava/lang/Runnable;
 
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object v2
-
-    const-string v3, "u"
-
-    invoke-virtual {v2, v3}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
-
-    move-result-object v2
-
-    invoke-virtual {v2, v0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_3
-
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object v2
-
-    const-string v3, "I"
-
-    const-class v4, Ljava/util/List;
-
-    filled-new-array {v4}, [Ljava/lang/Class;
-
-    move-result-object v4
-
-    invoke-virtual {v2, v3, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
-
-    move-result-object v2
-
-    filled-new-array {v1}, [Ljava/lang/Object;
-
-    move-result-object v1
-
-    invoke-virtual {v2, v0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    goto :goto_2
+    invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->post(Ljava/lang/Runnable;)Z
 
     :cond_2
-    :goto_1
-    return-void
-
-    :catchall_0
-    move-exception v0
-
-    :cond_3
-    :goto_2
-    nop
-
     return-void
 .end method

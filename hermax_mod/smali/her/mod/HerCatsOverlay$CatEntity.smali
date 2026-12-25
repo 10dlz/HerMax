@@ -27,7 +27,17 @@
 
 .field held:Z
 
+.field hopOffY:F
+
+.field hopVy:F
+
+.field idleSec:F
+
 .field phase:F
+
+.field roamDir:F
+
+.field roamTimer:F
 
 .field say:Ljava/lang/String;
 
@@ -85,6 +95,18 @@
     iput v0, p0, Lher/mod/HerCatsOverlay$CatEntity;->sayLeft:F
 
     iput v0, p0, Lher/mod/HerCatsOverlay$CatEntity;->full:F
+
+    iput v0, p0, Lher/mod/HerCatsOverlay$CatEntity;->idleSec:F
+
+    const/high16 v1, 0x40200000    # 2.5f
+
+    iput v1, p0, Lher/mod/HerCatsOverlay$CatEntity;->roamTimer:F
+
+    iput v0, p0, Lher/mod/HerCatsOverlay$CatEntity;->roamDir:F
+
+    iput v0, p0, Lher/mod/HerCatsOverlay$CatEntity;->hopVy:F
+
+    iput v0, p0, Lher/mod/HerCatsOverlay$CatEntity;->hopOffY:F
 
     return-void
 .end method

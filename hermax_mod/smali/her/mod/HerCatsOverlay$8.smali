@@ -3,7 +3,7 @@
 .source "HerCatsOverlay.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Lher/mod/HerSwitch$OnCheckedChangeListener;
 
 
 # annotations
@@ -18,13 +18,13 @@
 
 
 # instance fields
-.field final synthetic val$dlg:Landroid/app/Dialog;
+.field final synthetic val$act:Landroid/app/Activity;
 
 .field final synthetic val$onChanged:Ljava/lang/Runnable;
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Dialog;Ljava/lang/Runnable;)V
+.method constructor <init>(Landroid/app/Activity;Ljava/lang/Runnable;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    iput-object p1, p0, Lher/mod/HerCatsOverlay$8;->val$dlg:Landroid/app/Dialog;
+    iput-object p1, p0, Lher/mod/HerCatsOverlay$8;->val$act:Landroid/app/Activity;
 
     iput-object p2, p0, Lher/mod/HerCatsOverlay$8;->val$onChanged:Ljava/lang/Runnable;
 
@@ -43,12 +43,16 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .locals 0
+.method public onCheckedChanged(Lher/mod/HerSwitch;Z)V
+    .locals 1
 
-    iget-object p1, p0, Lher/mod/HerCatsOverlay$8;->val$dlg:Landroid/app/Dialog;
+    iget-object p1, p0, Lher/mod/HerCatsOverlay$8;->val$act:Landroid/app/Activity;
 
-    invoke-virtual {p1}, Landroid/app/Dialog;->dismiss()V
+    const-string v0, "her_cats_enabled"
+
+    invoke-static {p1, v0, p2}, Lher/mod/ModPrefs;->putBool(Landroid/content/Context;Ljava/lang/String;Z)V
+
+    invoke-static {}, Lher/mod/HerCatsOverlay;->refreshAll()V
 
     iget-object p1, p0, Lher/mod/HerCatsOverlay$8;->val$onChanged:Ljava/lang/Runnable;
 

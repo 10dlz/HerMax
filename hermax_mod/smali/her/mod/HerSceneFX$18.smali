@@ -3,7 +3,7 @@
 .source "HerSceneFX.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Lher/mod/HerSheet$OnPickListener;
 
 
 # annotations
@@ -18,13 +18,13 @@
 
 
 # instance fields
-.field final synthetic val$dlg:Landroid/app/Dialog;
+.field final synthetic val$act:Landroid/app/Activity;
 
-.field final synthetic val$onChanged:Ljava/lang/Runnable;
+.field final synthetic val$miniGlow:Lher/mod/HerSceneFX$ChatGlowView;
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Dialog;Ljava/lang/Runnable;)V
+.method constructor <init>(Landroid/app/Activity;Lher/mod/HerSceneFX$ChatGlowView;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -32,9 +32,9 @@
         }
     .end annotation
 
-    iput-object p1, p0, Lher/mod/HerSceneFX$18;->val$dlg:Landroid/app/Dialog;
+    iput-object p1, p0, Lher/mod/HerSceneFX$18;->val$act:Landroid/app/Activity;
 
-    iput-object p2, p0, Lher/mod/HerSceneFX$18;->val$onChanged:Ljava/lang/Runnable;
+    iput-object p2, p0, Lher/mod/HerSceneFX$18;->val$miniGlow:Lher/mod/HerSceneFX$ChatGlowView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -43,21 +43,20 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .locals 0
+.method public onPick(I)V
+    .locals 2
 
-    iget-object p1, p0, Lher/mod/HerSceneFX$18;->val$dlg:Landroid/app/Dialog;
+    iget-object v0, p0, Lher/mod/HerSceneFX$18;->val$act:Landroid/app/Activity;
 
-    invoke-virtual {p1}, Landroid/app/Dialog;->dismiss()V
+    const-string v1, "her_glow_pos"
 
-    iget-object p1, p0, Lher/mod/HerSceneFX$18;->val$onChanged:Ljava/lang/Runnable;
+    invoke-static {v0, v1, p1}, Lher/mod/ModPrefs;->putInt(Landroid/content/Context;Ljava/lang/String;I)V
 
-    if-eqz p1, :cond_0
+    iget-object p1, p0, Lher/mod/HerSceneFX$18;->val$miniGlow:Lher/mod/HerSceneFX$ChatGlowView;
 
-    iget-object p1, p0, Lher/mod/HerSceneFX$18;->val$onChanged:Ljava/lang/Runnable;
+    invoke-virtual {p1}, Lher/mod/HerSceneFX$ChatGlowView;->reloadConfig()V
 
-    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
+    invoke-static {}, Lher/mod/HerSceneFX;->refreshAll()V
 
-    :cond_0
     return-void
 .end method

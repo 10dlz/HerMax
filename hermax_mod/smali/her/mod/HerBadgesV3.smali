@@ -66,7 +66,9 @@
 
 .field private static final PREF_LAST_CHAT:Ljava/lang/String; = "her_last_chat_id"
 
-.field private static final REDEEM_API_URL:Ljava/lang/String; = "https://herstore.pages.dev/api/redeem"
+.field private static final REDEEM_API_FALLBACK_URL:Ljava/lang/String; = "https://herstore.pages.dev/api/redeem"
+
+.field private static final REDEEM_API_URL:Ljava/lang/String; = "https://api.herstore.fun/api/redeem"
 
 .field private static final RTDB_CLOUD_BADGES:Ljava/lang/String; = "https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/hermax/cloudBadges"
 
@@ -81,7 +83,9 @@
     .end annotation
 .end field
 
-.field private static final USER_AGENT:Ljava/lang/String; = "HerMax/2.3 (Android)"
+.field private static final USER_AGENT:Ljava/lang/String; = "HerMax/2.7.1 (Android)"
+
+.field private static final VPS_CLOUD_BADGES:Ljava/lang/String; = "https://api.herstore.fun/api/hermax-badges"
 
 .field private static volatile cacheLoaded:Z
 
@@ -1230,7 +1234,23 @@
     invoke-virtual {v2, v3, v0}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     :try_start_0
-    const-string v0, "GET"
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "https://api.herstore.fun/api/hermax-badges?peer="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1, p2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
 
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -1256,9 +1276,7 @@
 
     move-result-object v1
 
-    const/4 v2, 0x0
-
-    invoke-static {v0, v1, v2}, Lher/mod/HerBadgesV3;->httpCall(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v1}, Lher/mod/HerBadgesV3;->httpCallBadgesWithFallback(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -1345,7 +1363,7 @@
 .end method
 
 .method public static getBadgeDrawable(Landroid/content/Context;Ljava/lang/String;I)Landroid/graphics/drawable/Drawable;
-    .locals 21
+    .locals 20
 
     invoke-static/range {p1 .. p1}, Lher/mod/HerBadgesCatalog;->get(Ljava/lang/String;)Lher/mod/HerBadgesCatalog$BadgeDef;
 
@@ -1452,13 +1470,13 @@
 
     invoke-virtual {v7, v9}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    new-instance v10, Landroid/graphics/LinearGradient;
+    new-instance v9, Landroid/graphics/LinearGradient;
 
-    int-to-float v13, v1
+    int-to-float v15, v1
 
-    iget v15, v0, Lher/mod/HerBadgesCatalog$BadgeDef;->bg:I
+    iget v14, v0, Lher/mod/HerBadgesCatalog$BadgeDef;->bg:I
 
-    iget v9, v0, Lher/mod/HerBadgesCatalog$BadgeDef;->bgEnd:I
+    iget v13, v0, Lher/mod/HerBadgesCatalog$BadgeDef;->bgEnd:I
 
     sget-object v17, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
@@ -1466,13 +1484,23 @@
 
     const/4 v12, 0x0
 
-    move v14, v13
+    move-object v10, v9
 
-    move/from16 v16, v9
+    move/from16 v16, v13
+
+    move v13, v15
+
+    move/from16 v18, v14
+
+    move v14, v15
+
+    move/from16 v19, v15
+
+    move/from16 v15, v18
 
     invoke-direct/range {v10 .. v17}, Landroid/graphics/LinearGradient;-><init>(FFFFIILandroid/graphics/Shader$TileMode;)V
 
-    invoke-virtual {v7, v10}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    invoke-virtual {v7, v9}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
     invoke-virtual {v5, v6, v7}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
@@ -1490,35 +1518,53 @@
 
     invoke-virtual {v9, v10}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    new-instance v14, Landroid/graphics/RadialGradient;
+    new-instance v10, Landroid/graphics/RadialGradient;
 
-    const v10, 0x3e8f5c29    # 0.28f
+    const v11, 0x3e8f5c29    # 0.28f
 
-    mul-float v15, v13, v10
+    move/from16 v15, v19
 
-    const v10, 0x3e3851ec    # 0.18f
+    mul-float v14, v15, v11
 
-    mul-float v16, v13, v10
+    const v11, 0x3e3851ec    # 0.18f
 
-    const v10, 0x3f1eb852    # 0.62f
+    mul-float v13, v15, v11
 
-    mul-float v17, v13, v10
+    const v11, 0x3f1eb852    # 0.62f
 
-    const v19, 0xffffff
+    mul-float v12, v15, v11
 
-    sget-object v20, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+    const v16, 0xffffff
+
+    sget-object v17, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
     const v18, 0x36ffffff
 
-    invoke-direct/range {v14 .. v20}, Landroid/graphics/RadialGradient;-><init>(FFFIILandroid/graphics/Shader$TileMode;)V
+    move-object v11, v10
 
-    move/from16 v10, v16
+    move/from16 p1, v12
 
-    move/from16 v11, v17
+    move v12, v14
 
-    invoke-virtual {v9, v14}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    move/from16 p2, v13
 
-    invoke-virtual {v5, v15, v10, v11, v9}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+    move v8, v14
+
+    move/from16 v14, p1
+
+    move v2, v15
+
+    move/from16 v15, v18
+
+    invoke-direct/range {v11 .. v17}, Landroid/graphics/RadialGradient;-><init>(FFFIILandroid/graphics/Shader$TileMode;)V
+
+    invoke-virtual {v9, v10}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    move/from16 v10, p1
+
+    move/from16 v15, p2
+
+    invoke-virtual {v5, v8, v15, v10, v9}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
     invoke-virtual {v5, v7}, Landroid/graphics/Canvas;->restoreToCount(I)V
 
@@ -1528,39 +1574,41 @@
 
     new-instance v7, Landroid/graphics/Paint;
 
+    const/4 v8, 0x1
+
     invoke-direct {v7, v8}, Landroid/graphics/Paint;-><init>(I)V
 
-    sget-object v9, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
+    sget-object v8, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
-    invoke-virtual {v7, v9}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+    invoke-virtual {v7, v8}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    const v9, 0x3d1374bc    # 0.036f
+    const v8, 0x3d1374bc    # 0.036f
 
-    mul-float/2addr v9, v13
+    mul-float v15, v2, v8
 
-    const v10, 0x3f8ccccd    # 1.1f
+    const v8, 0x3f8ccccd    # 1.1f
 
-    invoke-static {v10, v9}, Ljava/lang/Math;->max(FF)F
+    invoke-static {v8, v15}, Ljava/lang/Math;->max(FF)F
 
-    move-result v9
+    move-result v8
 
-    invoke-virtual {v7, v9}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+    invoke-virtual {v7, v8}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    iget v9, v0, Lher/mod/HerBadgesCatalog$BadgeDef;->tier:I
+    iget v8, v0, Lher/mod/HerBadgesCatalog$BadgeDef;->tier:I
 
-    const/4 v10, 0x3
+    const/4 v9, 0x3
 
-    if-lt v9, v10, :cond_4
+    if-lt v8, v9, :cond_4
 
-    const v9, 0x58ffffff
+    const v8, 0x58ffffff
 
     goto :goto_1
 
     :cond_4
-    const v9, 0x34ffffff
+    const v8, 0x34ffffff
 
     :goto_1
-    invoke-virtual {v7, v9}, Landroid/graphics/Paint;->setColor(I)V
+    invoke-virtual {v7, v8}, Landroid/graphics/Paint;->setColor(I)V
 
     invoke-virtual {v5, v6, v7}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
@@ -1569,9 +1617,9 @@
 
     iget v7, v0, Lher/mod/HerBadgesCatalog$BadgeDef;->trans512:F
 
-    iget v9, v0, Lher/mod/HerBadgesCatalog$BadgeDef;->scale512:F
+    iget v8, v0, Lher/mod/HerBadgesCatalog$BadgeDef;->scale512:F
 
-    invoke-static {v6, v13, v13, v7, v9}, Lher/mod/HerSvgPath;->buildPath(Ljava/lang/String;FFFF)Landroid/graphics/Path;
+    invoke-static {v6, v2, v2, v7, v8}, Lher/mod/HerSvgPath;->buildPath(Ljava/lang/String;FFFF)Landroid/graphics/Path;
 
     move-result-object v6
 
@@ -1581,38 +1629,7 @@
 
     new-instance v7, Landroid/graphics/Paint;
 
-    invoke-direct {v7, v8}, Landroid/graphics/Paint;-><init>(I)V
-
-    sget-object v9, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
-
-    invoke-virtual {v7, v9}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
-
-    const/high16 v9, 0x28000000
-
-    invoke-virtual {v7, v9}, Landroid/graphics/Paint;->setColor(I)V
-
-    invoke-virtual {v5}, Landroid/graphics/Canvas;->save()I
-
-    const v9, 0x3ccccccd    # 0.025f
-
-    mul-float/2addr v13, v9
-
-    const v9, 0x3f4ccccd    # 0.8f
-
-    invoke-static {v9, v13}, Ljava/lang/Math;->max(FF)F
-
-    move-result v9
-
-    const/4 v10, 0x0
-
-    invoke-virtual {v5, v10, v9}, Landroid/graphics/Canvas;->translate(FF)V
-
-    invoke-virtual {v5, v6, v7}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
-
-    invoke-virtual {v5}, Landroid/graphics/Canvas;->restore()V
-
-    :cond_6
-    new-instance v7, Landroid/graphics/Paint;
+    const/4 v8, 0x1
 
     invoke-direct {v7, v8}, Landroid/graphics/Paint;-><init>(I)V
 
@@ -1620,15 +1637,50 @@
 
     invoke-virtual {v7, v8}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    iget v0, v0, Lher/mod/HerBadgesCatalog$BadgeDef;->fg:I
+    const/high16 v8, 0x28000000
 
-    invoke-virtual {v7, v0}, Landroid/graphics/Paint;->setColor(I)V
+    invoke-virtual {v7, v8}, Landroid/graphics/Paint;->setColor(I)V
+
+    invoke-virtual {v5}, Landroid/graphics/Canvas;->save()I
+
+    const v8, 0x3ccccccd    # 0.025f
+
+    mul-float v15, v2, v8
+
+    const v2, 0x3f4ccccd    # 0.8f
+
+    invoke-static {v2, v15}, Ljava/lang/Math;->max(FF)F
+
+    move-result v2
+
+    const/4 v8, 0x0
+
+    invoke-virtual {v5, v8, v2}, Landroid/graphics/Canvas;->translate(FF)V
 
     invoke-virtual {v5, v6, v7}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
+    invoke-virtual {v5}, Landroid/graphics/Canvas;->restore()V
+
+    :cond_6
+    new-instance v2, Landroid/graphics/Paint;
+
+    const/4 v7, 0x1
+
+    invoke-direct {v2, v7}, Landroid/graphics/Paint;-><init>(I)V
+
+    sget-object v7, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
+
+    invoke-virtual {v2, v7}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+
+    iget v0, v0, Lher/mod/HerBadgesCatalog$BadgeDef;->fg:I
+
+    invoke-virtual {v2, v0}, Landroid/graphics/Paint;->setColor(I)V
+
+    invoke-virtual {v5, v6, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+
     new-instance v0, Landroid/graphics/drawable/BitmapDrawable;
 
-    invoke-virtual {v2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+    invoke-virtual/range {p0 .. p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v2
 
@@ -2044,7 +2096,7 @@
 
     const-string v1, "User-Agent"
 
-    const-string v2, "HerMax/2.3 (Android)"
+    const-string v2, "HerMax/2.7.1 (Android)"
 
     invoke-virtual {p1, v1, v2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -2234,6 +2286,118 @@
     :cond_7
     :goto_7
     return-object v0
+.end method
+
+.method private static httpCallBadgesWithFallback(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    .locals 3
+
+    const-string v0, "GET"
+
+    const/4 v1, 0x0
+
+    invoke-static {v0, p0, v1}, Lher/mod/HerBadgesV3;->httpCall(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_1
+
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string v2, "null"
+
+    invoke-virtual {v2, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_0
+
+    const-string v2, "{"
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_1
+
+    const-string v2, "\"ok\":false"
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_1
+
+    :cond_0
+    return-object p0
+
+    :cond_1
+    invoke-static {v0, p1, v1}, Lher/mod/HerBadgesV3;->httpCall(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method private static httpCallJsonWithFallback(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    .locals 2
+
+    invoke-static {p0, p1, p3}, Lher/mod/HerBadgesV3;->httpCall(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    const-string v0, "{"
+
+    if-eqz p1, :cond_0
+
+    invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    return-object p1
+
+    :cond_0
+    invoke-static {p0, p2, p3}, Lher/mod/HerBadgesV3;->httpCall(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_1
+
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-virtual {p2, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_1
+
+    return-object p0
+
+    :cond_1
+    if-eqz p1, :cond_2
+
+    invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p2
+
+    if-nez p2, :cond_2
+
+    goto :goto_0
+
+    :cond_2
+    move-object p1, p0
+
+    :goto_0
+    return-object p1
 .end method
 
 .method private static humanizeError(Ljava/lang/String;)Ljava/lang/String;
@@ -2495,7 +2659,7 @@
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v8, "https://herstore.pages.dev/api/redeem?code="
+    const-string v8, "?code="
 
     invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2511,9 +2675,45 @@
 
     const-string v7, "GET"
 
-    const/4 v8, 0x0
+    new-instance v8, Ljava/lang/StringBuilder;
 
-    invoke-static {v7, v6, v8}, Lher/mod/HerBadgesV3;->httpCall(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v9, "https://api.herstore.fun/api/redeem"
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v8
+
+    new-instance v9, Ljava/lang/StringBuilder;
+
+    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v10, "https://herstore.pages.dev/api/redeem"
+
+    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v9
+
+    invoke-virtual {v9, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v6
+
+    const/4 v9, 0x0
+
+    invoke-static {v7, v8, v6, v9}, Lher/mod/HerBadgesV3;->httpCallJsonWithFallback(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v6
 
@@ -3439,7 +3639,9 @@
 
     sget-object p0, Lher/mod/HerBadgesV3;->POOL:Ljava/util/concurrent/ExecutorService;
 
-    new-instance v0, Lher/mod/HerBadgesV3$3;
+    new-instance p1, Lher/mod/HerBadgesV3$3;
+
+    move-object v0, p1
 
     move-wide v3, p2
 
@@ -3449,7 +3651,7 @@
 
     invoke-direct/range {v0 .. v6}, Lher/mod/HerBadgesV3$3;-><init>(Landroid/content/Context;Ljava/lang/String;JLjava/lang/String;Lher/mod/HerBadgesV3$RedeemCallback;)V
 
-    invoke-interface {p0, v0}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
+    invoke-interface {p0, p1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
     return-void
 .end method
@@ -3662,13 +3864,15 @@
 
     const-string p4, "POST"
 
-    const-string v6, "https://herstore.pages.dev/api/redeem"
+    const-string v6, "https://api.herstore.fun/api/redeem"
+
+    const-string v7, "https://herstore.pages.dev/api/redeem"
 
     invoke-virtual {v8}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
 
-    move-result-object v7
+    move-result-object v8
 
-    invoke-static {p4, v6, v7}, Lher/mod/HerBadgesV3;->httpCall(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p4, v6, v7, v8}, Lher/mod/HerBadgesV3;->httpCallJsonWithFallback(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p4
 
@@ -4180,13 +4384,11 @@
     sput-wide v0, Lher/mod/HerBadgesV3;->lastBulkSyncMs:J
 
     :try_start_0
-    const-string p1, "GET"
+    const-string p1, "https://api.herstore.fun/api/hermax-badges"
 
     const-string v0, "https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/hermax/cloudBadges.json"
 
-    const/4 v1, 0x0
-
-    invoke-static {p1, v0, v1}, Lher/mod/HerBadgesV3;->httpCall(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p1, v0}, Lher/mod/HerBadgesV3;->httpCallBadgesWithFallback(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 

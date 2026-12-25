@@ -3,12 +3,12 @@
 .source "HerChatsHeader.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/HerChatsHeader;->showUnreadPeekSheet(Landroid/app/Activity;Ljava/lang/Object;[Landroid/widget/TextView;[[Ljava/lang/String;Landroid/view/View;)V
+    value = Lher/mod/HerChatsHeader;->requestRefreshActiveList()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -17,32 +17,9 @@
 .end annotation
 
 
-# instance fields
-.field final synthetic val$act:Landroid/app/Activity;
-
-.field final synthetic val$chatsWidget:Ljava/lang/Object;
-
-.field final synthetic val$cid:J
-
-.field final synthetic val$dlgRef:[Landroid/app/Dialog;
-
-
 # direct methods
-.method constructor <init>([Landroid/app/Dialog;Landroid/app/Activity;Ljava/lang/Object;J)V
+.method constructor <init>()V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
-
-    iput-object p1, p0, Lher/mod/HerChatsHeader$10;->val$dlgRef:[Landroid/app/Dialog;
-
-    iput-object p2, p0, Lher/mod/HerChatsHeader$10;->val$act:Landroid/app/Activity;
-
-    iput-object p3, p0, Lher/mod/HerChatsHeader$10;->val$chatsWidget:Ljava/lang/Object;
-
-    iput-wide p4, p0, Lher/mod/HerChatsHeader$10;->val$cid:J
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -51,33 +28,97 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .locals 3
+.method public run()V
+    .locals 5
 
-    invoke-static {p1}, Lher/mod/HerMotion;->hapticTick(Landroid/view/View;)V
+    :try_start_0
+    invoke-static {}, Lher/mod/HerChatsHeader;->-$$Nest$sfgetactiveMainWidgetRef()Ljava/lang/ref/WeakReference;
 
-    iget-object p1, p0, Lher/mod/HerChatsHeader$10;->val$dlgRef:[Landroid/app/Dialog;
+    move-result-object v0
 
-    const/4 v0, 0x0
+    if-eqz v0, :cond_0
 
-    aget-object p1, p1, v0
+    invoke-static {}, Lher/mod/HerChatsHeader;->-$$Nest$sfgetactiveMainWidgetRef()Ljava/lang/ref/WeakReference;
 
-    if-eqz p1, :cond_0
+    move-result-object v0
 
-    iget-object p1, p0, Lher/mod/HerChatsHeader$10;->val$dlgRef:[Landroid/app/Dialog;
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
 
-    aget-object p1, p1, v0
+    move-result-object v0
 
-    invoke-virtual {p1}, Landroid/app/Dialog;->dismiss()V
+    goto :goto_0
 
     :cond_0
-    iget-object p1, p0, Lher/mod/HerChatsHeader$10;->val$act:Landroid/app/Activity;
+    const/4 v0, 0x0
 
-    iget-object v0, p0, Lher/mod/HerChatsHeader$10;->val$chatsWidget:Ljava/lang/Object;
+    :goto_0
+    invoke-static {}, Lher/mod/HerChatsHeader;->-$$Nest$sfgetlastMainRawList()Ljava/util/List;
 
-    iget-wide v1, p0, Lher/mod/HerChatsHeader$10;->val$cid:J
+    move-result-object v1
 
-    invoke-static {p1, v0, v1, v2}, Lher/mod/HerChatsHeader;->openChatById(Landroid/app/Activity;Ljava/lang/Object;J)V
+    if-eqz v0, :cond_2
+
+    if-nez v1, :cond_1
+
+    goto :goto_1
+
+    :cond_1
+    invoke-static {v0, v1}, Lher/mod/HerChatsHeader;->filterChatList(Ljava/lang/Object;Ljava/util/List;)Ljava/util/List;
+
+    move-result-object v1
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v2
+
+    const-string v3, "u"
+
+    invoke-virtual {v2, v3}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_3
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v2
+
+    const-string v3, "I"
+
+    const-class v4, Ljava/util/List;
+
+    filled-new-array {v4}, [Ljava/lang/Class;
+
+    move-result-object v4
+
+    invoke-virtual {v2, v3, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v2
+
+    filled-new-array {v1}, [Ljava/lang/Object;
+
+    move-result-object v1
+
+    invoke-virtual {v2, v0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_2
+
+    :cond_2
+    :goto_1
+    return-void
+
+    :catchall_0
+    move-exception v0
+
+    :cond_3
+    :goto_2
+    nop
 
     return-void
 .end method

@@ -3,12 +3,12 @@
 .source "SettingsActivity.java"
 
 # interfaces
-.implements Landroid/view/ViewGroup$OnHierarchyChangeListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/SettingsActivity;->attachAutoIslandGrouping(Landroid/widget/LinearLayout;)V
+    value = Lher/mod/SettingsActivity;->renderSystemSection(Ljava/lang/String;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,21 +20,20 @@
 # instance fields
 .field final synthetic this$0:Lher/mod/SettingsActivity;
 
-.field final synthetic val$container:Landroid/widget/LinearLayout;
-
 
 # direct methods
-.method constructor <init>(Lher/mod/SettingsActivity;Landroid/widget/LinearLayout;)V
+.method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010
+        }
+        names = {
+            null
         }
     .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$98;->this$0:Lher/mod/SettingsActivity;
-
-    iput-object p2, p0, Lher/mod/SettingsActivity$98;->val$container:Landroid/widget/LinearLayout;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -43,26 +42,12 @@
 
 
 # virtual methods
-.method public onChildViewAdded(Landroid/view/View;Landroid/view/View;)V
+.method public onClick(Landroid/view/View;)V
     .locals 0
 
     iget-object p1, p0, Lher/mod/SettingsActivity$98;->this$0:Lher/mod/SettingsActivity;
 
-    iget-object p2, p0, Lher/mod/SettingsActivity$98;->val$container:Landroid/widget/LinearLayout;
-
-    invoke-static {p1, p2}, Lher/mod/SettingsActivity;->-$$Nest$mrestackIslandChildren(Lher/mod/SettingsActivity;Landroid/widget/LinearLayout;)V
-
-    return-void
-.end method
-
-.method public onChildViewRemoved(Landroid/view/View;Landroid/view/View;)V
-    .locals 0
-
-    iget-object p1, p0, Lher/mod/SettingsActivity$98;->this$0:Lher/mod/SettingsActivity;
-
-    iget-object p2, p0, Lher/mod/SettingsActivity$98;->val$container:Landroid/widget/LinearLayout;
-
-    invoke-static {p1, p2}, Lher/mod/SettingsActivity;->-$$Nest$mrestackIslandChildren(Lher/mod/SettingsActivity;Landroid/widget/LinearLayout;)V
+    invoke-static {p1}, Lher/mod/HerDialogs;->showCatEasterEgg(Landroid/app/Activity;)V
 
     return-void
 .end method

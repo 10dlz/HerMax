@@ -3,12 +3,12 @@
 .source "HerCatsOverlay.java"
 
 # interfaces
-.implements Lher/mod/HerSheet$OnPickListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/HerCatsOverlay;->showCatsSheet(Landroid/app/Activity;Ljava/lang/Runnable;)V
+    value = Lher/mod/HerCatsOverlay;->showQuickMenu(Landroid/app/Activity;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,9 +20,11 @@
 # instance fields
 .field final synthetic val$act:Landroid/app/Activity;
 
+.field final synthetic val$dlg:Landroid/app/Dialog;
+
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;)V
+.method constructor <init>(Landroid/app/Dialog;Landroid/app/Activity;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -30,7 +32,9 @@
         }
     .end annotation
 
-    iput-object p1, p0, Lher/mod/HerCatsOverlay$6;->val$act:Landroid/app/Activity;
+    iput-object p1, p0, Lher/mod/HerCatsOverlay$6;->val$dlg:Landroid/app/Dialog;
+
+    iput-object p2, p0, Lher/mod/HerCatsOverlay$6;->val$act:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -39,16 +43,18 @@
 
 
 # virtual methods
-.method public onPick(I)V
-    .locals 2
+.method public onClick(Landroid/view/View;)V
+    .locals 1
 
-    iget-object v0, p0, Lher/mod/HerCatsOverlay$6;->val$act:Landroid/app/Activity;
+    iget-object p1, p0, Lher/mod/HerCatsOverlay$6;->val$dlg:Landroid/app/Dialog;
 
-    const-string v1, "her_cats_size"
+    invoke-virtual {p1}, Landroid/app/Dialog;->dismiss()V
 
-    invoke-static {v0, v1, p1}, Lher/mod/ModPrefs;->putInt(Landroid/content/Context;Ljava/lang/String;I)V
+    iget-object p1, p0, Lher/mod/HerCatsOverlay$6;->val$act:Landroid/app/Activity;
 
-    invoke-static {}, Lher/mod/HerCatsOverlay;->refreshAll()V
+    const/4 v0, 0x0
+
+    invoke-static {p1, v0}, Lher/mod/HerLayoutEditor;->show(Landroid/app/Activity;Ljava/lang/Runnable;)V
 
     return-void
 .end method

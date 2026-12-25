@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/SettingsActivity;->addActionRow(Landroid/widget/LinearLayout;ILjava/lang/String;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
+    value = Lher/mod/SettingsActivity;->showBackupSheet()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,12 +20,23 @@
 # instance fields
 .field final synthetic this$0:Lher/mod/SettingsActivity;
 
-.field final synthetic val$click:Landroid/view/View$OnClickListener;
+.field final synthetic val$et:Landroid/widget/EditText;
 
 
 # direct methods
-.method constructor <init>(Lher/mod/SettingsActivity;Landroid/view/View$OnClickListener;)V
+.method constructor <init>(Lher/mod/SettingsActivity;Landroid/widget/EditText;)V
     .locals 0
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010
+        }
+        names = {
+            null,
+            null
+        }
+    .end annotation
+
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -34,7 +45,7 @@
 
     iput-object p1, p0, Lher/mod/SettingsActivity$102;->this$0:Lher/mod/SettingsActivity;
 
-    iput-object p2, p0, Lher/mod/SettingsActivity$102;->val$click:Landroid/view/View$OnClickListener;
+    iput-object p2, p0, Lher/mod/SettingsActivity$102;->val$et:Landroid/widget/EditText;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -46,16 +57,33 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    invoke-static {p1}, Lher/mod/HerMotion;->hapticTick(Landroid/view/View;)V
+    iget-object p1, p0, Lher/mod/SettingsActivity$102;->this$0:Lher/mod/SettingsActivity;
 
-    iget-object v0, p0, Lher/mod/SettingsActivity$102;->val$click:Landroid/view/View$OnClickListener;
+    iget-object v0, p0, Lher/mod/SettingsActivity$102;->val$et:Landroid/widget/EditText;
 
-    if-eqz v0, :cond_0
+    invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
 
-    iget-object v0, p0, Lher/mod/SettingsActivity$102;->val$click:Landroid/view/View$OnClickListener;
+    move-result-object v0
 
-    invoke-interface {v0, p1}, Landroid/view/View$OnClickListener;->onClick(Landroid/view/View;)V
+    if-nez v0, :cond_0
+
+    const-string v0, ""
+
+    goto :goto_0
 
     :cond_0
+    iget-object v0, p0, Lher/mod/SettingsActivity$102;->val$et:Landroid/widget/EditText;
+
+    invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    :goto_0
+    invoke-static {p1, v0}, Lher/mod/SettingsActivity;->-$$Nest$mimportConfigJson(Lher/mod/SettingsActivity;Ljava/lang/String;)V
+
     return-void
 .end method

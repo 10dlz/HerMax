@@ -155,7 +155,7 @@
     goto :goto_3
 
     :catchall_0
-    move-exception v0
+    move-exception p1
 
     :cond_2
     :goto_3

@@ -68,7 +68,7 @@
 
 # virtual methods
 .method public run()V
-    .locals 17
+    .locals 16
 
     move-object/from16 v0, p0
 
@@ -378,8 +378,6 @@
 
     const/high16 v15, 0x41900000    # 18.0f
 
-    move/from16 v16, v7
-
     iget v7, v0, Lher/mod/HerBadgesUI$17;->val$d:F
 
     mul-float/2addr v7, v15
@@ -554,7 +552,9 @@
 
     iget v7, v0, Lher/mod/HerBadgesUI$17;->val$d:F
 
-    mul-float v7, v7, v16
+    const/high16 v9, 0x40e00000    # 7.0f
+
+    mul-float/2addr v7, v9
 
     invoke-static {v7}, Ljava/lang/Math;->round(F)I
 
@@ -574,7 +574,7 @@
 
     invoke-virtual {v7, v4, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    move/from16 v7, v16
+    move v7, v9
 
     goto/16 :goto_3
 

@@ -188,33 +188,35 @@
 
     iget-object v2, p0, Lher/mod/HerBadgesUI$4;->bgP:Landroid/graphics/Paint;
 
-    new-instance v6, Landroid/graphics/LinearGradient;
+    new-instance v4, Landroid/graphics/LinearGradient;
 
-    iget-object v4, p0, Lher/mod/HerBadgesUI$4;->rect:Landroid/graphics/RectF;
+    iget-object v5, p0, Lher/mod/HerBadgesUI$4;->rect:Landroid/graphics/RectF;
 
-    iget v7, v4, Landroid/graphics/RectF;->left:F
+    iget v7, v5, Landroid/graphics/RectF;->left:F
 
-    iget-object v4, p0, Lher/mod/HerBadgesUI$4;->rect:Landroid/graphics/RectF;
+    iget-object v5, p0, Lher/mod/HerBadgesUI$4;->rect:Landroid/graphics/RectF;
 
-    iget v8, v4, Landroid/graphics/RectF;->top:F
+    iget v8, v5, Landroid/graphics/RectF;->top:F
 
-    iget-object v4, p0, Lher/mod/HerBadgesUI$4;->rect:Landroid/graphics/RectF;
+    iget-object v5, p0, Lher/mod/HerBadgesUI$4;->rect:Landroid/graphics/RectF;
 
-    iget v9, v4, Landroid/graphics/RectF;->right:F
+    iget v9, v5, Landroid/graphics/RectF;->right:F
 
-    iget-object v4, p0, Lher/mod/HerBadgesUI$4;->rect:Landroid/graphics/RectF;
+    iget-object v5, p0, Lher/mod/HerBadgesUI$4;->rect:Landroid/graphics/RectF;
 
-    iget v10, v4, Landroid/graphics/RectF;->bottom:F
+    iget v10, v5, Landroid/graphics/RectF;->bottom:F
 
-    iget-object v4, p0, Lher/mod/HerBadgesUI$4;->val$theme:Lher/mod/HerTheme;
+    iget-object v5, p0, Lher/mod/HerBadgesUI$4;->val$theme:Lher/mod/HerTheme;
 
-    iget v11, v4, Lher/mod/HerTheme;->surfaceCard:I
+    iget v11, v5, Lher/mod/HerTheme;->surfaceCard:I
 
     sget-object v13, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
+    move-object v6, v4
+
     invoke-direct/range {v6 .. v13}, Landroid/graphics/LinearGradient;-><init>(FFFFIILandroid/graphics/Shader$TileMode;)V
 
-    invoke-virtual {v2, v6}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    invoke-virtual {v2, v4}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
     iget-object v2, p0, Lher/mod/HerBadgesUI$4;->rect:Landroid/graphics/RectF;
 
@@ -244,7 +246,7 @@
 
     mul-float/2addr v1, v4
 
-    add-float v5, v2, v1
+    add-float/2addr v2, v1
 
     iget-object v1, p0, Lher/mod/HerBadgesUI$4;->rect:Landroid/graphics/RectF;
 
@@ -252,93 +254,101 @@
 
     move-result v1
 
-    iget-object v2, p0, Lher/mod/HerBadgesUI$4;->val$shimmerXY:[F
+    iget-object v4, p0, Lher/mod/HerBadgesUI$4;->val$shimmerXY:[F
 
-    const/4 v4, 0x1
+    const/4 v5, 0x1
 
-    aget v2, v2, v4
+    aget v4, v4, v5
+
+    iget-object v5, p0, Lher/mod/HerBadgesUI$4;->rect:Landroid/graphics/RectF;
+
+    invoke-virtual {v5}, Landroid/graphics/RectF;->height()F
+
+    move-result v5
+
+    mul-float/2addr v4, v5
+
+    const v5, 0x3eae147b    # 0.34f
+
+    mul-float/2addr v4, v5
+
+    add-float/2addr v1, v4
 
     iget-object v4, p0, Lher/mod/HerBadgesUI$4;->rect:Landroid/graphics/RectF;
 
-    invoke-virtual {v4}, Landroid/graphics/RectF;->height()F
+    invoke-virtual {v4}, Landroid/graphics/RectF;->width()F
 
     move-result v4
 
-    mul-float/2addr v2, v4
+    iget-object v5, p0, Lher/mod/HerBadgesUI$4;->rect:Landroid/graphics/RectF;
 
-    const v4, 0x3eae147b    # 0.34f
+    invoke-virtual {v5}, Landroid/graphics/RectF;->height()F
 
-    mul-float/2addr v2, v4
+    move-result v5
 
-    add-float v6, v1, v2
+    invoke-static {v4, v5}, Ljava/lang/Math;->max(FF)F
 
-    iget-object v1, p0, Lher/mod/HerBadgesUI$4;->rect:Landroid/graphics/RectF;
+    move-result v4
 
-    invoke-virtual {v1}, Landroid/graphics/RectF;->width()F
+    const v5, 0x3f1eb852    # 0.62f
 
-    move-result v1
+    mul-float v11, v4, v5
 
-    iget-object v2, p0, Lher/mod/HerBadgesUI$4;->rect:Landroid/graphics/RectF;
+    iget-object v4, p0, Lher/mod/HerBadgesUI$4;->glowP:Landroid/graphics/Paint;
 
-    invoke-virtual {v2}, Landroid/graphics/RectF;->height()F
+    sget-object v5, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
-    move-result v2
+    invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    invoke-static {v1, v2}, Ljava/lang/Math;->max(FF)F
+    iget-object v12, p0, Lher/mod/HerBadgesUI$4;->glowP:Landroid/graphics/Paint;
 
-    move-result v1
-
-    const v2, 0x3f1eb852    # 0.62f
-
-    mul-float v7, v1, v2
-
-    iget-object v1, p0, Lher/mod/HerBadgesUI$4;->glowP:Landroid/graphics/Paint;
-
-    sget-object v2, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
-
-    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
-
-    iget-object v1, p0, Lher/mod/HerBadgesUI$4;->glowP:Landroid/graphics/Paint;
-
-    new-instance v4, Landroid/graphics/RadialGradient;
+    new-instance v13, Landroid/graphics/RadialGradient;
 
     iget v0, v0, Lher/mod/HerBadgesCatalog$BadgeDef;->bg:I
 
-    const v2, 0xffffff
+    const v4, 0xffffff
 
-    and-int/2addr v0, v2
+    and-int/2addr v0, v4
 
-    const/high16 v2, 0x36000000
+    const/high16 v4, 0x36000000
 
-    or-int v8, v0, v2
+    or-int v8, v0, v4
 
     const/4 v9, 0x0
 
     sget-object v10, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
+    move-object v4, v13
+
+    move v5, v2
+
+    move v6, v1
+
+    move v7, v11
+
     invoke-direct/range {v4 .. v10}, Landroid/graphics/RadialGradient;-><init>(FFFIILandroid/graphics/Shader$TileMode;)V
 
-    invoke-virtual {v1, v4}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    invoke-virtual {v12, v13}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
     move-result v0
 
-    new-instance v1, Landroid/graphics/Path;
+    new-instance v4, Landroid/graphics/Path;
 
-    invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
+    invoke-direct {v4}, Landroid/graphics/Path;-><init>()V
 
-    iget-object v2, p0, Lher/mod/HerBadgesUI$4;->rect:Landroid/graphics/RectF;
+    iget-object v5, p0, Lher/mod/HerBadgesUI$4;->rect:Landroid/graphics/RectF;
 
-    sget-object v4, Landroid/graphics/Path$Direction;->CW:Landroid/graphics/Path$Direction;
+    sget-object v6, Landroid/graphics/Path$Direction;->CW:Landroid/graphics/Path$Direction;
 
-    invoke-virtual {v1, v2, v3, v3, v4}, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Path$Direction;)V
+    invoke-virtual {v4, v5, v3, v3, v6}, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Path$Direction;)V
 
-    invoke-virtual {p1, v1}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
+    invoke-virtual {p1, v4}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
 
-    iget-object v1, p0, Lher/mod/HerBadgesUI$4;->glowP:Landroid/graphics/Paint;
+    iget-object v4, p0, Lher/mod/HerBadgesUI$4;->glowP:Landroid/graphics/Paint;
 
-    invoke-virtual {p1, v5, v6, v7, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+    invoke-virtual {p1, v2, v1, v11, v4}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
     invoke-virtual {p1, v0}, Landroid/graphics/Canvas;->restoreToCount(I)V
 

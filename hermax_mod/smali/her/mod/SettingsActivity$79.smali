@@ -3,7 +3,7 @@
 .source "SettingsActivity.java"
 
 # interfaces
-.implements Lher/mod/SettingsActivity$OnToggleListener;
+.implements Lher/mod/SettingsActivity$OnPickIntListener;
 
 
 # annotations
@@ -20,12 +20,32 @@
 # instance fields
 .field final synthetic this$0:Lher/mod/SettingsActivity;
 
+.field final synthetic val$quotas:[I
+
 
 # direct methods
-.method constructor <init>(Lher/mod/SettingsActivity;)V
+.method constructor <init>(Lher/mod/SettingsActivity;[I)V
     .locals 0
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010
+        }
+        names = {
+            null,
+            null
+        }
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$79;->this$0:Lher/mod/SettingsActivity;
+
+    iput-object p2, p0, Lher/mod/SettingsActivity$79;->val$quotas:[I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -34,12 +54,24 @@
 
 
 # virtual methods
-.method public onToggle(Z)V
-    .locals 1
+.method public onPick(I)V
+    .locals 2
 
     iget-object v0, p0, Lher/mod/SettingsActivity$79;->this$0:Lher/mod/SettingsActivity;
 
-    invoke-static {v0, p1}, Lher/mod/HerPrivacy;->setGlobalHideTyping(Landroid/content/Context;Z)V
+    iget-object v1, p0, Lher/mod/SettingsActivity$79;->val$quotas:[I
+
+    aget p1, v1, p1
+
+    const-string v1, "ayu_vault_quota_mb"
+
+    invoke-static {v0, v1, p1}, Lher/mod/ModPrefs;->putInt(Landroid/content/Context;Ljava/lang/String;I)V
+
+    iget-object p1, p0, Lher/mod/SettingsActivity$79;->this$0:Lher/mod/SettingsActivity;
+
+    const/4 v0, 0x0
+
+    invoke-static {p1, v0}, Lher/mod/SettingsActivity;->-$$Nest$mrenderStageImmediate(Lher/mod/SettingsActivity;Z)V
 
     return-void
 .end method

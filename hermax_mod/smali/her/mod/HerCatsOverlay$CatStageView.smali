@@ -19,6 +19,12 @@
 
 
 # instance fields
+.field private acc:I
+
+.field private final accPaint:Landroid/graphics/Paint;
+
+.field private final accPath:Landroid/graphics/Path;
+
 .field private aspect:F
 
 .field private final blushPaint:Landroid/graphics/Paint;
@@ -77,6 +83,12 @@
 
 .field private lastY:F
 
+.field private locked:Z
+
+.field private longPressFired:Z
+
+.field private final longPressTask:Ljava/lang/Runnable;
+
 .field private mode:I
 
 .field private nextHeart:F
@@ -95,6 +107,8 @@
 
 .field private final rng:Ljava/util/Random;
 
+.field private roamOn:Z
+
 .field private running:Z
 
 .field private sprite:Landroid/graphics/Bitmap;
@@ -105,8 +119,42 @@
 
 .field private velY:F
 
+.field private final zPaint:Landroid/graphics/Paint;
+
 
 # direct methods
+.method static bridge synthetic -$$Nest$fgetdragging(Lher/mod/HerCatsOverlay$CatStageView;)Z
+    .locals 0
+
+    iget-boolean p0, p0, Lher/mod/HerCatsOverlay$CatStageView;->dragging:Z
+
+    return p0
+.end method
+
+.method static bridge synthetic -$$Nest$fgetgrabbed(Lher/mod/HerCatsOverlay$CatStageView;)Lher/mod/HerCatsOverlay$CatEntity;
+    .locals 0
+
+    iget-object p0, p0, Lher/mod/HerCatsOverlay$CatStageView;->grabbed:Lher/mod/HerCatsOverlay$CatEntity;
+
+    return-object p0
+.end method
+
+.method static bridge synthetic -$$Nest$fputgrabbed(Lher/mod/HerCatsOverlay$CatStageView;Lher/mod/HerCatsOverlay$CatEntity;)V
+    .locals 0
+
+    iput-object p1, p0, Lher/mod/HerCatsOverlay$CatStageView;->grabbed:Lher/mod/HerCatsOverlay$CatEntity;
+
+    return-void
+.end method
+
+.method static bridge synthetic -$$Nest$fputlongPressFired(Lher/mod/HerCatsOverlay$CatStageView;Z)V
+    .locals 0
+
+    iput-boolean p1, p0, Lher/mod/HerCatsOverlay$CatStageView;->longPressFired:Z
+
+    return-void
+.end method
+
 .method static constructor <clinit>()V
     .locals 6
 
@@ -214,6 +262,12 @@
 
     iput v0, p0, Lher/mod/HerCatsOverlay$CatStageView;->mode:I
 
+    iput v0, p0, Lher/mod/HerCatsOverlay$CatStageView;->acc:I
+
+    iput-boolean v1, p0, Lher/mod/HerCatsOverlay$CatStageView;->roamOn:Z
+
+    iput-boolean v0, p0, Lher/mod/HerCatsOverlay$CatStageView;->locked:Z
+
     const/high16 v2, 0x42980000    # 76.0f
 
     iput v2, p0, Lher/mod/HerCatsOverlay$CatStageView;->catSizePx:F
@@ -225,6 +279,32 @@
     const-wide/16 v2, 0x0
 
     iput-wide v2, p0, Lher/mod/HerCatsOverlay$CatStageView;->lastMs:J
+
+    new-instance v2, Landroid/graphics/Path;
+
+    invoke-direct {v2}, Landroid/graphics/Path;-><init>()V
+
+    iput-object v2, p0, Lher/mod/HerCatsOverlay$CatStageView;->accPath:Landroid/graphics/Path;
+
+    new-instance v2, Landroid/graphics/Paint;
+
+    invoke-direct {v2, v1}, Landroid/graphics/Paint;-><init>(I)V
+
+    iput-object v2, p0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    new-instance v2, Landroid/graphics/Paint;
+
+    invoke-direct {v2, v1}, Landroid/graphics/Paint;-><init>(I)V
+
+    iput-object v2, p0, Lher/mod/HerCatsOverlay$CatStageView;->zPaint:Landroid/graphics/Paint;
+
+    iput-boolean v0, p0, Lher/mod/HerCatsOverlay$CatStageView;->longPressFired:Z
+
+    new-instance v0, Lher/mod/HerCatsOverlay$CatStageView$1;
+
+    invoke-direct {v0, p0}, Lher/mod/HerCatsOverlay$CatStageView$1;-><init>(Lher/mod/HerCatsOverlay$CatStageView;)V
+
+    iput-object v0, p0, Lher/mod/HerCatsOverlay$CatStageView;->longPressTask:Ljava/lang/Runnable;
 
     invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -278,6 +358,619 @@
 
     invoke-virtual {p0}, Lher/mod/HerCatsOverlay$CatStageView;->reloadConfig()V
 
+    return-void
+.end method
+
+.method private drawAccessory(Landroid/graphics/Canvas;FFIZF)V
+    .locals 18
+
+    move-object/from16 v0, p0
+
+    move-object/from16 v1, p1
+
+    move/from16 v10, p2
+
+    move/from16 v11, p3
+
+    move/from16 v2, p4
+
+    if-gtz v2, :cond_0
+
+    return-void
+
+    :cond_0
+    iget-object v3, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    sget-object v4, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
+
+    invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+
+    const/4 v3, 0x1
+
+    const v9, 0x3d75c28f    # 0.06f
+
+    const v4, 0x3e99999a    # 0.3f
+
+    const v5, 0x3e9eb852    # 0.31f
+
+    const v12, 0x3d23d70a    # 0.04f
+
+    if-ne v2, v3, :cond_1
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPath:Landroid/graphics/Path;
+
+    invoke-virtual {v2}, Landroid/graphics/Path;->reset()V
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPath:Landroid/graphics/Path;
+
+    neg-float v3, v10
+
+    const v6, 0x3e8f5c29    # 0.28f
+
+    mul-float v7, v3, v6
+
+    neg-float v13, v11
+
+    mul-float/2addr v4, v13
+
+    invoke-virtual {v2, v7, v4}, Landroid/graphics/Path;->moveTo(FF)V
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPath:Landroid/graphics/Path;
+
+    const v7, 0x3ca3d70a    # 0.02f
+
+    mul-float/2addr v7, v10
+
+    const v8, 0x3f23d70a    # 0.64f
+
+    mul-float/2addr v8, v13
+
+    invoke-virtual {v2, v7, v8}, Landroid/graphics/Path;->lineTo(FF)V
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPath:Landroid/graphics/Path;
+
+    mul-float/2addr v6, v10
+
+    invoke-virtual {v2, v6, v4}, Landroid/graphics/Path;->lineTo(FF)V
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPath:Landroid/graphics/Path;
+
+    invoke-virtual {v2}, Landroid/graphics/Path;->close()V
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    const v4, -0x29c4b3
+
+    invoke-virtual {v2, v4}, Landroid/graphics/Paint;->setColor(I)V
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPath:Landroid/graphics/Path;
+
+    iget-object v4, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    invoke-virtual {v1, v2, v4}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    const v4, -0x50504
+
+    invoke-virtual {v2, v4}, Landroid/graphics/Paint;->setColor(I)V
+
+    mul-float v2, v3, v5
+
+    const v3, 0x3ea8f5c3    # 0.33f
+
+    mul-float/2addr v3, v13
+
+    mul-float v4, v10, v5
+
+    const v5, 0x3e6b851f    # 0.23f
+
+    mul-float/2addr v5, v13
+
+    mul-float v6, v11, v9
+
+    iget-object v8, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    move v7, v6
+
+    invoke-virtual/range {v1 .. v8}, Landroid/graphics/Canvas;->drawRoundRect(FFFFFFLandroid/graphics/Paint;)V
+
+    mul-float v2, v10, v12
+
+    const v3, 0x3f266666    # 0.65f
+
+    mul-float/2addr v13, v3
+
+    const v3, 0x3d99999a    # 0.075f
+
+    mul-float/2addr v3, v11
+
+    iget-object v4, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    invoke-virtual {v1, v2, v13, v3, v4}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    goto/16 :goto_1
+
+    :cond_1
+    const/4 v3, 0x2
+
+    const v13, 0x3dcccccd    # 0.1f
+
+    const v14, 0x3d4ccccd    # 0.05f
+
+    const v15, 0x3e75c28f    # 0.24f
+
+    if-ne v2, v3, :cond_2
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    const v3, -0x63b298
+
+    invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
+
+    neg-float v2, v10
+
+    move v5, v2
+
+    mul-float v2, v5, v4
+
+    const v6, 0x3d8f5c29    # 0.07f
+
+    mul-float/2addr v6, v11
+
+    mul-float/2addr v4, v10
+
+    const v7, 0x3e2e147b    # 0.17f
+
+    mul-float/2addr v7, v11
+
+    move v8, v3
+
+    move v3, v6
+
+    mul-float v6, v11, v14
+
+    move v14, v8
+
+    iget-object v8, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    move/from16 v16, v5
+
+    move v5, v7
+
+    move v7, v6
+
+    invoke-virtual/range {v1 .. v8}, Landroid/graphics/Canvas;->drawRoundRect(FFFFFFLandroid/graphics/Paint;)V
+
+    iget-object v1, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    const v2, -0x2f4301
+
+    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
+
+    const v1, 0x3e0f5c29    # 0.14f
+
+    mul-float v2, v16, v1
+
+    mul-float v4, v16, v9
+
+    iget-object v6, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    move-object/from16 v1, p1
+
+    invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
+
+    mul-float v2, v10, v13
+
+    const v1, 0x3e3851ec    # 0.18f
+
+    mul-float v4, v10, v1
+
+    iget-object v6, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    move-object/from16 v1, p1
+
+    invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
+
+    iget-object v1, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    invoke-virtual {v1, v14}, Landroid/graphics/Paint;->setColor(I)V
+
+    const v1, 0x3df5c28f    # 0.12f
+
+    mul-float v2, v10, v1
+
+    mul-float v3, v11, v1
+
+    mul-float v4, v10, v15
+
+    const v1, 0x3eae147b    # 0.34f
+
+    mul-float v5, v11, v1
+
+    mul-float v6, v11, v12
+
+    iget-object v8, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    move v7, v6
+
+    move-object/from16 v1, p1
+
+    invoke-virtual/range {v1 .. v8}, Landroid/graphics/Canvas;->drawRoundRect(FFFFFFLandroid/graphics/Paint;)V
+
+    goto/16 :goto_1
+
+    :cond_2
+    const/4 v1, 0x3
+
+    if-ne v2, v1, :cond_4
+
+    iget-object v1, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    sget-object v2, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
+
+    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+
+    iget-object v1, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    const v2, 0x3d6147ae    # 0.055f
+
+    mul-float/2addr v2, v11
+
+    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+
+    iget-object v1, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    if-eqz p5, :cond_3
+
+    const v2, -0x324a01
+
+    goto :goto_0
+
+    :cond_3
+    const v2, -0xd7dcca
+
+    :goto_0
+    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
+
+    neg-float v13, v10
+
+    mul-float v2, v13, v5
+
+    neg-float v1, v11
+
+    const v3, 0x3ee66666    # 0.45f
+
+    mul-float/2addr v3, v1
+
+    mul-float v4, v10, v5
+
+    mul-float v5, v11, v9
+
+    const/4 v8, 0x0
+
+    iget-object v9, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    const/high16 v6, 0x43430000    # 195.0f
+
+    const/high16 v7, 0x43160000    # 150.0f
+
+    move/from16 v16, v1
+
+    move-object/from16 v1, p1
+
+    invoke-virtual/range {v1 .. v9}, Landroid/graphics/Canvas;->drawArc(FFFFFFZLandroid/graphics/Paint;)V
+
+    iget-object v1, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    sget-object v2, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
+
+    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+
+    iget-object v1, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    const v2, -0xdce1d0
+
+    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
+
+    const v9, 0x3ebd70a4    # 0.37f
+
+    mul-float v2, v13, v9
+
+    const/high16 v1, 0x3e800000    # 0.25f
+
+    mul-float v3, v16, v1
+
+    mul-float v4, v13, v15
+
+    mul-float v5, v16, v12
+
+    mul-float v6, v11, v14
+
+    iget-object v8, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    move v7, v6
+
+    move-object/from16 v1, p1
+
+    invoke-virtual/range {v1 .. v8}, Landroid/graphics/Canvas;->drawRoundRect(FFFFFFLandroid/graphics/Paint;)V
+
+    mul-float v2, v10, v15
+
+    mul-float v4, v10, v9
+
+    iget-object v8, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    invoke-virtual/range {v1 .. v8}, Landroid/graphics/Canvas;->drawRoundRect(FFFFFFLandroid/graphics/Paint;)V
+
+    if-eqz p5, :cond_6
+
+    const v2, 0x3fb33333    # 1.4f
+
+    mul-float v2, v2, p6
+
+    float-to-double v2, v2
+
+    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
+
+    move-result-wide v2
+
+    double-to-float v2, v2
+
+    invoke-static {v2}, Ljava/lang/Math;->abs(F)F
+
+    move-result v2
+
+    const/high16 v3, 0x42b40000    # 90.0f
+
+    mul-float/2addr v2, v3
+
+    invoke-static {v2}, Ljava/lang/Math;->round(F)I
+
+    move-result v2
+
+    add-int/lit16 v2, v2, 0x96
+
+    iget-object v3, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    shl-int/lit8 v2, v2, 0x18
+
+    const v4, 0xcdb5ff
+
+    or-int/2addr v2, v4
+
+    invoke-virtual {v3, v2}, Landroid/graphics/Paint;->setColor(I)V
+
+    const v2, 0x3e9c28f6    # 0.305f
+
+    mul-float/2addr v13, v2
+
+    const v3, 0x3e147ae1    # 0.145f
+
+    mul-float v3, v3, v16
+
+    const v4, 0x3d1374bc    # 0.036f
+
+    mul-float/2addr v4, v11
+
+    iget-object v5, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    invoke-virtual {v1, v13, v3, v4, v5}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    mul-float/2addr v2, v10
+
+    iget-object v5, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    invoke-virtual {v1, v2, v3, v4, v5}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    goto/16 :goto_1
+
+    :cond_4
+    move-object/from16 v1, p1
+
+    const/4 v3, 0x4
+
+    if-ne v2, v3, :cond_5
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    sget-object v3, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
+
+    invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    const v3, 0x3d0b4396    # 0.034f
+
+    mul-float/2addr v3, v11
+
+    invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    const v3, -0xd5dbc8
+
+    invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
+
+    neg-float v2, v10
+
+    const v3, 0x3e051eb8    # 0.13f
+
+    mul-float v7, v2, v3
+
+    neg-float v4, v11
+
+    mul-float/2addr v4, v13
+
+    const v5, 0x3dc28f5c    # 0.095f
+
+    mul-float/2addr v5, v11
+
+    iget-object v6, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    invoke-virtual {v1, v7, v4, v5, v6}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    mul-float v8, v10, v3
+
+    iget-object v3, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    invoke-virtual {v1, v8, v4, v5, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    mul-float/2addr v2, v12
+
+    mul-float v3, v10, v12
+
+    iget-object v6, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    move v5, v4
+
+    move/from16 v17, v4
+
+    move v4, v3
+
+    move/from16 v3, v17
+
+    invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    sget-object v4, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
+
+    invoke-virtual {v2, v4}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    const v4, 0x369c84d6
+
+    invoke-virtual {v2, v4}, Landroid/graphics/Paint;->setColor(I)V
+
+    const v2, 0x3db851ec    # 0.09f
+
+    mul-float/2addr v2, v11
+
+    iget-object v4, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    invoke-virtual {v1, v7, v3, v2, v4}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    iget-object v4, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    invoke-virtual {v1, v8, v3, v2, v4}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    goto :goto_1
+
+    :cond_5
+    const/4 v3, 0x5
+
+    if-ne v2, v3, :cond_6
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPath:Landroid/graphics/Path;
+
+    invoke-virtual {v2}, Landroid/graphics/Path;->reset()V
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPath:Landroid/graphics/Path;
+
+    neg-float v3, v10
+
+    const v4, 0x3e428f5c    # 0.19f
+
+    mul-float v5, v3, v4
+
+    neg-float v6, v11
+
+    const v7, 0x3ea3d70a    # 0.32f
+
+    mul-float/2addr v7, v6
+
+    invoke-virtual {v2, v5, v7}, Landroid/graphics/Path;->moveTo(FF)V
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPath:Landroid/graphics/Path;
+
+    const v5, 0x3e6147ae    # 0.22f
+
+    mul-float v8, v3, v5
+
+    const v9, 0x3f051eb8    # 0.52f
+
+    mul-float/2addr v9, v6
+
+    invoke-virtual {v2, v8, v9}, Landroid/graphics/Path;->lineTo(FF)V
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPath:Landroid/graphics/Path;
+
+    const v8, 0x3da3d70a    # 0.08f
+
+    mul-float/2addr v3, v8
+
+    const v12, 0x3ed1eb85    # 0.41f
+
+    mul-float/2addr v12, v6
+
+    invoke-virtual {v2, v3, v12}, Landroid/graphics/Path;->lineTo(FF)V
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPath:Landroid/graphics/Path;
+
+    const v3, 0x3f147ae1    # 0.58f
+
+    mul-float/2addr v3, v6
+
+    const/4 v13, 0x0
+
+    invoke-virtual {v2, v13, v3}, Landroid/graphics/Path;->lineTo(FF)V
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPath:Landroid/graphics/Path;
+
+    mul-float v3, v10, v8
+
+    invoke-virtual {v2, v3, v12}, Landroid/graphics/Path;->lineTo(FF)V
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPath:Landroid/graphics/Path;
+
+    mul-float v3, v10, v5
+
+    invoke-virtual {v2, v3, v9}, Landroid/graphics/Path;->lineTo(FF)V
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPath:Landroid/graphics/Path;
+
+    mul-float v3, v10, v4
+
+    invoke-virtual {v2, v3, v7}, Landroid/graphics/Path;->lineTo(FF)V
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPath:Landroid/graphics/Path;
+
+    invoke-virtual {v2}, Landroid/graphics/Path;->close()V
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    const/16 v3, -0x2ab1
+
+    invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPath:Landroid/graphics/Path;
+
+    iget-object v3, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    invoke-virtual {v1, v2, v3}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    const v3, -0xa586
+
+    invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
+
+    const v2, 0x3ec7ae14    # 0.39f
+
+    mul-float/2addr v6, v2
+
+    const v2, 0x3d0f5c29    # 0.035f
+
+    mul-float/2addr v2, v11
+
+    iget-object v3, v0, Lher/mod/HerCatsOverlay$CatStageView;->accPaint:Landroid/graphics/Paint;
+
+    invoke-virtual {v1, v13, v6, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    :cond_6
+    :goto_1
     return-void
 .end method
 
@@ -766,7 +1459,7 @@
 
 # virtual methods
 .method protected onDraw(Landroid/graphics/Canvas;)V
-    .locals 40
+    .locals 44
 
     move-object/from16 v0, p0
 
@@ -774,15 +1467,15 @@
 
     invoke-virtual {v0}, Lher/mod/HerCatsOverlay$CatStageView;->getWidth()I
 
-    move-result v9
+    move-result v8
 
     invoke-virtual {v0}, Lher/mod/HerCatsOverlay$CatStageView;->getHeight()I
 
     move-result v7
 
-    if-lez v9, :cond_1e
+    if-lez v8, :cond_36
 
-    if-lez v7, :cond_1e
+    if-lez v7, :cond_36
 
     invoke-virtual {v0}, Lher/mod/HerCatsOverlay$CatStageView;->getContext()Landroid/content/Context;
 
@@ -794,7 +1487,9 @@
 
     if-nez v2, :cond_0
 
-    goto/16 :goto_f
+    move-object v15, v0
+
+    goto/16 :goto_1a
 
     :cond_0
     iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->cats:Ljava/util/List;
@@ -805,7 +1500,7 @@
 
     if-eqz v2, :cond_1
 
-    invoke-direct {v0, v9, v7}, Lher/mod/HerCatsOverlay$CatStageView;->setupCats(II)V
+    invoke-direct {v0, v8, v7}, Lher/mod/HerCatsOverlay$CatStageView;->setupCats(II)V
 
     :cond_1
     iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->sprite:Landroid/graphics/Bitmap;
@@ -821,11 +1516,11 @@
 
     iget-wide v4, v0, Lher/mod/HerCatsOverlay$CatStageView;->lastMs:J
 
-    const-wide/16 v10, 0x0
+    const-wide/16 v9, 0x0
 
-    cmp-long v4, v4, v10
+    cmp-long v4, v4, v9
 
-    const v10, 0x3d4ccccd    # 0.05f
+    const v9, 0x3d4ccccd    # 0.05f
 
     if-nez v4, :cond_3
 
@@ -850,20 +1545,20 @@
 
     move-result v4
 
-    invoke-static {v10, v4}, Ljava/lang/Math;->min(FF)F
+    invoke-static {v9, v4}, Ljava/lang/Math;->min(FF)F
 
     move-result v4
 
     :goto_0
-    move v11, v4
+    move v10, v4
 
     iput-wide v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->lastMs:J
 
     iget-boolean v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->running:Z
 
-    const/4 v12, 0x0
+    const/4 v11, 0x0
 
-    const/4 v13, 0x1
+    const/4 v12, 0x1
 
     if-eqz v2, :cond_4
 
@@ -873,12 +1568,12 @@
 
     if-eqz v2, :cond_4
 
-    move v14, v13
+    move v13, v12
 
     goto :goto_1
 
     :cond_4
-    move v14, v12
+    move v13, v11
 
     :goto_1
     iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->fishes:Ljava/util/List;
@@ -887,165 +1582,167 @@
 
     move-result v2
 
-    sub-int/2addr v2, v13
+    sub-int/2addr v2, v12
 
-    move v8, v2
+    move v14, v2
 
     :goto_2
     const v15, 0x3e99999a    # 0.3f
 
-    const/high16 v16, -0x40800000    # -1.0f
+    const v16, 0x3e4ccccd    # 0.2f
 
-    const v17, 0x3e4ccccd    # 0.2f
+    const/high16 v3, 0x3f800000    # 1.0f
 
-    const/high16 v2, 0x3f800000    # 1.0f
+    if-ltz v14, :cond_8
 
-    if-ltz v8, :cond_8
+    iget-object v4, v0, Lher/mod/HerCatsOverlay$CatStageView;->fishes:Ljava/util/List;
 
-    iget-object v3, v0, Lher/mod/HerCatsOverlay$CatStageView;->fishes:Ljava/util/List;
+    invoke-interface {v4, v14}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    invoke-interface {v3, v8}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    move-result-object v4
 
-    move-result-object v3
+    check-cast v4, Lher/mod/HerCatsOverlay$FishTreat;
 
-    check-cast v3, Lher/mod/HerCatsOverlay$FishTreat;
+    if-eqz v13, :cond_5
 
-    if-eqz v14, :cond_5
+    iget v5, v4, Lher/mod/HerCatsOverlay$FishTreat;->vy:F
 
-    iget v4, v3, Lher/mod/HerCatsOverlay$FishTreat;->vy:F
+    const v6, 0x44228000    # 650.0f
 
-    const v5, 0x44228000    # 650.0f
+    iget v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
 
-    iget v6, v0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
+    mul-float/2addr v2, v6
 
-    mul-float/2addr v6, v5
+    mul-float/2addr v2, v10
 
-    mul-float/2addr v6, v11
+    add-float/2addr v5, v2
 
-    add-float/2addr v4, v6
+    iput v5, v4, Lher/mod/HerCatsOverlay$FishTreat;->vy:F
 
-    iput v4, v3, Lher/mod/HerCatsOverlay$FishTreat;->vy:F
+    iget v2, v4, Lher/mod/HerCatsOverlay$FishTreat;->y:F
 
-    iget v4, v3, Lher/mod/HerCatsOverlay$FishTreat;->y:F
+    iget v5, v4, Lher/mod/HerCatsOverlay$FishTreat;->vy:F
 
-    iget v5, v3, Lher/mod/HerCatsOverlay$FishTreat;->vy:F
+    mul-float/2addr v5, v10
 
-    mul-float/2addr v5, v11
+    add-float/2addr v2, v5
 
-    add-float/2addr v4, v5
+    iput v2, v4, Lher/mod/HerCatsOverlay$FishTreat;->y:F
 
-    iput v4, v3, Lher/mod/HerCatsOverlay$FishTreat;->y:F
-
-    iget v4, v3, Lher/mod/HerCatsOverlay$FishTreat;->rot:F
+    iget v2, v4, Lher/mod/HerCatsOverlay$FishTreat;->rot:F
 
     const/high16 v5, 0x43700000    # 240.0f
 
-    mul-float/2addr v5, v11
+    mul-float/2addr v5, v10
 
-    add-float/2addr v4, v5
+    add-float/2addr v2, v5
 
-    iput v4, v3, Lher/mod/HerCatsOverlay$FishTreat;->rot:F
+    iput v2, v4, Lher/mod/HerCatsOverlay$FishTreat;->rot:F
 
     :cond_5
-    iget-object v4, v3, Lher/mod/HerCatsOverlay$FishTreat;->target:Lher/mod/HerCatsOverlay$CatEntity;
+    iget-object v2, v4, Lher/mod/HerCatsOverlay$FishTreat;->target:Lher/mod/HerCatsOverlay$CatEntity;
 
-    if-eqz v4, :cond_6
+    if-eqz v2, :cond_6
 
-    iget v4, v3, Lher/mod/HerCatsOverlay$FishTreat;->y:F
+    iget v2, v4, Lher/mod/HerCatsOverlay$FishTreat;->y:F
 
-    iget-object v5, v3, Lher/mod/HerCatsOverlay$FishTreat;->target:Lher/mod/HerCatsOverlay$CatEntity;
+    iget-object v5, v4, Lher/mod/HerCatsOverlay$FishTreat;->target:Lher/mod/HerCatsOverlay$CatEntity;
 
     iget v5, v5, Lher/mod/HerCatsOverlay$CatEntity;->y:F
 
-    iget-object v6, v3, Lher/mod/HerCatsOverlay$FishTreat;->target:Lher/mod/HerCatsOverlay$CatEntity;
+    iget-object v6, v4, Lher/mod/HerCatsOverlay$FishTreat;->target:Lher/mod/HerCatsOverlay$CatEntity;
 
     iget v6, v6, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
 
-    mul-float v6, v6, v17
+    mul-float v6, v6, v16
 
     sub-float/2addr v5, v6
 
-    cmpl-float v4, v4, v5
+    cmpl-float v2, v2, v5
 
-    if-ltz v4, :cond_6
+    if-ltz v2, :cond_6
 
-    iget-object v4, v3, Lher/mod/HerCatsOverlay$FishTreat;->target:Lher/mod/HerCatsOverlay$CatEntity;
+    iget-object v2, v4, Lher/mod/HerCatsOverlay$FishTreat;->target:Lher/mod/HerCatsOverlay$CatEntity;
 
     const v5, 0x40266666    # 2.6f
 
-    iput v5, v4, Lher/mod/HerCatsOverlay$CatEntity;->full:F
+    iput v5, v2, Lher/mod/HerCatsOverlay$CatEntity;->full:F
 
-    iget-object v4, v3, Lher/mod/HerCatsOverlay$FishTreat;->target:Lher/mod/HerCatsOverlay$CatEntity;
+    iget-object v2, v4, Lher/mod/HerCatsOverlay$FishTreat;->target:Lher/mod/HerCatsOverlay$CatEntity;
 
-    iput v2, v4, Lher/mod/HerCatsOverlay$CatEntity;->blush:F
+    iput v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->blush:F
 
-    iget-object v2, v3, Lher/mod/HerCatsOverlay$FishTreat;->target:Lher/mod/HerCatsOverlay$CatEntity;
+    iget-object v2, v4, Lher/mod/HerCatsOverlay$FishTreat;->target:Lher/mod/HerCatsOverlay$CatEntity;
 
-    const v4, 0x3f9eb852    # 1.24f
+    const v3, 0x3f9eb852    # 1.24f
 
-    iput v4, v2, Lher/mod/HerCatsOverlay$CatEntity;->sx:F
+    iput v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->sx:F
 
-    iget-object v2, v3, Lher/mod/HerCatsOverlay$FishTreat;->target:Lher/mod/HerCatsOverlay$CatEntity;
+    iget-object v2, v4, Lher/mod/HerCatsOverlay$FishTreat;->target:Lher/mod/HerCatsOverlay$CatEntity;
 
-    const v4, 0x3f8f5c29    # 1.12f
+    const v3, 0x3f8f5c29    # 1.12f
 
-    iput v4, v2, Lher/mod/HerCatsOverlay$CatEntity;->sy:F
+    iput v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->sy:F
 
-    iget-object v2, v3, Lher/mod/HerCatsOverlay$FishTreat;->target:Lher/mod/HerCatsOverlay$CatEntity;
+    iget-object v2, v4, Lher/mod/HerCatsOverlay$FishTreat;->target:Lher/mod/HerCatsOverlay$CatEntity;
 
     iget v2, v2, Lher/mod/HerCatsOverlay$CatEntity;->x:F
 
-    iget-object v4, v3, Lher/mod/HerCatsOverlay$FishTreat;->target:Lher/mod/HerCatsOverlay$CatEntity;
+    iget-object v3, v4, Lher/mod/HerCatsOverlay$FishTreat;->target:Lher/mod/HerCatsOverlay$CatEntity;
 
-    iget v4, v4, Lher/mod/HerCatsOverlay$CatEntity;->y:F
+    iget v3, v3, Lher/mod/HerCatsOverlay$CatEntity;->y:F
 
-    iget-object v3, v3, Lher/mod/HerCatsOverlay$FishTreat;->target:Lher/mod/HerCatsOverlay$CatEntity;
+    iget-object v4, v4, Lher/mod/HerCatsOverlay$FishTreat;->target:Lher/mod/HerCatsOverlay$CatEntity;
 
-    iget v3, v3, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
+    iget v4, v4, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
 
-    mul-float/2addr v3, v15
+    mul-float/2addr v4, v15
 
-    sub-float/2addr v4, v3
+    sub-float/2addr v3, v4
 
-    const/4 v3, 0x6
+    const/4 v4, 0x6
 
-    invoke-direct {v0, v2, v4, v3, v13}, Lher/mod/HerCatsOverlay$CatStageView;->spawnBurst(FFIZ)V
+    invoke-direct {v0, v2, v3, v4, v12}, Lher/mod/HerCatsOverlay$CatStageView;->spawnBurst(FFIZ)V
 
     iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->fishes:Ljava/util/List;
 
-    invoke-interface {v2, v8}, Ljava/util/List;->remove(I)Ljava/lang/Object;
+    invoke-interface {v2, v14}, Ljava/util/List;->remove(I)Ljava/lang/Object;
+
+    move/from16 v18, v9
 
     goto :goto_3
 
     :cond_6
-    iget v2, v3, Lher/mod/HerCatsOverlay$FishTreat;->y:F
+    iget v2, v4, Lher/mod/HerCatsOverlay$FishTreat;->y:F
 
-    int-to-float v4, v7
+    int-to-float v3, v7
 
     const/high16 v5, 0x42200000    # 40.0f
 
-    add-float/2addr v4, v5
+    add-float/2addr v3, v5
 
-    cmpl-float v2, v2, v4
+    cmpl-float v2, v2, v3
 
     if-lez v2, :cond_7
 
     iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->fishes:Ljava/util/List;
 
-    invoke-interface {v2, v8}, Ljava/util/List;->remove(I)Ljava/lang/Object;
+    invoke-interface {v2, v14}, Ljava/util/List;->remove(I)Ljava/lang/Object;
+
+    move/from16 v18, v9
 
     goto :goto_3
 
     :cond_7
     invoke-virtual {v1}, Landroid/graphics/Canvas;->save()I
 
-    iget v2, v3, Lher/mod/HerCatsOverlay$FishTreat;->x:F
+    iget v2, v4, Lher/mod/HerCatsOverlay$FishTreat;->x:F
 
-    iget v4, v3, Lher/mod/HerCatsOverlay$FishTreat;->y:F
+    iget v3, v4, Lher/mod/HerCatsOverlay$FishTreat;->y:F
 
-    invoke-virtual {v1, v2, v4}, Landroid/graphics/Canvas;->translate(FF)V
+    invoke-virtual {v1, v2, v3}, Landroid/graphics/Canvas;->translate(FF)V
 
-    iget v2, v3, Lher/mod/HerCatsOverlay$FishTreat;->rot:F
+    iget v2, v4, Lher/mod/HerCatsOverlay$FishTreat;->rot:F
 
     invoke-virtual {v1, v2}, Landroid/graphics/Canvas;->rotate(F)V
 
@@ -1081,6 +1778,10 @@
 
     iget-object v6, v0, Lher/mod/HerCatsOverlay$CatStageView;->pPaint:Landroid/graphics/Paint;
 
+    move/from16 v18, v9
+
+    const/high16 v9, -0x40800000    # -1.0f
+
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawOval(FFFFLandroid/graphics/Paint;)V
 
     iget v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
@@ -1089,7 +1790,7 @@
 
     iget v3, v0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
 
-    mul-float v3, v3, v16
+    mul-float/2addr v3, v9
 
     const v4, 0x3fe66666    # 1.8f
 
@@ -1104,31 +1805,37 @@
     invoke-virtual {v1}, Landroid/graphics/Canvas;->restore()V
 
     :goto_3
-    add-int/lit8 v8, v8, -0x1
+    add-int/lit8 v14, v14, -0x1
+
+    move/from16 v9, v18
 
     goto/16 :goto_2
 
     :cond_8
-    int-to-float v7, v7
+    move/from16 v18, v9
 
-    const/high16 v3, 0x42c40000    # 98.0f
+    const/high16 v9, -0x40800000    # -1.0f
+
+    int-to-float v14, v7
+
+    const/high16 v2, 0x42c40000    # 98.0f
 
     iget v4, v0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
 
-    mul-float/2addr v4, v3
+    mul-float/2addr v4, v2
 
-    sub-float v18, v7, v4
+    sub-float v17, v14, v4
 
-    iget-object v3, v0, Lher/mod/HerCatsOverlay$CatStageView;->cats:Ljava/util/List;
+    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->cats:Ljava/util/List;
 
-    invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v19
 
     :goto_4
     invoke-interface/range {v19 .. v19}, Ljava/util/Iterator;->hasNext()Z
 
-    move-result v3
+    move-result v2
 
     const v5, 0x3f4ccccd    # 0.8f
 
@@ -1142,61 +1849,69 @@
 
     const/4 v4, 0x0
 
-    if-eqz v3, :cond_18
+    if-eqz v2, :cond_29
 
     invoke-interface/range {v19 .. v19}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    move-result-object v3
+    move-result-object v2
 
-    check-cast v3, Lher/mod/HerCatsOverlay$CatEntity;
+    check-cast v2, Lher/mod/HerCatsOverlay$CatEntity;
 
-    if-eqz v14, :cond_12
+    const/high16 v24, 0x41000000    # 8.0f
 
-    const v24, 0x3f333333    # 0.7f
+    const/high16 v25, 0x41900000    # 18.0f
 
-    iget v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->phase:F
+    const v26, 0x3eb33333    # 0.35f
 
-    const/high16 v25, 0x40900000    # 4.5f
+    const v27, 0x3f266666    # 0.65f
 
-    mul-float v25, v25, v11
+    if-eqz v13, :cond_1e
 
-    add-float v6, v6, v25
+    const v28, 0x3f333333    # 0.7f
 
-    iput v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->phase:F
+    iget v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->phase:F
 
-    iget v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->blush:F
+    const/high16 v29, 0x40900000    # 4.5f
 
-    mul-float v24, v24, v11
+    mul-float v29, v29, v10
 
-    sub-float v6, v6, v24
+    add-float v6, v6, v29
 
-    invoke-static {v4, v6}, Ljava/lang/Math;->max(FF)F
+    iput v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->phase:F
 
-    move-result v6
+    iget v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->blush:F
 
-    iput v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->blush:F
+    mul-float v28, v28, v10
 
-    iget v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->sayLeft:F
-
-    sub-float/2addr v6, v11
+    sub-float v6, v6, v28
 
     invoke-static {v4, v6}, Ljava/lang/Math;->max(FF)F
 
     move-result v6
 
-    iput v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->sayLeft:F
+    iput v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->blush:F
 
-    iget v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->full:F
+    iget v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->sayLeft:F
 
-    sub-float/2addr v6, v11
+    sub-float/2addr v6, v10
 
     invoke-static {v4, v6}, Ljava/lang/Math;->max(FF)F
 
     move-result v6
 
-    iput v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->full:F
+    iput v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->sayLeft:F
 
-    iget v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->full:F
+    iget v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->full:F
+
+    sub-float/2addr v6, v10
+
+    invoke-static {v4, v6}, Ljava/lang/Math;->max(FF)F
+
+    move-result v6
+
+    iput v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->full:F
+
+    iget v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->full:F
 
     cmpl-float v6, v6, v4
 
@@ -1207,485 +1922,807 @@
     goto :goto_5
 
     :cond_9
-    move v6, v2
+    move v6, v3
 
     :goto_5
-    const v25, 0x3ea3d70a    # 0.32f
+    const v29, 0x3ea3d70a    # 0.32f
 
-    iget v8, v3, Lher/mod/HerCatsOverlay$CatEntity;->sx:F
+    iget v7, v2, Lher/mod/HerCatsOverlay$CatEntity;->sx:F
 
-    move/from16 v26, v10
+    move/from16 v30, v15
 
-    iget v10, v3, Lher/mod/HerCatsOverlay$CatEntity;->sx:F
+    iget v15, v2, Lher/mod/HerCatsOverlay$CatEntity;->sx:F
 
-    sub-float v10, v6, v10
+    sub-float v15, v6, v15
 
-    const/high16 v24, 0x41000000    # 8.0f
+    mul-float v9, v10, v24
 
-    move/from16 v27, v15
+    invoke-static {v3, v9}, Ljava/lang/Math;->min(FF)F
 
-    mul-float v15, v11, v24
+    move-result v28
 
-    invoke-static {v2, v15}, Ljava/lang/Math;->min(FF)F
+    mul-float v15, v15, v28
 
-    move-result v24
+    add-float/2addr v7, v15
 
-    mul-float v10, v10, v24
+    iput v7, v2, Lher/mod/HerCatsOverlay$CatEntity;->sx:F
 
-    add-float/2addr v8, v10
+    iget v7, v2, Lher/mod/HerCatsOverlay$CatEntity;->sy:F
 
-    iput v8, v3, Lher/mod/HerCatsOverlay$CatEntity;->sx:F
+    iget v15, v2, Lher/mod/HerCatsOverlay$CatEntity;->sy:F
 
-    iget v8, v3, Lher/mod/HerCatsOverlay$CatEntity;->sy:F
+    sub-float/2addr v6, v15
 
-    iget v10, v3, Lher/mod/HerCatsOverlay$CatEntity;->sy:F
+    invoke-static {v3, v9}, Ljava/lang/Math;->min(FF)F
 
-    sub-float/2addr v6, v10
+    move-result v9
 
-    invoke-static {v2, v15}, Ljava/lang/Math;->min(FF)F
+    mul-float/2addr v6, v9
 
-    move-result v10
+    add-float/2addr v7, v6
 
-    mul-float/2addr v6, v10
+    iput v7, v2, Lher/mod/HerCatsOverlay$CatEntity;->sy:F
 
-    add-float/2addr v8, v6
-
-    iput v8, v3, Lher/mod/HerCatsOverlay$CatEntity;->sy:F
-
-    iget-boolean v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->flying:Z
-
-    const v8, 0x3eb33333    # 0.35f
+    iget-boolean v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->flying:Z
 
     if-eqz v6, :cond_f
 
-    iget v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->vy:F
+    iget v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->vy:F
 
-    const v10, 0x449c4000    # 1250.0f
+    const v7, 0x449c4000    # 1250.0f
 
-    iget v15, v0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
+    iget v9, v0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
 
-    mul-float/2addr v15, v10
+    mul-float/2addr v9, v7
 
-    mul-float/2addr v15, v11
+    mul-float/2addr v9, v10
 
-    add-float/2addr v6, v15
+    add-float/2addr v6, v9
 
-    iput v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->vy:F
+    iput v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->vy:F
 
-    iget v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->x:F
+    iget v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->x:F
 
-    iget v10, v3, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
+    iget v7, v2, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
 
-    mul-float/2addr v10, v11
+    mul-float/2addr v7, v10
 
-    add-float/2addr v6, v10
+    add-float/2addr v6, v7
 
-    iput v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->x:F
+    iput v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->x:F
 
-    iget v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->y:F
+    iget v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->y:F
 
-    iget v10, v3, Lher/mod/HerCatsOverlay$CatEntity;->vy:F
+    iget v7, v2, Lher/mod/HerCatsOverlay$CatEntity;->vy:F
 
-    mul-float/2addr v10, v11
+    mul-float/2addr v7, v10
 
-    add-float/2addr v6, v10
+    add-float/2addr v6, v7
 
-    iput v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->y:F
+    iput v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->y:F
 
-    iget v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->angle:F
+    iget v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->angle:F
 
-    iget v10, v3, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
+    iget v7, v2, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
 
-    const v15, 0x3da3d70a    # 0.08f
+    const v9, 0x3da3d70a    # 0.08f
 
-    mul-float/2addr v10, v15
+    mul-float/2addr v7, v9
 
-    mul-float/2addr v10, v11
+    mul-float/2addr v7, v10
 
-    add-float/2addr v6, v10
+    add-float/2addr v6, v7
 
-    iput v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->angle:F
+    iput v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->angle:F
 
-    iget v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->x:F
+    iget v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->x:F
 
-    iget v10, v3, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
+    iget v7, v2, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
 
-    mul-float v10, v10, v21
+    mul-float v7, v7, v21
 
-    cmpg-float v6, v6, v10
-
-    const v10, 0x3f19999a    # 0.6f
+    cmpg-float v6, v6, v7
 
     if-gez v6, :cond_a
 
-    iget v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
+    iget v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
 
     mul-float v6, v6, v21
 
-    iput v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->x:F
+    iput v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->x:F
 
-    iget v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
+    iget v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
 
     invoke-static {v6}, Ljava/lang/Math;->abs(F)F
 
     move-result v6
 
-    mul-float/2addr v6, v10
+    const v7, 0x3f19999a    # 0.6f
 
-    iput v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
+    mul-float/2addr v6, v7
+
+    iput v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
 
     :cond_a
-    iget v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->x:F
+    iget v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->x:F
 
-    int-to-float v15, v9
+    int-to-float v7, v8
 
-    move/from16 v28, v2
+    iget v9, v2, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
 
-    iget v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
+    mul-float v9, v9, v21
 
-    mul-float v2, v2, v21
+    sub-float v9, v7, v9
 
-    sub-float v2, v15, v2
+    cmpl-float v6, v6, v9
 
-    cmpl-float v2, v6, v2
+    if-lez v6, :cond_b
 
-    if-lez v2, :cond_b
+    iget v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
 
-    iget v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
+    mul-float v6, v6, v21
 
-    mul-float v2, v2, v21
+    sub-float/2addr v7, v6
 
-    sub-float/2addr v15, v2
+    iput v7, v2, Lher/mod/HerCatsOverlay$CatEntity;->x:F
 
-    iput v15, v3, Lher/mod/HerCatsOverlay$CatEntity;->x:F
+    iget v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
 
-    iget v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
+    invoke-static {v6}, Ljava/lang/Math;->abs(F)F
 
-    invoke-static {v2}, Ljava/lang/Math;->abs(F)F
+    move-result v6
 
-    move-result v2
+    neg-float v6, v6
 
-    neg-float v2, v2
+    const v7, 0x3f19999a    # 0.6f
 
-    mul-float/2addr v2, v10
+    mul-float/2addr v6, v7
 
-    iput v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
+    iput v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
 
     :cond_b
-    iget v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->mode:I
+    iget v6, v0, Lher/mod/HerCatsOverlay$CatStageView;->mode:I
 
-    if-nez v2, :cond_c
+    if-nez v6, :cond_c
 
-    iget v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
+    iget v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
 
-    const v6, 0x3f666666    # 0.9f
+    const v7, 0x3f666666    # 0.9f
 
-    mul-float/2addr v2, v6
+    mul-float/2addr v6, v7
 
-    sub-float v2, v7, v2
+    sub-float v6, v14, v6
 
     goto :goto_6
 
     :cond_c
-    iget v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
+    iget v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
 
-    mul-float/2addr v2, v8
+    mul-float v6, v6, v26
 
-    sub-float v2, v18, v2
+    sub-float v6, v17, v6
 
     :goto_6
-    iget v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->y:F
+    iget v7, v2, Lher/mod/HerCatsOverlay$CatEntity;->y:F
 
-    cmpl-float v6, v6, v2
+    cmpl-float v7, v7, v6
 
-    if-ltz v6, :cond_e
+    if-ltz v7, :cond_e
 
-    iput v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->y:F
+    iput v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->y:F
 
-    iget v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->vy:F
+    iget v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->vy:F
 
-    invoke-static {v2}, Ljava/lang/Math;->abs(F)F
+    invoke-static {v6}, Ljava/lang/Math;->abs(F)F
 
-    move-result v2
+    move-result v6
 
-    const/high16 v6, 0x433e0000    # 190.0f
+    const/high16 v7, 0x433e0000    # 190.0f
 
-    iget v8, v0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
+    iget v9, v0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
 
-    mul-float/2addr v8, v6
+    mul-float/2addr v9, v7
 
-    cmpl-float v2, v2, v8
+    cmpl-float v6, v6, v9
 
-    if-lez v2, :cond_d
+    if-lez v6, :cond_d
 
-    iget v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->vy:F
-
-    invoke-static {v2}, Ljava/lang/Math;->abs(F)F
-
-    move-result v2
-
-    neg-float v2, v2
-
-    const v4, 0x3ee66666    # 0.45f
-
-    mul-float/2addr v2, v4
-
-    iput v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->vy:F
-
-    iget v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
-
-    mul-float v2, v2, v23
-
-    iput v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
-
-    const v2, 0x3f9c28f6    # 1.22f
-
-    iput v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->sx:F
-
-    iput v5, v3, Lher/mod/HerCatsOverlay$CatEntity;->sy:F
-
-    goto :goto_7
-
-    :cond_d
-    iput-boolean v12, v3, Lher/mod/HerCatsOverlay$CatEntity;->flying:Z
-
-    iput v4, v3, Lher/mod/HerCatsOverlay$CatEntity;->vy:F
-
-    iput v4, v3, Lher/mod/HerCatsOverlay$CatEntity;->angle:F
-
-    iget v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->mode:I
-
-    if-ne v2, v13, :cond_e
-
-    const/high16 v2, 0x42500000    # 52.0f
-
-    iget v4, v0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
-
-    mul-float/2addr v4, v2
-
-    iget v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->dir:I
-
-    int-to-float v2, v2
-
-    mul-float/2addr v4, v2
-
-    iput v4, v3, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
-
-    :cond_e
-    :goto_7
-    goto/16 :goto_8
-
-    :cond_f
-    move/from16 v28, v2
-
-    iget-boolean v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->held:Z
-
-    if-nez v2, :cond_11
-
-    iget v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->mode:I
-
-    if-ne v2, v13, :cond_11
-
-    iget v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->x:F
-
-    iget v4, v3, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
-
-    mul-float/2addr v4, v11
-
-    add-float/2addr v2, v4
-
-    iput v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->x:F
-
-    iget v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
-
-    mul-float/2addr v2, v8
-
-    sub-float v2, v18, v2
-
-    iget v4, v3, Lher/mod/HerCatsOverlay$CatEntity;->phase:F
-
-    float-to-double v4, v4
-
-    invoke-static {v4, v5}, Ljava/lang/Math;->sin(D)D
-
-    move-result-wide v4
-
-    double-to-float v4, v4
+    iget v4, v2, Lher/mod/HerCatsOverlay$CatEntity;->vy:F
 
     invoke-static {v4}, Ljava/lang/Math;->abs(F)F
 
     move-result v4
 
-    const/high16 v5, 0x41200000    # 10.0f
+    neg-float v4, v4
 
-    mul-float/2addr v4, v5
-
-    iget v5, v0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
-
-    mul-float/2addr v4, v5
-
-    sub-float/2addr v2, v4
-
-    iput v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->y:F
-
-    iget v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->x:F
-
-    int-to-float v4, v9
-
-    iget v5, v3, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
-
-    const v6, 0x3f0ccccd    # 0.55f
-
-    mul-float/2addr v5, v6
-
-    sub-float/2addr v4, v5
-
-    cmpl-float v2, v2, v4
-
-    if-lez v2, :cond_10
-
-    const/4 v2, -0x1
-
-    iput v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->dir:I
-
-    iget v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
-
-    invoke-static {v2}, Ljava/lang/Math;->abs(F)F
-
-    move-result v2
-
-    neg-float v2, v2
-
-    iput v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
-
-    goto :goto_8
-
-    :cond_10
-    iget v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->x:F
-
-    iget v4, v3, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
+    const v6, 0x3ee66666    # 0.45f
 
     mul-float/2addr v4, v6
 
-    cmpg-float v2, v2, v4
+    iput v4, v2, Lher/mod/HerCatsOverlay$CatEntity;->vy:F
 
-    if-gez v2, :cond_13
+    iget v4, v2, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
 
-    iput v13, v3, Lher/mod/HerCatsOverlay$CatEntity;->dir:I
+    mul-float v4, v4, v23
 
-    iget v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
+    iput v4, v2, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
 
-    invoke-static {v2}, Ljava/lang/Math;->abs(F)F
+    const v4, 0x3f9c28f6    # 1.22f
 
-    move-result v2
+    iput v4, v2, Lher/mod/HerCatsOverlay$CatEntity;->sx:F
 
-    iput v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
+    iput v5, v2, Lher/mod/HerCatsOverlay$CatEntity;->sy:F
 
-    goto :goto_8
+    goto :goto_7
 
-    :cond_11
-    iget-boolean v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->held:Z
+    :cond_d
+    iput-boolean v11, v2, Lher/mod/HerCatsOverlay$CatEntity;->flying:Z
 
-    if-nez v2, :cond_13
+    iput v4, v2, Lher/mod/HerCatsOverlay$CatEntity;->vy:F
 
-    iget v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->mode:I
-
-    if-nez v2, :cond_13
-
-    iget v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->angle:F
-
-    const v4, 0x3f59999a    # 0.85f
-
-    mul-float/2addr v2, v4
-
-    iput v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->angle:F
-
-    goto :goto_8
-
-    :cond_12
-    move/from16 v28, v2
-
-    move/from16 v26, v10
-
-    move/from16 v27, v15
-
-    const v25, 0x3ea3d70a    # 0.32f
-
-    :cond_13
-    :goto_8
-    iget v2, v3, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
-
-    iget v4, v0, Lher/mod/HerCatsOverlay$CatStageView;->aspect:F
-
-    mul-float v8, v2, v4
-
-    iget-boolean v4, v3, Lher/mod/HerCatsOverlay$CatEntity;->held:Z
-
-    if-nez v4, :cond_14
-
-    iget-boolean v4, v3, Lher/mod/HerCatsOverlay$CatEntity;->flying:Z
-
-    if-nez v4, :cond_14
+    iput v4, v2, Lher/mod/HerCatsOverlay$CatEntity;->angle:F
 
     iget v4, v0, Lher/mod/HerCatsOverlay$CatStageView;->mode:I
 
-    if-nez v4, :cond_14
+    if-ne v4, v12, :cond_e
 
-    iget v4, v3, Lher/mod/HerCatsOverlay$CatEntity;->phase:F
+    const/high16 v4, 0x42500000    # 52.0f
 
-    const v5, 0x3f266666    # 0.65f
+    iget v5, v0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
+
+    mul-float/2addr v5, v4
+
+    iget v4, v2, Lher/mod/HerCatsOverlay$CatEntity;->dir:I
+
+    int-to-float v4, v4
+
+    mul-float/2addr v5, v4
+
+    iput v5, v2, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
+
+    :cond_e
+    :goto_7
+    const/high16 v9, -0x40800000    # -1.0f
+
+    goto/16 :goto_b
+
+    :cond_f
+    iget-boolean v5, v2, Lher/mod/HerCatsOverlay$CatEntity;->held:Z
+
+    const/4 v6, -0x1
+
+    if-nez v5, :cond_12
+
+    iget v5, v0, Lher/mod/HerCatsOverlay$CatStageView;->mode:I
+
+    if-ne v5, v12, :cond_12
+
+    iget v4, v2, Lher/mod/HerCatsOverlay$CatEntity;->x:F
+
+    iget v5, v2, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
+
+    mul-float/2addr v5, v10
+
+    add-float/2addr v4, v5
+
+    iput v4, v2, Lher/mod/HerCatsOverlay$CatEntity;->x:F
+
+    iget v4, v2, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
+
+    mul-float v4, v4, v26
+
+    sub-float v4, v17, v4
+
+    iget v5, v2, Lher/mod/HerCatsOverlay$CatEntity;->phase:F
+
+    move v9, v4
+
+    float-to-double v3, v5
+
+    invoke-static {v3, v4}, Ljava/lang/Math;->sin(D)D
+
+    move-result-wide v3
+
+    double-to-float v3, v3
+
+    invoke-static {v3}, Ljava/lang/Math;->abs(F)F
+
+    move-result v3
+
+    const/high16 v4, 0x41200000    # 10.0f
+
+    mul-float/2addr v3, v4
+
+    iget v4, v0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
+
+    mul-float/2addr v3, v4
+
+    sub-float v4, v9, v3
+
+    iput v4, v2, Lher/mod/HerCatsOverlay$CatEntity;->y:F
+
+    iget v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->x:F
+
+    int-to-float v4, v8
+
+    iget v5, v2, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
+
+    const v9, 0x3f0ccccd    # 0.55f
+
+    mul-float/2addr v5, v9
+
+    sub-float/2addr v4, v5
+
+    cmpl-float v3, v3, v4
+
+    if-lez v3, :cond_10
+
+    iput v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->dir:I
+
+    iget v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
+
+    invoke-static {v3}, Ljava/lang/Math;->abs(F)F
+
+    move-result v3
+
+    neg-float v3, v3
+
+    iput v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
+
+    const/high16 v9, -0x40800000    # -1.0f
+
+    goto/16 :goto_b
+
+    :cond_10
+    iget v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->x:F
+
+    iget v4, v2, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
+
+    const v5, 0x3f0ccccd    # 0.55f
 
     mul-float/2addr v4, v5
 
-    float-to-double v4, v4
+    cmpg-float v3, v3, v4
 
-    invoke-static {v4, v5}, Ljava/lang/Math;->sin(D)D
+    if-gez v3, :cond_11
 
-    move-result-wide v4
+    iput v12, v2, Lher/mod/HerCatsOverlay$CatEntity;->dir:I
 
-    double-to-float v4, v4
+    iget v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
 
-    const v5, 0x3ccccccd    # 0.025f
+    invoke-static {v3}, Ljava/lang/Math;->abs(F)F
 
-    mul-float/2addr v4, v5
+    move-result v3
 
-    add-float v4, v4, v28
+    iput v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->vx:F
+
+    :cond_11
+    const/high16 v9, -0x40800000    # -1.0f
+
+    goto/16 :goto_b
+
+    :cond_12
+    iget-boolean v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->held:Z
+
+    if-nez v3, :cond_1d
+
+    iget v3, v0, Lher/mod/HerCatsOverlay$CatStageView;->mode:I
+
+    if-nez v3, :cond_1d
+
+    iget v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->angle:F
+
+    const v5, 0x3f59999a    # 0.85f
+
+    mul-float/2addr v3, v5
+
+    iput v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->angle:F
+
+    iget v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->idleSec:F
+
+    add-float/2addr v3, v10
+
+    iput v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->idleSec:F
+
+    iget-boolean v3, v0, Lher/mod/HerCatsOverlay$CatStageView;->roamOn:Z
+
+    if-eqz v3, :cond_1b
+
+    iget-boolean v3, v0, Lher/mod/HerCatsOverlay$CatStageView;->locked:Z
+
+    if-nez v3, :cond_1b
+
+    iget v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->idleSec:F
+
+    cmpg-float v3, v3, v25
+
+    if-gez v3, :cond_1b
+
+    iget v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->roamTimer:F
+
+    sub-float/2addr v3, v10
+
+    iput v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->roamTimer:F
+
+    iget v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->roamTimer:F
+
+    cmpg-float v3, v3, v4
+
+    if-gtz v3, :cond_17
+
+    iget-object v3, v0, Lher/mod/HerCatsOverlay$CatStageView;->rng:Ljava/util/Random;
+
+    const/4 v5, 0x4
+
+    invoke-virtual {v3, v5}, Ljava/util/Random;->nextInt(I)I
+
+    move-result v3
+
+    if-nez v3, :cond_13
+
+    const/high16 v3, -0x40800000    # -1.0f
+
+    goto :goto_8
+
+    :cond_13
+    if-ne v3, v12, :cond_14
+
+    const/high16 v3, 0x3f800000    # 1.0f
+
+    goto :goto_8
+
+    :cond_14
+    move v3, v4
+
+    :goto_8
+    iput v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->roamDir:F
+
+    iget-object v3, v0, Lher/mod/HerCatsOverlay$CatStageView;->rng:Ljava/util/Random;
+
+    invoke-virtual {v3}, Ljava/util/Random;->nextFloat()F
+
+    move-result v3
+
+    const/high16 v5, 0x40400000    # 3.0f
+
+    mul-float/2addr v3, v5
+
+    const/high16 v5, 0x40000000    # 2.0f
+
+    add-float/2addr v3, v5
+
+    iput v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->roamTimer:F
+
+    iget v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->roamDir:F
+
+    cmpl-float v3, v3, v4
+
+    if-eqz v3, :cond_16
+
+    iget v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->roamDir:F
+
+    cmpl-float v3, v3, v4
+
+    if-lez v3, :cond_15
+
+    move v3, v12
 
     goto :goto_9
 
-    :cond_14
-    move/from16 v4, v28
+    :cond_15
+    move v3, v6
 
     :goto_9
-    invoke-virtual {v1}, Landroid/graphics/Canvas;->save()I
+    iput v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->dir:I
 
-    iget v5, v3, Lher/mod/HerCatsOverlay$CatEntity;->x:F
+    :cond_16
+    invoke-virtual {v0}, Lher/mod/HerCatsOverlay$CatStageView;->getContext()Landroid/content/Context;
 
-    iget v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->y:F
+    move-result-object v3
 
-    invoke-virtual {v1, v5, v6}, Landroid/graphics/Canvas;->translate(FF)V
+    invoke-static {v3}, Lher/mod/HerSceneFX;->isSnowEnabled(Landroid/content/Context;)Z
 
-    iget v5, v3, Lher/mod/HerCatsOverlay$CatEntity;->angle:F
+    move-result v3
 
-    invoke-virtual {v1, v5}, Landroid/graphics/Canvas;->rotate(F)V
+    if-eqz v3, :cond_17
 
-    iget v5, v3, Lher/mod/HerCatsOverlay$CatEntity;->sx:F
+    iget-object v3, v0, Lher/mod/HerCatsOverlay$CatStageView;->rng:Ljava/util/Random;
 
-    iget v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->dir:I
+    invoke-virtual {v3}, Ljava/util/Random;->nextFloat()F
 
-    if-gez v6, :cond_15
+    move-result v3
 
-    move/from16 v6, v16
+    cmpl-float v3, v3, v27
+
+    if-lez v3, :cond_17
+
+    iget v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->hopOffY:F
+
+    const/high16 v5, -0x41000000    # -0.5f
+
+    cmpl-float v3, v3, v5
+
+    if-ltz v3, :cond_17
+
+    const/high16 v3, -0x3cf40000    # -140.0f
+
+    iget v5, v0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
+
+    mul-float/2addr v5, v3
+
+    iput v5, v2, Lher/mod/HerCatsOverlay$CatEntity;->hopVy:F
+
+    :cond_17
+    iget v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->roamDir:F
+
+    cmpl-float v3, v3, v4
+
+    if-eqz v3, :cond_1a
+
+    iget v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->x:F
+
+    iget v5, v2, Lher/mod/HerCatsOverlay$CatEntity;->roamDir:F
+
+    const/high16 v9, 0x41a00000    # 20.0f
+
+    mul-float/2addr v5, v9
+
+    iget v9, v0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
+
+    mul-float/2addr v5, v9
+
+    mul-float/2addr v5, v10
+
+    add-float/2addr v3, v5
+
+    iput v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->x:F
+
+    iget v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->x:F
+
+    iget v5, v2, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
+
+    mul-float v5, v5, v27
+
+    cmpg-float v3, v3, v5
+
+    if-gez v3, :cond_18
+
+    iget v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
+
+    mul-float v3, v3, v27
+
+    iput v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->x:F
+
+    const/high16 v7, 0x3f800000    # 1.0f
+
+    iput v7, v2, Lher/mod/HerCatsOverlay$CatEntity;->roamDir:F
+
+    iput v12, v2, Lher/mod/HerCatsOverlay$CatEntity;->dir:I
+
+    :cond_18
+    iget v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->x:F
+
+    int-to-float v5, v8
+
+    iget v9, v2, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
+
+    mul-float v9, v9, v27
+
+    sub-float v9, v5, v9
+
+    cmpl-float v3, v3, v9
+
+    if-lez v3, :cond_19
+
+    iget v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
+
+    mul-float v3, v3, v27
+
+    sub-float/2addr v5, v3
+
+    iput v5, v2, Lher/mod/HerCatsOverlay$CatEntity;->x:F
+
+    const/high16 v9, -0x40800000    # -1.0f
+
+    iput v9, v2, Lher/mod/HerCatsOverlay$CatEntity;->roamDir:F
+
+    iput v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->dir:I
 
     goto :goto_a
 
-    :cond_15
-    move/from16 v6, v28
+    :cond_19
+    const/high16 v9, -0x40800000    # -1.0f
+
+    goto :goto_a
+
+    :cond_1a
+    const/high16 v9, -0x40800000    # -1.0f
+
+    goto :goto_a
+
+    :cond_1b
+    const/high16 v9, -0x40800000    # -1.0f
 
     :goto_a
+    iget v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->hopOffY:F
+
+    cmpg-float v3, v3, v4
+
+    if-ltz v3, :cond_1c
+
+    iget v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->hopVy:F
+
+    cmpl-float v3, v3, v4
+
+    if-eqz v3, :cond_1f
+
+    :cond_1c
+    iget v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->hopVy:F
+
+    const/high16 v5, 0x43f00000    # 480.0f
+
+    iget v6, v0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
+
+    mul-float/2addr v6, v5
+
+    mul-float/2addr v6, v10
+
+    add-float/2addr v3, v6
+
+    iput v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->hopVy:F
+
+    iget v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->hopOffY:F
+
+    iget v5, v2, Lher/mod/HerCatsOverlay$CatEntity;->hopVy:F
+
+    mul-float/2addr v5, v10
+
+    add-float/2addr v3, v5
+
+    iput v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->hopOffY:F
+
+    iget v3, v2, Lher/mod/HerCatsOverlay$CatEntity;->hopOffY:F
+
+    cmpl-float v3, v3, v4
+
+    if-ltz v3, :cond_1f
+
+    iput v4, v2, Lher/mod/HerCatsOverlay$CatEntity;->hopOffY:F
+
+    iput v4, v2, Lher/mod/HerCatsOverlay$CatEntity;->hopVy:F
+
+    goto :goto_b
+
+    :cond_1d
+    const/high16 v9, -0x40800000    # -1.0f
+
+    goto :goto_b
+
+    :cond_1e
+    move/from16 v30, v15
+
+    const v29, 0x3ea3d70a    # 0.32f
+
+    :cond_1f
+    :goto_b
+    iget v15, v2, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
+
+    iget v3, v0, Lher/mod/HerCatsOverlay$CatStageView;->aspect:F
+
+    mul-float/2addr v3, v15
+
+    iget-boolean v4, v2, Lher/mod/HerCatsOverlay$CatEntity;->held:Z
+
+    if-nez v4, :cond_20
+
+    iget-boolean v4, v2, Lher/mod/HerCatsOverlay$CatEntity;->flying:Z
+
+    if-nez v4, :cond_20
+
+    iget v4, v0, Lher/mod/HerCatsOverlay$CatStageView;->mode:I
+
+    if-nez v4, :cond_20
+
+    iget v4, v2, Lher/mod/HerCatsOverlay$CatEntity;->idleSec:F
+
+    cmpl-float v4, v4, v25
+
+    if-ltz v4, :cond_20
+
+    move/from16 v21, v12
+
+    goto :goto_c
+
+    :cond_20
+    move/from16 v21, v11
+
+    :goto_c
+    iget-boolean v4, v2, Lher/mod/HerCatsOverlay$CatEntity;->held:Z
+
+    if-nez v4, :cond_23
+
+    iget-boolean v4, v2, Lher/mod/HerCatsOverlay$CatEntity;->flying:Z
+
+    if-nez v4, :cond_23
+
+    iget v4, v0, Lher/mod/HerCatsOverlay$CatStageView;->mode:I
+
+    if-nez v4, :cond_23
+
+    if-eqz v21, :cond_21
+
+    const v4, 0x3d1374bc    # 0.036f
+
+    goto :goto_d
+
+    :cond_21
+    const v4, 0x3ccccccd    # 0.025f
+
+    :goto_d
+    iget v5, v2, Lher/mod/HerCatsOverlay$CatEntity;->phase:F
+
+    if-eqz v21, :cond_22
+
+    move/from16 v27, v26
+
+    :cond_22
+    mul-float v5, v5, v27
+
+    float-to-double v5, v5
+
+    invoke-static {v5, v6}, Ljava/lang/Math;->sin(D)D
+
+    move-result-wide v5
+
+    double-to-float v5, v5
+
+    mul-float/2addr v4, v5
+
+    const/high16 v7, 0x3f800000    # 1.0f
+
+    add-float/2addr v4, v7
+
+    goto :goto_e
+
+    :cond_23
+    const/high16 v7, 0x3f800000    # 1.0f
+
+    move v4, v7
+
+    :goto_e
+    invoke-virtual {v1}, Landroid/graphics/Canvas;->save()I
+
+    iget v5, v2, Lher/mod/HerCatsOverlay$CatEntity;->x:F
+
+    iget v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->y:F
+
+    iget v7, v2, Lher/mod/HerCatsOverlay$CatEntity;->hopOffY:F
+
+    add-float/2addr v6, v7
+
+    invoke-virtual {v1, v5, v6}, Landroid/graphics/Canvas;->translate(FF)V
+
+    iget v5, v2, Lher/mod/HerCatsOverlay$CatEntity;->angle:F
+
+    invoke-virtual {v1, v5}, Landroid/graphics/Canvas;->rotate(F)V
+
+    iget v5, v2, Lher/mod/HerCatsOverlay$CatEntity;->sx:F
+
+    iget v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->dir:I
+
+    if-gez v6, :cond_24
+
+    move v6, v9
+
+    goto :goto_f
+
+    :cond_24
+    const/high16 v6, 0x3f800000    # 1.0f
+
+    :goto_f
     mul-float/2addr v5, v6
 
-    iget v6, v3, Lher/mod/HerCatsOverlay$CatEntity;->sy:F
+    iget v6, v2, Lher/mod/HerCatsOverlay$CatEntity;->sy:F
 
     mul-float/2addr v6, v4
 
@@ -1693,19 +2730,19 @@
 
     iget-object v4, v0, Lher/mod/HerCatsOverlay$CatStageView;->dstRect:Landroid/graphics/RectF;
 
-    neg-float v5, v8
+    neg-float v5, v3
 
     mul-float v5, v5, v22
 
-    neg-float v6, v2
+    neg-float v6, v15
 
     mul-float v6, v6, v22
 
-    mul-float v10, v8, v22
+    mul-float v7, v3, v22
 
-    mul-float v15, v2, v22
+    mul-float v9, v15, v22
 
-    invoke-virtual {v4, v5, v6, v10, v15}, Landroid/graphics/RectF;->set(FFFF)V
+    invoke-virtual {v4, v5, v6, v7, v9}, Landroid/graphics/RectF;->set(FFFF)V
 
     iget-object v4, v0, Lher/mod/HerCatsOverlay$CatStageView;->sprite:Landroid/graphics/Bitmap;
 
@@ -1713,19 +2750,19 @@
 
     iget-object v6, v0, Lher/mod/HerCatsOverlay$CatStageView;->bmpPaint:Landroid/graphics/Paint;
 
-    const/4 v10, 0x0
+    const/4 v7, 0x0
 
-    invoke-virtual {v1, v4, v10, v5, v6}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
+    invoke-virtual {v1, v4, v7, v5, v6}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    iget v4, v3, Lher/mod/HerCatsOverlay$CatEntity;->blush:F
+    iget v4, v2, Lher/mod/HerCatsOverlay$CatEntity;->blush:F
 
-    cmpl-float v4, v4, v26
+    cmpl-float v4, v4, v18
 
-    if-lez v4, :cond_16
+    if-lez v4, :cond_25
 
     iget-object v4, v0, Lher/mod/HerCatsOverlay$CatStageView;->blushPaint:Landroid/graphics/Paint;
 
-    iget v5, v3, Lher/mod/HerCatsOverlay$CatEntity;->blush:F
+    iget v5, v2, Lher/mod/HerCatsOverlay$CatEntity;->blush:F
 
     const/high16 v6, 0x42e60000    # 115.0f
 
@@ -1745,39 +2782,43 @@
 
     const v4, 0x3e0f5c29    # 0.14f
 
-    mul-float/2addr v4, v8
+    mul-float/2addr v4, v3
 
     const v5, 0x3c23d70a    # 0.01f
 
-    mul-float/2addr v5, v2
+    mul-float/2addr v5, v15
 
-    mul-float v15, v8, v27
-
-    const v6, 0x3de147ae    # 0.11f
-
-    mul-float/2addr v2, v6
-
-    iget-object v6, v0, Lher/mod/HerCatsOverlay$CatStageView;->blushPaint:Landroid/graphics/Paint;
-
-    move-object v10, v3
-
-    move v3, v5
-
-    move v5, v2
+    move-object v6, v2
 
     move v2, v4
 
-    move v4, v15
+    mul-float v4, v3, v30
 
-    move/from16 v15, v28
+    const v7, 0x3de147ae    # 0.11f
+
+    mul-float/2addr v7, v15
+
+    move-object v9, v6
+
+    iget-object v6, v0, Lher/mod/HerCatsOverlay$CatStageView;->blushPaint:Landroid/graphics/Paint;
+
+    move v11, v7
+
+    move v7, v3
+
+    move v3, v5
+
+    move v5, v11
+
+    const/high16 v11, 0x3f800000    # 1.0f
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawOval(FFFFLandroid/graphics/Paint;)V
 
-    mul-float v2, v8, v25
+    mul-float v2, v7, v29
 
     const v1, 0x3ee147ae    # 0.44f
 
-    mul-float v4, v8, v1
+    mul-float v4, v7, v1
 
     iget-object v6, v0, Lher/mod/HerCatsOverlay$CatStageView;->blushPaint:Landroid/graphics/Paint;
 
@@ -1785,45 +2826,164 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawOval(FFFFLandroid/graphics/Paint;)V
 
-    goto :goto_b
+    goto :goto_10
 
-    :cond_16
-    move-object v10, v3
+    :cond_25
+    move-object v9, v2
 
-    move/from16 v15, v28
+    move v7, v3
 
-    :goto_b
-    invoke-virtual/range {p1 .. p1}, Landroid/graphics/Canvas;->restore()V
+    const/high16 v11, 0x3f800000    # 1.0f
 
-    iget v1, v10, Lher/mod/HerCatsOverlay$CatEntity;->sayLeft:F
+    :goto_10
+    iget v4, v0, Lher/mod/HerCatsOverlay$CatStageView;->acc:I
+
+    invoke-virtual {v0}, Lher/mod/HerCatsOverlay$CatStageView;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lher/mod/HerMusicIsland;->isAnyPlaying(Landroid/content/Context;)Z
+
+    move-result v5
+
+    iget v6, v9, Lher/mod/HerCatsOverlay$CatEntity;->phase:F
+
+    move-object/from16 v1, p1
+
+    move v2, v7
+
+    move v3, v15
+
+    invoke-direct/range {v0 .. v6}, Lher/mod/HerCatsOverlay$CatStageView;->drawAccessory(Landroid/graphics/Canvas;FFIZF)V
+
+    move-object v15, v0
+
+    invoke-virtual {v1}, Landroid/graphics/Canvas;->restore()V
+
+    if-eqz v21, :cond_27
+
+    iget v0, v9, Lher/mod/HerCatsOverlay$CatEntity;->phase:F
+
+    mul-float v0, v0, v26
+
+    const/high16 v4, 0x40000000    # 2.0f
+
+    rem-float/2addr v0, v4
+
+    iget-object v4, v15, Lher/mod/HerCatsOverlay$CatStageView;->zPaint:Landroid/graphics/Paint;
+
+    const/high16 v5, 0x40400000    # 3.0f
+
+    mul-float/2addr v5, v0
+
+    const/high16 v6, 0x41200000    # 10.0f
+
+    add-float/2addr v5, v6
+
+    iget v6, v15, Lher/mod/HerCatsOverlay$CatStageView;->d:F
+
+    mul-float/2addr v5, v6
+
+    invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setTextSize(F)V
+
+    iget-object v4, v15, Lher/mod/HerCatsOverlay$CatStageView;->zPaint:Landroid/graphics/Paint;
+
+    const v5, 0x3ee66666    # 0.45f
+
+    mul-float/2addr v5, v0
+
+    sub-float v5, v11, v5
+
+    const/high16 v6, 0x434d0000    # 205.0f
+
+    mul-float/2addr v5, v6
+
+    invoke-static {v5}, Ljava/lang/Math;->round(F)I
+
+    move-result v5
+
+    invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setAlpha(I)V
+
+    cmpl-float v4, v0, v11
+
+    if-lez v4, :cond_26
+
+    const-string v4, "Z"
+
+    goto :goto_11
+
+    :cond_26
+    const-string v4, "z"
+
+    :goto_11
+    iget v5, v9, Lher/mod/HerCatsOverlay$CatEntity;->x:F
+
+    const v6, 0x3eb851ec    # 0.36f
+
+    mul-float/2addr v2, v6
+
+    add-float/2addr v5, v2
+
+    mul-float v24, v24, v0
+
+    iget v2, v15, Lher/mod/HerCatsOverlay$CatStageView;->d:F
+
+    mul-float v24, v24, v2
+
+    add-float v5, v5, v24
+
+    iget v2, v9, Lher/mod/HerCatsOverlay$CatEntity;->y:F
+
+    const v6, 0x3eeb851f    # 0.46f
+
+    mul-float/2addr v3, v6
+
+    sub-float/2addr v2, v3
+
+    const/high16 v3, 0x41600000    # 14.0f
+
+    mul-float/2addr v0, v3
+
+    iget v3, v15, Lher/mod/HerCatsOverlay$CatStageView;->d:F
+
+    mul-float/2addr v0, v3
+
+    sub-float/2addr v2, v0
+
+    iget-object v0, v15, Lher/mod/HerCatsOverlay$CatStageView;->zPaint:Landroid/graphics/Paint;
+
+    invoke-virtual {v1, v4, v5, v2, v0}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
+
+    :cond_27
+    iget v0, v9, Lher/mod/HerCatsOverlay$CatEntity;->sayLeft:F
 
     const v2, 0x3ca3d70a    # 0.02f
 
-    cmpl-float v1, v1, v2
+    cmpl-float v0, v0, v2
 
-    if-lez v1, :cond_17
+    if-lez v0, :cond_28
 
-    iget-object v1, v10, Lher/mod/HerCatsOverlay$CatEntity;->say:Ljava/lang/String;
+    iget-object v0, v9, Lher/mod/HerCatsOverlay$CatEntity;->say:Ljava/lang/String;
 
-    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
-    move-result v1
+    move-result v0
 
-    if-nez v1, :cond_17
+    if-nez v0, :cond_28
 
-    iget v1, v10, Lher/mod/HerCatsOverlay$CatEntity;->sayLeft:F
+    iget v0, v9, Lher/mod/HerCatsOverlay$CatEntity;->sayLeft:F
 
     const/high16 v2, 0x40200000    # 2.5f
 
-    mul-float/2addr v1, v2
+    mul-float/2addr v0, v2
 
-    invoke-static {v15, v1}, Ljava/lang/Math;->min(FF)F
+    invoke-static {v11, v0}, Ljava/lang/Math;->min(FF)F
 
-    move-result v1
+    move-result v0
 
-    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->bubblePaint:Landroid/graphics/Paint;
+    iget-object v2, v15, Lher/mod/HerCatsOverlay$CatStageView;->bubblePaint:Landroid/graphics/Paint;
 
-    mul-float v20, v20, v1
+    mul-float v20, v20, v0
 
     invoke-static/range {v20 .. v20}, Ljava/lang/Math;->round(F)I
 
@@ -1831,424 +2991,556 @@
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->textPaint:Landroid/graphics/Paint;
+    iget-object v2, v15, Lher/mod/HerCatsOverlay$CatStageView;->textPaint:Landroid/graphics/Paint;
 
     const/high16 v3, 0x437f0000    # 255.0f
 
-    mul-float/2addr v1, v3
+    mul-float/2addr v0, v3
 
-    invoke-static {v1}, Ljava/lang/Math;->round(F)I
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
 
-    move-result v1
+    move-result v0
 
-    invoke-virtual {v2, v1}, Landroid/graphics/Paint;->setAlpha(I)V
+    invoke-virtual {v2, v0}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    iget-object v1, v0, Lher/mod/HerCatsOverlay$CatStageView;->textPaint:Landroid/graphics/Paint;
+    iget-object v0, v15, Lher/mod/HerCatsOverlay$CatStageView;->textPaint:Landroid/graphics/Paint;
 
-    iget-object v2, v10, Lher/mod/HerCatsOverlay$CatEntity;->say:Ljava/lang/String;
+    iget-object v2, v9, Lher/mod/HerCatsOverlay$CatEntity;->say:Ljava/lang/String;
 
-    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->measureText(Ljava/lang/String;)F
+    invoke-virtual {v0, v2}, Landroid/graphics/Paint;->measureText(Ljava/lang/String;)F
 
-    move-result v1
+    move-result v0
 
-    const/high16 v2, 0x41900000    # 18.0f
+    iget v2, v15, Lher/mod/HerCatsOverlay$CatStageView;->d:F
 
-    iget v3, v0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
+    mul-float v2, v2, v25
 
-    mul-float/2addr v3, v2
-
-    add-float/2addr v1, v3
+    add-float/2addr v0, v2
 
     const/high16 v2, 0x41b00000    # 22.0f
 
-    iget v3, v0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
+    iget v3, v15, Lher/mod/HerCatsOverlay$CatStageView;->d:F
 
     mul-float/2addr v3, v2
 
-    iget v2, v10, Lher/mod/HerCatsOverlay$CatEntity;->y:F
+    iget v2, v9, Lher/mod/HerCatsOverlay$CatEntity;->y:F
 
-    iget v4, v10, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
+    iget v4, v9, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
 
     const v5, 0x3f28f5c3    # 0.66f
 
     mul-float/2addr v4, v5
 
-    sub-float v5, v2, v4
+    sub-float v4, v2, v4
 
-    iget v2, v10, Lher/mod/HerCatsOverlay$CatEntity;->x:F
+    iget v2, v9, Lher/mod/HerCatsOverlay$CatEntity;->x:F
 
-    mul-float v1, v1, v22
+    mul-float v0, v0, v22
 
-    sub-float/2addr v2, v1
+    sub-float/2addr v2, v0
 
-    sub-float v3, v5, v3
+    sub-float v3, v4, v3
 
-    iget v4, v10, Lher/mod/HerCatsOverlay$CatEntity;->x:F
+    iget v5, v9, Lher/mod/HerCatsOverlay$CatEntity;->x:F
 
-    add-float/2addr v4, v1
+    add-float/2addr v5, v0
 
-    iget v1, v0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
+    const/high16 v0, 0x41300000    # 11.0f
 
-    const/high16 v6, 0x41300000    # 11.0f
+    iget v6, v15, Lher/mod/HerCatsOverlay$CatStageView;->d:F
 
-    mul-float/2addr v1, v6
+    mul-float/2addr v6, v0
 
-    iget v8, v0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
+    iget v7, v15, Lher/mod/HerCatsOverlay$CatStageView;->d:F
 
-    mul-float/2addr v8, v6
+    mul-float/2addr v7, v0
+
+    move v1, v2
+
+    move v2, v3
+
+    move v3, v5
+
+    move v5, v6
 
     move v6, v7
 
-    move v7, v8
+    iget-object v7, v15, Lher/mod/HerCatsOverlay$CatStageView;->bubblePaint:Landroid/graphics/Paint;
 
-    iget-object v8, v0, Lher/mod/HerCatsOverlay$CatStageView;->bubblePaint:Landroid/graphics/Paint;
+    move-object/from16 v0, p1
 
-    move/from16 v28, v6
+    invoke-virtual/range {v0 .. v7}, Landroid/graphics/Canvas;->drawRoundRect(FFFFFFLandroid/graphics/Paint;)V
 
-    move v6, v1
+    move-object v1, v0
 
-    move-object/from16 v1, p1
+    iget-object v0, v9, Lher/mod/HerCatsOverlay$CatEntity;->say:Ljava/lang/String;
 
-    invoke-virtual/range {v1 .. v8}, Landroid/graphics/Canvas;->drawRoundRect(FFFFFFLandroid/graphics/Paint;)V
+    iget v2, v9, Lher/mod/HerCatsOverlay$CatEntity;->x:F
 
-    iget-object v2, v10, Lher/mod/HerCatsOverlay$CatEntity;->say:Ljava/lang/String;
+    const/high16 v3, 0x40e00000    # 7.0f
 
-    iget v3, v10, Lher/mod/HerCatsOverlay$CatEntity;->x:F
+    iget v5, v15, Lher/mod/HerCatsOverlay$CatStageView;->d:F
 
-    const/high16 v4, 0x40e00000    # 7.0f
+    mul-float/2addr v5, v3
 
-    iget v6, v0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
+    sub-float/2addr v4, v5
 
-    mul-float/2addr v6, v4
+    iget-object v3, v15, Lher/mod/HerCatsOverlay$CatStageView;->textPaint:Landroid/graphics/Paint;
 
-    sub-float/2addr v5, v6
+    invoke-virtual {v1, v0, v2, v4, v3}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    iget-object v4, v0, Lher/mod/HerCatsOverlay$CatStageView;->textPaint:Landroid/graphics/Paint;
+    :cond_28
+    move v3, v11
 
-    invoke-virtual {v1, v2, v3, v5, v4}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
+    move-object v0, v15
 
-    goto :goto_c
+    move/from16 v15, v30
 
-    :cond_17
-    move-object/from16 v1, p1
+    const/high16 v9, -0x40800000    # -1.0f
 
-    move/from16 v28, v7
-
-    :goto_c
-    move v2, v15
-
-    move/from16 v10, v26
-
-    move/from16 v15, v27
-
-    move/from16 v7, v28
+    const/4 v11, 0x0
 
     goto/16 :goto_4
 
-    :cond_18
-    move v15, v2
+    :cond_29
+    move-object v15, v0
 
-    const v24, 0x3f333333    # 0.7f
+    move v11, v3
 
-    const v25, 0x3ea3d70a    # 0.32f
+    const v28, 0x3f333333    # 0.7f
 
-    iget-object v2, v0, Lher/mod/HerCatsOverlay$CatStageView;->parts:Ljava/util/List;
+    const v29, 0x3ea3d70a    # 0.32f
 
-    invoke-interface {v2}, Ljava/util/List;->size()I
+    iget-object v0, v15, Lher/mod/HerCatsOverlay$CatStageView;->parts:Ljava/util/List;
 
-    move-result v2
+    invoke-interface {v0}, Ljava/util/List;->size()I
 
-    sub-int/2addr v2, v13
+    move-result v0
 
-    :goto_d
-    if-ltz v2, :cond_1c
+    sub-int/2addr v0, v12
 
-    iget-object v3, v0, Lher/mod/HerCatsOverlay$CatStageView;->parts:Ljava/util/List;
+    :goto_12
+    if-ltz v0, :cond_2d
 
-    invoke-interface {v3, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    iget-object v2, v15, Lher/mod/HerCatsOverlay$CatStageView;->parts:Ljava/util/List;
 
-    move-result-object v3
+    invoke-interface {v2, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    check-cast v3, Lher/mod/HerCatsOverlay$Particle;
+    move-result-object v2
 
-    if-eqz v14, :cond_1a
+    check-cast v2, Lher/mod/HerCatsOverlay$Particle;
 
-    iget v6, v3, Lher/mod/HerCatsOverlay$Particle;->life:F
+    if-eqz v13, :cond_2b
 
-    sub-float/2addr v6, v11
-
-    iput v6, v3, Lher/mod/HerCatsOverlay$Particle;->life:F
-
-    iget v6, v3, Lher/mod/HerCatsOverlay$Particle;->life:F
-
-    cmpg-float v6, v6, v4
-
-    if-gtz v6, :cond_19
-
-    iget-object v3, v0, Lher/mod/HerCatsOverlay$CatStageView;->parts:Ljava/util/List;
-
-    invoke-interface {v3, v2}, Ljava/util/List;->remove(I)Ljava/lang/Object;
-
-    goto/16 :goto_e
-
-    :cond_19
-    iget v6, v3, Lher/mod/HerCatsOverlay$Particle;->x:F
-
-    iget v7, v3, Lher/mod/HerCatsOverlay$Particle;->vx:F
-
-    mul-float/2addr v7, v11
-
-    add-float/2addr v6, v7
-
-    iput v6, v3, Lher/mod/HerCatsOverlay$Particle;->x:F
-
-    iget v6, v3, Lher/mod/HerCatsOverlay$Particle;->y:F
-
-    iget v7, v3, Lher/mod/HerCatsOverlay$Particle;->vy:F
-
-    mul-float/2addr v7, v11
-
-    add-float/2addr v6, v7
-
-    iput v6, v3, Lher/mod/HerCatsOverlay$Particle;->y:F
-
-    iget v6, v3, Lher/mod/HerCatsOverlay$Particle;->vy:F
-
-    const/high16 v7, 0x42340000    # 45.0f
-
-    iget v8, v0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
-
-    mul-float/2addr v8, v7
-
-    mul-float/2addr v8, v11
-
-    add-float/2addr v6, v8
-
-    iput v6, v3, Lher/mod/HerCatsOverlay$Particle;->vy:F
-
-    :cond_1a
-    iget v6, v3, Lher/mod/HerCatsOverlay$Particle;->life:F
-
-    iget v7, v3, Lher/mod/HerCatsOverlay$Particle;->max:F
-
-    div-float/2addr v6, v7
-
-    invoke-static {v15, v6}, Ljava/lang/Math;->min(FF)F
-
-    move-result v6
-
-    invoke-static {v4, v6}, Ljava/lang/Math;->max(FF)F
-
-    move-result v6
-
-    iget-object v7, v0, Lher/mod/HerCatsOverlay$CatStageView;->pPaint:Landroid/graphics/Paint;
-
-    mul-float v6, v6, v20
-
-    invoke-static {v6}, Ljava/lang/Math;->round(F)I
-
-    move-result v6
-
-    shl-int/lit8 v6, v6, 0x18
-
-    iget v8, v3, Lher/mod/HerCatsOverlay$Particle;->color:I
-
-    const v9, 0xffffff
-
-    and-int/2addr v8, v9
-
-    or-int/2addr v6, v8
-
-    invoke-virtual {v7, v6}, Landroid/graphics/Paint;->setColor(I)V
-
-    iget-boolean v6, v3, Lher/mod/HerCatsOverlay$Particle;->paw:Z
-
-    if-eqz v6, :cond_1b
-
-    iget v6, v3, Lher/mod/HerCatsOverlay$Particle;->size:F
-
-    const v7, 0x3f051eb8    # 0.52f
-
-    mul-float/2addr v6, v7
-
-    iget v7, v3, Lher/mod/HerCatsOverlay$Particle;->x:F
-
-    iget v8, v3, Lher/mod/HerCatsOverlay$Particle;->y:F
-
-    const v9, 0x3f3851ec    # 0.72f
-
-    mul-float/2addr v9, v6
-
-    iget-object v10, v0, Lher/mod/HerCatsOverlay$CatStageView;->pPaint:Landroid/graphics/Paint;
-
-    invoke-virtual {v1, v7, v8, v9, v10}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
-
-    iget v7, v3, Lher/mod/HerCatsOverlay$Particle;->x:F
-
-    mul-float v8, v6, v23
-
-    sub-float/2addr v7, v8
-
-    iget v9, v3, Lher/mod/HerCatsOverlay$Particle;->y:F
-
-    mul-float v10, v6, v24
-
-    sub-float/2addr v9, v10
-
-    mul-float v12, v6, v25
-
-    iget-object v13, v0, Lher/mod/HerCatsOverlay$CatStageView;->pPaint:Landroid/graphics/Paint;
-
-    invoke-virtual {v1, v7, v9, v12, v13}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
-
-    iget v7, v3, Lher/mod/HerCatsOverlay$Particle;->x:F
-
-    iget v9, v3, Lher/mod/HerCatsOverlay$Particle;->y:F
-
-    const v13, 0x3f7ae148    # 0.98f
-
-    mul-float/2addr v13, v6
-
-    sub-float/2addr v9, v13
-
-    const v13, 0x3eae147b    # 0.34f
-
-    mul-float/2addr v6, v13
-
-    iget-object v13, v0, Lher/mod/HerCatsOverlay$CatStageView;->pPaint:Landroid/graphics/Paint;
-
-    invoke-virtual {v1, v7, v9, v6, v13}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
-
-    iget v6, v3, Lher/mod/HerCatsOverlay$Particle;->x:F
-
-    add-float/2addr v6, v8
-
-    iget v3, v3, Lher/mod/HerCatsOverlay$Particle;->y:F
+    iget v3, v2, Lher/mod/HerCatsOverlay$Particle;->life:F
 
     sub-float/2addr v3, v10
 
-    iget-object v7, v0, Lher/mod/HerCatsOverlay$CatStageView;->pPaint:Landroid/graphics/Paint;
+    iput v3, v2, Lher/mod/HerCatsOverlay$Particle;->life:F
 
-    invoke-virtual {v1, v6, v3, v12, v7}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+    iget v3, v2, Lher/mod/HerCatsOverlay$Particle;->life:F
 
-    goto :goto_e
+    cmpg-float v3, v3, v4
 
-    :cond_1b
-    iget v6, v3, Lher/mod/HerCatsOverlay$Particle;->size:F
+    if-gtz v3, :cond_2a
 
-    mul-float v6, v6, v22
+    iget-object v2, v15, Lher/mod/HerCatsOverlay$CatStageView;->parts:Ljava/util/List;
 
-    iget-object v7, v0, Lher/mod/HerCatsOverlay$CatStageView;->heartPath:Landroid/graphics/Path;
+    invoke-interface {v2, v0}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
-    invoke-virtual {v7}, Landroid/graphics/Path;->reset()V
+    move/from16 v17, v4
 
-    iget-object v7, v0, Lher/mod/HerCatsOverlay$CatStageView;->heartPath:Landroid/graphics/Path;
+    goto/16 :goto_13
 
-    iget v8, v3, Lher/mod/HerCatsOverlay$Particle;->x:F
+    :cond_2a
+    iget v3, v2, Lher/mod/HerCatsOverlay$Particle;->x:F
 
-    iget v9, v3, Lher/mod/HerCatsOverlay$Particle;->y:F
+    iget v6, v2, Lher/mod/HerCatsOverlay$Particle;->vx:F
 
-    mul-float v10, v6, v5
+    mul-float/2addr v6, v10
 
-    add-float/2addr v9, v10
+    add-float/2addr v3, v6
 
-    invoke-virtual {v7, v8, v9}, Landroid/graphics/Path;->moveTo(FF)V
+    iput v3, v2, Lher/mod/HerCatsOverlay$Particle;->x:F
 
-    iget-object v7, v0, Lher/mod/HerCatsOverlay$CatStageView;->heartPath:Landroid/graphics/Path;
+    iget v3, v2, Lher/mod/HerCatsOverlay$Particle;->y:F
 
-    iget v8, v3, Lher/mod/HerCatsOverlay$Particle;->x:F
+    iget v6, v2, Lher/mod/HerCatsOverlay$Particle;->vy:F
 
-    const v9, 0x3fb33333    # 1.4f
+    mul-float/2addr v6, v10
 
-    mul-float/2addr v9, v6
+    add-float/2addr v3, v6
 
-    sub-float v27, v8, v9
+    iput v3, v2, Lher/mod/HerCatsOverlay$Particle;->y:F
 
-    iget v8, v3, Lher/mod/HerCatsOverlay$Particle;->y:F
+    iget v3, v2, Lher/mod/HerCatsOverlay$Particle;->vy:F
 
-    mul-float v12, v6, v17
+    const/high16 v6, 0x42340000    # 45.0f
 
-    sub-float v28, v8, v12
+    iget v7, v15, Lher/mod/HerCatsOverlay$CatStageView;->d:F
 
-    iget v8, v3, Lher/mod/HerCatsOverlay$Particle;->x:F
+    mul-float/2addr v7, v6
 
-    sub-float v29, v8, v10
+    mul-float/2addr v7, v10
 
-    iget v8, v3, Lher/mod/HerCatsOverlay$Particle;->y:F
+    add-float/2addr v3, v7
 
-    const v13, 0x3fa66666    # 1.3f
+    iput v3, v2, Lher/mod/HerCatsOverlay$Particle;->vy:F
 
-    mul-float/2addr v13, v6
+    :cond_2b
+    iget v3, v2, Lher/mod/HerCatsOverlay$Particle;->life:F
 
-    sub-float v30, v8, v13
+    iget v6, v2, Lher/mod/HerCatsOverlay$Particle;->max:F
 
-    iget v8, v3, Lher/mod/HerCatsOverlay$Particle;->x:F
+    div-float/2addr v3, v6
 
-    iget v4, v3, Lher/mod/HerCatsOverlay$Particle;->y:F
+    invoke-static {v11, v3}, Ljava/lang/Math;->min(FF)F
 
-    mul-float v6, v6, v21
+    move-result v3
 
-    sub-float v32, v4, v6
+    invoke-static {v4, v3}, Ljava/lang/Math;->max(FF)F
 
-    move-object/from16 v26, v7
+    move-result v3
 
-    move/from16 v31, v8
+    iget-object v6, v15, Lher/mod/HerCatsOverlay$CatStageView;->pPaint:Landroid/graphics/Paint;
 
-    invoke-virtual/range {v26 .. v32}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
+    mul-float v3, v3, v20
 
-    iget-object v4, v0, Lher/mod/HerCatsOverlay$CatStageView;->heartPath:Landroid/graphics/Path;
+    invoke-static {v3}, Ljava/lang/Math;->round(F)I
 
-    iget v6, v3, Lher/mod/HerCatsOverlay$Particle;->x:F
+    move-result v3
 
-    add-float v34, v6, v10
+    shl-int/lit8 v3, v3, 0x18
 
-    iget v6, v3, Lher/mod/HerCatsOverlay$Particle;->y:F
+    iget v7, v2, Lher/mod/HerCatsOverlay$Particle;->color:I
 
-    sub-float v35, v6, v13
+    const v8, 0xffffff
 
-    iget v6, v3, Lher/mod/HerCatsOverlay$Particle;->x:F
+    and-int/2addr v7, v8
 
-    add-float v36, v6, v9
+    or-int/2addr v3, v7
 
-    iget v6, v3, Lher/mod/HerCatsOverlay$Particle;->y:F
+    invoke-virtual {v6, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    sub-float v37, v6, v12
+    iget-boolean v3, v2, Lher/mod/HerCatsOverlay$Particle;->paw:Z
 
-    iget v6, v3, Lher/mod/HerCatsOverlay$Particle;->x:F
+    if-eqz v3, :cond_2c
 
-    iget v3, v3, Lher/mod/HerCatsOverlay$Particle;->y:F
+    iget v3, v2, Lher/mod/HerCatsOverlay$Particle;->size:F
 
-    add-float v39, v3, v10
+    const v6, 0x3f051eb8    # 0.52f
 
-    move-object/from16 v33, v4
+    mul-float/2addr v3, v6
 
-    move/from16 v38, v6
+    iget v6, v2, Lher/mod/HerCatsOverlay$Particle;->x:F
 
-    invoke-virtual/range {v33 .. v39}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
+    iget v7, v2, Lher/mod/HerCatsOverlay$Particle;->y:F
 
-    iget-object v3, v0, Lher/mod/HerCatsOverlay$CatStageView;->heartPath:Landroid/graphics/Path;
+    const v8, 0x3f3851ec    # 0.72f
 
-    iget-object v4, v0, Lher/mod/HerCatsOverlay$CatStageView;->pPaint:Landroid/graphics/Paint;
+    mul-float/2addr v8, v3
 
-    invoke-virtual {v1, v3, v4}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+    iget-object v9, v15, Lher/mod/HerCatsOverlay$CatStageView;->pPaint:Landroid/graphics/Paint;
 
-    :goto_e
-    add-int/lit8 v2, v2, -0x1
+    invoke-virtual {v1, v6, v7, v8, v9}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    const/4 v4, 0x0
+    iget v6, v2, Lher/mod/HerCatsOverlay$Particle;->x:F
 
-    goto/16 :goto_d
+    mul-float v7, v3, v23
 
-    :cond_1c
-    if-eqz v14, :cond_1d
+    sub-float/2addr v6, v7
 
-    invoke-virtual {v0}, Lher/mod/HerCatsOverlay$CatStageView;->postInvalidateOnAnimation()V
+    iget v8, v2, Lher/mod/HerCatsOverlay$Particle;->y:F
 
-    :cond_1d
+    mul-float v9, v3, v28
+
+    sub-float/2addr v8, v9
+
+    mul-float v14, v3, v29
+
+    move/from16 v17, v4
+
+    iget-object v4, v15, Lher/mod/HerCatsOverlay$CatStageView;->pPaint:Landroid/graphics/Paint;
+
+    invoke-virtual {v1, v6, v8, v14, v4}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    iget v4, v2, Lher/mod/HerCatsOverlay$Particle;->x:F
+
+    iget v6, v2, Lher/mod/HerCatsOverlay$Particle;->y:F
+
+    const v8, 0x3f7ae148    # 0.98f
+
+    mul-float/2addr v8, v3
+
+    sub-float/2addr v6, v8
+
+    const v8, 0x3eae147b    # 0.34f
+
+    mul-float/2addr v3, v8
+
+    iget-object v8, v15, Lher/mod/HerCatsOverlay$CatStageView;->pPaint:Landroid/graphics/Paint;
+
+    invoke-virtual {v1, v4, v6, v3, v8}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    iget v3, v2, Lher/mod/HerCatsOverlay$Particle;->x:F
+
+    add-float/2addr v3, v7
+
+    iget v2, v2, Lher/mod/HerCatsOverlay$Particle;->y:F
+
+    sub-float/2addr v2, v9
+
+    iget-object v4, v15, Lher/mod/HerCatsOverlay$CatStageView;->pPaint:Landroid/graphics/Paint;
+
+    invoke-virtual {v1, v3, v2, v14, v4}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    goto :goto_13
+
+    :cond_2c
+    move/from16 v17, v4
+
+    iget v3, v2, Lher/mod/HerCatsOverlay$Particle;->size:F
+
+    mul-float v3, v3, v22
+
+    iget-object v4, v15, Lher/mod/HerCatsOverlay$CatStageView;->heartPath:Landroid/graphics/Path;
+
+    invoke-virtual {v4}, Landroid/graphics/Path;->reset()V
+
+    iget-object v4, v15, Lher/mod/HerCatsOverlay$CatStageView;->heartPath:Landroid/graphics/Path;
+
+    iget v6, v2, Lher/mod/HerCatsOverlay$Particle;->x:F
+
+    iget v7, v2, Lher/mod/HerCatsOverlay$Particle;->y:F
+
+    mul-float v8, v3, v5
+
+    add-float/2addr v7, v8
+
+    invoke-virtual {v4, v6, v7}, Landroid/graphics/Path;->moveTo(FF)V
+
+    iget-object v4, v15, Lher/mod/HerCatsOverlay$CatStageView;->heartPath:Landroid/graphics/Path;
+
+    iget v6, v2, Lher/mod/HerCatsOverlay$Particle;->x:F
+
+    const v7, 0x3fb33333    # 1.4f
+
+    mul-float/2addr v7, v3
+
+    sub-float v31, v6, v7
+
+    iget v6, v2, Lher/mod/HerCatsOverlay$Particle;->y:F
+
+    mul-float v9, v3, v16
+
+    sub-float v32, v6, v9
+
+    iget v6, v2, Lher/mod/HerCatsOverlay$Particle;->x:F
+
+    sub-float v33, v6, v8
+
+    iget v6, v2, Lher/mod/HerCatsOverlay$Particle;->y:F
+
+    const v14, 0x3fa66666    # 1.3f
+
+    mul-float/2addr v14, v3
+
+    sub-float v34, v6, v14
+
+    iget v6, v2, Lher/mod/HerCatsOverlay$Particle;->x:F
+
+    iget v5, v2, Lher/mod/HerCatsOverlay$Particle;->y:F
+
+    mul-float v3, v3, v21
+
+    sub-float v36, v5, v3
+
+    move-object/from16 v30, v4
+
+    move/from16 v35, v6
+
+    invoke-virtual/range {v30 .. v36}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
+
+    iget-object v3, v15, Lher/mod/HerCatsOverlay$CatStageView;->heartPath:Landroid/graphics/Path;
+
+    iget v4, v2, Lher/mod/HerCatsOverlay$Particle;->x:F
+
+    add-float v38, v4, v8
+
+    iget v4, v2, Lher/mod/HerCatsOverlay$Particle;->y:F
+
+    sub-float v39, v4, v14
+
+    iget v4, v2, Lher/mod/HerCatsOverlay$Particle;->x:F
+
+    add-float v40, v4, v7
+
+    iget v4, v2, Lher/mod/HerCatsOverlay$Particle;->y:F
+
+    sub-float v41, v4, v9
+
+    iget v4, v2, Lher/mod/HerCatsOverlay$Particle;->x:F
+
+    iget v2, v2, Lher/mod/HerCatsOverlay$Particle;->y:F
+
+    add-float v43, v2, v8
+
+    move-object/from16 v37, v3
+
+    move/from16 v42, v4
+
+    invoke-virtual/range {v37 .. v43}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
+
+    iget-object v2, v15, Lher/mod/HerCatsOverlay$CatStageView;->heartPath:Landroid/graphics/Path;
+
+    iget-object v3, v15, Lher/mod/HerCatsOverlay$CatStageView;->pPaint:Landroid/graphics/Paint;
+
+    invoke-virtual {v1, v2, v3}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+
+    :goto_13
+    add-int/lit8 v0, v0, -0x1
+
+    move/from16 v4, v17
+
+    const v5, 0x3f4ccccd    # 0.8f
+
+    goto/16 :goto_12
+
+    :cond_2d
+    move/from16 v17, v4
+
+    if-eqz v13, :cond_35
+
+    iget-object v0, v15, Lher/mod/HerCatsOverlay$CatStageView;->parts:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2f
+
+    iget-object v0, v15, Lher/mod/HerCatsOverlay$CatStageView;->fishes:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2f
+
+    iget v0, v15, Lher/mod/HerCatsOverlay$CatStageView;->mode:I
+
+    if-ne v0, v12, :cond_2e
+
+    goto :goto_14
+
+    :cond_2e
+    const/4 v11, 0x0
+
+    goto :goto_15
+
+    :cond_2f
+    :goto_14
+    move v11, v12
+
+    :goto_15
+    if-nez v11, :cond_32
+
+    iget-object v0, v15, Lher/mod/HerCatsOverlay$CatStageView;->cats:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :goto_16
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_32
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lher/mod/HerCatsOverlay$CatEntity;
+
+    iget-boolean v2, v1, Lher/mod/HerCatsOverlay$CatEntity;->flying:Z
+
+    if-nez v2, :cond_31
+
+    iget-boolean v2, v1, Lher/mod/HerCatsOverlay$CatEntity;->held:Z
+
+    if-nez v2, :cond_31
+
+    iget v2, v1, Lher/mod/HerCatsOverlay$CatEntity;->hopOffY:F
+
+    const/high16 v3, -0x41000000    # -0.5f
+
+    cmpg-float v2, v2, v3
+
+    if-ltz v2, :cond_31
+
+    iget v2, v1, Lher/mod/HerCatsOverlay$CatEntity;->sayLeft:F
+
+    cmpl-float v2, v2, v17
+
+    if-gtz v2, :cond_31
+
+    iget v1, v1, Lher/mod/HerCatsOverlay$CatEntity;->roamDir:F
+
+    cmpl-float v1, v1, v17
+
+    if-eqz v1, :cond_30
+
+    goto :goto_17
+
+    :cond_30
+    goto :goto_16
+
+    :cond_31
+    :goto_17
+    goto :goto_18
+
+    :cond_32
+    move v12, v11
+
+    :goto_18
+    if-nez v12, :cond_33
+
+    const-wide/16 v0, 0x32
+
+    invoke-virtual {v15, v0, v1}, Lher/mod/HerCatsOverlay$CatStageView;->postInvalidateDelayed(J)V
+
+    goto :goto_19
+
+    :cond_33
+    invoke-virtual {v15}, Lher/mod/HerCatsOverlay$CatStageView;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lher/mod/HerLayoutEditor;->isEcoMode(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_34
+
+    const-wide/16 v0, 0x20
+
+    invoke-virtual {v15, v0, v1}, Lher/mod/HerCatsOverlay$CatStageView;->postInvalidateDelayed(J)V
+
+    goto :goto_19
+
+    :cond_34
+    invoke-virtual {v15}, Lher/mod/HerCatsOverlay$CatStageView;->postInvalidateOnAnimation()V
+
+    :cond_35
+    :goto_19
     return-void
 
-    :cond_1e
-    :goto_f
+    :cond_36
+    move-object v15, v0
+
+    :goto_1a
     return-void
 .end method
 
@@ -2288,7 +3580,7 @@
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_c
+    if-eqz v0, :cond_e
 
     iget-object v0, p0, Lher/mod/HerCatsOverlay$CatStageView;->cats:Ljava/util/List;
 
@@ -2336,7 +3628,11 @@
     :cond_1
     iput-object v0, p0, Lher/mod/HerCatsOverlay$CatStageView;->grabbed:Lher/mod/HerCatsOverlay$CatEntity;
 
+    iput v6, v0, Lher/mod/HerCatsOverlay$CatEntity;->idleSec:F
+
     iput-boolean v1, p0, Lher/mod/HerCatsOverlay$CatStageView;->dragging:Z
+
+    iput-boolean v1, p0, Lher/mod/HerCatsOverlay$CatStageView;->longPressFired:Z
 
     iput v2, p0, Lher/mod/HerCatsOverlay$CatStageView;->lastX:F
 
@@ -2356,6 +3652,12 @@
 
     iput v5, p0, Lher/mod/HerCatsOverlay$CatStageView;->nextHeart:F
 
+    iget-object p1, p0, Lher/mod/HerCatsOverlay$CatStageView;->longPressTask:Ljava/lang/Runnable;
+
+    const-wide/16 v0, 0x208
+
+    invoke-virtual {p0, p1, v0, v1}, Lher/mod/HerCatsOverlay$CatStageView;->postDelayed(Ljava/lang/Runnable;J)Z
+
     return v7
 
     :cond_2
@@ -2366,11 +3668,11 @@
     return v1
 
     :cond_3
-    const/4 v8, 0x2
+    const/high16 v8, 0x3f000000    # 0.5f
 
-    const/high16 v9, 0x3f000000    # 0.5f
+    const/4 v9, 0x2
 
-    if-ne v0, v8, :cond_5
+    if-ne v0, v9, :cond_6
 
     iget v0, p0, Lher/mod/HerCatsOverlay$CatStageView;->downX:F
 
@@ -2380,27 +3682,27 @@
 
     sub-float v5, p1, v5
 
-    iget-wide v10, p0, Lher/mod/HerCatsOverlay$CatStageView;->lastMoveAt:J
+    iget-wide v9, p0, Lher/mod/HerCatsOverlay$CatStageView;->lastMoveAt:J
 
-    sub-long v10, v3, v10
+    sub-long v9, v3, v9
 
-    long-to-float v8, v10
+    long-to-float v9, v9
 
     const/high16 v10, 0x447a0000    # 1000.0f
 
-    div-float/2addr v8, v10
+    div-float/2addr v9, v10
 
     const v10, 0x3c03126f    # 0.008f
 
-    invoke-static {v10, v8}, Ljava/lang/Math;->max(FF)F
+    invoke-static {v10, v9}, Ljava/lang/Math;->max(FF)F
 
-    move-result v8
+    move-result v9
 
     iget v10, p0, Lher/mod/HerCatsOverlay$CatStageView;->lastX:F
 
     sub-float v10, v2, v10
 
-    div-float/2addr v10, v8
+    div-float/2addr v10, v9
 
     iput v10, p0, Lher/mod/HerCatsOverlay$CatStageView;->velX:F
 
@@ -2408,7 +3710,7 @@
 
     sub-float v10, p1, v10
 
-    div-float/2addr v10, v8
+    div-float/2addr v10, v9
 
     iput v10, p0, Lher/mod/HerCatsOverlay$CatStageView;->velY:F
 
@@ -2436,8 +3738,19 @@
 
     cmpl-double v0, v3, v10
 
-    if-lez v0, :cond_4
+    if-lez v0, :cond_5
 
+    iget-object v0, p0, Lher/mod/HerCatsOverlay$CatStageView;->longPressTask:Ljava/lang/Runnable;
+
+    invoke-virtual {p0, v0}, Lher/mod/HerCatsOverlay$CatStageView;->removeCallbacks(Ljava/lang/Runnable;)Z
+
+    iget-boolean v0, p0, Lher/mod/HerCatsOverlay$CatStageView;->locked:Z
+
+    if-eqz v0, :cond_4
+
+    return v7
+
+    :cond_4
     iput-boolean v7, p0, Lher/mod/HerCatsOverlay$CatStageView;->dragging:Z
 
     iget-object v0, p0, Lher/mod/HerCatsOverlay$CatStageView;->grabbed:Lher/mod/HerCatsOverlay$CatEntity;
@@ -2498,7 +3811,7 @@
 
     iget v3, v3, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
 
-    mul-float/2addr v3, v9
+    mul-float/2addr v3, v8
 
     sub-float/2addr v2, v3
 
@@ -2522,7 +3835,7 @@
 
     iget p1, p0, Lher/mod/HerCatsOverlay$CatStageView;->nextHeart:F
 
-    sub-float/2addr p1, v8
+    sub-float/2addr p1, v9
 
     iput p1, p0, Lher/mod/HerCatsOverlay$CatStageView;->nextHeart:F
 
@@ -2530,7 +3843,7 @@
 
     cmpg-float p1, p1, v6
 
-    if-gtz p1, :cond_4
+    if-gtz p1, :cond_5
 
     iget-object p1, p0, Lher/mod/HerCatsOverlay$CatStageView;->grabbed:Lher/mod/HerCatsOverlay$CatEntity;
 
@@ -2556,23 +3869,36 @@
 
     iput p1, p0, Lher/mod/HerCatsOverlay$CatStageView;->nextHeart:F
 
-    :cond_4
+    :cond_5
     return v7
 
-    :cond_5
+    :cond_6
     const/4 p1, 0x3
 
-    if-eq v0, v7, :cond_7
+    if-eq v0, v7, :cond_8
 
-    if-ne v0, p1, :cond_6
+    if-ne v0, p1, :cond_7
 
     goto :goto_0
 
-    :cond_6
+    :cond_7
     return v1
 
-    :cond_7
+    :cond_8
     :goto_0
+    iget-object v0, p0, Lher/mod/HerCatsOverlay$CatStageView;->longPressTask:Ljava/lang/Runnable;
+
+    invoke-virtual {p0, v0}, Lher/mod/HerCatsOverlay$CatStageView;->removeCallbacks(Ljava/lang/Runnable;)Z
+
+    iget-boolean v0, p0, Lher/mod/HerCatsOverlay$CatStageView;->longPressFired:Z
+
+    if-eqz v0, :cond_9
+
+    iput-boolean v1, p0, Lher/mod/HerCatsOverlay$CatStageView;->longPressFired:Z
+
+    return v7
+
+    :cond_9
     iget-object v0, p0, Lher/mod/HerCatsOverlay$CatStageView;->grabbed:Lher/mod/HerCatsOverlay$CatEntity;
 
     const/4 v2, 0x0
@@ -2581,7 +3907,11 @@
 
     iget-boolean v2, p0, Lher/mod/HerCatsOverlay$CatStageView;->dragging:Z
 
-    if-eqz v2, :cond_a
+    if-eqz v2, :cond_c
+
+    iget-boolean v2, p0, Lher/mod/HerCatsOverlay$CatStageView;->locked:Z
+
+    if-nez v2, :cond_c
 
     iput-boolean v1, v0, Lher/mod/HerCatsOverlay$CatEntity;->held:Z
 
@@ -2601,7 +3931,7 @@
 
     iget v3, p0, Lher/mod/HerCatsOverlay$CatStageView;->mode:I
 
-    if-nez v3, :cond_8
+    if-nez v3, :cond_a
 
     const/high16 v3, 0x43be0000    # 380.0f
 
@@ -2611,7 +3941,7 @@
 
     cmpg-float v3, v2, v4
 
-    if-gez v3, :cond_8
+    if-gez v3, :cond_a
 
     invoke-virtual {p0}, Lher/mod/HerCatsOverlay$CatStageView;->getContext()Landroid/content/Context;
 
@@ -2687,7 +4017,7 @@
 
     goto :goto_1
 
-    :cond_8
+    :cond_a
     const/high16 v3, 0x43820000    # 260.0f
 
     iget v4, p0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
@@ -2696,7 +4026,7 @@
 
     cmpl-float v2, v2, v4
 
-    if-lez v2, :cond_9
+    if-lez v2, :cond_b
 
     iput-boolean v7, v0, Lher/mod/HerCatsOverlay$CatEntity;->flying:Z
 
@@ -2746,7 +4076,7 @@
 
     iput v2, v0, Lher/mod/HerCatsOverlay$CatEntity;->vy:F
 
-    :cond_9
+    :cond_b
     :goto_1
     const v2, 0x3f59999a    # 0.85f
 
@@ -2766,9 +4096,15 @@
 
     invoke-direct {p0, v2, v3, p1, v7}, Lher/mod/HerCatsOverlay$CatStageView;->spawnBurst(FFIZ)V
 
+    invoke-virtual {p0}, Lher/mod/HerCatsOverlay$CatStageView;->getContext()Landroid/content/Context;
+
+    move-result-object p1
+
+    invoke-static {p1, v7}, Lher/mod/HerCatsOverlay;->addXp(Landroid/content/Context;I)V
+
     goto/16 :goto_3
 
-    :cond_a
+    :cond_c
     iget-wide v5, p0, Lher/mod/HerCatsOverlay$CatStageView;->lastTapAt:J
 
     sub-long v5, v3, v5
@@ -2777,7 +4113,7 @@
 
     cmp-long p1, v5, v10
 
-    if-gez p1, :cond_b
+    if-gez p1, :cond_d
 
     new-instance p1, Lher/mod/HerCatsOverlay$FishTreat;
 
@@ -2791,7 +4127,7 @@
 
     move-result v5
 
-    sub-float/2addr v5, v9
+    sub-float/2addr v5, v8
 
     const/high16 v6, 0x42200000    # 40.0f
 
@@ -2847,9 +4183,17 @@
 
     iput p1, v0, Lher/mod/HerCatsOverlay$CatEntity;->sayLeft:F
 
+    invoke-virtual {p0}, Lher/mod/HerCatsOverlay$CatStageView;->getContext()Landroid/content/Context;
+
+    move-result-object p1
+
+    const/16 v0, 0x8
+
+    invoke-static {p1, v0}, Lher/mod/HerCatsOverlay;->addXp(Landroid/content/Context;I)V
+
     goto :goto_2
 
-    :cond_b
+    :cond_d
     invoke-static {p0}, Lher/mod/HerMotion;->hapticTick(Landroid/view/View;)V
 
     const/high16 p1, 0x3f800000    # 1.0f
@@ -2906,6 +4250,12 @@
 
     invoke-static {p1}, Lher/mod/HerCatsOverlay;->playMeow(Landroid/content/Context;)V
 
+    invoke-virtual {p0}, Lher/mod/HerCatsOverlay$CatStageView;->getContext()Landroid/content/Context;
+
+    move-result-object p1
+
+    invoke-static {p1, v9}, Lher/mod/HerCatsOverlay;->addXp(Landroid/content/Context;I)V
+
     :goto_2
     iput-wide v3, p0, Lher/mod/HerCatsOverlay$CatStageView;->lastTapAt:J
 
@@ -2914,13 +4264,13 @@
 
     return v7
 
-    :cond_c
+    :cond_e
     :goto_4
     return v1
 .end method
 
 .method reloadConfig()V
-    .locals 3
+    .locals 7
 
     invoke-virtual {p0}, Lher/mod/HerCatsOverlay$CatStageView;->getContext()Landroid/content/Context;
 
@@ -2945,29 +4295,13 @@
 
     invoke-static {v0}, Lher/mod/HerCatsOverlay;->loadSprite(Landroid/content/Context;)Landroid/graphics/Bitmap;
 
-    move-result-object v1
+    move-result-object v2
 
-    iput-object v1, p0, Lher/mod/HerCatsOverlay$CatStageView;->sprite:Landroid/graphics/Bitmap;
+    iput-object v2, p0, Lher/mod/HerCatsOverlay$CatStageView;->sprite:Landroid/graphics/Bitmap;
 
-    iget-object v1, p0, Lher/mod/HerCatsOverlay$CatStageView;->sprite:Landroid/graphics/Bitmap;
+    iget-object v2, p0, Lher/mod/HerCatsOverlay$CatStageView;->sprite:Landroid/graphics/Bitmap;
 
-    if-eqz v1, :cond_1
-
-    iget-object v1, p0, Lher/mod/HerCatsOverlay$CatStageView;->sprite:Landroid/graphics/Bitmap;
-
-    invoke-virtual {v1}, Landroid/graphics/Bitmap;->getHeight()I
-
-    move-result v1
-
-    if-lez v1, :cond_1
-
-    iget-object v1, p0, Lher/mod/HerCatsOverlay$CatStageView;->sprite:Landroid/graphics/Bitmap;
-
-    invoke-virtual {v1}, Landroid/graphics/Bitmap;->getWidth()I
-
-    move-result v1
-
-    int-to-float v1, v1
+    if-eqz v2, :cond_1
 
     iget-object v2, p0, Lher/mod/HerCatsOverlay$CatStageView;->sprite:Landroid/graphics/Bitmap;
 
@@ -2975,59 +4309,141 @@
 
     move-result v2
 
+    if-lez v2, :cond_1
+
+    iget-object v2, p0, Lher/mod/HerCatsOverlay$CatStageView;->sprite:Landroid/graphics/Bitmap;
+
+    invoke-virtual {v2}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v2
+
     int-to-float v2, v2
 
-    div-float/2addr v1, v2
+    iget-object v3, p0, Lher/mod/HerCatsOverlay$CatStageView;->sprite:Landroid/graphics/Bitmap;
 
-    const v2, 0x3ff33333    # 1.9f
+    invoke-virtual {v3}, Landroid/graphics/Bitmap;->getHeight()I
 
-    invoke-static {v2, v1}, Ljava/lang/Math;->min(FF)F
+    move-result v3
 
-    move-result v1
+    int-to-float v3, v3
 
-    const v2, 0x3f19999a    # 0.6f
+    div-float/2addr v2, v3
 
-    invoke-static {v2, v1}, Ljava/lang/Math;->max(FF)F
+    const v3, 0x3ff33333    # 1.9f
 
-    move-result v1
+    invoke-static {v3, v2}, Ljava/lang/Math;->min(FF)F
 
-    iput v1, p0, Lher/mod/HerCatsOverlay$CatStageView;->aspect:F
+    move-result v2
+
+    const v3, 0x3f19999a    # 0.6f
+
+    invoke-static {v3, v2}, Ljava/lang/Math;->max(FF)F
+
+    move-result v2
+
+    iput v2, p0, Lher/mod/HerCatsOverlay$CatStageView;->aspect:F
 
     :cond_1
     invoke-static {v0}, Lher/mod/HerCatsOverlay;->getSize(Landroid/content/Context;)I
 
-    move-result v1
+    move-result v2
 
-    if-nez v1, :cond_2
+    if-nez v2, :cond_2
 
-    const/high16 v1, 0x42600000    # 56.0f
+    const/high16 v2, 0x42600000    # 56.0f
 
     goto :goto_0
 
     :cond_2
-    const/4 v2, 0x2
+    const/4 v3, 0x2
 
-    if-ne v1, v2, :cond_3
+    if-ne v2, v3, :cond_3
 
-    const/high16 v1, 0x42c00000    # 96.0f
+    const/high16 v2, 0x42c00000    # 96.0f
 
     goto :goto_0
 
     :cond_3
-    const/high16 v1, 0x42940000    # 74.0f
+    const/high16 v2, 0x42940000    # 74.0f
 
     :goto_0
-    iget v2, p0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
+    invoke-static {v0}, Lher/mod/HerLayoutEditor;->getCatScalePct(Landroid/content/Context;)I
 
-    mul-float/2addr v1, v2
+    move-result v3
 
-    iput v1, p0, Lher/mod/HerCatsOverlay$CatStageView;->catSizePx:F
+    int-to-float v3, v3
+
+    const/high16 v4, 0x42c80000    # 100.0f
+
+    div-float/2addr v3, v4
+
+    mul-float/2addr v2, v3
+
+    iget v3, p0, Lher/mod/HerCatsOverlay$CatStageView;->d:F
+
+    mul-float/2addr v2, v3
 
     invoke-static {v0}, Lher/mod/HerCatsOverlay;->getMode(Landroid/content/Context;)I
 
-    move-result v1
+    move-result v3
 
-    iput v1, p0, Lher/mod/HerCatsOverlay$CatStageView;->mode:I
+    iget-object v5, p0, Lher/mod/HerCatsOverlay$CatStageView;->cats:Ljava/util/List;
+
+    invoke-interface {v5}, Ljava/util/List;->isEmpty()Z
+
+    move-result v5
+
+    const/4 v6, 0x1
+
+    if-nez v5, :cond_5
+
+    iget v5, p0, Lher/mod/HerCatsOverlay$CatStageView;->mode:I
+
+    if-eq v3, v5, :cond_4
+
+    goto :goto_1
+
+    :cond_4
+    move v5, v1
+
+    goto :goto_2
+
+    :cond_5
+    :goto_1
+    move v5, v6
+
+    :goto_2
+    iput v2, p0, Lher/mod/HerCatsOverlay$CatStageView;->catSizePx:F
+
+    invoke-static {v0}, Lher/mod/HerLayoutEditor;->getCatAlphaPct(Landroid/content/Context;)I
+
+    move-result v2
+
+    int-to-float v2, v2
+
+    div-float/2addr v2, v4
+
+    invoke-virtual {p0, v2}, Lher/mod/HerCatsOverlay$CatStageView;->setAlpha(F)V
+
+    iput v3, p0, Lher/mod/HerCatsOverlay$CatStageView;->mode:I
+
+    invoke-static {v0}, Lher/mod/HerCatsOverlay;->getAccessory(Landroid/content/Context;)I
+
+    move-result v2
+
+    iput v2, p0, Lher/mod/HerCatsOverlay$CatStageView;->acc:I
+
+    invoke-static {v0}, Lher/mod/HerCatsOverlay;->isRoamOn(Landroid/content/Context;)Z
+
+    move-result v2
+
+    iput-boolean v2, p0, Lher/mod/HerCatsOverlay$CatStageView;->roamOn:Z
+
+    invoke-static {v0}, Lher/mod/HerLayoutEditor;->isCatLocked(Landroid/content/Context;)Z
+
+    move-result v2
+
+    iput-boolean v2, p0, Lher/mod/HerCatsOverlay$CatStageView;->locked:Z
 
     invoke-static {v0}, Lher/mod/HerBadgePerks;->hasKittyPerk(Landroid/content/Context;)Z
 
@@ -3035,17 +4451,41 @@
 
     iput-boolean v0, p0, Lher/mod/HerCatsOverlay$CatStageView;->hasPawPerk:Z
 
+    iget-object v0, p0, Lher/mod/HerCatsOverlay$CatStageView;->zPaint:Landroid/graphics/Paint;
+
+    const v2, -0x222f4301
+
+    invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setColor(I)V
+
+    iget-object v0, p0, Lher/mod/HerCatsOverlay$CatStageView;->zPaint:Landroid/graphics/Paint;
+
+    const-string v2, "sans-serif-medium"
+
+    invoke-static {v2, v6}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
+
+    iget-object v0, p0, Lher/mod/HerCatsOverlay$CatStageView;->zPaint:Landroid/graphics/Paint;
+
+    sget-object v2, Landroid/graphics/Paint$Align;->CENTER:Landroid/graphics/Paint$Align;
+
+    invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
+
+    if-eqz v5, :cond_6
+
     invoke-virtual {p0}, Lher/mod/HerCatsOverlay$CatStageView;->getWidth()I
 
     move-result v0
 
-    if-lez v0, :cond_4
+    if-lez v0, :cond_9
 
     invoke-virtual {p0}, Lher/mod/HerCatsOverlay$CatStageView;->getHeight()I
 
     move-result v0
 
-    if-lez v0, :cond_4
+    if-lez v0, :cond_9
 
     invoke-virtual {p0}, Lher/mod/HerCatsOverlay$CatStageView;->getWidth()I
 
@@ -3057,7 +4497,60 @@
 
     invoke-direct {p0, v0, v1}, Lher/mod/HerCatsOverlay$CatStageView;->setupCats(II)V
 
-    :cond_4
+    goto :goto_6
+
+    :cond_6
+    nop
+
+    :goto_3
+    iget-object v0, p0, Lher/mod/HerCatsOverlay$CatStageView;->cats:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    if-ge v1, v0, :cond_9
+
+    iget-object v0, p0, Lher/mod/HerCatsOverlay$CatStageView;->cats:Ljava/util/List;
+
+    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lher/mod/HerCatsOverlay$CatEntity;
+
+    iget v2, p0, Lher/mod/HerCatsOverlay$CatStageView;->mode:I
+
+    if-ne v2, v6, :cond_8
+
+    iget v2, p0, Lher/mod/HerCatsOverlay$CatStageView;->catSizePx:F
+
+    if-nez v1, :cond_7
+
+    const v3, 0x3f6b851f    # 0.92f
+
+    goto :goto_4
+
+    :cond_7
+    const v3, 0x3f47ae14    # 0.78f
+
+    :goto_4
+    mul-float/2addr v2, v3
+
+    goto :goto_5
+
+    :cond_8
+    iget v2, p0, Lher/mod/HerCatsOverlay$CatStageView;->catSizePx:F
+
+    :goto_5
+    iput v2, v0, Lher/mod/HerCatsOverlay$CatEntity;->sizePx:F
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_3
+
+    :cond_9
+    :goto_6
     invoke-virtual {p0}, Lher/mod/HerCatsOverlay$CatStageView;->invalidate()V
 
     return-void

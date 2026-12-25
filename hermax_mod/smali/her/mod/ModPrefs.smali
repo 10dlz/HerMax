@@ -208,7 +208,9 @@
     sput v1, Lher/mod/ModPrefs;->cPaddingMode:I
 
     .line 82
-    sput v1, Lher/mod/ModPrefs;->cBarStyle:I
+    const/4 v0, 0x2
+
+    sput v0, Lher/mod/ModPrefs;->cBarStyle:I
 
     .line 83
     const/4 v0, 0x0
@@ -476,6 +478,48 @@
 
     move-result-object v1
 
+    const-string v3, "v242_site_ui"
+
+    invoke-interface {p0, v3, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v3
+
+    if-nez v3, :cond_site_ui_ok
+
+    invoke-interface {p0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v3
+
+    const-string v4, "pixel"
+
+    invoke-virtual {v4, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_site_ui_mark
+
+    const-string v1, "violet"
+
+    const-string v4, "theme_mode"
+
+    invoke-interface {v3, v4, v1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v3
+
+    :cond_site_ui_mark
+    const-string v4, "v242_site_ui"
+
+    const/4 v2, 0x1
+
+    invoke-interface {v3, v4, v2}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v3
+
+    invoke-interface {v3}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    const/4 v2, 0x0
+
+    :cond_site_ui_ok
     sput-object v1, Lher/mod/ModPrefs;->cThemeMode:Ljava/lang/String;
 
     .line 176
@@ -525,10 +569,50 @@
     .line 180
     const-string v1, "bar_style"
 
-    invoke-interface {p0, v1, v3}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
+    const/4 v4, 0x2
+
+    invoke-interface {p0, v1, v4}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
 
     move-result v1
 
+    const-string v4, "v241_lg_bar"
+
+    invoke-interface {p0, v4, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v4
+
+    if-nez v4, :cond_lg_ok
+
+    invoke-interface {p0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v4
+
+    if-ne v1, v3, :cond_lg_mark
+
+    const/4 v1, 0x2
+
+    const-string v3, "bar_style"
+
+    invoke-interface {v4, v3, v1}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v4
+
+    :cond_lg_mark
+    const-string v3, "v241_lg_bar"
+
+    const/4 v2, 0x1
+
+    invoke-interface {v4, v3, v2}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v4
+
+    invoke-interface {v4}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x1
+
+    :cond_lg_ok
     sput v1, Lher/mod/ModPrefs;->cBarStyle:I
 
     .line 181
@@ -743,7 +827,7 @@
     invoke-static {p0}, Lher/mod/ModPrefs;->ensureHotLoaded(Landroid/content/Context;)V
 
     .line 368
-    const/4 p0, 0x1
+    const/4 p0, 0x2
 
     sget v0, Lher/mod/ModPrefs;->cBarStyle:I
 
@@ -1638,371 +1722,17 @@
 .end method
 
 .method public static palette(Landroid/content/Context;)Lher/mod/ModPrefs$Palette;
-    .locals 27
+    .locals 1
 
-    .line 429
-    invoke-static/range {p0 .. p0}, Lher/mod/ModPrefs;->isDarkMode(Landroid/content/Context;)Z
+    invoke-static {p0}, Lher/mod/HerTheme;->resolve(Landroid/content/Context;)Lher/mod/HerTheme;
 
-    move-result v0
+    move-result-object v0
 
-    .line 430
-    invoke-static/range {p0 .. p0}, Lher/mod/ModPrefs;->getThemeMode(Landroid/content/Context;)Ljava/lang/String;
+    invoke-virtual {v0, p0}, Lher/mod/HerTheme;->toLegacyPalette(Landroid/content/Context;)Lher/mod/ModPrefs$Palette;
 
-    move-result-object v1
+    move-result-object v0
 
-    .line 431
-    sget-object v2, Lher/mod/ModPrefs;->cachedPaletteMode:Ljava/lang/String;
-
-    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-nez v2, :cond_0
-
-    .line 432
-    sput-object v1, Lher/mod/ModPrefs;->cachedPaletteMode:Ljava/lang/String;
-
-    .line 433
-    const/4 v2, 0x0
-
-    sput-object v2, Lher/mod/ModPrefs;->cachedLightPalette:Lher/mod/ModPrefs$Palette;
-
-    .line 434
-    sput-object v2, Lher/mod/ModPrefs;->cachedDarkPalette:Lher/mod/ModPrefs$Palette;
-
-    .line 436
-    :cond_0
-    if-eqz v0, :cond_1
-
-    sget-object v2, Lher/mod/ModPrefs;->cachedDarkPalette:Lher/mod/ModPrefs$Palette;
-
-    goto :goto_0
-
-    :cond_1
-    sget-object v2, Lher/mod/ModPrefs;->cachedLightPalette:Lher/mod/ModPrefs$Palette;
-
-    .line 437
-    :goto_0
-    if-eqz v2, :cond_2
-
-    return-object v2
-
-    .line 440
-    :cond_2
-    const-string v2, "mono"
-
-    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_4
-
-    .line 441
-    if-eqz v0, :cond_3
-
-    new-instance v1, Lher/mod/ModPrefs$Palette;
-
-    const v13, -0xccccc4
-
-    const v14, -0xa0a09
-
-    const/4 v4, 0x1
-
-    const v5, -0xf1f1ef
-
-    const v6, -0xe5e5e1
-
-    const v7, -0xd8d8d2
-
-    const v8, -0x13130f
-
-    const v9, -0xd0d0c8
-
-    const v10, -0xededeb
-
-    const v11, -0x80806
-
-    const v12, -0x616158
-
-    move-object v3, v1
-
-    invoke-direct/range {v3 .. v14}, Lher/mod/ModPrefs$Palette;-><init>(ZIIIIIIIIII)V
-
-    goto :goto_1
-
-    .line 445
-    :cond_3
-    new-instance v1, Lher/mod/ModPrefs$Palette;
-
-    const v25, -0x1c1c16
-
-    const v26, -0xe0e0db
-
-    const/16 v16, 0x0
-
-    const v17, -0xa0a09
-
-    const/16 v18, -0x1
-
-    const v19, -0x191914
-
-    const v20, -0xe2e2de
-
-    const v21, -0x25251d
-
-    const/16 v22, -0x1
-
-    const v23, -0xe9e9e5
-
-    const v24, -0x94948a
-
-    move-object v15, v1
-
-    invoke-direct/range {v15 .. v26}, Lher/mod/ModPrefs$Palette;-><init>(ZIIIIIIIIII)V
-
-    :goto_1
-    goto/16 :goto_5
-
-    .line 449
-    :cond_4
-    const-string v2, "ocean"
-
-    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_6
-
-    .line 450
-    if-eqz v0, :cond_5
-
-    new-instance v1, Lher/mod/ModPrefs$Palette;
-
-    const v13, -0xd7bca4
-
-    const v14, -0x591c01
-
-    const/4 v4, 0x1
-
-    const v5, -0xf1ebe5
-
-    const v6, -0xe8ded4
-
-    const v7, -0xddcfc0
-
-    const v8, -0x802b01
-
-    const v9, -0xddc1aa
-
-    const v10, -0xf6d7c5
-
-    const v11, -0x150901
-
-    const v12, -0x70553e
-
-    move-object v3, v1
-
-    invoke-direct/range {v3 .. v14}, Lher/mod/ModPrefs$Palette;-><init>(ZIIIIIIIIII)V
-
-    goto :goto_2
-
-    .line 454
-    :cond_5
-    new-instance v1, Lher/mod/ModPrefs$Palette;
-
-    const v25, -0x261306
-
-    const v26, -0xe5a77b
-
-    const/16 v16, 0x0
-
-    const v17, -0xf0905
-
-    const/16 v18, -0x1
-
-    const v19, -0x1f130a
-
-    const v20, -0xe19b6b
-
-    const v21, -0x331b09
-
-    const/16 v22, -0x1
-
-    const v23, -0xefdbca
-
-    const v24, -0xa58c77
-
-    move-object v15, v1
-
-    invoke-direct/range {v15 .. v26}, Lher/mod/ModPrefs$Palette;-><init>(ZIIIIIIIIII)V
-
-    :goto_2
-    goto/16 :goto_5
-
-    .line 458
-    :cond_6
-    const-string v2, "lavender"
-
-    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_8
-
-    .line 459
-    if-eqz v0, :cond_7
-
-    new-instance v1, Lher/mod/ModPrefs$Palette;
-
-    const v12, -0xbcc99f
-
-    const v13, -0x121b01
-
-    const/4 v3, 0x1
-
-    const v4, -0xeaede2
-
-    const v5, -0xdee3d2
-
-    const v6, -0xd0d7bf
-
-    const v7, -0x223002
-
-    const v8, -0xc1cca6
-
-    const v9, -0xd8e8b6
-
-    const v10, -0xa0f01
-
-    const v11, -0x4f5b34
-
-    move-object v2, v1
-
-    invoke-direct/range {v2 .. v13}, Lher/mod/ModPrefs$Palette;-><init>(ZIIIIIIIIII)V
-
-    goto :goto_3
-
-    .line 463
-    :cond_7
-    new-instance v1, Lher/mod/ModPrefs$Palette;
-
-    const v24, -0x182205
-
-    const v25, -0xa2bd5f
-
-    const/4 v15, 0x0
-
-    const v16, -0x80b03
-
-    const/16 v17, -0x1
-
-    const v18, -0x151d07
-
-    const v19, -0x8ea94b
-
-    const v20, -0x1f2a07
-
-    const/16 v21, -0x1
-
-    const v22, -0xdbe4c5
-
-    const v23, -0x919d72
-
-    move-object v14, v1
-
-    invoke-direct/range {v14 .. v25}, Lher/mod/ModPrefs$Palette;-><init>(ZIIIIIIIIII)V
-
-    :goto_3
-    goto :goto_5
-
-    .line 468
-    :cond_8
-    if-eqz v0, :cond_9
-
-    new-instance v1, Lher/mod/ModPrefs$Palette;
-
-    const v12, -0xbacc92
-
-    const v13, -0x162201
-
-    const/4 v3, 0x1
-
-    const v4, -0xeef1e7
-
-    const v5, -0xe3e8d5
-
-    const v6, -0xd6dec3
-
-    const v7, -0x2f4301
-
-    const v8, -0xc1d198
-
-    const v9, -0xd5eba7
-
-    const v10, -0x90d01
-
-    const v11, -0x566439
-
-    move-object v2, v1
-
-    invoke-direct/range {v2 .. v13}, Lher/mod/ModPrefs$Palette;-><init>(ZIIIIIIIIII)V
-
-    goto :goto_4
-
-    .line 472
-    :cond_9
-    new-instance v1, Lher/mod/ModPrefs$Palette;
-
-    const v24, -0x192504
-
-    const v25, -0xa7cb64
-
-    const/4 v15, 0x0
-
-    const v16, -0xa0f04
-
-    const/16 v17, -0x1
-
-    const v18, -0x151e06
-
-    const v19, -0x9cc058
-
-    const v20, -0x1e2a06
-
-    const/16 v21, -0x1
-
-    const v22, -0xe0edc8
-
-    const v23, -0x97a579
-
-    move-object v14, v1
-
-    invoke-direct/range {v14 .. v25}, Lher/mod/ModPrefs$Palette;-><init>(ZIIIIIIIIII)V
-
-    :goto_4
-    nop
-
-    .line 477
-    :goto_5
-    move-object/from16 v2, p0
-
-    invoke-static {v2, v1}, Lher/mod/ModStudioExt;->applyCustomAccent(Landroid/content/Context;Lher/mod/ModPrefs$Palette;)Lher/mod/ModPrefs$Palette;
-
-    move-result-object v1
-
-    if-eqz v0, :cond_a
-
-    sput-object v1, Lher/mod/ModPrefs;->cachedDarkPalette:Lher/mod/ModPrefs$Palette;
-
-    goto :goto_6
-
-    .line 478
-    :cond_a
-    sput-object v1, Lher/mod/ModPrefs;->cachedLightPalette:Lher/mod/ModPrefs$Palette;
-
-    .line 479
-    :goto_6
-    return-object v1
+    return-object v0
 .end method
 
 .method public static prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;

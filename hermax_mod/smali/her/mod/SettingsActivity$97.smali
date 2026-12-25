@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lher/mod/SettingsActivity;->showBackupSheet()V
+    value = Lher/mod/SettingsActivity;->renderSystemSection(Ljava/lang/String;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,21 +20,20 @@
 # instance fields
 .field final synthetic this$0:Lher/mod/SettingsActivity;
 
-.field final synthetic val$exported:Ljava/lang/String;
-
 
 # direct methods
-.method constructor <init>(Lher/mod/SettingsActivity;Ljava/lang/String;)V
+.method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010
+        }
+        names = {
+            null
         }
     .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$97;->this$0:Lher/mod/SettingsActivity;
-
-    iput-object p2, p0, Lher/mod/SettingsActivity$97;->val$exported:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,35 +43,37 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 2
+    .locals 3
 
-    :try_start_0
     iget-object p1, p0, Lher/mod/SettingsActivity$97;->this$0:Lher/mod/SettingsActivity;
 
-    const-string v0, "clipboard"
+    invoke-static {p1}, Lher/mod/ModCore;->cleanAppCache(Landroid/content/Context;)J
 
-    invoke-virtual {p1, v0}, Lher/mod/SettingsActivity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+    move-result-wide v0
 
-    move-result-object p1
+    iget-object p1, p0, Lher/mod/SettingsActivity$97;->this$0:Lher/mod/SettingsActivity;
 
-    check-cast p1, Landroid/content/ClipboardManager;
+    sget-object v2, Ljava/util/Locale;->US:Ljava/util/Locale;
 
-    if-eqz p1, :cond_0
+    long-to-float v0, v0
 
-    const-string v0, "HerMaxConfig"
+    const/high16 v1, 0x49800000    # 1048576.0f
 
-    iget-object v1, p0, Lher/mod/SettingsActivity$97;->val$exported:Ljava/lang/String;
+    div-float/2addr v0, v1
 
-    invoke-static {v0, v1}, Landroid/content/ClipData;->newPlainText(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Landroid/content/ClipData;
+    invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
 
     move-result-object v0
 
-    invoke-virtual {p1, v0}, Landroid/content/ClipboardManager;->setPrimaryClip(Landroid/content/ClipData;)V
+    filled-new-array {v0}, [Ljava/lang/Object;
 
-    :cond_0
-    iget-object p1, p0, Lher/mod/SettingsActivity$97;->this$0:Lher/mod/SettingsActivity;
+    move-result-object v0
 
-    const-string v0, "\u041a\u043e\u043d\u0444\u0438\u0433 \u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d"
+    const-string v1, "\u041e\u0441\u0432\u043e\u0431\u043e\u0436\u0434\u0435\u043d\u043e %.1f \u041c\u0411"
+
+    invoke-static {v2, v1, v0}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
 
     const/4 v1, 0x0
 
@@ -81,16 +82,10 @@
     move-result-object p1
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    goto :goto_0
+    iget-object p1, p0, Lher/mod/SettingsActivity$97;->this$0:Lher/mod/SettingsActivity;
 
-    :catchall_0
-    move-exception p1
-
-    :goto_0
-    nop
+    invoke-static {p1, v1}, Lher/mod/SettingsActivity;->-$$Nest$mrenderStageImmediate(Lher/mod/SettingsActivity;Z)V
 
     return-void
 .end method

@@ -3,7 +3,7 @@
 .source "SettingsActivity.java"
 
 # interfaces
-.implements Lher/mod/SettingsActivity$OnPickIntListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -20,21 +20,20 @@
 # instance fields
 .field final synthetic this$0:Lher/mod/SettingsActivity;
 
-.field final synthetic val$modes:[Ljava/lang/String;
-
 
 # direct methods
-.method constructor <init>(Lher/mod/SettingsActivity;[Ljava/lang/String;)V
+.method constructor <init>(Lher/mod/SettingsActivity;)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010
+        }
+        names = {
+            null
         }
     .end annotation
 
     iput-object p1, p0, Lher/mod/SettingsActivity$48;->this$0:Lher/mod/SettingsActivity;
-
-    iput-object p2, p0, Lher/mod/SettingsActivity$48;->val$modes:[Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -43,28 +42,20 @@
 
 
 # virtual methods
-.method public onPick(I)V
+.method public onClick(Landroid/view/View;)V
     .locals 2
 
-    iget-object v0, p0, Lher/mod/SettingsActivity$48;->this$0:Lher/mod/SettingsActivity;
-
-    iget-object v1, p0, Lher/mod/SettingsActivity$48;->val$modes:[Ljava/lang/String;
-
-    aget-object p1, v1, p1
-
-    const-string v1, "theme_polarity"
-
-    invoke-static {v0, v1, p1}, Lher/mod/ModPrefs;->putStr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
-
-    invoke-static {}, Lher/mod/ModTheme;->invalidateThemeCache()V
-
     iget-object p1, p0, Lher/mod/SettingsActivity$48;->this$0:Lher/mod/SettingsActivity;
 
-    invoke-static {p1}, Lher/mod/ModTheme;->notifyAppThemeRefresh(Landroid/content/Context;)V
+    new-instance v0, Lher/mod/SettingsActivity$48$1;
 
-    iget-object p1, p0, Lher/mod/SettingsActivity$48;->this$0:Lher/mod/SettingsActivity;
+    invoke-direct {v0, p0}, Lher/mod/SettingsActivity$48$1;-><init>(Lher/mod/SettingsActivity$48;)V
 
-    invoke-static {p1}, Lher/mod/SettingsActivity;->-$$Nest$mrestyleKeepingScroll(Lher/mod/SettingsActivity;)V
+    new-instance v1, Lher/mod/SettingsActivity$48$2;
+
+    invoke-direct {v1, p0}, Lher/mod/SettingsActivity$48$2;-><init>(Lher/mod/SettingsActivity$48;)V
+
+    invoke-static {p1, v0, v1}, Lher/mod/HerWallpaper;->showWallpaperSheet(Landroid/app/Activity;Ljava/lang/Runnable;Ljava/lang/Runnable;)V
 
     return-void
 .end method

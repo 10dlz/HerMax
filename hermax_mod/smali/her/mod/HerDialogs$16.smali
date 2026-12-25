@@ -44,7 +44,7 @@
 
     iget-object p1, p0, Lher/mod/HerDialogs$16;->val$act:Landroid/app/Activity;
 
-    const-string v0, "https://t.me/HerDlz10"
+    const-string v0, "https://t.me/HerMaxs"
 
     invoke-static {p1, v0}, Lher/mod/ModUpdater;->openUrl(Landroid/content/Context;Ljava/lang/String;)V
 

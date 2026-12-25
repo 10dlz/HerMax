@@ -350,7 +350,7 @@
 
 # virtual methods
 .method protected onDraw(Landroid/graphics/Canvas;)V
-    .locals 24
+    .locals 25
 
     move-object/from16 v0, p0
 
@@ -362,9 +362,9 @@
 
     move-result v2
 
-    if-lez v1, :cond_e
+    if-lez v1, :cond_f
 
-    if-lez v2, :cond_e
+    if-lez v2, :cond_f
 
     invoke-virtual {v0}, Lher/mod/HerSceneFX$SnowView;->getContext()Landroid/content/Context;
 
@@ -376,7 +376,7 @@
 
     if-nez v3, :cond_0
 
-    goto/16 :goto_9
+    goto/16 :goto_a
 
     :cond_0
     iget-boolean v3, v0, Lher/mod/HerSceneFX$SnowView;->initialized:Z
@@ -454,453 +454,487 @@
     const v6, 0xffffff
 
     :goto_1
-    iget-boolean v7, v0, Lher/mod/HerSceneFX$SnowView;->running:Z
-
-    const/4 v8, 0x1
-
-    if-eqz v7, :cond_4
-
     invoke-virtual {v0}, Lher/mod/HerSceneFX$SnowView;->getContext()Landroid/content/Context;
 
     move-result-object v7
 
-    invoke-static {v7}, Lher/mod/ModPrefs;->reduceAnim(Landroid/content/Context;)Z
+    invoke-static {v7}, Lher/mod/HerLayoutEditor;->getSnowAlphaPct(Landroid/content/Context;)I
 
     move-result v7
 
-    if-nez v7, :cond_4
+    int-to-float v7, v7
+
+    const/high16 v8, 0x42c80000    # 100.0f
+
+    div-float/2addr v7, v8
+
+    iget-boolean v8, v0, Lher/mod/HerSceneFX$SnowView;->running:Z
+
+    const/4 v9, 0x1
+
+    if-eqz v8, :cond_4
+
+    invoke-virtual {v0}, Lher/mod/HerSceneFX$SnowView;->getContext()Landroid/content/Context;
+
+    move-result-object v8
+
+    invoke-static {v8}, Lher/mod/ModPrefs;->reduceAnim(Landroid/content/Context;)Z
+
+    move-result v8
+
+    if-nez v8, :cond_4
 
     invoke-virtual {v0}, Lher/mod/HerSceneFX$SnowView;->isAttachedToWindow()Z
 
-    move-result v7
+    move-result v8
 
-    if-eqz v7, :cond_4
+    if-eqz v8, :cond_4
 
-    move v7, v8
+    move v8, v9
 
     goto :goto_2
 
     :cond_4
-    move v7, v4
+    move v8, v4
 
     :goto_2
-    move v9, v4
+    move v10, v4
 
     :goto_3
-    iget v10, v0, Lher/mod/HerSceneFX$SnowView;->count:I
+    iget v11, v0, Lher/mod/HerSceneFX$SnowView;->count:I
 
-    if-ge v9, v10, :cond_c
+    if-ge v10, v11, :cond_c
 
-    if-eqz v7, :cond_7
+    if-eqz v8, :cond_7
 
-    iget-object v10, v0, Lher/mod/HerSceneFX$SnowView;->fy:[F
+    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->fy:[F
 
-    aget v11, v10, v9
+    aget v12, v11, v10
 
-    iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->fvy:[F
+    iget-object v13, v0, Lher/mod/HerSceneFX$SnowView;->fvy:[F
 
-    aget v12, v12, v9
+    aget v13, v13, v10
 
-    iget v13, v0, Lher/mod/HerSceneFX$SnowView;->speedMult:F
+    iget v14, v0, Lher/mod/HerSceneFX$SnowView;->speedMult:F
 
-    mul-float/2addr v12, v13
+    mul-float/2addr v13, v14
 
-    mul-float/2addr v12, v3
-
-    add-float/2addr v11, v12
-
-    aput v11, v10, v9
-
-    iget-object v10, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
-
-    aget v11, v10, v9
-
-    iget v12, v0, Lher/mod/HerSceneFX$SnowView;->clock:F
-
-    const v13, 0x3f933333    # 1.15f
-
-    mul-float/2addr v12, v13
-
-    iget-object v13, v0, Lher/mod/HerSceneFX$SnowView;->fphase:[F
-
-    aget v13, v13, v9
+    mul-float/2addr v13, v3
 
     add-float/2addr v12, v13
 
-    float-to-double v12, v12
+    aput v12, v11, v10
 
-    invoke-static {v12, v13}, Ljava/lang/Math;->sin(D)D
+    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
 
-    move-result-wide v12
+    aget v12, v11, v10
 
-    double-to-float v12, v12
+    iget v13, v0, Lher/mod/HerSceneFX$SnowView;->clock:F
 
-    iget-object v13, v0, Lher/mod/HerSceneFX$SnowView;->fsway:[F
+    const v14, 0x3f933333    # 1.15f
 
-    aget v13, v13, v9
+    mul-float/2addr v13, v14
+
+    iget-object v14, v0, Lher/mod/HerSceneFX$SnowView;->fphase:[F
+
+    aget v14, v14, v10
+
+    add-float/2addr v13, v14
+
+    float-to-double v13, v13
+
+    invoke-static {v13, v14}, Ljava/lang/Math;->sin(D)D
+
+    move-result-wide v13
+
+    double-to-float v13, v13
+
+    iget-object v14, v0, Lher/mod/HerSceneFX$SnowView;->fsway:[F
+
+    aget v14, v14, v10
+
+    mul-float/2addr v13, v14
+
+    const v14, 0x3ee66666    # 0.45f
+
+    mul-float/2addr v13, v14
+
+    mul-float/2addr v13, v3
+
+    add-float/2addr v12, v13
+
+    aput v12, v11, v10
+
+    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->fy:[F
+
+    aget v11, v11, v10
+
+    int-to-float v12, v2
+
+    const/high16 v13, 0x41a00000    # 20.0f
+
+    add-float/2addr v12, v13
+
+    cmpl-float v11, v11, v12
+
+    if-lez v11, :cond_5
+
+    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->fy:[F
+
+    iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->rng:Ljava/util/Random;
+
+    invoke-virtual {v12}, Ljava/util/Random;->nextFloat()F
+
+    move-result v12
+
+    const/high16 v13, 0x41f00000    # 30.0f
 
     mul-float/2addr v12, v13
 
-    const v13, 0x3ee66666    # 0.45f
+    const/high16 v13, -0x3ea00000    # -14.0f
+
+    sub-float/2addr v13, v12
+
+    aput v13, v11, v10
+
+    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
+
+    iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->rng:Ljava/util/Random;
+
+    invoke-virtual {v12}, Ljava/util/Random;->nextFloat()F
+
+    move-result v12
+
+    int-to-float v13, v1
 
     mul-float/2addr v12, v13
 
-    mul-float/2addr v12, v3
+    aput v12, v11, v10
 
-    add-float/2addr v11, v12
+    :cond_5
+    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
 
-    aput v11, v10, v9
+    aget v11, v11, v10
 
-    iget-object v10, v0, Lher/mod/HerSceneFX$SnowView;->fy:[F
+    const/high16 v12, -0x3e800000    # -16.0f
 
-    aget v10, v10, v9
+    cmpg-float v11, v11, v12
 
-    int-to-float v11, v2
+    if-gez v11, :cond_6
 
-    const/high16 v12, 0x41a00000    # 20.0f
-
-    add-float/2addr v11, v12
-
-    cmpl-float v10, v10, v11
-
-    if-lez v10, :cond_5
-
-    iget-object v10, v0, Lher/mod/HerSceneFX$SnowView;->fy:[F
-
-    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->rng:Ljava/util/Random;
-
-    invoke-virtual {v11}, Ljava/util/Random;->nextFloat()F
-
-    move-result v11
-
-    const/high16 v12, 0x41f00000    # 30.0f
-
-    mul-float/2addr v11, v12
-
-    const/high16 v12, -0x3ea00000    # -14.0f
-
-    sub-float/2addr v12, v11
-
-    aput v12, v10, v9
-
-    iget-object v10, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
-
-    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->rng:Ljava/util/Random;
-
-    invoke-virtual {v11}, Ljava/util/Random;->nextFloat()F
-
-    move-result v11
+    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
 
     int-to-float v12, v1
 
-    mul-float/2addr v11, v12
+    const/high16 v13, 0x41400000    # 12.0f
 
-    aput v11, v10, v9
+    add-float/2addr v12, v13
 
-    :cond_5
-    iget-object v10, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
-
-    aget v10, v10, v9
-
-    const/high16 v11, -0x3e800000    # -16.0f
-
-    cmpg-float v10, v10, v11
-
-    if-gez v10, :cond_6
-
-    iget-object v10, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
-
-    int-to-float v11, v1
-
-    const/high16 v12, 0x41400000    # 12.0f
-
-    add-float/2addr v11, v12
-
-    aput v11, v10, v9
+    aput v12, v11, v10
 
     goto :goto_4
 
     :cond_6
-    iget-object v10, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
+    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
 
-    aget v10, v10, v9
+    aget v11, v11, v10
 
-    int-to-float v11, v1
+    int-to-float v12, v1
 
-    const/high16 v12, 0x41800000    # 16.0f
+    const/high16 v13, 0x41800000    # 16.0f
 
-    add-float/2addr v11, v12
+    add-float/2addr v12, v13
 
-    cmpl-float v10, v10, v11
+    cmpl-float v11, v11, v12
 
-    if-lez v10, :cond_7
+    if-lez v11, :cond_7
 
-    iget-object v10, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
+    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
 
-    const/high16 v11, -0x3ec00000    # -12.0f
+    const/high16 v12, -0x3ec00000    # -12.0f
 
-    aput v11, v10, v9
+    aput v12, v11, v10
 
     :cond_7
     :goto_4
-    iget-object v10, v0, Lher/mod/HerSceneFX$SnowView;->falpha:[F
+    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->falpha:[F
 
-    aget v10, v10, v9
+    aget v11, v11, v10
 
     if-nez v5, :cond_8
 
-    const/high16 v11, 0x43430000    # 195.0f
+    const/high16 v12, 0x43430000    # 195.0f
 
     goto :goto_5
 
     :cond_8
-    const/high16 v11, 0x43660000    # 230.0f
+    const/high16 v12, 0x43660000    # 230.0f
 
     :goto_5
-    mul-float/2addr v10, v11
-
-    invoke-static {v10}, Ljava/lang/Math;->round(F)I
-
-    move-result v10
-
-    const/16 v11, 0x1e
-
-    invoke-static {v11, v10}, Ljava/lang/Math;->max(II)I
-
-    move-result v10
-
-    const/16 v11, 0xff
-
-    invoke-static {v11, v10}, Ljava/lang/Math;->min(II)I
-
-    move-result v10
-
-    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->fr:[F
-
-    aget v11, v11, v9
-
-    iget v12, v0, Lher/mod/HerSceneFX$SnowView;->sizeMult:F
-
     mul-float/2addr v11, v12
 
-    iget v12, v0, Lher/mod/HerSceneFX$SnowView;->styleMode:I
+    mul-float/2addr v11, v7
 
-    if-eq v12, v8, :cond_a
+    invoke-static {v11}, Ljava/lang/Math;->round(F)I
 
-    iget v12, v0, Lher/mod/HerSceneFX$SnowView;->styleMode:I
+    move-result v11
 
-    const/4 v13, 0x2
+    const/16 v12, 0xc
 
-    if-ne v12, v13, :cond_9
+    invoke-static {v12, v11}, Ljava/lang/Math;->max(II)I
 
-    iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->fcrystal:[Z
+    move-result v11
 
-    aget-boolean v12, v12, v9
+    const/16 v12, 0xff
 
-    if-eqz v12, :cond_9
+    invoke-static {v12, v11}, Ljava/lang/Math;->min(II)I
+
+    move-result v11
+
+    iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->fr:[F
+
+    aget v12, v12, v10
+
+    iget v13, v0, Lher/mod/HerSceneFX$SnowView;->sizeMult:F
+
+    mul-float/2addr v12, v13
+
+    iget v13, v0, Lher/mod/HerSceneFX$SnowView;->styleMode:I
+
+    if-eq v13, v9, :cond_a
+
+    iget v13, v0, Lher/mod/HerSceneFX$SnowView;->styleMode:I
+
+    const/4 v14, 0x2
+
+    if-ne v13, v14, :cond_9
+
+    iget-object v13, v0, Lher/mod/HerSceneFX$SnowView;->fcrystal:[Z
+
+    aget-boolean v13, v13, v10
+
+    if-eqz v13, :cond_9
 
     goto :goto_6
 
     :cond_9
-    move v12, v4
+    move v13, v4
 
     goto :goto_7
 
     :cond_a
     :goto_6
-    move v12, v8
+    move v13, v9
 
     :goto_7
-    if-eqz v12, :cond_b
+    if-eqz v13, :cond_b
 
-    iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->linePaint:Landroid/graphics/Paint;
+    iget-object v13, v0, Lher/mod/HerSceneFX$SnowView;->linePaint:Landroid/graphics/Paint;
 
-    shl-int/lit8 v10, v10, 0x18
+    shl-int/lit8 v11, v11, 0x18
 
-    or-int/2addr v10, v6
+    or-int/2addr v11, v6
 
-    invoke-virtual {v12, v10}, Landroid/graphics/Paint;->setColor(I)V
+    invoke-virtual {v13, v11}, Landroid/graphics/Paint;->setColor(I)V
 
-    iget-object v10, v0, Lher/mod/HerSceneFX$SnowView;->linePaint:Landroid/graphics/Paint;
+    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->linePaint:Landroid/graphics/Paint;
 
-    const v12, 0x3eae147b    # 0.34f
+    const v13, 0x3eae147b    # 0.34f
+
+    mul-float/2addr v13, v12
+
+    const v14, 0x3f99999a    # 1.2f
+
+    invoke-static {v14, v13}, Ljava/lang/Math;->max(FF)F
+
+    move-result v13
+
+    invoke-virtual {v11, v13}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+
+    const v11, 0x3fd33333    # 1.65f
 
     mul-float/2addr v12, v11
 
-    const v13, 0x3f99999a    # 1.2f
+    const v11, 0x3f350481    # 0.7071f
 
-    invoke-static {v13, v12}, Ljava/lang/Math;->max(FF)F
+    mul-float/2addr v11, v12
 
-    move-result v12
+    iget-object v13, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
 
-    invoke-virtual {v10, v12}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+    aget v13, v13, v10
 
-    const v10, 0x3fd33333    # 1.65f
+    sub-float v15, v13, v12
 
-    mul-float/2addr v11, v10
+    iget-object v13, v0, Lher/mod/HerSceneFX$SnowView;->fy:[F
 
-    const v10, 0x3f350481    # 0.7071f
+    aget v16, v13, v10
 
-    mul-float/2addr v10, v11
+    iget-object v13, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
 
-    iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
+    aget v13, v13, v10
 
-    aget v12, v12, v9
+    add-float v17, v13, v12
 
-    sub-float v14, v12, v11
+    iget-object v13, v0, Lher/mod/HerSceneFX$SnowView;->fy:[F
 
-    iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->fy:[F
+    aget v18, v13, v10
 
-    aget v15, v12, v9
+    iget-object v13, v0, Lher/mod/HerSceneFX$SnowView;->linePaint:Landroid/graphics/Paint;
 
-    iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
+    move-object/from16 v14, p1
 
-    aget v12, v12, v9
+    move-object/from16 v19, v13
 
-    add-float v16, v12, v11
+    invoke-virtual/range {v14 .. v19}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->fy:[F
+    iget-object v13, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
 
-    aget v17, v12, v9
+    aget v20, v13, v10
+
+    iget-object v13, v0, Lher/mod/HerSceneFX$SnowView;->fy:[F
+
+    aget v13, v13, v10
+
+    sub-float v21, v13, v12
+
+    iget-object v13, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
+
+    aget v22, v13, v10
+
+    iget-object v13, v0, Lher/mod/HerSceneFX$SnowView;->fy:[F
+
+    aget v13, v13, v10
+
+    add-float v23, v13, v12
 
     iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->linePaint:Landroid/graphics/Paint;
 
-    move-object/from16 v13, p1
+    move-object/from16 v19, p1
 
-    move-object/from16 v18, v12
+    move-object/from16 v24, v12
 
-    invoke-virtual/range {v13 .. v18}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
+    invoke-virtual/range {v19 .. v24}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
     iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
 
-    aget v19, v12, v9
-
-    iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->fy:[F
-
-    aget v12, v12, v9
+    aget v12, v12, v10
 
     sub-float v20, v12, v11
 
-    iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
-
-    aget v21, v12, v9
-
     iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->fy:[F
 
-    aget v12, v12, v9
+    aget v12, v12, v10
+
+    sub-float v21, v12, v11
+
+    iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
+
+    aget v12, v12, v10
 
     add-float v22, v12, v11
 
+    iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->fy:[F
+
+    aget v12, v12, v10
+
+    add-float v23, v12, v11
+
+    iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->linePaint:Landroid/graphics/Paint;
+
+    move-object/from16 v24, v12
+
+    invoke-virtual/range {v19 .. v24}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
+
+    iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
+
+    aget v12, v12, v10
+
+    sub-float v20, v12, v11
+
+    iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->fy:[F
+
+    aget v12, v12, v10
+
+    add-float v21, v12, v11
+
+    iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
+
+    aget v12, v12, v10
+
+    add-float v22, v12, v11
+
+    iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->fy:[F
+
+    aget v12, v12, v10
+
+    sub-float v23, v12, v11
+
     iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->linePaint:Landroid/graphics/Paint;
 
-    move-object/from16 v18, p1
+    move-object/from16 v24, v11
 
-    move-object/from16 v23, v11
+    invoke-virtual/range {v19 .. v24}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    invoke-virtual/range {v18 .. v23}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
-
-    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
-
-    aget v11, v11, v9
-
-    sub-float v19, v11, v10
-
-    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->fy:[F
-
-    aget v11, v11, v9
-
-    sub-float v20, v11, v10
-
-    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
-
-    aget v11, v11, v9
-
-    add-float v21, v11, v10
-
-    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->fy:[F
-
-    aget v11, v11, v9
-
-    add-float v22, v11, v10
-
-    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->linePaint:Landroid/graphics/Paint;
-
-    move-object/from16 v23, v11
-
-    invoke-virtual/range {v18 .. v23}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
-
-    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
-
-    aget v11, v11, v9
-
-    sub-float v19, v11, v10
-
-    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->fy:[F
-
-    aget v11, v11, v9
-
-    add-float v20, v11, v10
-
-    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
-
-    aget v11, v11, v9
-
-    add-float v21, v11, v10
-
-    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->fy:[F
-
-    aget v11, v11, v9
-
-    sub-float v22, v11, v10
-
-    iget-object v10, v0, Lher/mod/HerSceneFX$SnowView;->linePaint:Landroid/graphics/Paint;
-
-    move-object/from16 v23, v10
-
-    invoke-virtual/range {v18 .. v23}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
-
-    move-object/from16 v14, p1
+    move-object/from16 v15, p1
 
     goto :goto_8
 
     :cond_b
-    iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->paint:Landroid/graphics/Paint;
-
-    shl-int/lit8 v10, v10, 0x18
-
-    or-int/2addr v10, v6
-
-    invoke-virtual {v12, v10}, Landroid/graphics/Paint;->setColor(I)V
-
-    iget-object v10, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
-
-    aget v10, v10, v9
-
-    iget-object v12, v0, Lher/mod/HerSceneFX$SnowView;->fy:[F
-
-    aget v12, v12, v9
-
     iget-object v13, v0, Lher/mod/HerSceneFX$SnowView;->paint:Landroid/graphics/Paint;
 
-    move-object/from16 v14, p1
+    shl-int/lit8 v11, v11, 0x18
 
-    invoke-virtual {v14, v10, v12, v11, v13}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+    or-int/2addr v11, v6
+
+    invoke-virtual {v13, v11}, Landroid/graphics/Paint;->setColor(I)V
+
+    iget-object v11, v0, Lher/mod/HerSceneFX$SnowView;->fx:[F
+
+    aget v11, v11, v10
+
+    iget-object v13, v0, Lher/mod/HerSceneFX$SnowView;->fy:[F
+
+    aget v13, v13, v10
+
+    iget-object v14, v0, Lher/mod/HerSceneFX$SnowView;->paint:Landroid/graphics/Paint;
+
+    move-object/from16 v15, p1
+
+    invoke-virtual {v15, v11, v13, v12, v14}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
     :goto_8
-    add-int/lit8 v9, v9, 0x1
+    add-int/lit8 v10, v10, 0x1
 
     goto/16 :goto_3
 
     :cond_c
-    if-eqz v7, :cond_d
+    if-eqz v8, :cond_e
 
-    invoke-virtual {v0}, Lher/mod/HerSceneFX$SnowView;->postInvalidateOnAnimation()V
+    invoke-virtual {v0}, Lher/mod/HerSceneFX$SnowView;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lher/mod/HerLayoutEditor;->isEcoMode(Landroid/content/Context;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_d
+
+    const-wide/16 v1, 0x20
+
+    invoke-virtual {v0, v1, v2}, Lher/mod/HerSceneFX$SnowView;->postInvalidateDelayed(J)V
+
+    goto :goto_9
 
     :cond_d
-    return-void
+    invoke-virtual {v0}, Lher/mod/HerSceneFX$SnowView;->postInvalidateOnAnimation()V
 
     :cond_e
     :goto_9
+    return-void
+
+    :cond_f
+    :goto_a
     return-void
 .end method
 

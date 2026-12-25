@@ -3,7 +3,7 @@
 .source "HerWallpaper.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Lher/mod/HerSwitch$OnCheckedChangeListener;
 
 
 # annotations
@@ -18,13 +18,13 @@
 
 
 # instance fields
-.field final synthetic val$dlg:Landroid/app/Dialog;
+.field final synthetic val$act:Landroid/app/Activity;
 
-.field final synthetic val$onPickImage:Ljava/lang/Runnable;
+.field final synthetic val$mini:Lher/mod/HerWallpaper$WallpaperView;
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Dialog;Ljava/lang/Runnable;)V
+.method constructor <init>(Landroid/app/Activity;Lher/mod/HerWallpaper$WallpaperView;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -32,9 +32,9 @@
         }
     .end annotation
 
-    iput-object p1, p0, Lher/mod/HerWallpaper$10;->val$dlg:Landroid/app/Dialog;
+    iput-object p1, p0, Lher/mod/HerWallpaper$10;->val$act:Landroid/app/Activity;
 
-    iput-object p2, p0, Lher/mod/HerWallpaper$10;->val$onPickImage:Ljava/lang/Runnable;
+    iput-object p2, p0, Lher/mod/HerWallpaper$10;->val$mini:Lher/mod/HerWallpaper$WallpaperView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -43,21 +43,20 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .locals 0
+.method public onCheckedChanged(Lher/mod/HerSwitch;Z)V
+    .locals 1
 
-    iget-object p1, p0, Lher/mod/HerWallpaper$10;->val$dlg:Landroid/app/Dialog;
+    iget-object p1, p0, Lher/mod/HerWallpaper$10;->val$act:Landroid/app/Activity;
 
-    invoke-virtual {p1}, Landroid/app/Dialog;->dismiss()V
+    const-string v0, "her_wp_parallax"
 
-    iget-object p1, p0, Lher/mod/HerWallpaper$10;->val$onPickImage:Ljava/lang/Runnable;
+    invoke-static {p1, v0, p2}, Lher/mod/ModPrefs;->putBool(Landroid/content/Context;Ljava/lang/String;Z)V
 
-    if-eqz p1, :cond_0
+    iget-object p1, p0, Lher/mod/HerWallpaper$10;->val$mini:Lher/mod/HerWallpaper$WallpaperView;
 
-    iget-object p1, p0, Lher/mod/HerWallpaper$10;->val$onPickImage:Ljava/lang/Runnable;
+    invoke-virtual {p1}, Lher/mod/HerWallpaper$WallpaperView;->reloadConfig()V
 
-    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
+    invoke-static {}, Lher/mod/HerWallpaper;->refreshActiveViews()V
 
-    :cond_0
     return-void
 .end method
