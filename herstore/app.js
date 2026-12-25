@@ -4094,4 +4094,22 @@
   syncHerTokManifest();
   syncHerTubeManifest();
   syncHerLauncherManifest();
+
+  // Lightweight live presence ping for HerStore online counter
+  (function initLivePing() {
+    const ping = () => {
+      if (document.hidden) return;
+      try {
+        fetch("https://api.herstore.fun/api/ping", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ source: "web", page: (window.location.pathname + window.location.hash).slice(0, 60) }),
+          keepalive: true,
+        }).catch(() => {});
+      } catch (_) {}
+    };
+    ping();
+    setInterval(ping, 40000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) ping(); });
+  })();
 })();
