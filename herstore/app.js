@@ -962,7 +962,7 @@
   }
 
   function applyTheme(seed, mode, persist) {
-    const safeSeed = THEME_COLORS[seed] ? seed : "violet";
+    const safeSeed = THEME_COLORS[seed] ? seed : "mono";
     const safeMode = mode === "dark" ? "dark" : "light";
     html.setAttribute("data-seed", safeSeed);
     html.setAttribute("data-mode", safeMode);
@@ -1001,10 +1001,10 @@
   }
 
   function initTheme() {
-    let savedSeed = "violet";
+    let savedSeed = "mono";
     let savedMode = systemMode();
     try {
-      savedSeed = localStorage.getItem("herstore_seed") || "violet";
+      savedSeed = localStorage.getItem("herstore_seed") || "mono";
       savedMode = localStorage.getItem("herstore_mode") || systemMode();
       if (localStorage.getItem("herstore_compact") === "1") document.body.classList.add("compact-cards");
     } catch (_) {}

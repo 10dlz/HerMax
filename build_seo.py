@@ -12,7 +12,7 @@ INDEX_PATH = HERSTORE / "index.html"
 SITEMAP_PATH = HERSTORE / "sitemap.xml"
 BASE_URL = "https://herstore.fun"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "46"
+ASSET_VER = "47"
 
 SEO_META = {
     "hermax": {
@@ -230,7 +230,7 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
     )
 
     return f"""<!DOCTYPE html>
-<html lang="ru" data-seed="violet" data-mode="light">
+<html lang="ru" data-seed="mono" data-mode="light" data-surface="md3">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -270,9 +270,10 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
         var seed = localStorage.getItem("herstore_seed");
         var mode = localStorage.getItem("herstore_mode");
         var surf = localStorage.getItem("herstore_surface");
-        if (surf !== "glass" && surf !== "md3") surf = "glass";
+        if (!seed) seed = "mono";
+        if (surf !== "glass" && surf !== "md3") surf = "md3";
         if (!mode && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) mode = "dark";
-        if (seed) d.setAttribute("data-seed", seed);
+        d.setAttribute("data-seed", seed);
         if (mode) d.setAttribute("data-mode", mode);
         d.setAttribute("data-surface", surf);
       }} catch (e) {{}}
@@ -331,8 +332,8 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
       </nav>
       <div class="bar-actions">
         <div id="surfaceSwitch" class="surface-switch" role="group" aria-label="Стиль оформления: Liquid Glass или Material You">
-          <button type="button" class="surface-opt is-active" data-surface-opt="glass" aria-pressed="true" title="Liquid Glass"><span class="ss-full">Liquid Glass</span><span class="ss-short">Glass</span></button>
-          <button type="button" class="surface-opt" data-surface-opt="md3" aria-pressed="false" title="Material You"><span class="ss-full">Material You</span><span class="ss-short">MD3</span></button>
+          <button type="button" class="surface-opt" data-surface-opt="glass" aria-pressed="false" title="Liquid Glass"><span class="ss-full">Liquid Glass</span><span class="ss-short">Glass</span></button>
+          <button type="button" class="surface-opt is-active" data-surface-opt="md3" aria-pressed="true" title="Material You"><span class="ss-full">Material You</span><span class="ss-short">MD3</span></button>
         </div>
         <button id="modeBtn" class="icon-btn" type="button" aria-label="Переключить тему">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2" /></svg>

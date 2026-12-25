@@ -14,7 +14,7 @@
       var v = localStorage.getItem(KEY);
       if (v === "glass" || v === "md3") return v;
     } catch (_) {}
-    return "glass";
+    return "md3";
   }
 
   function writeSurface(val) {
