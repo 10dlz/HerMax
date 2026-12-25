@@ -10,29 +10,29 @@
       "name": "HerMax",
       "base": "MAX 26.34.1",
       "baseVersion": "26.34.1",
-      "version": "2.7.0",
+      "version": "2.7.1",
       "packageName": "ru.oneme.app",
       "minAndroid": "Android 8.0+",
       "sizeMb": "75.5 МБ",
-      "publishedAt": "2026-12-21",
+      "publishedAt": "2026-12-25",
       "available": true,
       "statusType": "available",
-      "statusLabel": "v2.7.0 · Скачать",
+      "statusLabel": "v2.7.1 · Скачать",
       "icon": "assets/icons/icon_hermax.svg",
-      "apkUrl": "https://herstore.fun/download/HerMax.apk?v=270r2",
-      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax.apk",
+      "apkUrl": "https://herstore.fun/download/HerMax.apk?v=271",
+      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.1/HerMax.apk",
       "repoUrl": "https://github.com/10dlz/HerMax",
       "telegramUrl": "https://t.me/HerMaxs",
       "telegramLabel": "@HerMaxs",
-      "sha256": "7ddbb27a7646a71db8752a44e5abe28a8ce5ae175247e2868edea64c81b72c00",
+      "sha256": "ccfae209dc27f409521e9c78d779662314e9d7d0c551192c4fa00854abbc65d4",
       "variants": [
         {
           "label": "64-bit (arm64-v8a) · 39.0 МБ",
-          "apkUrl": "https://herstore.fun/download/HerMax-arm64-v8a.apk?v=270r2"
+          "apkUrl": "https://herstore.fun/download/HerMax-arm64-v8a.apk?v=271"
         },
         {
           "label": "32-bit (armeabi-v7a) · 38.0 МБ",
-          "apkUrl": "https://herstore.fun/download/HerMax-armeabi-v7a.apk?v=270r2"
+          "apkUrl": "https://herstore.fun/download/HerMax-armeabi-v7a.apk?v=271"
         }
       ],
       "shortDesc": "Мод MAX 26.34.1: обои чатов и интерактивная гирлянда, снег/угольки/иней, Котики Her 2.0, 7 форм аватарок и лоадер M3 Expressive, 8 иконок, островок музыки, редактор раскладки и Анти-удаление Pro.",
@@ -79,6 +79,15 @@
         }
       ],
       "changelog": [
+        {
+          "tag": "v2.7.1",
+          "date": "2026-12-25",
+          "items": [
+            "100% без VPN в РФ: активация кодов значков и синхронизация облачных значков переведены на московский сервер api.herstore.fun с автоматическим резервом",
+            "OTA-обновления, каталог дополнений и ссылки внутри приложения переведены на herstore.fun и быстрое московское зеркало загрузок",
+            "Устанавливается поверх HerMax 2.7.0 без потери данных (официальный MAX перед первой установкой нужно удалить)"
+          ]
+        },
         {
           "tag": "v2.7.0",
           "date": "2026-12-21",

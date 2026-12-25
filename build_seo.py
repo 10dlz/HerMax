@@ -12,14 +12,14 @@ INDEX_PATH = HERSTORE / "index.html"
 SITEMAP_PATH = HERSTORE / "sitemap.xml"
 BASE_URL = "https://herstore.fun"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "49"
+ASSET_VER = "51"
 
 SEO_META = {
     "hermax": {
-        "title": "Скачать HerMax 2.7.0 APK — мод MAX 26.34.1 | HerStore",
-        "h1": "HerMax 2.7.0 — скачать APK",
-        "meta_desc": "Скачать HerMax 2.7.0 APK (MAX 26.34.1): обои чатов, интерактивная гирлянда, снег, Котики Her 2.0, 7 форм аватарок M3 Expressive, 8 иконок, островок музыки и Анти-удаление Pro. SHA-256 и зеркала без VPN.",
-        "keywords": "HerMax, скачать HerMax, HerMax 2.7.0, HerMax 2.7, HerMax APK, мод MAX, MAX 26.34.1 мод, HerMax Studio, ru.oneme.app, ХерМакс, ХерСтор, dlz10",
+        "title": "Скачать HerMax 2.7.1 APK — мод MAX 26.34.1 без VPN | HerStore",
+        "h1": "HerMax 2.7.1 — скачать APK",
+        "meta_desc": "Скачать HerMax 2.7.1 APK (MAX 26.34.1): активация кодов, облачные значки и обновления без VPN в РФ через московский сервер, обои чатов, гирлянда, Котики Her 2.0, M3 Expressive и Анти-удаление Pro.",
+        "keywords": "HerMax, скачать HerMax, HerMax 2.7.1, HerMax 2.7, HerMax APK, мод MAX, MAX 26.34.1 мод, HerMax Studio, ru.oneme.app, ХерМакс, ХерСтор, dlzher",
         "category_schema": "CommunicationApplication",
         "lead": "Мод клиента MAX (база 26.34.1): обои чатов, интерактивная гирлянда, снег и угольки, Котики Her 2.0, 7 форм аватарок и лоадер M3 Expressive, 8 иконок, островок музыки и Анти-удаление Pro.",
         "faq": [

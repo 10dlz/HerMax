@@ -187,24 +187,24 @@
       name: "HerMax",
       base: "MAX 26.34.1",
       baseVersion: "26.34.1",
-      version: "2.7.0",
+      version: "2.7.1",
       packageName: "ru.oneme.app",
       minAndroid: "Android 8.0+",
       sizeMb: "75.5 МБ",
-      publishedAt: "2026-12-21",
+      publishedAt: "2026-12-25",
       available: true,
       statusType: "available",
-      statusLabel: "v2.7.0 · Скачать",
+      statusLabel: "v2.7.1 · Скачать",
       icon: "assets/icons/icon_hermax.svg",
-      apkUrl: "https://herstore.fun/download/HerMax.apk?v=270r2",
-      mirrorUrl: "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax.apk",
+      apkUrl: "https://herstore.fun/download/HerMax.apk?v=271",
+      mirrorUrl: "https://github.com/10dlz/HerMax/releases/download/v2.7.1/HerMax.apk",
       repoUrl: "https://github.com/10dlz/HerMax",
       telegramUrl: "https://t.me/HerMaxs",
       telegramLabel: "@HerMaxs",
-      sha256: "7ddbb27a7646a71db8752a44e5abe28a8ce5ae175247e2868edea64c81b72c00",
+      sha256: "ccfae209dc27f409521e9c78d779662314e9d7d0c551192c4fa00854abbc65d4",
       variants: [
-        { label: "64-bit (arm64-v8a) · 39.0 МБ", apkUrl: "https://herstore.fun/download/HerMax-arm64-v8a.apk?v=270r2" },
-        { label: "32-bit (armeabi-v7a) · 38.0 МБ", apkUrl: "https://herstore.fun/download/HerMax-armeabi-v7a.apk?v=270r2" }
+        { label: "64-bit (arm64-v8a) · 39.0 МБ", apkUrl: "https://herstore.fun/download/HerMax-arm64-v8a.apk?v=271" },
+        { label: "32-bit (armeabi-v7a) · 38.0 МБ", apkUrl: "https://herstore.fun/download/HerMax-armeabi-v7a.apk?v=271" }
       ],
       shortDesc: "Мод MAX 26.34.1: M3 Expressive и Bubble Studio, раскрытие аватарки как в Telegram, музыка во всех профилях, удалённые сообщения в чате, сейф по биометрии и виджет огоньков.",
       tags: ["MAX 26.34.1", "64+32 bit", "75.5 МБ", "ru.oneme.app"],
@@ -221,6 +221,15 @@
         { src: "assets/screens/mockup_welcome_banner_1080x1920.png?v=251", title: "Огоньки 1-на-1 и фильтры" }
       ],
       changelog: [
+        {
+          tag: "v2.7.1",
+          date: "2026-12-25",
+          items: [
+            "100% без VPN в РФ: активация кодов значков и синхронизация облачных значков переведены на московский сервер api.herstore.fun с автоматическим резервом",
+            "OTA-обновления, каталог дополнений и ссылки внутри приложения переведены на herstore.fun и быстрое московское зеркало загрузок",
+            "Устанавливается поверх HerMax 2.7.0 без потери данных (официальный MAX перед первой установкой нужно удалить)"
+          ]
+        },
         {
           tag: "v2.7.0",
           date: "2026-12-14",
@@ -2921,18 +2930,30 @@
         const about = doc.about_ru || doc.about || "Выдан разработчиком @dlzher";
         const allowChats = doc.allow_chats !== 0;
         const deepUrl = targetMeta.scheme(c);
+        const directRedeemHtml = (targetApp === "hermax" && left > 0) ? `
+          <form id="appRedeemDirectForm" style="width:100%;display:flex;flex-direction:column;gap:8px;padding-top:10px;border-top:1px solid var(--md-outline-variant);">
+            <div style="font-size:13px;font-weight:600;color:var(--md-on-surface);">Активировать прямо на сайте (работает в РФ без VPN)</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <input id="appPeerIdInput" class="m3-input" type="text" inputmode="text" placeholder="${allowChats ? "Ваш MAX ID профиля или -ID чата" : "Ваш MAX ID профиля (цифры)"}" style="flex:1;min-width:190px;font-family:'JetBrains Mono',monospace;min-height:42px;resize:none;" />
+              <button type="submit" id="appRedeemDirectBtn" class="m3-btn m3-btn-filled">Активировать на сайте</button>
+            </div>
+            <div class="info-text" style="margin:0;font-size:12px;">MAX ID можно скопировать в <strong>HerMax Studio → Профиль → Активация кода</strong> (поле под кнопкой «Мой профиль»).</div>
+            <div id="appRedeemStatus" style="font-size:13px;"></div>
+          </form>
+        ` : "";
         resEl.innerHTML = `
           <div class="sha-box" style="margin:0;flex-direction:column;align-items:flex-start;gap:10px;">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               ${badgePills}
               <span class="badge-pill">${escapeHtml(title)}</span>
-              <span class="badge-pill">${left > 0 ? `Осталось ${left} из ${max}` : `Исчерпан (${used}/${max})`}</span>
+              <span class="badge-pill" id="appCodeRemainingPill">${left > 0 ? `Осталось ${left} из ${max}` : `Исчерпан (${used}/${max})`}</span>
               ${targetApp !== "hertok" ? `<span class="badge-pill">${allowChats ? "Профиль / Группа / Канал" : "Только профиль"}</span>` : ""}
             </div>
             <div class="info-text" style="margin:0;">${escapeHtml(about)}</div>
+            ${directRedeemHtml}
             <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;">
-              ${left > 0 ? `<a class="m3-btn m3-btn-filled" href="${escapeHtml(deepUrl)}">Открыть и активировать в ${targetMeta.name}</a>` : ""}
-              <button type="button" class="m3-btn m3-btn-tonal" id="appCopyCodeBtn">Скопировать код (${escapeHtml(c)})</button>
+              ${left > 0 ? `<a class="m3-btn m3-btn-tonal" href="${escapeHtml(deepUrl)}">Открыть в ${targetMeta.name}</a>` : ""}
+              <button type="button" class="m3-btn m3-btn-outlined" id="appCopyCodeBtn">Скопировать код (${escapeHtml(c)})</button>
             </div>
             <div class="info-text" style="margin:0;font-size:12px;">В приложении: <strong>${escapeHtml(targetMeta.hint)}</strong></div>
           </div>
@@ -2941,6 +2962,66 @@
           await copyText(c);
           showSnackbar("Код скопирован: " + c);
         });
+        const directForm = document.getElementById("appRedeemDirectForm");
+        if (directForm) {
+          directForm.addEventListener("submit", async (ev) => {
+            ev.preventDefault();
+            const peerEl = document.getElementById("appPeerIdInput");
+            const btnEl = document.getElementById("appRedeemDirectBtn");
+            const stEl = document.getElementById("appRedeemStatus");
+            const rawPeer = String(peerEl ? peerEl.value : "").trim().replace(/\s+/g, "");
+            const peerNum = Number(rawPeer);
+            if (!rawPeer || !/^-?\d+$/.test(rawPeer) || !Number.isSafeInteger(peerNum) || peerNum === 0) {
+              if (stEl) stEl.innerHTML = `<span style="color:var(--md-error,#b3261e);font-weight:600;">Введите корректный числовой MAX ID (например 663097158).</span>`;
+              return;
+            }
+            if (!allowChats && peerNum < 0) {
+              if (stEl) stEl.innerHTML = `<span style="color:var(--md-error,#b3261e);font-weight:600;">Этот код можно активировать только на личный профиль.</span>`;
+              return;
+            }
+            if (btnEl) { btnEl.disabled = true; btnEl.textContent = "Активируем…"; }
+            if (stEl) stEl.innerHTML = `<span class="info-text">Связываемся с сервером активации…</span>`;
+            const endpoints = /\.pages\.dev$/i.test(window.location.hostname || "")
+              ? ["/api/redeem", "https://api.herstore.fun/api/redeem"]
+              : ["https://api.herstore.fun/api/redeem", "https://herstore.pages.dev/api/redeem"];
+            let payload = null;
+            for (const ep of endpoints) {
+              try {
+                const resp = await fetchWithTimeout(ep, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ code: c, peerId: peerNum, kind: peerNum < 0 ? "chat" : "user" }),
+                });
+                const data = await resp.json().catch(() => null);
+                if (data && typeof data.ok === "boolean") {
+                  payload = data;
+                  break;
+                }
+              } catch (_) {}
+            }
+            if (btnEl) { btnEl.disabled = false; btnEl.textContent = "Активировать на сайте"; }
+            if (!payload) {
+              if (stEl) stEl.innerHTML = `<span style="color:var(--md-error,#b3261e);font-weight:600;">Не удалось связаться с сервером активации. Попробуйте ещё раз.</span>`;
+              return;
+            }
+            if (payload.ok) {
+              const label = escapeHtml(payload.title_ru || title);
+              const note = payload.already
+                ? `Значок «${label}» уже был активирован для ID ${peerNum}.`
+                : `Значок «${label}» активирован для ID ${peerNum}! Откройте HerMax → Значки → «Обновить профили» (или перезапустите приложение).`;
+              if (stEl) stEl.innerHTML = `<span style="color:#2e7d32;font-weight:600;">${note}</span>`;
+              showSnackbar(payload.already ? "Код уже активирован" : "Значок активирован!");
+              if (!payload.already) {
+                const pill = document.getElementById("appCodeRemainingPill");
+                const nextLeft = Math.max(0, left - 1);
+                if (pill) pill.textContent = nextLeft > 0 ? `Осталось ${nextLeft} из ${max}` : `Исчерпан (${max}/${max})`;
+              }
+            } else {
+              const errMsg = escapeHtml(payload.error || payload.message || "Не удалось активировать код.");
+              if (stEl) stEl.innerHTML = `<span style="color:var(--md-error,#b3261e);font-weight:600;">${errMsg}</span>`;
+            }
+          });
+        }
       } catch (_) {
         resEl.innerHTML = `<div class="sha-box" style="margin:0;"><div class="info-text" style="margin:0;">Ошибка сети при проверке кода.</div></div>`;
       }

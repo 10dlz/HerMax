@@ -1,21 +1,21 @@
 {
-  "modVersionCode": 270,
-  "modVersionName": "2.7.0",
-  "version": "2.7.0",
+  "modVersionCode": 271,
+  "modVersionName": "2.7.1",
+  "version": "2.7.1",
   "baseVersion": "26.34.1",
-  "publishedAt": "2026-12-21",
+  "publishedAt": "2026-12-25",
   "sizeMb": "75.5 МБ",
   "force": false,
   "minSupportedCode": 240,
-  "title": "HerMax 2.7.0",
-  "subtitle": "Обои чатов, интерактивная гирлянда, снег и угольки, Котики Her 2.0, 7 форм аватарок и лоадер M3 Expressive, 8 иконок, островок музыки и редактор раскладки",
-  "url": "https://herstore.fun/download/HerMax.apk?v=270r2",
-  "apkUrl": "https://herstore.fun/download/HerMax.apk?v=270r2",
-  "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax.apk",
+  "title": "HerMax 2.7.1",
+  "subtitle": "Работа в РФ без VPN: активация кодов, облачные значки и обновления через московский сервер api.herstore.fun",
+  "url": "https://herstore.fun/download/HerMax.apk?v=271",
+  "apkUrl": "https://herstore.fun/download/HerMax.apk?v=271",
+  "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.1/HerMax.apk",
   "pageUrl": "https://herstore.fun/#app=hermax",
   "repoUrl": "https://github.com/10dlz/HerMax",
   "telegramUrl": "https://t.me/HerMaxs",
-  "sha256": "7ddbb27a7646a71db8752a44e5abe28a8ce5ae175247e2868edea64c81b72c00",
+  "sha256": "ccfae209dc27f409521e9c78d779662314e9d7d0c551192c4fa00854abbc65d4",
   "variants": [
     {
       "id": "universal",
@@ -23,10 +23,10 @@
       "abi": "arm64-v8a, armeabi-v7a, x86, x86_64",
       "fileName": "HerMax.apk",
       "sizeMb": "75.5 МБ",
-      "sizeBytes": 79172879,
-      "apkUrl": "https://herstore.fun/download/HerMax.apk?v=270r2",
-      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax.apk",
-      "sha256": "7ddbb27a7646a71db8752a44e5abe28a8ce5ae175247e2868edea64c81b72c00"
+      "sizeBytes": 79176975,
+      "apkUrl": "https://herstore.fun/download/HerMax.apk?v=271",
+      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.1/HerMax.apk",
+      "sha256": "ccfae209dc27f409521e9c78d779662314e9d7d0c551192c4fa00854abbc65d4"
     },
     {
       "id": "arm64-v8a",
@@ -35,9 +35,9 @@
       "fileName": "HerMax-arm64-v8a.apk",
       "sizeMb": "39.0 МБ",
       "sizeBytes": 40904206,
-      "apkUrl": "https://herstore.fun/download/HerMax-arm64-v8a.apk?v=270r2",
-      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax-arm64-v8a.apk",
-      "sha256": "372e34a595043a28f244419dc6ce1188b46f97e8b7dd79834fd06b82d2c011b6"
+      "apkUrl": "https://herstore.fun/download/HerMax-arm64-v8a.apk?v=271",
+      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.1/HerMax-arm64-v8a.apk",
+      "sha256": "2186c900c5b8bac1b6785c6ec774b5e6b4d0cdabe487296f966ac2aa82755427"
     },
     {
       "id": "armeabi-v7a",
@@ -45,18 +45,15 @@
       "abi": "armeabi-v7a",
       "fileName": "HerMax-armeabi-v7a.apk",
       "sizeMb": "38.0 МБ",
-      "sizeBytes": 39855664,
-      "apkUrl": "https://herstore.fun/download/HerMax-armeabi-v7a.apk?v=270r2",
-      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax-armeabi-v7a.apk",
-      "sha256": "013829f811664ddfec1f29b481baab13454f8ec0a2f26b994f81da06b6cbc0a9"
+      "sizeBytes": 39859760,
+      "apkUrl": "https://herstore.fun/download/HerMax-armeabi-v7a.apk?v=271",
+      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.1/HerMax-armeabi-v7a.apk",
+      "sha256": "195d31bdc43265fd1da2e412995b5509d48ac30b4a79bdedb65a5a33e2773076"
     }
   ],
   "changelog": [
-    "Обои чатов: готовые пресеты (включая «Камин»), свои фото из галереи, параллакс, узор, затемнение и размытие",
-    "Интерактивная гирлянда (4 стиля: Эдисон / Роса / Сканди / Лаванда): наклон телефона, реакция на музыку, тап с искрами и волной, свайп по проводу, удержание для смены стиля и ультратонкий режим внутри чатов",
-    "Принудительный снег (кристаллы за редкий значок), цветная подсветка чатов под фильтрами, морозный иней по углам и тёплые угольки",
-    "Котики Her 2.0 (9 оригинальных спрайтов Her, прогулки, сон zZz, XP/уровни Lv.1–99, 6 аксессуаров, рыбка и меню)",
-    "Material 3 Expressive: 7 форм аватарок с рамками по контуру, морфинг-лоадер, 8 адаптивных иконок приложения, островок «Сейчас играет», шрифты 60–120%, 5 наборов (HMX2:), редактор раскладки и оформление экрана входа",
-    "Исправления: бар фильтров больше не перекрывает чаты, подсветка не заливает чипы и текст, убраны лишние кольца на «Избранном»/группах, исправлена смена обоев, наложения в настройках и своя музыка в профиле"
+    "100% без VPN в РФ: активация кодов значков и синхронизация облачных значков переведены на наш сервер в Москве (api.herstore.fun) с автоматическим резервом",
+    "Обновления OTA, каталог дополнений и ссылки HerStore внутри приложения переведены на herstore.fun и московское зеркало загрузок",
+    "Обновлены контакты и ссылки на @dlzher / @HerMaxs; устанавливается поверх HerMax 2.7.0 без потери данных"
   ]
 }
