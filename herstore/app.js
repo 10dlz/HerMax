@@ -2828,21 +2828,8 @@
     async function lookupCodeForApp(candidateApp, codeStr) {
       let hadNetworkError = false;
       try {
-        const resp = await fetchWithTimeout(`https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/${candidateApp}/codes/${encodeURIComponent(codeStr)}.json`, { cache: "no-store" });
-        if (resp.ok) {
-          const doc = await resp.json();
-          if (doc && (doc.cid || doc.m || doc.presets || doc.preset)) {
-            return { candidateApp, doc, claims: null, networkError: false };
-          }
-          return { candidateApp, doc: null, claims: null, networkError: false };
-        }
-        hadNetworkError = true;
-      } catch (_) {
-        hadNetworkError = true;
-      }
-      try {
-        if (IS_MIRROR_HOST) throw new Error("mirror");
-        const pResp = await fetchWithTimeout(`/api/hergram-badges?action=code&app=${encodeURIComponent(candidateApp)}&code=${encodeURIComponent(codeStr)}`, { cache: "no-store" });
+        const badgeApiBase = /\.pages\.dev$/i.test(window.location.hostname || "") ? "" : "https://api.herstore.fun";
+        const pResp = await fetchWithTimeout(`${badgeApiBase}/api/hergram-badges?action=code&app=${encodeURIComponent(candidateApp)}&code=${encodeURIComponent(codeStr)}`, { cache: "no-store" });
         if (pResp.ok) {
           const payload = await pResp.json();
           if (payload && payload.ok) {
@@ -2851,6 +2838,19 @@
             }
             return { candidateApp, doc: null, claims: null, networkError: false };
           }
+        }
+        hadNetworkError = true;
+      } catch (_) {
+        hadNetworkError = true;
+      }
+      try {
+        const resp = await fetchWithTimeout(`https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/${candidateApp}/codes/${encodeURIComponent(codeStr)}.json`, { cache: "no-store" });
+        if (resp.ok) {
+          const doc = await resp.json();
+          if (doc && (doc.cid || doc.m || doc.presets || doc.preset)) {
+            return { candidateApp, doc, claims: null, networkError: false };
+          }
+          return { candidateApp, doc: null, claims: null, networkError: false };
         }
         hadNetworkError = true;
       } catch (_) {
@@ -3332,15 +3332,14 @@
 
   async function syncHerGramManifest() {
     let data = null;
-    if (!IS_MIRROR_HOST) {
-      try {
-        const pRes = await fetchWithTimeout("/api/hergram-badges?action=version", { cache: "no-store" });
-        if (pRes.ok) {
-          const wrap = await pRes.json();
-          if (wrap && wrap.ok && wrap.version) data = wrap.version;
-        }
-      } catch (_) {}
-    }
+    try {
+      const badgeApiBase = /\.pages\.dev$/i.test(window.location.hostname || "") ? "" : "https://api.herstore.fun";
+      const pRes = await fetchWithTimeout(`${badgeApiBase}/api/hergram-badges?action=version`, { cache: "no-store" });
+      if (pRes.ok) {
+        const wrap = await pRes.json();
+        if (wrap && wrap.ok && wrap.version) data = wrap.version;
+      }
+    } catch (_) {}
     if (!data) {
       try {
         const res = await fetchWithTimeout("https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/hergram/version.json", { cache: "no-store" });
@@ -3532,11 +3531,13 @@
     const token = fbUser ? await fbUser.getIdToken() : null;
     const headers = token ? { Authorization: "Bearer " + token } : {};
     if (body) headers["Content-Type"] = "application/json";
-    const res = await fetchWithTimeout(`/api/store${query}`, {
+    const isPages = /\.pages\.dev$/i.test(window.location.hostname || "");
+    const storeUrl = (isPages ? "" : "https://api.herstore.fun") + `/api/store${query}`;
+    const res = await fetchWithTimeout(storeUrl, {
       method: body ? "POST" : "GET",
       headers,
       body: body ? JSON.stringify(body) : undefined,
-      credentials: "same-origin",
+      credentials: isPages ? "same-origin" : "include",
       cache: "no-store"
     });
     const data = await res.json();
@@ -3672,14 +3673,15 @@
             <div class="hs-field is-full">
               <div class="hs-apk-helper">
                 <div class="hs-apk-helper-copy">
-                  <strong>Автопроверка локального APK и ссылок</strong>
-                  <span>Выберите свой .apk — HerStore проверит заголовок ZIP/PK и сам посчитает SHA-256. Файл никуда не отправляется, а заливать сам APK лучше в GitHub Releases (бесплатно и быстро).</span>
+                  <strong>Загрузка APK на сервер HerStore или автопроверка</strong>
+                  <span>Выберите .apk — можно посчитать SHA-256 локально или сразу загрузить на сервер HerStore (до 500 МБ, 1 APK на IP, прямая ссылка без VPN).</span>
                 </div>
                 <div class="hs-apk-helper-actions">
                   <label class="m3-btn m3-btn-tonal hs-file-btn">
                     <input type="file" id="modLocalApkFile" accept=".apk,application/vnd.android.package-archive" hidden />
                     <span>Выбрать .apk</span>
                   </label>
+                  <button type="button" class="m3-btn m3-btn-filled" id="modUploadApkBtn" disabled>Загрузить APK на сервер</button>
                   <a class="m3-btn m3-btn-outlined" href="https://www.virustotal.com/gui/home/upload" target="_blank" rel="noopener noreferrer">VirusTotal ↗</a>
                 </div>
                 <div id="modLocalApkStatus" class="hs-local-apk-status"></div>
@@ -3760,6 +3762,8 @@
     const verifyBox = wrap.querySelector("#modVerifyBox");
     const localApkInput = wrap.querySelector("#modLocalApkFile");
     const localApkStatus = wrap.querySelector("#modLocalApkStatus");
+    const uploadApkBtn = wrap.querySelector("#modUploadApkBtn");
+    let selectedLocalApk = null;
 
     function renderVerifyReport(report) {
       if (!verifyBox || !report || !report.checks) return;
@@ -3802,12 +3806,64 @@
         const sizeEl = wrap.querySelector("#modSizeInput");
         if (shaEl) shaEl.value = hex;
         if (sizeEl && !sizeEl.value.trim()) sizeEl.value = `${(file.size / (1024 * 1024)).toFixed(1)} МБ`;
+        selectedLocalApk = file;
+        if (uploadApkBtn) uploadApkBtn.disabled = file.size > 500 * 1024 * 1024;
         localApkStatus.classList.add("is-ok");
-        localApkStatus.textContent = `✓ ${file.name} · ${(file.size / (1024 * 1024)).toFixed(1)} МБ · ZIP/PK · SHA-256 подставлен`;
+        localApkStatus.textContent = file.size > 500 * 1024 * 1024
+          ? `✓ ${file.name} · ${(file.size / (1024 * 1024)).toFixed(1)} МБ · SHA-256 подставлен (файл > 500 МБ — используйте GitHub Releases)`
+          : `✓ ${file.name} · ${(file.size / (1024 * 1024)).toFixed(1)} МБ · ZIP/PK · SHA-256 подставлен — можно загрузить на сервер`;
       } catch (_) {
+        selectedLocalApk = null;
+        if (uploadApkBtn) uploadApkBtn.disabled = true;
         localApkStatus.classList.add("is-fail");
         localApkStatus.textContent = "Не удалось прочитать файл в браузере.";
       }
+    });
+
+    uploadApkBtn?.addEventListener("click", () => {
+      if (!selectedLocalApk || !localApkStatus) return;
+      if (selectedLocalApk.size > 500 * 1024 * 1024) {
+        localApkStatus.className = "hs-local-apk-status is-fail";
+        localApkStatus.textContent = "Файл превышает лимит 500 МБ.";
+        return;
+      }
+      uploadApkBtn.disabled = true;
+      localApkStatus.className = "hs-local-apk-status";
+      localApkStatus.textContent = "Загружаю APK на сервер HerStore: 0%…";
+      const xhr = new XMLHttpRequest();
+      xhr.open("POST", "https://api.herstore.fun/api/upload", true);
+      xhr.withCredentials = true;
+      xhr.setRequestHeader("X-HerStore-Filename", selectedLocalApk.name);
+      xhr.upload.onprogress = (ev) => {
+        if (ev.lengthComputable) {
+          const pct = Math.min(99, Math.round((ev.loaded / ev.total) * 100));
+          localApkStatus.textContent = `Загружаю APK на сервер HerStore: ${pct}%…`;
+        }
+      };
+      xhr.onerror = () => {
+        uploadApkBtn.disabled = false;
+        localApkStatus.className = "hs-local-apk-status is-fail";
+        localApkStatus.textContent = "Ошибка сети при загрузке APK на сервер.";
+      };
+      xhr.onload = () => {
+        uploadApkBtn.disabled = false;
+        let data = null;
+        try { data = JSON.parse(xhr.responseText || "{}"); } catch (_) {}
+        if (xhr.status >= 200 && xhr.status < 300 && data && data.ok && data.url) {
+          const apkEl = wrap.querySelector("#modApkInput");
+          const shaEl = wrap.querySelector("#modShaInput");
+          const sizeEl = wrap.querySelector("#modSizeInput");
+          if (apkEl) apkEl.value = data.url;
+          if (shaEl && data.sha256) shaEl.value = data.sha256;
+          if (sizeEl && data.sizeMb) sizeEl.value = data.sizeMb;
+          localApkStatus.className = "hs-local-apk-status is-ok";
+          localApkStatus.textContent = `✓ Загружено на сервер (${data.sizeMb}) — прямая ссылка подставлена!`;
+        } else {
+          localApkStatus.className = "hs-local-apk-status is-fail";
+          localApkStatus.textContent = (data && data.message) || `Ошибка загрузки (HTTP ${xhr.status}).`;
+        }
+      };
+      xhr.send(selectedLocalApk);
     });
 
     verifyBtn?.addEventListener("click", async () => {
@@ -3900,13 +3956,15 @@
     communityLoading = true;
     try {
       let data = null;
-      let res = await fetchWithTimeout("/api/store?catalog=1", { cache: "no-store" }).catch(() => null);
-      if (res && res.ok && (res.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
-        data = await res.json();
-      } else if (!/\.pages\.dev$/i.test(window.location.hostname || "")) {
-        res = await fetchWithTimeout("https://herstore.pages.dev/api/store?catalog=1", { cache: "no-store" }).catch(() => null);
+      const isPages = /\.pages\.dev$/i.test(window.location.hostname || "");
+      const urls = isPages
+        ? ["/api/store?catalog=1", "https://api.herstore.fun/api/store?catalog=1"]
+        : ["https://api.herstore.fun/api/store?catalog=1", "https://herstore.pages.dev/api/store?catalog=1"];
+      for (const u of urls) {
+        const res = await fetchWithTimeout(u, { cache: "no-store" }).catch(() => null);
         if (res && res.ok && (res.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
-          data = await res.json();
+          const parsed = await res.json();
+          if (parsed && parsed.ok) { data = parsed; break; }
         }
       }
       if (!data || !data.ok) return;

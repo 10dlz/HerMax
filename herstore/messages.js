@@ -28,6 +28,7 @@
     active=null;
     document.documentElement.classList.remove('messages-open');
   }
+  const VPS_API='https://api.herstore.fun';
   async function request(body,query='',signal,endpoint='messages') {
     const token=context&&await context.getToken();
     const headers=token?{Authorization:'Bearer '+token}:{};
@@ -36,12 +37,20 @@
     const reqSig=timedSignal(signal,15000);
     try {
       const apiPath='/api/'+endpoint+query;
-      const opts={method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined,credentials:'same-origin',cache:'no-store',signal:reqSig.signal};
-      response=await fetch(apiPath,opts);
-      let ct=(response.headers.get('content-type')||'').toLowerCase();
-      if(!ct.includes('application/json') && !/\.pages\.dev$/i.test(location.hostname||'')) {
-        response=await fetch('https://herstore.pages.dev'+apiPath,{...opts,credentials:'include'});
-        ct=(response.headers.get('content-type')||'').toLowerCase();
+      const isPages=/\.pages\.dev$/i.test(location.hostname||'');
+      const primaryUrl=isPages?apiPath:(VPS_API+apiPath);
+      const opts={method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined,credentials:isPages?'same-origin':'include',cache:'no-store',signal:reqSig.signal};
+      try {
+        response=await fetch(primaryUrl,opts);
+      } catch(_) {
+        response=null;
+      }
+      let ct=(response?.headers?.get('content-type')||'').toLowerCase();
+      if(!response || !ct.includes('application/json')) {
+        if(!isPages) {
+          response=await fetch('https://herstore.pages.dev'+apiPath,{...opts,credentials:'include'});
+          ct=(response.headers.get('content-type')||'').toLowerCase();
+        }
       }
       if(!ct.includes('application/json')) {
         throw new Error('Сервер API временно недоступен. Попробуйте ещё раз.');
@@ -49,7 +58,7 @@
       data=await response.json();
     } catch(error) {
       if(error.name==='AbortError'&&signal?.aborted) throw error;
-      if(error.message&&error.message.includes('herstore.pages.dev')) throw error;
+      if(error.message&&error.message.includes('herstore')) throw error;
       throw new Error(endpoint==='messages'?'Нет связи с сервером. Текст сохранён — можно повторить отправку.':'Нет связи с сервером. Попробуйте ещё раз.');
     } finally {
       reqSig.cleanup();

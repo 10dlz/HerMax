@@ -12,6 +12,7 @@ _pc_out/
 pc_native/
 pc_work/
 herstore_mirror/
+vps_api/
 hermax_v3_src/
 hermax_v3_src/build/
 hermax_v3_src/out_smali/

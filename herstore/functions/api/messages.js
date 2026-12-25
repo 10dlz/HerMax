@@ -8,6 +8,7 @@ export const ALLOWED_ORIGINS = new Set([
   'https://herstore-app.web.app',
   'https://hermax-app.web.app',
   'https://herstore.pages.dev',
+  'https://api.herstore.fun',
 ]);
 export function isAllowedOrigin(request, url) {
   const origin = request.headers.get('Origin');

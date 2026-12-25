@@ -41,7 +41,8 @@ export async function onRequest({request,env}) {
         });
         const id=random(24);
         await write(env,`herstorePrivate/authFlows/${id}`,{challenge:body.challenge,state:body.state,device:String(body.device||'HerStore').slice(0,80),expires:Date.now()+300000,status:'pending'});
-        return json({ok:true,id,url:url.origin+'/#app-login='+id});
+        const publicOrigin = url.hostname === 'api.herstore.fun' ? 'https://herstore.fun' : url.origin;
+        return json({ok:true,id,url:publicOrigin+'/#app-login='+id});
       }
       if(body.action==='exchange') {
         if(!validId(body.id)||!/^[A-Za-z0-9_-]{43,128}$/.test(body.verifier||'')||!/^[A-Za-z0-9_-]{43}$/.test(body.code||''))fail(400,'PKCE','Некорректные параметры входа.');
