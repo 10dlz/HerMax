@@ -5,7 +5,7 @@ const BADGE_LABELS = {
   verified: 'Проверенный', owner: 'Создатель', dev: 'Разработчик', team: 'Команда HerMax',
   partner: 'Партнёр', supporter: 'Саппортер', vip: 'VIP', sponsor: 'Спонсор',
   donor: 'Меценат', booster: 'Бустер', early: 'Ранний доступ', hermax: 'HerMax',
-  hergram: 'HerGram', hertok: 'HerTok', herstore: 'HerStore', friend: 'Друг @HerDlz',
+  hergram: 'HerGram', hertok: 'HerTok', herstore: 'HerStore', friend: 'Друг @dlzher',
   kitty: 'Котик HerMax', heart: 'Любимчик', flame: 'Огонёк', music: 'Меломан',
   dj: 'Вайб / DJ', sound: 'Аудиофил', star: 'Звезда', gift: 'Подарочный',
   legend: 'Легенда', trophy: 'Чемпион', bug_hunter: 'Баг-хантер', beta: 'Бета-тестер',

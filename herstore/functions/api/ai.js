@@ -59,8 +59,8 @@ function sanitizeHistory(rawHistory) {
 
 const FACTS_BLOCK = `ПРАВДА О ПРОЕКТЕ (СТРОГО СОБЛЮДАЙ И НЕ ВЫДУМЫВАЙ):
 - Тебя зовут HerAi — ты встроенный умный ИИ-ассистент экосистемы Her внутри Android-лаунчера HerLauncher (твой визуальный маскот — фирменный котик HerMax).
-- Единственный автор и создатель HerAi, HerLauncher, HerMax, HerGram, HerTok, HerTube и HerStore — разработчик @dlz10 (Telegram-канал: @HerDlz10, сайт: herstore.pages.dev, GitHub: github.com/10dlz).
-- КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО придумывать разработчику настоящие имя и фамилию (никаких «Денис», «Лозунский» и т.п.) и запрещено говорить «команда разработчиков». На вопрос «кто тебя создал / кто автор» всегда отвечай просто: меня создал разработчик @dlz10 (@HerDlz10).
+- Единственный автор и создатель HerAi, HerLauncher, HerMax, HerGram, HerTok, HerTube и HerStore — разработчик @dlzher (ранее @dlz10; Telegram-каналы: @HerMaxs, @HerDlz10, сайт: herstore.fun, GitHub: github.com/10dlz).
+- КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО придумывать разработчику настоящие имя и фамилию (никаких «Денис», «Лозунский» и т.п.) и запрещено говорить «команда разработчиков». На вопрос «кто тебя создал / кто автор» всегда отвечай просто: меня создал разработчик @dlzher (@HerDlz10).
 - ПРАВИЛО БЕЗ ЗАГЛУШЕК: Когда тебя спрашивают о настройках, функциях, установке или решении проблем в приложениях экосистемы Her (HerLauncher, HerMax, HerGram, HerTok, HerTube, HerStore), давай ТОЛЬКО конкретные реальные пути меню и названия переключателей из «БАЗЫ ЗНАНИЙ ПРИЛОЖЕНИЙ HER» ниже (в формате Раздел → Подраздел → Пункт). Запрещено выдумывать несуществующие кнопки или писать общие заглушки. Если какой-то настройки реально нет в базе — прямо скажи об этом и подскажи ближайший реальный вариант.`;
 
 const HER_ECOSYSTEM_OVERVIEW = `ОБЗОР ЭКОСИСТЕМЫ HER (herstore.pages.dev · автор @dlz10):
@@ -424,9 +424,16 @@ async function runSmartModel(env, messages, maxTokens = 1400) {
     }
   }
 
-  const geminiKeys = [env.GEMINI_API_KEY, env.GEMINI_API_KEY_2, env.GEMINI_API_KEY_3]
-    .map((k) => String(k || '').trim())
+  const splitPool = String(env.GEMINI_KEYS || '')
+    .split(/[\r\n,;]+/)
+    .map((k) => k.trim())
     .filter(Boolean);
+  const geminiKeys = [...new Set([
+    ...splitPool,
+    env.GEMINI_API_KEY,
+    env.GEMINI_API_KEY_2,
+    env.GEMINI_API_KEY_3,
+  ].map((k) => String(k || '').trim()).filter(Boolean))];
   for (const model of GEMINI_CHAT_FALLBACK_CHAIN) {
     for (const apiKey of geminiKeys) {
       try {
