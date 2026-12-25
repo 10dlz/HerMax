@@ -846,75 +846,64 @@ html[data-surface="glass"] .hero-collection {
   background: var(--lg-surface);
   border: 1px solid var(--lg-border);
   box-shadow: var(--lg-glint), var(--lg-shadow);
-  -webkit-backdrop-filter: var(--lg-blur);
-  backdrop-filter: var(--lg-blur);
 }
 html[data-surface="glass"] .collection-app {
   background: var(--lg-surface-btn);
   border: 1px solid var(--lg-border-soft);
-  box-shadow: var(--lg-glint);
+  box-shadow: var(--lg-glint-soft);
   color: var(--lg-text);
 }
 html[data-surface="glass"] .collection-copy strong,
-html[data-surface="glass"] .collection-copy > span,
-html[data-surface="glass"] .collection-version,
 html[data-surface="glass"] .collection-heading,
-html[data-surface="glass"] .collection-footer,
 html[data-surface="glass"] .scene-label {
   color: var(--lg-text);
-  text-shadow: var(--lg-text-shadow);
 }
 html[data-surface="glass"] .collection-copy > span,
 html[data-surface="glass"] .collection-version,
-html[data-surface="glass"] .collection-footer,
-html[data-surface="glass"] .scene-label {
-  font-size: 14px;
+html[data-surface="glass"] .collection-footer {
+  color: var(--lg-text-muted);
 }
 html[data-surface="glass"] .collection-version,
 html[data-surface="glass"] .scene-label,
 html[data-surface="glass"] .scene-sticker {
   background: var(--lg-surface-btn);
   border: 1px solid var(--lg-border-soft);
-  box-shadow: var(--lg-glint);
   color: var(--lg-text);
-  -webkit-backdrop-filter: var(--lg-blur);
-  backdrop-filter: var(--lg-blur);
 }
 
 /* ==========================================================================
    Mode 1: LIQUID GLASS (data-surface="glass")
-   - Sharp fixed vivid wallpaper background
-   - Card & button fill <= 12%, backdrop blur 4-6px, top-left glint
-   - Visible 20px edge refraction via SVG feDisplacementMap (Chromium only)
-   - High contrast >=14px readable typography
+   Smooth 60-120fps GPU frosted glass, calm eye-friendly contrast, zero lag
    ========================================================================== */
 html[data-surface="glass"] {
-  --lg-surface: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 48%, rgba(255, 255, 255, 0.09) 100%);
-  --lg-surface-btn: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.06) 100%);
-  --lg-surface-accent: linear-gradient(135deg, color-mix(in srgb, var(--md-primary) 12%, rgba(255, 255, 255, 0.10)), color-mix(in srgb, var(--md-primary) 10%, rgba(255, 255, 255, 0.04)));
-  --lg-border: rgba(255, 255, 255, 0.52);
-  --lg-border-soft: rgba(255, 255, 255, 0.36);
-  --lg-glint: inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.78), inset -1px -1px 0 rgba(255, 255, 255, 0.18);
-  --lg-shadow: 0 14px 34px -14px rgba(14, 8, 32, 0.28);
-  --lg-blur: blur(5px) saturate(165%);
-  --lg-text: #110b1f;
-  --lg-text-muted: #24193c;
-  --lg-text-shadow: 0 1px 1px rgba(255, 255, 255, 0.65);
+  --lg-surface: linear-gradient(145deg, rgba(255, 255, 255, 0.56) 0%, rgba(252, 248, 255, 0.44) 100%);
+  --lg-surface-chrome: rgba(248, 243, 255, 0.66);
+  --lg-surface-btn: rgba(255, 255, 255, 0.54);
+  --lg-surface-accent: color-mix(in srgb, var(--md-primary) 82%, transparent);
+  --lg-border: rgba(255, 255, 255, 0.68);
+  --lg-border-soft: rgba(120, 95, 175, 0.16);
+  --lg-glint: inset 0 1px 0 rgba(255, 255, 255, 0.72), inset 0 -1px 0 rgba(120, 95, 175, 0.08);
+  --lg-glint-soft: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  --lg-shadow: 0 10px 28px -16px rgba(34, 18, 72, 0.22);
+  --lg-blur: blur(10px) saturate(125%);
+  --lg-text: #1c1629;
+  --lg-text-muted: #504766;
 }
 html[data-surface="glass"][data-mode="dark"] {
-  --lg-surface: linear-gradient(135deg, rgba(255, 255, 255, 0.11) 0%, rgba(18, 12, 34, 0.12) 52%, rgba(255, 255, 255, 0.07) 100%);
-  --lg-surface-btn: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(16, 10, 32, 0.12) 100%);
-  --lg-surface-accent: linear-gradient(135deg, color-mix(in srgb, var(--md-primary) 12%, rgba(255, 255, 255, 0.11)), rgba(18, 12, 36, 0.12));
-  --lg-border: rgba(255, 255, 255, 0.34);
-  --lg-border-soft: rgba(255, 255, 255, 0.20);
-  --lg-glint: inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.56), inset -1px -1px 0 rgba(255, 255, 255, 0.10);
-  --lg-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.55);
-  --lg-text: #ffffff;
-  --lg-text-muted: #efe9ff;
-  --lg-text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 8px rgba(0, 0, 0, 0.45);
+  --lg-surface: linear-gradient(145deg, rgba(30, 23, 48, 0.62) 0%, rgba(22, 16, 36, 0.54) 100%);
+  --lg-surface-chrome: rgba(22, 16, 38, 0.72);
+  --lg-surface-btn: rgba(255, 255, 255, 0.09);
+  --lg-surface-accent: color-mix(in srgb, var(--md-primary) 26%, rgba(36, 26, 62, 0.72));
+  --lg-border: rgba(255, 255, 255, 0.16);
+  --lg-border-soft: rgba(255, 255, 255, 0.11);
+  --lg-glint: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+  --lg-glint-soft: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --lg-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.48);
+  --lg-text: #f2ecff;
+  --lg-text-muted: #b9afc9;
 }
 
-/* Sharp vibrant colorful fixed wallpaper image (does not move on scroll) */
+/* Fixed custom HerMax wallpaper (calm, zero scroll repaint cost) */
 html[data-surface="glass"] body {
   position: relative;
   background-color: #f1e8fe;
@@ -926,24 +915,25 @@ html[data-surface="glass"] body::before {
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  background: #f1e8fe url("/assets/lg_bg_light.jpg?v=45") center / cover no-repeat;
+  background: #f1e8fe url("/assets/lg_bg_light.jpg?v=46") center / cover no-repeat;
+  transform: translateZ(0);
 }
 html[data-surface="glass"][data-mode="dark"] body {
   background-color: #120d1f;
 }
 html[data-surface="glass"][data-mode="dark"] body::before {
-  background: #120d1f url("/assets/lg_bg_dark.jpg?v=45") center / cover no-repeat;
+  background: #120d1f url("/assets/lg_bg_dark.jpg?v=46") center / cover no-repeat;
 }
 @media (max-width: 720px) {
   html[data-surface="glass"] body::before {
-    background: #f1e8fe url("/assets/lg_bg_mobile_light.jpg?v=45") center / cover no-repeat;
+    background: #f1e8fe url("/assets/lg_bg_mobile_light.jpg?v=46") center / cover no-repeat;
   }
   html[data-surface="glass"][data-mode="dark"] body::before {
-    background: #120d1f url("/assets/lg_bg_mobile_dark.jpg?v=45") center / cover no-repeat;
+    background: #120d1f url("/assets/lg_bg_mobile_dark.jpg?v=46") center / cover no-repeat;
   }
 }
 
-/* Primary glass cards & panels (<= 12% fill, blur 5px, top-left gleam) */
+/* Primary glass panels ONLY get GPU backdrop-filter (no nested multi-pass lag!) */
 html[data-surface="glass"] :is(
   .top-bar-shell,
   .hero,
@@ -967,26 +957,25 @@ html[data-surface="glass"] :is(
   backdrop-filter: var(--lg-blur);
   color: var(--lg-text);
 }
-html[data-surface="glass"] .top-bar-shell {
+html[data-surface="glass"] .top-bar-shell,
+html[data-surface="glass"] .top-bar-shell.is-scrolled {
+  background: var(--lg-surface-chrome);
   border-top: 0;
   border-left: 0;
   border-right: 0;
-}
-html[data-surface="glass"] .top-bar-shell.is-scrolled {
-  background: var(--lg-surface);
-  border-bottom-color: var(--lg-border);
+  border-bottom: 1px solid var(--lg-border-soft);
+  box-shadow: none;
 }
 
-/* Keep top area of app cards transparent <= 12% too so optical refraction spans the full rim */
+/* Soft tinted top area of app cards */
 html[data-surface="glass"] .app-card-top {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--app-wash) 26%, transparent),
+    transparent);
   border-bottom: 1px solid var(--lg-border-soft);
 }
-html[data-surface="glass"][data-mode="dark"] .app-card-top {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.08));
-}
 
-/* Nested glass controls, nav pills, chips, dialogs, badges (<= 12% fill, blur 5px) */
+/* Controls & pills: crisp glass look WITHOUT redundant nested backdrop-filter */
 html[data-surface="glass"] :is(
   .desktop-nav,
   .search-field,
@@ -1013,169 +1002,122 @@ html[data-surface="glass"] :is(
 ) {
   background: var(--lg-surface-btn);
   border: 1px solid var(--lg-border-soft);
-  box-shadow: var(--lg-glint);
-  -webkit-backdrop-filter: var(--lg-blur);
-  backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-glint-soft);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   color: var(--lg-text);
 }
 
-/* Glass buttons (<= 12% fill + blur 5px + top-left glint) */
+/* Only standalone bars outside cards (filter bar & layout picker) get light blur */
+html[data-surface="glass"] :is(.filter-chips, .layout-picker, .detail-tabs) {
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+}
+
+/* Glass buttons (smooth, crisp contrast, zero text-shadow glare, zero nested blur lag) */
 html[data-surface="glass"] :is(.m3-btn, .icon-btn, .tg-chip, .fab-top, .share-app-btn) {
   background: var(--lg-surface-btn);
   color: var(--lg-text);
-  border: 1px solid var(--lg-border);
-  box-shadow: var(--lg-glint);
-  -webkit-backdrop-filter: var(--lg-blur);
-  backdrop-filter: var(--lg-blur);
-  text-shadow: var(--lg-text-shadow);
+  border: 1px solid var(--lg-border-soft);
+  box-shadow: var(--lg-glint-soft);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  text-shadow: none;
 }
 html[data-surface="glass"] .m3-btn-filled,
 html[data-surface="glass"] .tg-chip-accent,
 html[data-surface="glass"] .surface-opt.is-active {
   background: var(--lg-surface-accent);
-  color: var(--lg-text);
-  border: 1px solid var(--lg-border);
-  font-weight: 750;
-  box-shadow: inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.90), 0 0 0 1px color-mix(in srgb, var(--md-primary) 45%, transparent), inset -1px -1px 0 color-mix(in srgb, var(--md-primary) 45%, transparent);
+  color: #ffffff;
+  border: 1px solid color-mix(in srgb, #ffffff 30%, var(--md-primary));
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 14px -6px color-mix(in srgb, var(--md-primary) 50%, transparent);
+}
+html[data-surface="glass"][data-mode="dark"] .m3-btn-filled,
+html[data-surface="glass"][data-mode="dark"] .tg-chip-accent,
+html[data-surface="glass"][data-mode="dark"] .surface-opt.is-active {
+  color: #f6f0ff;
+  border-color: color-mix(in srgb, var(--md-primary) 42%, rgba(255, 255, 255, 0.22));
 }
 html[data-surface="glass"] .app-base,
 html[data-surface="glass"] .detail-sub {
   opacity: 1;
+  color: var(--lg-text-muted);
 }
 html[data-surface="glass"] .hero-accent {
-  color: #3b1782;
-  text-shadow: var(--lg-text-shadow);
+  color: var(--md-primary);
 }
-html[data-surface="glass"][data-mode="dark"] .hero-accent {
-  color: #f3e8ff;
+html[data-surface="glass"] .m3-chip {
+  color: var(--lg-text-muted);
 }
 html[data-surface="glass"] .m3-chip.active {
   color: var(--lg-text);
 }
 html[data-surface="glass"] [data-indicator-group]::after {
   background: var(--lg-surface-btn);
-  border: 1px solid var(--lg-border);
-  box-shadow: var(--lg-glint);
+  border: 1px solid var(--lg-border-soft);
+  box-shadow: var(--lg-glint-soft);
+}
+html[data-surface="glass"] .desktop-nav a {
+  color: var(--lg-text-muted);
 }
 html[data-surface="glass"] .desktop-nav a[aria-current] {
-  background: var(--lg-surface-btn);
-  box-shadow: var(--lg-glint);
-  color: var(--lg-text);
+  background: color-mix(in srgb, var(--md-primary) 14%, var(--lg-surface-btn));
+  color: var(--md-primary);
+  box-shadow: var(--lg-glint-soft);
 }
 html[data-surface="glass"] .app-promo-banner .section-eyebrow,
 html[data-surface="glass"] .app-promo-title,
 html[data-surface="glass"] .app-promo-sub {
   color: var(--lg-text);
 }
+html[data-surface="glass"] .app-promo-sub {
+  color: var(--lg-text-muted);
+}
 
-/* Readability in Liquid Glass: all text >= 14px + crisp contrast anywhere on wallpaper */
-html[data-surface="glass"] :is(
-  .hero-sub,
-  .hero-stats span,
-  .hero-eyebrow,
-  .section-eyebrow,
-  .catalog-header .page-subtitle,
-  .catalog-count,
-  .desktop-nav a,
-  .surface-opt,
-  .m3-chip,
-  .chip-count,
-  .app-cover-category,
-  .app-card-top .status-badge,
-  .app-caption,
-  .app-base,
-  .app-desc,
-  .app-meta-row .meta-pill,
-  .m3-btn,
-  .trust-pill,
-  .badge-pill,
-  .info-card .info-text,
-  .detail-sub,
-  .detail-summary,
-  .stat-label,
-  .stat-val,
-  .feature-tile p,
-  .seo-lead,
-  .plain-list,
-  .download-dock-copy small,
-  .site-footer
-) {
+/* Comfortable, clean typography hierarchy without halo text-shadow */
+html[data-surface="glass"] :is(.app-desc, .info-card .info-text, .feature-tile p, .plain-list) {
   font-size: 14px;
-  color: var(--lg-text);
-  text-shadow: var(--lg-text-shadow);
+  color: var(--lg-text-muted);
 }
-html[data-surface="glass"] .hero-sub,
-html[data-surface="glass"] .detail-summary,
-html[data-surface="glass"] .seo-lead {
+html[data-surface="glass"] :is(.hero-sub, .detail-summary, .seo-lead) {
   font-size: 15px;
+  color: var(--lg-text-muted);
 }
-html[data-surface="glass"] .hero-title,
-html[data-surface="glass"] .app-name,
-html[data-surface="glass"] .detail-title,
-html[data-surface="glass"] .section-title,
-html[data-surface="glass"] h1,
-html[data-surface="glass"] h2,
-html[data-surface="glass"] h3,
-html[data-surface="glass"] h4 {
-  color: var(--lg-text);
-  text-shadow: var(--lg-text-shadow);
+html[data-surface="glass"] :is(.app-caption, .stat-val, .m3-btn, .desktop-nav a, .surface-opt, .m3-chip) {
+  font-size: 13.5px;
 }
-html[data-surface="glass"] .search-field input,
-html[data-surface="glass"] .search-field input::placeholder,
-html[data-surface="glass"] .surface-opt {
+html[data-surface="glass"] :is(.hero-title, .app-name, .detail-title, .section-title, h1, h2, h3, h4) {
   color: var(--lg-text);
-  opacity: 1;
+}
+html[data-surface="glass"] .search-field input {
+  color: var(--lg-text);
+}
+html[data-surface="glass"] .search-field input::placeholder {
+  color: var(--lg-text-muted);
 }
 
-/* Mobile Liquid Glass overrides */
+/* Mobile Liquid Glass overrides (fast & comfortable) */
 @media (max-width: 720px) {
   html[data-surface="glass"] .top-bar-shell,
   html[data-surface="glass"] .top-bar-shell.is-scrolled {
-    background: var(--lg-surface);
+    background: var(--lg-surface-chrome);
     -webkit-backdrop-filter: var(--lg-blur);
     backdrop-filter: var(--lg-blur);
   }
   html[data-surface="glass"] .mobile-nav {
-    background: var(--lg-surface);
+    background: var(--lg-surface-chrome);
     border: 1px solid var(--lg-border);
     box-shadow: var(--lg-glint), var(--lg-shadow);
     -webkit-backdrop-filter: var(--lg-blur);
     backdrop-filter: var(--lg-blur);
   }
   html[data-surface="glass"] .mobile-nav-item {
-    font-size: 14px;
-    color: var(--lg-text);
-    text-shadow: var(--lg-text-shadow);
+    color: var(--lg-text-muted);
   }
-  html[data-surface="glass"] .surface-opt {
-    font-size: 14px;
+  html[data-surface="glass"] .mobile-nav-item.active {
+    color: var(--md-primary);
   }
-}
-
-/* Visible 20px Edge Refraction via SVG feDisplacementMap (Chromium only; never Safari/Firefox) */
-html[data-surface="glass"][data-refract="1"] :is(
-  .app-card,
-  .detail-panel,
-  .info-card,
-  .settings-card
-) {
-  -webkit-backdrop-filter: url(#hs-lg-refract) var(--lg-blur);
-  backdrop-filter: url(#hs-lg-refract) var(--lg-blur);
-}
-html[data-surface="glass"][data-refract="1"] :is(
-  .hero,
-  .detail-hero-card,
-  .app-promo-banner,
-  .download-dock,
-  .desktop-nav,
-  .mobile-nav
-) {
-  -webkit-backdrop-filter: url(#hs-lg-refract-wide) var(--lg-blur);
-  backdrop-filter: url(#hs-lg-refract-wide) var(--lg-blur);
-}
-html[data-surface="glass"][data-refract="1"] :is(.hero-actions .m3-btn, .app-actions .m3-btn, .detail-actions .m3-btn, .surface-switch) {
-  -webkit-backdrop-filter: url(#hs-lg-refract-btn) var(--lg-blur);
-  backdrop-filter: url(#hs-lg-refract-btn) var(--lg-blur);
 }
 
 /* ==========================================================================
