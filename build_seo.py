@@ -12,7 +12,7 @@ INDEX_PATH = HERSTORE / "index.html"
 SITEMAP_PATH = HERSTORE / "sitemap.xml"
 BASE_URL = "https://herstore.fun"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "51"
+ASSET_VER = "53"
 
 SEO_META = {
     "hermax": {
@@ -23,9 +23,9 @@ SEO_META = {
         "category_schema": "CommunicationApplication",
         "lead": "Мод клиента MAX (база 26.34.1): обои чатов, интерактивная гирлянда, снег и угольки, Котики Her 2.0, 7 форм аватарок и лоадер M3 Expressive, 8 иконок, островок музыки и Анти-удаление Pro.",
         "faq": [
-            ("Как установить HerMax поверх официального MAX?", "Удалите официальный клиент MAX перед установкой APK, так как подписи пакетов различаются. Затем откройте скачанный HerMax.apk и разрешите установку."),
+            ("Как установить HerMax и не потерять доступ к аккаунту (Госуслуги)?", "ВАЖНО: ДО удаления официального MAX обязательно зайдите в нём в Настройки → Безопасность → Пароль для входа и поставьте пароль (и по возможности войдите в web.max.ru). Только после этого удаляйте оригинальный MAX и ставьте HerMax.apk. Если удалить MAX без пароля, сервер самого MAX потребует подтверждение через Госуслуги даже в обычном MAX! Мы не несём ответственности за ваши аккаунты при несоблюдении инструкции."),
             ("Где открыть настройки HerMax Studio?", "Откройте вкладку настроек внутри MAX и нажмите на верхнюю карточку HerMax Studio."),
-            ("Как активировать код значка?", "Нажмите «Ввести код» в HerMax Studio или откройте ссылку hermax://redeem из HerStore.")
+            ("Как активировать код значка?", "Нажмите «Ввести код» в HerMax Studio или активируйте напрямую на herstore.fun по MAX ID (работает в РФ без VPN).")
         ],
     },
     "hermax-pc": {
@@ -367,6 +367,10 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
         <a class="m3-btn m3-btn-outlined" href="{esc(app['repoUrl'])}" target="_blank" rel="noopener noreferrer">{repo_label}</a>
         <a class="m3-btn m3-btn-outlined" href="{esc(app['telegramUrl'])}" target="_blank" rel="noopener noreferrer">Канал {esc(app.get('telegramLabel', '@HerDlz10'))}</a>
       </div>
+      {('''<div class="trust-callout is-unverified" style="margin-top:16px;">
+        <div class="trust-callout-head">⚠️ ВАЖНО перед установкой HerMax — сначала поставьте пароль в MAX!</div>
+        <div class="trust-callout-text"><strong>ДО удаления официального MAX</strong> зайдите в нём в <strong>Настройки → Безопасность → Пароль для входа</strong> и придумайте пароль (и желательно войдите в <code>web.max.ru</code>). Если удалить MAX без пароля, сервер самого MAX потребует <strong>Госуслуги</strong> даже при возврате на обычный MAX.<br /><strong>Мы не несём ответственности за ваши аккаунты при несоблюдении этой инструкции.</strong></div>
+      </div>''' if aid == 'hermax' else '')}
     </section>
 
     <section class="seo-stats" aria-label="Характеристики сборки">

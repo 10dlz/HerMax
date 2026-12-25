@@ -51,8 +51,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400..800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=51" />
-  <link rel="stylesheet" href="../storefront.css?v=51" />
+  <link rel="stylesheet" href="../styles.css?v=53" />
+  <link rel="stylesheet" href="../storefront.css?v=53" />
   <style>
     .seo-main { padding-block: 28px 64px; max-width: 980px; }
     .seo-crumb { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--md-ink-muted); margin-bottom: 18px; }
@@ -79,7 +79,7 @@
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "HerMax", "operatingSystem": "Android 8.0+", "applicationCategory": "CommunicationApplication", "softwareVersion": "2.7.1", "fileSize": "75.5 МБ", "datePublished": "2026-12-25", "description": "Мод MAX 26.34.1: обои чатов и интерактивная гирлянда, снег/угольки/иней, Котики Her 2.0, 7 форм аватарок и лоадер M3 Expressive, 8 иконок, островок музыки, редактор раскладки и Анти-удаление Pro.", "url": "https://herstore.fun/hermax/", "downloadUrl": "https://herstore.fun/download/HerMax.apk?v=271", "author": {"@type": "Person", "name": "dlz10", "url": "https://github.com/10dlz"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "HerStore", "item": "https://herstore.fun/"}, {"@type": "ListItem", "position": 2, "name": "HerMax", "item": "https://herstore.fun/hermax/"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как установить HerMax поверх официального MAX?", "acceptedAnswer": {"@type": "Answer", "text": "Удалите официальный клиент MAX перед установкой APK, так как подписи пакетов различаются. Затем откройте скачанный HerMax.apk и разрешите установку."}}, {"@type": "Question", "name": "Где открыть настройки HerMax Studio?", "acceptedAnswer": {"@type": "Answer", "text": "Откройте вкладку настроек внутри MAX и нажмите на верхнюю карточку HerMax Studio."}}, {"@type": "Question", "name": "Как активировать код значка?", "acceptedAnswer": {"@type": "Answer", "text": "Нажмите «Ввести код» в HerMax Studio или откройте ссылку hermax://redeem из HerStore."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как установить HerMax и не потерять доступ к аккаунту (Госуслуги)?", "acceptedAnswer": {"@type": "Answer", "text": "ВАЖНО: ДО удаления официального MAX обязательно зайдите в нём в Настройки → Безопасность → Пароль для входа и поставьте пароль (и по возможности войдите в web.max.ru). Только после этого удаляйте оригинальный MAX и ставьте HerMax.apk. Если удалить MAX без пароля, сервер самого MAX потребует подтверждение через Госуслуги даже в обычном MAX! Мы не несём ответственности за ваши аккаунты при несоблюдении инструкции."}}, {"@type": "Question", "name": "Где открыть настройки HerMax Studio?", "acceptedAnswer": {"@type": "Answer", "text": "Откройте вкладку настроек внутри MAX и нажмите на верхнюю карточку HerMax Studio."}}, {"@type": "Question", "name": "Как активировать код значка?", "acceptedAnswer": {"@type": "Answer", "text": "Нажмите «Ввести код» в HerMax Studio или активируйте напрямую на herstore.fun по MAX ID (работает в РФ без VPN)."}}]}</script>
 </head>
 <body>
   <header class="top-bar-shell">
@@ -137,6 +137,10 @@
         <a class="m3-btn m3-btn-outlined" href="https://github.com/10dlz/HerMax" target="_blank" rel="noopener noreferrer">Аудит (.smali)</a>
         <a class="m3-btn m3-btn-outlined" href="https://t.me/HerMaxs" target="_blank" rel="noopener noreferrer">Канал @HerMaxs</a>
       </div>
+      <div class="trust-callout is-unverified" style="margin-top:16px;">
+        <div class="trust-callout-head">⚠️ ВАЖНО перед установкой HerMax — сначала поставьте пароль в MAX!</div>
+        <div class="trust-callout-text"><strong>ДО удаления официального MAX</strong> зайдите в нём в <strong>Настройки → Безопасность → Пароль для входа</strong> и придумайте пароль (и желательно войдите в <code>web.max.ru</code>). Если удалить MAX без пароля, сервер самого MAX потребует <strong>Госуслуги</strong> даже при возврате на обычный MAX.<br /><strong>Мы не несём ответственности за ваши аккаунты при несоблюдении этой инструкции.</strong></div>
+      </div>
     </section>
 
     <section class="seo-stats" aria-label="Характеристики сборки">
@@ -173,8 +177,9 @@
     <section class="seo-section">
       <h2>Установка на Android</h2>
       <div class="surface-card">
-        <ol class="plain-list"><li>Полностью удалите оригинальный MAX перед установкой (подписи пакетов различаются). Проверьте клонирование приложений и Второе пространство, чтобы не осталось дубликата.</li>
-<li>Скачайте HerMax.apk напрямую с GitHub Releases или с зеркала Firebase и разрешите установку из этого источника.</li>
+        <ol class="plain-list"><li>ВАЖНО (ДО удаления оригинального MAX!): зайдите в официальный MAX → Настройки → Безопасность → Пароль для входа и обязательно поставьте пароль (и по возможности войдите в web.max.ru). Если удалить MAX без пароля, сервер самого MAX потом потребует подтверждение через Госуслуги даже в обычном MAX! Мы не несём ответственности за ваши аккаунты при несоблюдении инструкции.</li>
+<li>После создания пароля полностью удалите оригинальный MAX (подписи пакетов различаются). Проверьте «Клонирование / Двойные приложения» и «Второе пространство», чтобы не осталось дубликата.</li>
+<li>Скачайте HerMax.apk с HerStore (без VPN через московский сервер) и разрешите установку. Если уже стоит HerMax 2.7.0 — просто ставьте 2.7.1 поверх без удаления.</li>
 <li>Последующие обновления приходят автоматически при запуске или через HerMax Studio → Система.</li></ol>
       </div>
     </section>
@@ -191,9 +196,9 @@
 
     <section class="seo-section">
       <h2>Частые вопросы</h2>
-      <div class="seo-stack"><article class="surface-card"><h3>Как установить HerMax поверх официального MAX?</h3><p class="info-text" style="margin:0;">Удалите официальный клиент MAX перед установкой APK, так как подписи пакетов различаются. Затем откройте скачанный HerMax.apk и разрешите установку.</p></article>
+      <div class="seo-stack"><article class="surface-card"><h3>Как установить HerMax и не потерять доступ к аккаунту (Госуслуги)?</h3><p class="info-text" style="margin:0;">ВАЖНО: ДО удаления официального MAX обязательно зайдите в нём в Настройки → Безопасность → Пароль для входа и поставьте пароль (и по возможности войдите в web.max.ru). Только после этого удаляйте оригинальный MAX и ставьте HerMax.apk. Если удалить MAX без пароля, сервер самого MAX потребует подтверждение через Госуслуги даже в обычном MAX! Мы не несём ответственности за ваши аккаунты при несоблюдении инструкции.</p></article>
 <article class="surface-card"><h3>Где открыть настройки HerMax Studio?</h3><p class="info-text" style="margin:0;">Откройте вкладку настроек внутри MAX и нажмите на верхнюю карточку HerMax Studio.</p></article>
-<article class="surface-card"><h3>Как активировать код значка?</h3><p class="info-text" style="margin:0;">Нажмите «Ввести код» в HerMax Studio или откройте ссылку hermax://redeem из HerStore.</p></article></div>
+<article class="surface-card"><h3>Как активировать код значка?</h3><p class="info-text" style="margin:0;">Нажмите «Ввести код» в HerMax Studio или активируйте напрямую на herstore.fun по MAX ID (работает в РФ без VPN).</p></article></div>
     </section>
 
     <section class="seo-section">
@@ -240,6 +245,6 @@
       }
     })();
   </script>
-  <script src="../surface.js?v=51"></script>
+  <script src="../surface.js?v=53"></script>
 </body>
 </html>
