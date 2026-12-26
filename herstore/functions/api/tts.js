@@ -1,5 +1,5 @@
 /* Real Google Gemini TTS endpoint for HerAi (HerLauncher). Cascades Gemini 3.8 / 3.1 / 2.5 models and returns 24kHz WAV. */
-import { ApiError, fail, hash, read, write } from './messages.js';
+import { ApiError, fail, hash, database, write } from './messages.js';
 
 const TTS_MODEL_CHAIN = [
   'gemini-3.8-flash-lite-tts',
@@ -9,8 +9,21 @@ const TTS_MODEL_CHAIN = [
 ];
 const ALLOWED_VOICES = new Set(['Kore', 'Aoede', 'Zephyr', 'Puck', 'Charon', 'Fenrir']);
 const DEFAULT_VOICE = 'Kore';
-const IP_DAILY_TTS_LIMIT = 400;
+const IP_DAILY_TTS_LIMIT = 120;
+const IP_MINUTE_TTS_BURST = 12;
 const DAY_MS = 24 * 60 * 60 * 1000;
+const ttsMinuteHits = new Map();
+const nodeWavCache = new Map();
+
+function allowTtsMinuteBurst(ip) {
+  if (!ip) return true;
+  const now = Date.now();
+  const minKey = `${ip}:${Math.floor(now / 60000)}`;
+  const count = (ttsMinuteHits.get(minKey) || 0) + 1;
+  ttsMinuteHits.set(minKey, count);
+  if (ttsMinuteHits.size > 4000) ttsMinuteHits.clear();
+  return count <= IP_MINUTE_TTS_BURST;
+}
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -87,21 +100,26 @@ function wrapPcm16AsWav(pcmBytes, sampleRate = 24000, channels = 1, bitsPerSampl
 
 async function checkAndBumpIpLimit(env, ip) {
   if (!ip) return true;
+  if (!allowTtsMinuteBurst(ip)) return false;
   try {
     const now = Date.now();
-    const ipKey = `tts_ip_${await hash(ip)}`;
-    const rec = await read(env, `herstorePrivate/ttsLimit/${ipKey}`);
-    const valid = rec && Number(rec.expires || 0) > now
-      ? rec
-      : { count: 0, expires: now + DAY_MS };
-    if (Number(valid.count || 0) >= IP_DAILY_TTS_LIMIT) {
-      return false;
+    const path = `herstorePrivate/ttsLimit/tts_ip_${await hash(ip)}`;
+    for (let i = 0; i < 5; i++) {
+      const resp = await database(env, path, { headers: { 'X-Firebase-ETag': 'true' } });
+      const rec = await resp.json();
+      const valid = rec && Number(rec.expires || 0) > now
+        ? rec
+        : { count: 0, expires: now + DAY_MS };
+      if (Number(valid.count || 0) >= IP_DAILY_TTS_LIMIT) {
+        return false;
+      }
+      const saved = await write(env, path, {
+        count: Number(valid.count || 0) + 1,
+        expires: valid.expires,
+      }, { 'If-Match': resp.headers.get('ETag') });
+      if (saved.status !== 412) return true;
     }
-    await write(env, `herstorePrivate/ttsLimit/${ipKey}`, {
-      count: Number(valid.count || 0) + 1,
-      expires: valid.expires,
-    });
-    return true;
+    return false;
   } catch (_) {
     return true;
   }
@@ -177,22 +195,39 @@ export async function onRequest({ request, env }) {
     const rawVoice = String(body?.voice || DEFAULT_VOICE).trim();
     const voiceName = ALLOWED_VOICES.has(rawVoice) ? rawVoice : DEFAULT_VOICE;
 
-    const cacheKeyUrl = `https://tts-cache.herstore.invalid/v2/${await hash(`${voiceName}:${text}`)}`;
+    const textHash = await hash(`${voiceName}:${text}`);
+    const cacheKeyUrl = `https://tts-cache.herstore.invalid/v2/${textHash}`;
     const cacheReq = new Request(cacheKeyUrl, { method: 'GET' });
+    const memHit = nodeWavCache.get(textHash);
+    if (memHit && memHit.expires > Date.now()) {
+      return new Response(memHit.bytes, {
+        status: 200,
+        headers: {
+          'Content-Type': 'audio/wav',
+          'Cache-Control': 'public, max-age=86400',
+          'X-HerAi-Voice': voiceName,
+          'X-HerAi-Model': memHit.model,
+          'X-HerAi-Cache': 'HIT',
+          ...CORS_HEADERS,
+        },
+      });
+    }
     try {
-      const cached = await caches.default.match(cacheReq);
-      if (cached) {
-        return new Response(cached.body, {
-          status: 200,
-          headers: {
-            'Content-Type': cached.headers.get('Content-Type') || 'audio/wav',
-            'Cache-Control': 'public, max-age=86400',
-            'X-HerAi-Voice': voiceName,
-            'X-HerAi-Model': cached.headers.get('X-HerAi-Model') || TTS_MODEL_CHAIN[0],
-            'X-HerAi-Cache': 'HIT',
-            ...CORS_HEADERS,
-          },
-        });
+      if (typeof caches !== 'undefined' && caches.default) {
+        const cached = await caches.default.match(cacheReq);
+        if (cached) {
+          return new Response(cached.body, {
+            status: 200,
+            headers: {
+              'Content-Type': cached.headers.get('Content-Type') || 'audio/wav',
+              'Cache-Control': 'public, max-age=86400',
+              'X-HerAi-Voice': voiceName,
+              'X-HerAi-Model': cached.headers.get('X-HerAi-Model') || TTS_MODEL_CHAIN[0],
+              'X-HerAi-Cache': 'HIT',
+              ...CORS_HEADERS,
+            },
+          });
+        }
       }
     } catch (_) {}
 
@@ -241,18 +276,24 @@ export async function onRequest({ request, env }) {
       ? audioBytes
       : wrapPcm16AsWav(audioBytes, parseSampleRate(mimeType), 1, 16);
 
+    if (nodeWavCache.size > 150) {
+      nodeWavCache.delete(nodeWavCache.keys().next().value);
+    }
+    nodeWavCache.set(textHash, { bytes: outBytes, model: winner.model, expires: Date.now() + 86400000 });
     try {
-      await caches.default.put(
-        cacheReq,
-        new Response(outBytes, {
-          status: 200,
-          headers: {
-            'Content-Type': 'audio/wav',
-            'Cache-Control': 'public, max-age=604800',
-            'X-HerAi-Model': winner.model,
-          },
-        })
-      );
+      if (typeof caches !== 'undefined' && caches.default) {
+        await caches.default.put(
+          cacheReq,
+          new Response(outBytes, {
+            status: 200,
+            headers: {
+              'Content-Type': 'audio/wav',
+              'Cache-Control': 'public, max-age=604800',
+              'X-HerAi-Model': winner.model,
+            },
+          })
+        );
+      }
     } catch (_) {}
 
     return new Response(outBytes, {

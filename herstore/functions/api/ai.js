@@ -1,10 +1,22 @@
 /* Free trial AI backend for HerAi (HerLauncher assistant with HerMax cat mascot) via Cloudflare Workers AI. */
-import { ApiError, fail, json, hash, read, write } from './messages.js';
+import { ApiError, fail, json, hash, database, read, write } from './messages.js';
 
 const TRIAL_MAX_REQUESTS = 150;
 const TRIAL_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
-const IP_DAILY_LIMIT = 400;
+const IP_DAILY_LIMIT = 200;
+const IP_MINUTE_BURST = 20;
 const DAY_MS = 24 * 60 * 60 * 1000;
+const aiMinuteHits = new Map();
+
+function allowAiMinuteBurst(ip) {
+  if (!ip) return true;
+  const now = Date.now();
+  const minKey = `${ip}:${Math.floor(now / 60000)}`;
+  const count = (aiMinuteHits.get(minKey) || 0) + 1;
+  aiMinuteHits.set(minKey, count);
+  if (aiMinuteHits.size > 4000) aiMinuteHits.clear();
+  return count <= IP_MINUTE_BURST;
+}
 
 const PRIMARY_MODEL = '@cf/openai/gpt-oss-120b';
 const FALLBACK_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
@@ -543,6 +555,19 @@ async function readTrialState(env, deviceId, ip) {
   }
 }
 
+async function bumpIpCas(env, ipKey) {
+  const path = `herstorePrivate/aiTrial/${ipKey}`;
+  for (let i = 0; i < 4; i++) {
+    const resp = await database(env, path, { headers: { 'X-Firebase-ETag': 'true' } });
+    const rec = await resp.json();
+    const now = Date.now();
+    const cur = rec && Number(rec.expires || 0) > now ? rec : { count: 0, expires: now + DAY_MS };
+    const next = { count: Number(cur.count || 0) + 1, expires: cur.expires };
+    const saved = await write(env, path, next, { 'If-Match': resp.headers.get('ETag') });
+    if (saved.status !== 412) return;
+  }
+}
+
 async function commitTrialUsage(env, state) {
   if (!state.tracked) return;
   try {
@@ -556,10 +581,7 @@ async function commitTrialUsage(env, state) {
       }));
     }
     if (state.ipKey) {
-      tasks.push(write(env, `herstorePrivate/aiTrial/${state.ipKey}`, {
-        count: Number(state.ip.count || 0) + 1,
-        expires: state.ip.expires,
-      }));
+      tasks.push(bumpIpCas(env, state.ipKey));
     }
     await Promise.allSettled(tasks);
   } catch (_) {}
@@ -602,6 +624,9 @@ export async function onRequest({ request, env }) {
 
     const effDeviceId = String(body?.deviceId || deviceId || '').trim().slice(0, 96);
     if (!effDeviceId && !ip) fail(400, 'DEVICE', 'Не удалось определить устройство для пробного периода.');
+    if (!allowAiMinuteBurst(ip)) {
+      return aiJson({ ok: false, code: 'RATE_LIMIT', error: 'Слишком частые запросы к ИИ. Подождите минуту.' }, 429);
+    }
 
     const trial = await readTrialState(env, effDeviceId || `ip:${ip}`, ip);
     const usedBefore = Number(trial.dev.count || 0);

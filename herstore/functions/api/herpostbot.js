@@ -558,6 +558,13 @@ async function handleCallback(env, cq, adminId) {
   }
 }
 
+function constantEqual(a, b) {
+  if (!a || !b || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
 export async function onRequest({ request, env }) {
   try {
     if (request.method === 'GET') {
@@ -569,11 +576,13 @@ export async function onRequest({ request, env }) {
     if (!env.HERPOSTBOT_TOKEN) {
       return json({ ok: false, error: 'BOT_NOT_CONFIGURED' }, 503);
     }
-    if (env.HERPOSTBOT_WEBHOOK_SECRET) {
-      const hdr = request.headers.get('X-Telegram-Bot-Api-Secret-Token');
-      if (hdr !== env.HERPOSTBOT_WEBHOOK_SECRET) {
-        return json({ ok: false, error: 'FORBIDDEN' }, 403);
-      }
+    const expectedSecret = String(env.HERPOSTBOT_WEBHOOK_SECRET || '');
+    if (!expectedSecret) {
+      return json({ ok: false, error: 'WEBHOOK_SECRET_REQUIRED' }, 503);
+    }
+    const hdr = String(request.headers.get('X-Telegram-Bot-Api-Secret-Token') || '');
+    if (!constantEqual(hdr, expectedSecret)) {
+      return json({ ok: false, error: 'FORBIDDEN' }, 403);
     }
 
     const update = await request.json().catch(() => null);

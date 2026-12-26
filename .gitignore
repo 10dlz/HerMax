@@ -40,6 +40,7 @@ tg_banners/
 
 # Proprietary target APK decompilation + modules holding HMAC secret
 26.34.1-1.5.3/
+26.46.1-work/
 
 # Private badge-signing tools & desktop app (contain DEV_HMAC_SECRET)
 badge_tools/

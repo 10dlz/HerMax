@@ -1870,11 +1870,6 @@
     :cond_0
     invoke-static {p0}, Lher/mod/ModCloud;->ensureLoaded(Landroid/content/Context;)V
 
-    .line 142
-    const/4 v0, 0x0
-
-    invoke-static {p0, v0}, Lher/mod/ModCloud;->uploadSelfStateAsync(Landroid/content/Context;Z)V
-
     .line 143
     invoke-static {p0}, Lher/mod/ModCloud;->fetchKnownPeersAsync(Landroid/content/Context;)V
 
@@ -2274,6 +2269,19 @@
 
     .line 154
     :cond_0
+    const-string v5, "cloud_profile_sync"
+
+    const/4 v6, 0x1
+
+    invoke-static {v0, v5, v6}, Lher/mod/ModPrefs;->getBool(Landroid/content/Context;Ljava/lang/String;Z)Z
+
+    move-result v5
+
+    if-nez v5, :cond_sync_ok
+
+    return-void
+
+    :cond_sync_ok
     invoke-static/range {p0 .. p0}, Lher/mod/ModPrefs;->isFramesEnabled(Landroid/content/Context;)Z
 
     move-result v5
@@ -2518,6 +2526,25 @@
     move-result-object v2
 
     .line 178
+    invoke-virtual {v10}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v13
+
+    if-eqz v13, :cond_has_custom
+
+    invoke-virtual {v8}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v13
+
+    if-eqz v13, :cond_has_custom
+
+    if-nez v7, :cond_has_custom
+
+    if-nez v6, :cond_has_custom
+
+    return-void
+
+    :cond_has_custom
     if-nez p1, :cond_4
 
     sget-object v13, Lher/mod/ModCloud;->lastUploadedSig:Ljava/lang/String;

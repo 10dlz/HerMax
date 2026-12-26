@@ -14,14 +14,14 @@ async function cas(env, path, mutate) {
   fail(409, 'CONFLICT', 'Повторите попытку.');
 }
 
-async function bumpRateLimit(env, request) {
+async function bumpRateLimit(env, request, limit = 15, bucketPrefix = 'redeemRate') {
   const ip = request.headers.get('CF-Connecting-IP');
   if (!ip) return;
-  const path = `herstorePrivate/redeemRate/${await hash(ip)}`;
+  const path = `herstorePrivate/${bucketPrefix}/${await hash(ip)}`;
   await cas(env, path, (record) => {
     const now = Date.now();
     const cur = record && record.expires > now ? record : { count: 0, expires: now + 300000 };
-    if (cur.count >= 15) fail(429, 'RATE', 'Слишком много попыток. Подождите 5 минут.');
+    if (cur.count >= limit) fail(429, 'RATE', 'Слишком много попыток. Подождите 5 минут.');
     return { ...cur, count: cur.count + 1 };
   });
 }
@@ -72,6 +72,8 @@ export async function onRequest({ request, env }) {
     if (raw.length > 2000) fail(413, 'SIZE', 'Слишком большой запрос.');
     let body;
     try { body = JSON.parse(raw); } catch (_) { fail(400, 'JSON', 'Некорректный JSON.'); }
+
+    await bumpRateLimit(env, request, 45, 'redeemBurst');
 
     const code = String(body?.code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
     if (!CODE_RE.test(code)) {

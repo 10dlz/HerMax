@@ -84,13 +84,33 @@ function parseVirusTotalUrl(urlStr) {
   }
 }
 
+async function safeFetchNoSsrf(urlStr, init = {}, { sameHostOnly = null } = {}) {
+  let current = urlStr;
+  for (let hop = 0; hop < 5; hop++) {
+    const validated = cleanModUrl(current, {
+      required: true,
+      fieldName: 'Ссылка',
+      allowedHosts: sameHostOnly,
+    });
+    const resp = await fetch(validated, { ...init, redirect: 'manual' });
+    if (resp.status >= 300 && resp.status < 400) {
+      const loc = resp.headers.get('location');
+      try { await resp.body?.cancel(); } catch (_) {}
+      if (!loc) return resp;
+      current = new URL(loc, validated).toString();
+      continue;
+    }
+    return resp;
+  }
+  throw new Error('TOO_MANY_REDIRECTS');
+}
+
 async function probeDirectApk(apkUrl) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 7000);
   try {
-    const resp = await fetch(apkUrl, {
+    const resp = await safeFetchNoSsrf(apkUrl, {
       method: 'GET',
-      redirect: 'follow',
       signal: controller.signal,
       headers: {
         'Range': 'bytes=0-3',
@@ -388,12 +408,11 @@ export async function verifyCommunityMod({ apkUrl, virusTotalUrl, sourceUrl, sha
               : { status: 'ok', label: 'GitHub', detail: `${fullName} найден (★ ${stars}${repo.archived ? ' · архив' : ''})` };
           } else {
             // Rate-limit fallback: HEAD on github.com HTML page still distinguishes 200 vs 404 reliably.
-            const hr = await fetch(`https://github.com/${encodeURIComponent(ghRepo.owner)}/${encodeURIComponent(ghRepo.repo)}`, {
+            const hr = await safeFetchNoSsrf(`https://github.com/${encodeURIComponent(ghRepo.owner)}/${encodeURIComponent(ghRepo.repo)}`, {
               method: 'HEAD',
-              redirect: 'follow',
               headers: { 'User-Agent': 'HerStore-Verifier/1.0' },
               signal: AbortSignal.timeout(5000)
-            });
+            }, { sameHostOnly: new Set(['github.com', 'www.github.com']) });
             if (hr.status === 404) {
               checks.source = { status: 'fail', label: 'GitHub', detail: `Репозиторий ${ghRepo.repoFull} не найден (404).` };
               blockingErrors.push(checks.source.detail);
@@ -476,13 +495,20 @@ export function cleanModUrl(raw, { required = false, fieldName = 'Ссылка',
   if (parsed.protocol !== 'https:') {
     fail(400, 'URL_HTTPS', `${fieldName}: разрешены только защищённые ссылки https://.`);
   }
-  const host = parsed.hostname.toLowerCase();
+  const host = parsed.hostname.toLowerCase().replace(/\.+$/, '');
   if (
     !host ||
     !host.includes('.') ||
     host === 'localhost' ||
+    host.endsWith('.localhost') ||
     host.endsWith('.local') ||
     host.endsWith('.internal') ||
+    /^\d+$/.test(host) ||
+    /^(0|10|127)\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(host) ||
+    /^169\.254\.\d{1,3}\.\d{1,3}$/.test(host) ||
+    /^172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3}$/.test(host) ||
+    /^192\.168\.\d{1,3}\.\d{1,3}$/.test(host) ||
+    /^100\.(6[4-9]|[7-9]\d|1[0-1]\d|12[0-7])\.\d{1,3}\.\d{1,3}$/.test(host) ||
     /^\d{1,3}(\.\d{1,3}){3}$/.test(host) ||
     host.startsWith('[')
   ) {
@@ -1290,18 +1316,19 @@ export async function onRequest({ request, env }) {
         const text = typeof body.text === 'string' ? body.text.trim() : '';
         if (text.length < 2 || text.length > 600) fail(400, 'REVIEW', 'Напишите отзыв от 2 до 600 символов.');
         const existingRev = await read(env, `herstore/reviews/${appId}/${me.id}`).catch(() => null);
-        await write(env, `herstore/reviews/${appId}/${me.id}`, {
+        const reviewPayload = {
           author: me.name,
           handle: me.handle,
           rating,
           text,
           ts: Date.now(),
           ...(existingRev?.reply ? { reply: existingRev.reply } : {})
-        });
+        };
+        await write(env, `herstore/reviews/${appId}/${me.id}`, reviewPayload);
         cachedReviewMap = null;
         cachedReleases = null;
         const [reviewsMap, dirMap] = await Promise.all([allReviewsMap(env), directory(env)]);
-        return json({ ok: true, appId, ...summarizeReviews(reviewsMap[appId], dirMap) });
+        return json({ ok: true, appId, reviewKey: me.id, review: reviewPayload, ...summarizeReviews(reviewsMap[appId], dirMap) });
       }
 
       if (body.action === 'replyReview') {

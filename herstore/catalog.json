@@ -10,29 +10,29 @@
       "name": "HerMax",
       "base": "MAX 26.34.1",
       "baseVersion": "26.34.1",
-      "version": "2.7.1",
+      "version": "2.7.2",
       "packageName": "ru.oneme.app",
       "minAndroid": "Android 8.0+",
       "sizeMb": "75.5 МБ",
-      "publishedAt": "2026-12-25",
+      "publishedAt": "2026-12-26",
       "available": true,
       "statusType": "available",
-      "statusLabel": "v2.7.1 · Скачать",
+      "statusLabel": "v2.7.2 · Скачать",
       "icon": "assets/icons/icon_hermax.svg",
-      "apkUrl": "https://herstore.fun/download/HerMax.apk?v=271",
-      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.1/HerMax.apk",
+      "apkUrl": "https://herstore.fun/download/HerMax.apk?v=272",
+      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.2/HerMax.apk",
       "repoUrl": "https://github.com/10dlz/HerMax",
       "telegramUrl": "https://t.me/HerMaxs",
       "telegramLabel": "@HerMaxs",
-      "sha256": "ccfae209dc27f409521e9c78d779662314e9d7d0c551192c4fa00854abbc65d4",
+      "sha256": "425852b5c6f9cc6481df7841c7cbbfd65f15c09c9d1e7495c44a91ba42d2ff73",
       "variants": [
         {
           "label": "64-bit (arm64-v8a) · 39.0 МБ",
-          "apkUrl": "https://herstore.fun/download/HerMax-arm64-v8a.apk?v=271"
+          "apkUrl": "https://herstore.fun/download/HerMax-arm64-v8a.apk?v=272"
         },
         {
           "label": "32-bit (armeabi-v7a) · 38.0 МБ",
-          "apkUrl": "https://herstore.fun/download/HerMax-armeabi-v7a.apk?v=271"
+          "apkUrl": "https://herstore.fun/download/HerMax-armeabi-v7a.apk?v=272"
         }
       ],
       "shortDesc": "Мод MAX 26.34.1: обои чатов и интерактивная гирлянда, снег/угольки/иней, Котики Her 2.0, 7 форм аватарок и лоадер M3 Expressive, 8 иконок, островок музыки, редактор раскладки и Анти-удаление Pro.",
@@ -79,6 +79,15 @@
         }
       ],
       "changelog": [
+        {
+          "tag": "v2.7.2",
+          "date": "2026-12-26",
+          "items": [
+            "Приватность облака: убрана автоотправка ID при запуске мода — профиль передаётся только при настроенной музыке с треком, вайбе или цветах, добавлен тумблер «Облачная синхронизация стиля»",
+            "Без VPN в РФ: все коды, облако и загрузки работают через московский сервер api.herstore.fun",
+            "Устанавливается поверх HerMax 2.7.0 / 2.7.1 без удаления (перед удалением оригинала MAX обязательно поставьте пароль для входа)"
+          ]
+        },
         {
           "tag": "v2.7.1",
           "date": "2026-12-25",

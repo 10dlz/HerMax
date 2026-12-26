@@ -187,24 +187,24 @@
       name: "HerMax",
       base: "MAX 26.34.1",
       baseVersion: "26.34.1",
-      version: "2.7.1",
+      version: "2.7.2",
       packageName: "ru.oneme.app",
       minAndroid: "Android 8.0+",
       sizeMb: "75.5 МБ",
-      publishedAt: "2026-12-25",
+      publishedAt: "2026-12-26",
       available: true,
       statusType: "available",
-      statusLabel: "v2.7.1 · Скачать",
+      statusLabel: "v2.7.2 · Скачать",
       icon: "assets/icons/icon_hermax.svg",
-      apkUrl: "https://herstore.fun/download/HerMax.apk?v=271",
-      mirrorUrl: "https://github.com/10dlz/HerMax/releases/download/v2.7.1/HerMax.apk",
+      apkUrl: "https://herstore.fun/download/HerMax.apk?v=272",
+      mirrorUrl: "https://github.com/10dlz/HerMax/releases/download/v2.7.2/HerMax.apk",
       repoUrl: "https://github.com/10dlz/HerMax",
       telegramUrl: "https://t.me/HerMaxs",
       telegramLabel: "@HerMaxs",
-      sha256: "ccfae209dc27f409521e9c78d779662314e9d7d0c551192c4fa00854abbc65d4",
+      sha256: "425852b5c6f9cc6481df7841c7cbbfd65f15c09c9d1e7495c44a91ba42d2ff73",
       variants: [
-        { label: "64-bit (arm64-v8a) · 39.0 МБ", apkUrl: "https://herstore.fun/download/HerMax-arm64-v8a.apk?v=271" },
-        { label: "32-bit (armeabi-v7a) · 38.0 МБ", apkUrl: "https://herstore.fun/download/HerMax-armeabi-v7a.apk?v=271" }
+        { label: "64-bit (arm64-v8a) · 39.0 МБ", apkUrl: "https://herstore.fun/download/HerMax-arm64-v8a.apk?v=272" },
+        { label: "32-bit (armeabi-v7a) · 38.0 МБ", apkUrl: "https://herstore.fun/download/HerMax-armeabi-v7a.apk?v=272" }
       ],
       shortDesc: "Мод MAX 26.34.1: M3 Expressive и Bubble Studio, раскрытие аватарки как в Telegram, музыка во всех профилях, удалённые сообщения в чате, сейф по биометрии и виджет огоньков.",
       tags: ["MAX 26.34.1", "64+32 bit", "75.5 МБ", "ru.oneme.app"],
@@ -221,6 +221,15 @@
         { src: "assets/screens/mockup_welcome_banner_1080x1920.png?v=251", title: "Огоньки 1-на-1 и фильтры" }
       ],
       changelog: [
+        {
+          tag: "v2.7.2",
+          date: "2026-12-26",
+          items: [
+            "Приватность облака: убрана автоотправка ID при запуске мода — профиль передаётся только при настроенной музыке с треком, вайбе или цветах, добавлен тумблер «Облачная синхронизация стиля»",
+            "Без VPN в РФ: коды, облако и загрузки работают через api.herstore.fun",
+            "Устанавливается поверх HerMax 2.7.0 / 2.7.1 без удаления (до удаления официального MAX обязательно поставьте пароль для входа)"
+          ]
+        },
         {
           tag: "v2.7.1",
           date: "2026-12-25",
@@ -1993,29 +2002,22 @@
         }
         const submitBtn = rForm.querySelector("button[type='submit']");
         if (submitBtn) submitBtn.disabled = true;
-        const entry = { author: u.name, handle: u.handle, rating: chosenStar, text, ts: Date.now() };
-        if (u.avatar) entry.avatar = u.avatar;
-        if (u.tgId) entry.tgId = u.tgId;
         try {
-          const uidKey = fbUser ? fbUser.uid : `tg_${u.tgId}`;
-          const prevItem = (reviewsCache[app.id] || []).find((x) => x._key === uidKey);
-          if (prevItem && prevItem.reply) entry.reply = prevItem.reply;
-          const q = fbUser ? `?auth=${encodeURIComponent(await fbUser.getIdToken())}` : "";
-          const res = await fetch(`${RTDB_STORE}/reviews/${app.id}/${uidKey}.json${q}`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(entry)
-          });
-          if (!res.ok) throw new Error("RTDB error");
+          const res = await storeApiRequest({ action: "review", appId: app.id, rating: chosenStar, text });
+          const rKey = (res && res.reviewKey) || (fbUser ? fbUser.uid : `tg_${u.tgId}`);
+          const entry = (res && res.review) ? { ...res.review, _key: rKey } : { author: u.name, handle: u.handle, rating: chosenStar, text, ts: Date.now(), _key: rKey };
           try { sessionStorage.setItem("hs_last_rev", String(now)); } catch (_) {}
           delete reviewDrafts[app.id];
-          entry._key = uidKey;
-          reviewsCache[app.id] = [entry, ...(reviewsCache[app.id] || []).filter((x) => x._key !== uidKey)];
+          reviewsCache[app.id] = [entry, ...(reviewsCache[app.id] || []).filter((x) => x._key !== rKey)];
           showSnackbar("Отзыв опубликован!");
           if (window.location.hash.toLowerCase() === `#app=${appId}` && currentDetailTab === "reviews") renderDetail(appId);
-        } catch (_) {
+        } catch (err) {
           if (submitBtn) submitBtn.disabled = false;
-          showSnackbar("Ошибка отправки отзыва");
+          if (err && err.code === "LOGIN" && u.tgId && !fbUser) {
+            showSnackbar("Для отзывов подтвердите вход через Telegram в разделе «Аккаунт»");
+          } else {
+            showSnackbar((err && err.message) || "Ошибка отправки отзыва");
+          }
         }
       });
     }
@@ -2087,13 +2089,7 @@
         const rKey = btn.getAttribute("data-del-review");
         if (!rKey) return;
         try {
-          if (fbUser) {
-            const tok = await fbUser.getIdToken();
-            const res = await fetch(`${RTDB_STORE}/reviews/${app.id}/${rKey}.json?auth=${encodeURIComponent(tok)}`, { method: "DELETE" });
-            if (!res.ok) throw new Error("delete failed");
-          } else {
-            await storeApiRequest({ action: "deleteReview", appId: app.id, key: rKey });
-          }
+          await storeApiRequest({ action: "deleteReview", appId: app.id, key: rKey });
           reviewsCache[app.id] = (reviewsCache[app.id] || []).filter((x) => x._key !== rKey);
           showSnackbar("Отзыв удалён");
           renderDetail(appId);
@@ -3916,7 +3912,7 @@
       }
     });
 
-    uploadApkBtn?.addEventListener("click", () => {
+    uploadApkBtn?.addEventListener("click", async () => {
       if (!selectedLocalApk || !localApkStatus) return;
       if (selectedLocalApk.size > 500 * 1024 * 1024) {
         localApkStatus.className = "hs-local-apk-status is-fail";
@@ -3926,9 +3922,11 @@
       uploadApkBtn.disabled = true;
       localApkStatus.className = "hs-local-apk-status";
       localApkStatus.textContent = "Загружаю APK на сервер HerStore: 0%…";
+      const fbToken = fbUser ? await fbUser.getIdToken().catch(() => null) : null;
       const xhr = new XMLHttpRequest();
       xhr.open("POST", "https://api.herstore.fun/api/upload", true);
       xhr.withCredentials = true;
+      if (fbToken) xhr.setRequestHeader("Authorization", "Bearer " + fbToken);
       xhr.setRequestHeader("X-HerStore-Filename", selectedLocalApk.name);
       xhr.upload.onprogress = (ev) => {
         if (ev.lengthComputable) {
