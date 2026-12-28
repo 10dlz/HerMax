@@ -1,59 +1,62 @@
 {
-  "modVersionCode": 272,
-  "modVersionName": "2.7.2",
-  "version": "2.7.2",
-  "baseVersion": "26.34.1",
-  "publishedAt": "2026-12-26",
-  "sizeMb": "75.5 МБ",
+  "modVersionCode": 280,
+  "modVersionName": "2.8.0",
+  "version": "2.8.0",
+  "baseVersion": "26.46.1",
+  "publishedAt": "2026-12-28",
+  "sizeMb": "112.8 МБ",
   "force": false,
   "minSupportedCode": 240,
-  "title": "HerMax 2.7.2",
-  "subtitle": "Приватность облачной синхронизации и без VPN в РФ (api.herstore.fun)",
-  "url": "https://herstore.fun/download/HerMax.apk?v=272",
-  "apkUrl": "https://herstore.fun/download/HerMax.apk?v=272",
-  "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.2/HerMax.apk",
+  "title": "HerMax 2.8.0",
+  "subtitle": "Новая база MAX 26.46.1 и полный перенос серверов на api.herstore.fun (без Firebase и без VPN)",
+  "url": "https://herstore.fun/download/HerMax.apk?v=280r5",
+  "apkUrl": "https://herstore.fun/download/HerMax.apk?v=280r5",
+  "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.8.0/HerMax.apk",
   "pageUrl": "https://herstore.fun/#app=hermax",
   "repoUrl": "https://github.com/10dlz/HerMax",
   "telegramUrl": "https://t.me/HerMaxs",
-  "sha256": "425852b5c6f9cc6481df7841c7cbbfd65f15c09c9d1e7495c44a91ba42d2ff73",
+  "sha256": "a312c5aa4cf6b0571e753938eb472a6f4055647ef62f6fa059feb151b46b3335",
   "variants": [
     {
       "id": "universal",
       "label": "Универсальный (64 + 32-bit)",
       "abi": "arm64-v8a, armeabi-v7a, x86, x86_64",
       "fileName": "HerMax.apk",
-      "sizeMb": "75.5 МБ",
-      "sizeBytes": 79189263,
-      "apkUrl": "https://herstore.fun/download/HerMax.apk?v=272",
-      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.2/HerMax.apk",
-      "sha256": "425852b5c6f9cc6481df7841c7cbbfd65f15c09c9d1e7495c44a91ba42d2ff73"
+      "sizeMb": "112.8 МБ",
+      "sizeBytes": 118243309,
+      "apkUrl": "https://herstore.fun/download/HerMax.apk?v=280r5",
+      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.8.0/HerMax.apk",
+      "sha256": "a312c5aa4cf6b0571e753938eb472a6f4055647ef62f6fa059feb151b46b3335"
     },
     {
       "id": "arm64-v8a",
       "label": "64-bit (arm64-v8a)",
       "abi": "arm64-v8a",
       "fileName": "HerMax-arm64-v8a.apk",
-      "sizeMb": "39.0 МБ",
-      "sizeBytes": 40916494,
-      "apkUrl": "https://herstore.fun/download/HerMax-arm64-v8a.apk?v=272",
-      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.2/HerMax-arm64-v8a.apk",
-      "sha256": "24055bf4026bc0859ea6c7c15e99564003d73c2b814ab1580a40310034585347"
+      "sizeMb": "43.0 МБ",
+      "sizeBytes": 45073393,
+      "apkUrl": "https://herstore.fun/download/HerMax-arm64-v8a.apk?v=280r4",
+      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.8.0/HerMax-arm64-v8a.apk",
+      "sha256": "9306b5057b422f5b97f387f97ce7e5a9a061a29b7610cc8cb72ddd05d6240221"
     },
     {
       "id": "armeabi-v7a",
       "label": "32-bit (armeabi-v7a)",
       "abi": "armeabi-v7a",
       "fileName": "HerMax-armeabi-v7a.apk",
-      "sizeMb": "38.0 МБ",
-      "sizeBytes": 39872048,
-      "apkUrl": "https://herstore.fun/download/HerMax-armeabi-v7a.apk?v=272",
-      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.7.2/HerMax-armeabi-v7a.apk",
-      "sha256": "fee547a7640daf23719f50495915edfc9dc68d4eb148e0602e14b9f6399cfe2a"
+      "sizeMb": "37.9 МБ",
+      "sizeBytes": 39711755,
+      "apkUrl": "https://herstore.fun/download/HerMax-armeabi-v7a.apk?v=280r4",
+      "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.8.0/HerMax-armeabi-v7a.apk",
+      "sha256": "b76e7f094d2c579e5f9eb2c99c3ac0cab6cc67da78f4e788c4ac32ec0c8ad971"
     }
   ],
   "changelog": [
-    "Приватность: убрана автоотправка ID при запуске мода — профиль синхронизируется только при настроенной музыке с треком, вайбе или цветах, плюс тумблер «Облачная синхронизация стиля»",
-    "100% без VPN в РФ: активация кодов значков, облако и загрузки работают через московский сервер api.herstore.fun",
-    "ВАЖНО при первой установке: ДО удаления официального MAX поставьте «Пароль для входа» (Настройки → Безопасность), иначе сервер MAX потребует Госуслуги. Поверх HerMax 2.7.0 / 2.7.1 обновляется без удаления."
-  ]
+    "Обновление 2.8.0 (r5): стиль Telegram (сплошная непрозрачная шапка в чатах, шрифт Roboto/sans-serif, 4 вкладки в панели, боковое меню и настройки профиля), убрано повторное появление (C+) и исправлен бейдж в Liquid Glass доке",
+    "Крупный фикс 2.8.0 (r3): исправлена загрузка сообщений в чатах (VerifyError в m3d), вход по SMS и сессия в MAX 26.46.1, 100% активация промокодов значков и синхронизация, Анти-редактирование и Анти-удаление в БД",
+    "Усилена приватность: закрыты общие списки пользователей на сервере и в клиенте, синхронизация значков идёт точечно, теги/публикация стиля по умолчанию выключены, убраны нерабочие заглушки в настройках",
+    "Музыка в профиле: полные версии треков (без ограничения 30 сек) и почти все русские и зарубежные артисты + автоподбор трека в чужих профилях",
+    "ВАЖНО при первой установке: ДО удаления официального MAX поставьте «Пароль для входа» (Настройки → Безопасность), иначе сервер MAX потребует Госуслуги. Поверх HerMax 2.7.x / 2.8.0 обновляется без удаления."
+  ],
+  "sizeBytes": 118243309
 }
