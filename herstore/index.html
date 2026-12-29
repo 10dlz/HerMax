@@ -269,6 +269,40 @@
           </div>
         </article>
       </section>
+
+      <section id="faq" class="surface-card reveal" aria-labelledby="faqHeading" style="margin-top:20px;padding:24px;display:grid;gap:14px;">
+        <div class="info-card-head" style="margin:0;">
+          <span class="info-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" /><path d="M9.6 9.3a2.6 2.6 0 1 1 4.1 2.1c-.9.6-1.7 1.1-1.7 2.2v.4" /><circle cx="12" cy="17.2" r=".7" fill="currentColor" stroke="none" /></svg></span>
+          <h2 id="faqHeading" style="margin:0;">FAQ и дисклеймер</h2>
+          <span class="badge-pill">Важно</span>
+        </div>
+
+        <div style="padding:14px 16px;border-radius:16px;background:var(--md-surface-container-high, rgba(128,128,128,0.1));border:1px solid var(--md-outline-variant, rgba(128,128,128,0.22));font-size:13.5px;line-height:1.55;">
+          <strong>Дисклеймер:</strong> HerStore, HerMax и все опубликованные модификации — независимые неофициальные проекты. Мы <strong>не относимся</strong> к ООО «Коммуникационная Платформа» (официальному MAX), Госуслугам (ЕСИА), VK, Telegram, TikTok, YouTube или Google. Мы не управляем их серверами, не можем отключить проверку входа через Госуслуги и не можем восстановить доступ к аккаунту. Использование — на ваш страх и риск.
+        </div>
+
+        <div style="display:grid;gap:10px;">
+          <details open style="padding:14px 16px;border-radius:14px;border:1px solid var(--md-outline-variant, rgba(128,128,128,0.2));background:transparent;">
+            <summary style="cursor:pointer;font-weight:600;font-size:14.5px;list-style-position:inside;">Почему при входе просит Госуслуги и как этого избежать?</summary>
+            <p class="info-text" style="margin:10px 0 0;font-size:13.5px;line-height:1.55;">Проверку включает сам сервер MAX — чаще всего, если не установлен «Пароль для входа», были частые сбросы сессий, смена IP/VPN или удаление приложения. <strong>ДО удаления официального MAX</strong> включите <code>Настройки → Безопасность → Пароль для входа</code> и по возможности войдите в <code>web.max.ru</code> (резервная сессия). После перехода обновляйте HerMax только поверх, не удаляя его.</p>
+          </details>
+
+          <details style="padding:14px 16px;border-radius:14px;border:1px solid var(--md-outline-variant, rgba(128,128,128,0.2));background:transparent;">
+            <summary style="cursor:pointer;font-weight:600;font-size:14.5px;list-style-position:inside;">У меня нет Госуслуг, а MAX не пускает — можете снять проверку?</summary>
+            <p class="info-text" style="margin:10px 0 0;font-size:13.5px;line-height:1.55;">Нет, снять серверную проверку на стороне мода невозможно — у нас нет доступа к серверам MAX. Из легальных вариантов: попробуйте войти через <code>web.max.ru</code> или другое уже авторизованное устройство (QR), повторите попытку позже без VPN с обычной мобильной сети либо обратитесь в официальную поддержку MAX.</p>
+          </details>
+
+          <details style="padding:14px 16px;border-radius:14px;border:1px solid var(--md-outline-variant, rgba(128,128,128,0.2));background:transparent;">
+            <summary style="cursor:pointer;font-weight:600;font-size:14.5px;list-style-position:inside;">Нужно ли удалять старый HerMax при обновлении?</summary>
+            <p class="info-text" style="margin:10px 0 0;font-size:13.5px;line-height:1.55;">Нет — ставьте новую версию HerMax поверх старой (2.7.x → 2.8.0). Подпись сохраняется, текущая сессия остаётся активной и заново входить не нужно.</p>
+          </details>
+
+          <details style="padding:14px 16px;border-radius:14px;border:1px solid var(--md-outline-variant, rgba(128,128,128,0.2));background:transparent;">
+            <summary style="cursor:pointer;font-weight:600;font-size:14.5px;list-style-position:inside;">Где проверить целостность файлов и открыть FAQ по каждому моду?</summary>
+            <p class="info-text" style="margin:10px 0 0;font-size:13.5px;line-height:1.55;">Контрольные суммы SHA-256 и подробные инструкции лежат на страницах приложений: <a href="hermax/">HerMax</a> · <a href="hermax-pc/">HerMax PC</a> · <a href="hergram/">HerGram</a> · <a href="hertok/">HerTok</a> · <a href="hertube/">HerTube</a> · <a href="herlauncher/">HerLauncher</a>, а также в <a href="https://t.me/HerMaxs/190" target="_blank" rel="noopener noreferrer">посте @HerMaxs</a>.</p>
+          </details>
+        </div>
+      </section>
     </section>
 
     <!-- App Detail View -->
@@ -310,6 +344,7 @@
         <nav class="footer-col" aria-label="Связь и документы">
           <h3>Связь и документы</h3>
           <a href="https://t.me/HerDlz10" target="_blank" rel="noopener noreferrer">Telegram @HerDlz10</a>
+          <a href="#faq">FAQ и дисклеймер</a>
           <a href="#privacy">Конфиденциальность</a>
           <a href="#terms">Пользовательское соглашение</a>
         </nav>
