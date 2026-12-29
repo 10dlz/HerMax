@@ -13,18 +13,18 @@
       "version": "2.8.0",
       "packageName": "ru.oneme.app",
       "minAndroid": "Android 8.0+",
-      "sizeMb": "112.8 МБ",
-      "publishedAt": "2026-12-28",
+      "sizeMb": "112.9 МБ",
+      "publishedAt": "2026-12-29",
       "available": true,
       "statusType": "available",
       "statusLabel": "v2.8.0 · Скачать",
       "icon": "assets/icons/icon_hermax.svg",
-      "apkUrl": "https://herstore.fun/download/HerMax.apk?v=280r5",
+      "apkUrl": "https://herstore.fun/download/HerMax.apk?v=280r6",
       "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.8.0/HerMax.apk",
       "repoUrl": "https://github.com/10dlz/HerMax",
       "telegramUrl": "https://t.me/HerMaxs",
       "telegramLabel": "@HerMaxs",
-      "sha256": "a312c5aa4cf6b0571e753938eb472a6f4055647ef62f6fa059feb151b46b3335",
+      "sha256": "24ea38b5c8b1840564ca9349108b33bc53bdce3baee013f30b7bd184c098b73c",
       "variants": [
         {
           "label": "64-bit (arm64-v8a) · 43.0 МБ",
@@ -35,7 +35,7 @@
           "apkUrl": "https://herstore.fun/download/HerMax-armeabi-v7a.apk?v=280r4"
         }
       ],
-      "shortDesc": "Мод MAX 26.46.1 на собственном сервере api.herstore.fun (без Firebase и VPN): обои чатов и гирлянда, снег/угольки/иней, Котики Her 2.0, 7 форм аватарок, M3 Expressive и Анти-удаление Pro.",
+      "shortDesc": "Мод MAX 26.46.1 на собственном сервере в Москве (без Firebase и VPN): обои чатов и гирлянда, снег/угольки/иней, Котики Her 2.0, 7 форм аватарок, M3 Expressive и Анти-удаление Pro.",
       "tags": [
         "MAX 26.46.1",
         "64+32 bit",
@@ -91,7 +91,7 @@
         "Скачайте HerMax.apk с HerStore (без VPN через московский сервер) и разрешите установку. Если уже стоит HerMax 2.7.x — просто ставьте 2.8.0 поверх без удаления.",
         "Последующие обновления приходят автоматически при запуске или через HerMax Studio → Система."
       ],
-      "sizeBytes": 118243309
+      "sizeBytes": 118345709
     },
     {
       "id": "hermax-pc",
@@ -117,7 +117,7 @@
       "telegramUrl": "https://t.me/HerMaxs",
       "telegramLabel": "@HerMaxs",
       "sha256": "39360520690585ff450cbc4ed9808abc7502a7aad9089feef010e65ffeff45ac",
-      "shortDesc": "Нативный HerMax v2.8.0 для Windows PC на сервере api.herstore.fun (без Firebase и VPN): обои чатов, гирлянда, снег и угольки, Котики Her 2.0, 7 форм аватарок + 9 рамок, островок музыки, свои шрифты .ttf, Призрак и Сейф по PIN.",
+      "shortDesc": "Нативный HerMax v2.8.0 для Windows PC на собственном сервере в Москве (без Firebase и VPN): обои чатов, гирлянда, снег и угольки, Котики Her 2.0, 7 форм аватарок + 9 рамок, островок музыки, свои шрифты .ttf, Призрак и Сейф по PIN.",
       "tags": [
         "Windows 10/11",
         "x64 Native",
@@ -147,7 +147,7 @@
             "Крупный фикс v2.8.0 (r2): исправлено скачивание Setup.exe с herstore.fun, починен режим «Не читать» и перехват многокадровых/разбитых wire-пакетов, разделены тумблеры Анти-удаление и История правок",
             "Облачные значки и промокоды: переход на точечный запрос ?ids=, мерж кэша без потери профилей, поддержка вставки ссылки/кода и перенос хеширования PIN-кода Сейфа на солёный SHA-256 (BCrypt)",
             "Музыка в профиле: играют полные треки вместо превью по 30 секунд, доступны почти все артисты и автоподбор трека в чужих и уже сохранённых профилях",
-            "Полный уход от Firebase RTDB на собственный московский сервер api.herstore.fun без VPN в РФ"
+            "Полный уход от Firebase RTDB на собственный московский сервер без VPN в РФ"
           ]
         },
         {

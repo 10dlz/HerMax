@@ -1,5 +1,5 @@
 /* Private HerStore messages. All identity checks and limits run on the server. */
-const DATABASE = 'https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app';
+const DEFAULT_VPS_DB_URL = 'https://api.herstore.fun/api/internal/db';
 const API_KEY = 'AIzaSyCNgBSYNdVmwewbW-8yybKvpxweZZjLhsY';
 export const SERVICE_UID = 'herstore-message-backend';
 export const ALLOWED_ORIGINS = new Set([
@@ -17,7 +17,6 @@ export function isAllowedOrigin(request, url) {
 }
 const SESSION = '__Host-herstore_messages';
 const encoder = new TextEncoder();
-let serviceCache = null;
 export class ApiError extends Error {
   constructor(status, code, message) { super(message); this.status = status; this.code = code; }
 }
@@ -43,36 +42,52 @@ async function remote(url, options={}) {
   try { return await fetch(url, {...options, signal:AbortSignal.timeout(9000)}); }
   catch (_) { fail(503, 'NETWORK', 'Сервер временно недоступен. Попробуйте ещё раз.'); }
 }
-async function serviceToken(env) {
-  if (!env.FIREBASE_MESSAGING_KEY) fail(503,'NOT_CONFIGURED','Личные сообщения ещё подключаются. Попробуйте немного позже.');
-  if (serviceCache?.source === env.FIREBASE_MESSAGING_KEY && serviceCache.expires > Date.now()) return serviceCache.token;
-  let credentials;
-  try { credentials = JSON.parse(env.FIREBASE_MESSAGING_KEY); } catch (_) { fail(503,'NOT_CONFIGURED','Сервер сообщений не настроен.'); }
-  const now = Math.floor(Date.now()/1000);
-  const header = encode64(JSON.stringify({alg:'RS256',typ:'JWT',...(credentials.private_key_id?{kid:credentials.private_key_id}:{})}));
-  const payload = encode64(JSON.stringify({iss:credentials.client_email, sub:credentials.client_email, aud:'https://identitytoolkit.googleapis.com/google.identity.identitytoolkit.v1.IdentityToolkit', iat:now, exp:now+3600, uid:SERVICE_UID}));
-  const privateBytes = Uint8Array.from(atob(credentials.private_key.replace(/-----[^-]+-----|\s/g,'')), ch=>ch.charCodeAt(0));
-  const signingKey = await crypto.subtle.importKey('pkcs8', privateBytes, {name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'}, false, ['sign']);
-  const signature = bytes64(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', signingKey, encoder.encode(`${header}.${payload}`)));
-  const response = await remote(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=${API_KEY}`, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:`${header}.${payload}.${signature}`,returnSecureToken:true})});
-  const data = await response.json();
-  if (!response.ok || !data.idToken) fail(503,'STORAGE_AUTH','Сервер сообщений временно недоступен.');
-  serviceCache = {source:env.FIREBASE_MESSAGING_KEY,token:data.idToken,expires:Date.now()+3000000};
-  return data.idToken;
-}
-export async function database(env, path, options={}) {
-  const {query, ...init} = options;
-  let response;
-  for(let attempt=0;attempt<2;attempt++) {
-    const token = await serviceToken(env);
-    // Realtime Database accepts Firebase ID tokens through `auth`;
-    // Authorization: Bearer is reserved for Google OAuth access tokens.
-    const params = new URLSearchParams({...query,auth:token});
-    response = await remote(`${DATABASE}/${path}.json?${params}`, {...init, headers:{'Content-Type':'application/json',...init.headers}});
-    if (response.status!==401) break;
-    serviceCache = null;
+export async function verifyGoogleToken(idToken, env = null) {
+  if (typeof idToken !== 'string' || !/^[A-Za-z0-9._-]{20,8000}$/.test(idToken)) {
+    fail(401, 'LOGIN', 'Войдите в аккаунт заново.');
   }
-  if (!response.ok && response.status!==412) fail(503,'STORAGE','Не удалось сохранить данные. Попробуйте ещё раз.');
+  const key = String(env?.FIREBASE_API_KEY || API_KEY).trim();
+  const response = await remote(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(key)}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ idToken })
+  });
+  const data = await response.json();
+  const verified = response.ok && data.users?.[0];
+  if (!verified || verified.disabled || verified.localId === SERVICE_UID) {
+    fail(401, 'LOGIN', 'Войдите в аккаунт заново.');
+  }
+  return verified;
+}
+
+export async function database(env, path, options = {}) {
+  if (typeof globalThis.__herstoreLocalDb === 'function') {
+    const response = await globalThis.__herstoreLocalDb(path, options);
+    if (!response.ok && response.status !== 412) {
+      fail(503, 'STORAGE', 'Не удалось сохранить данные. Попробуйте ещё раз.');
+    }
+    return response;
+  }
+  const dbSecret = String(env.HERSTORE_DB_SECRET || env.HERMODER_VPS_SECRET || '').trim();
+  if (!dbSecret) {
+    fail(503, 'NOT_CONFIGURED', 'База данных ещё подключается. Попробуйте немного позже.');
+  }
+  const { query, ...init } = options;
+  const cleanPath = String(path || '').replace(/^\/+|\/+$/g, '');
+  const baseUrl = String(env.HERSTORE_DB_URL || DEFAULT_VPS_DB_URL).replace(/\/+$/, '');
+  const params = new URLSearchParams(query || {});
+  const qs = params.toString();
+  const response = await remote(`${baseUrl}/${cleanPath}${qs ? `?${qs}` : ''}`, {
+    ...init,
+    headers: {
+      'Content-Type': 'application/json',
+      'x-herstore-db-secret': dbSecret,
+      ...init.headers,
+    },
+  });
+  if (!response.ok && response.status !== 412) {
+    fail(503, 'STORAGE', 'Не удалось сохранить данные. Попробуйте ещё раз.');
+  }
   return response;
 }
 export const read = async (env,path,query) => (await database(env,path,{query})).json();
@@ -118,11 +133,7 @@ export async function authenticate(env, request) {
       if(user.id!==session.owner) fail(401,'LOGIN','Профиль сеанса изменился.');
       return {...user,sessionId:parts[1]};
     }
-    if (!/^Bearer [A-Za-z0-9._-]{20,8000}$/.test(authorization)) fail(401,'LOGIN','Войдите в аккаунт заново.');
-    const response = await remote(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${API_KEY}`, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:authorization.slice(7)})});
-    const data = await response.json();
-    const verified = response.ok && data.users?.[0];
-    if (!verified || verified.disabled || verified.localId===SERVICE_UID) fail(401,'LOGIN','Войдите в аккаунт заново.');
+    const verified = await verifyGoogleToken(authorization.slice(7), env);
     const mapping = await read(env, `herstore/uidMap/${encodeURIComponent(verified.localId)}`);
     if (!mapping?.handle) fail(403,'PROFILE_REQUIRED','Сначала создайте профиль в аккаунте.');
     const user = await person(env,mapping.handle);

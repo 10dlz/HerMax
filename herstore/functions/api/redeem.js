@@ -1,6 +1,28 @@
 /* Server-side badge code redemption for HerMax (uses Firebase backend UID, zero secrets in APK). */
 import { ApiError, fail, json, hash, database, read, write } from './messages.js';
 
+function extractCodeInput(raw) {
+  let s = String(raw || '').trim();
+  if (/^https?:\/\//i.test(s) || /^hermax:\/\//i.test(s)) {
+    try {
+      const u = new URL(s);
+      const qCode = u.searchParams.get('code');
+      if (qCode) s = qCode;
+    } catch (_) {}
+  }
+  return s.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+}
+
+async function signServerGrantToken(env, peerKey, nextMask, cid) {
+  const msg = `HMX1-${peerKey}-${nextMask}`;
+  const legacySecret = String(env?.HERMAX_LEGACY_HMAC_KEY || '').trim();
+  if (legacySecret) {
+    const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(legacySecret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+    const sig = await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(msg));
+    return Array.from(new Uint8Array(sig).slice(0, 8)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  return `CLOUD_${cid}`;
+}
 const CODE_RE = /^[A-Z0-9_-]{4,64}$/;
 const LEGACY_MASK = { hermax: 1, verified: 2, friend: 4 };
 
@@ -40,14 +62,33 @@ function hasClaim(claimsObj, peerKey) {
   return vals.some((x) => x && String(x.p) === peerKey);
 }
 
+async function ensureSyncedFromVps(env, code) {
+  let doc = await read(env, `hermax/codes/${code}`);
+  if (doc && doc.cid) return doc;
+  try {
+    const syncRes = await fetch(`https://api.herstore.fun/api/redeem?code=${encodeURIComponent(code)}`, {
+      signal: AbortSignal.timeout(7000),
+    });
+    if (syncRes.ok) {
+      doc = await read(env, `hermax/codes/${code}`);
+    }
+  } catch (_) {}
+  return doc;
+}
+
 export async function onRequest({ request, env }) {
   try {
     const url = new URL(request.url);
     if (request.method === 'GET') {
-      const code = String(url.searchParams.get('code') || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+      await bumpRateLimit(env, request, 30, 'redeemGet');
+      const code = extractCodeInput(url.searchParams.get('code'));
       if (!CODE_RE.test(code)) fail(400, 'CODE', 'Некорректный формат кода.');
-      const doc = await read(env, `hermax/codes/${code}`);
+      const doc = await ensureSyncedFromVps(env, code);
       if (!doc || !doc.cid || doc.revoked) fail(404, 'NOT_FOUND', 'Код не найден или отозван.');
+      const expiresAt = Number(doc.expiresAt || 0);
+      if (expiresAt > 0 && Date.now() >= expiresAt) {
+        fail(410, 'EXPIRED', 'Срок действия этого промокода истёк.');
+      }
       const claims = await read(env, `hermax/vclaims/${doc.cid}/s`);
       const used = countClaims(claims);
       const max = Math.max(1, Number(doc.max || 1));
@@ -60,6 +101,7 @@ export async function onRequest({ request, env }) {
         about_ru: doc.about_ru || doc.about || '',
         color: doc.color || 'FFD8E4',
         allow_chats: doc.allow_chats !== 0,
+        expiresAt: expiresAt > 0 ? expiresAt : null,
         used,
         max,
         remaining: Math.max(0, max - used),
@@ -75,7 +117,7 @@ export async function onRequest({ request, env }) {
 
     await bumpRateLimit(env, request, 45, 'redeemBurst');
 
-    const code = String(body?.code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+    const code = extractCodeInput(body?.code);
     if (!CODE_RE.test(code)) {
       await bumpRateLimit(env, request);
       fail(400, 'CODE', 'Введите корректный код активации.');
@@ -85,10 +127,14 @@ export async function onRequest({ request, env }) {
     if (!Number.isSafeInteger(peerNum) || peerNum === 0) fail(400, 'PEER', 'Некорректный ID пользователя, группы или канала.');
     const peerKey = String(peerNum);
 
-    const doc = await read(env, `hermax/codes/${code}`);
+    const doc = await ensureSyncedFromVps(env, code);
     if (!doc || !doc.cid || doc.revoked) {
       await bumpRateLimit(env, request);
       fail(404, 'NOT_FOUND', 'Код не найден или отозван разработчиком.');
+    }
+    const expiresAt = Number(doc.expiresAt || 0);
+    if (expiresAt > 0 && Date.now() >= expiresAt) {
+      fail(410, 'EXPIRED', 'Срок действия этого промокода истёк.');
     }
     if (doc.allow_chats === 0 && peerNum < 0) {
       fail(403, 'CHATS_DISABLED', 'Этот код можно активировать только на личный профиль.');
@@ -113,6 +159,11 @@ export async function onRequest({ request, env }) {
       .map((s) => s.trim().toLowerCase())
       .filter(Boolean);
 
+    let bitMask = 0;
+    for (const p of presets) {
+      bitMask |= LEGACY_MASK[p] || 0;
+    }
+
     await cas(env, `hermax/cloudBadges/${peerKey}`, (cur) => {
       const existing = Array.isArray(cur?.badges) ? cur.badges : [];
       const merged = [...existing];
@@ -132,18 +183,19 @@ export async function onRequest({ request, env }) {
       return { peer: peerNum, badges: merged, updatedAt: Date.now() };
     });
 
-    let bitMask = 0;
-    for (const p of presets) bitMask |= LEGACY_MASK[p] || 0;
+    let savedGrant = null;
     if (bitMask > 0 && peerNum > 0) {
       const curGrant = await read(env, `hermax/grants/${peerKey}`);
       const nextMask = Number(curGrant?.m || 0) | bitMask;
-      await write(env, `hermax/grants/${peerKey}`, {
+      const tok = await signServerGrantToken(env, peerKey, nextMask, doc.cid);
+      savedGrant = {
         ...(curGrant && typeof curGrant === 'object' ? curGrant : {}),
         m: nextMask,
         by: 130431202,
         t: Date.now(),
-        tok: String(curGrant?.tok || `CLOUD_${doc.cid}`),
-      });
+        tok,
+      };
+      await write(env, `hermax/grants/${peerKey}`, savedGrant);
     }
 
     return json({
@@ -152,6 +204,7 @@ export async function onRequest({ request, env }) {
       code,
       peerId: peerNum,
       presets,
+      grant: savedGrant,
       title_ru: doc.title_ru || doc.title || 'Значок HerMax',
     });
   } catch (error) {

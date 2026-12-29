@@ -3,30 +3,30 @@
   "modVersionName": "2.8.0",
   "version": "2.8.0",
   "baseVersion": "26.46.1",
-  "publishedAt": "2026-12-28",
-  "sizeMb": "112.8 МБ",
+  "publishedAt": "2026-12-29",
+  "sizeMb": "112.9 МБ",
   "force": false,
   "minSupportedCode": 240,
   "title": "HerMax 2.8.0",
-  "subtitle": "Новая база MAX 26.46.1 и полный перенос серверов на api.herstore.fun (без Firebase и без VPN)",
-  "url": "https://herstore.fun/download/HerMax.apk?v=280r5",
-  "apkUrl": "https://herstore.fun/download/HerMax.apk?v=280r5",
+  "subtitle": "Новая база MAX 26.46.1 и собственный сервер в Москве (без Firebase и без VPN)",
+  "url": "https://herstore.fun/download/HerMax.apk?v=280r6",
+  "apkUrl": "https://herstore.fun/download/HerMax.apk?v=280r6",
   "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.8.0/HerMax.apk",
   "pageUrl": "https://herstore.fun/#app=hermax",
   "repoUrl": "https://github.com/10dlz/HerMax",
   "telegramUrl": "https://t.me/HerMaxs",
-  "sha256": "a312c5aa4cf6b0571e753938eb472a6f4055647ef62f6fa059feb151b46b3335",
+  "sha256": "24ea38b5c8b1840564ca9349108b33bc53bdce3baee013f30b7bd184c098b73c",
   "variants": [
     {
       "id": "universal",
       "label": "Универсальный (64 + 32-bit)",
       "abi": "arm64-v8a, armeabi-v7a, x86, x86_64",
       "fileName": "HerMax.apk",
-      "sizeMb": "112.8 МБ",
-      "sizeBytes": 118243309,
-      "apkUrl": "https://herstore.fun/download/HerMax.apk?v=280r5",
+      "sizeMb": "112.9 МБ",
+      "sizeBytes": 118345709,
+      "apkUrl": "https://herstore.fun/download/HerMax.apk?v=280r6",
       "mirrorUrl": "https://github.com/10dlz/HerMax/releases/download/v2.8.0/HerMax.apk",
-      "sha256": "a312c5aa4cf6b0571e753938eb472a6f4055647ef62f6fa059feb151b46b3335"
+      "sha256": "24ea38b5c8b1840564ca9349108b33bc53bdce3baee013f30b7bd184c098b73c"
     },
     {
       "id": "arm64-v8a",
@@ -52,11 +52,12 @@
     }
   ],
   "changelog": [
+    "Обновление 2.8.0 (r6): доработан стиль Telegram и Liquid Glass (исправлен вылет в @Имя пользователя, чёрная полоса статус-бара при смене темы, контраст иконок и свитчей, плавность переключения вкладок, яркость шапки чата), исправлен показ и переключение второго аккаунта (реальное имя и аватарка вместо «Аккаунт #2»), усилена безопасность сайта и API.",
     "Обновление 2.8.0 (r5): стиль Telegram (сплошная непрозрачная шапка в чатах, шрифт Roboto/sans-serif, 4 вкладки в панели, боковое меню и настройки профиля), убрано повторное появление (C+) и исправлен бейдж в Liquid Glass доке",
     "Крупный фикс 2.8.0 (r3): исправлена загрузка сообщений в чатах (VerifyError в m3d), вход по SMS и сессия в MAX 26.46.1, 100% активация промокодов значков и синхронизация, Анти-редактирование и Анти-удаление в БД",
     "Усилена приватность: закрыты общие списки пользователей на сервере и в клиенте, синхронизация значков идёт точечно, теги/публикация стиля по умолчанию выключены, убраны нерабочие заглушки в настройках",
     "Музыка в профиле: полные версии треков (без ограничения 30 сек) и почти все русские и зарубежные артисты + автоподбор трека в чужих профилях",
     "ВАЖНО при первой установке: ДО удаления официального MAX поставьте «Пароль для входа» (Настройки → Безопасность), иначе сервер MAX потребует Госуслуги. Поверх HerMax 2.7.x / 2.8.0 обновляется без удаления."
   ],
-  "sizeBytes": 118243309
+  "sizeBytes": 118345709
 }

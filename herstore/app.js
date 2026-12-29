@@ -4,7 +4,24 @@
   const detailView = document.getElementById("detailView");
   const settingsView = document.getElementById("settingsView");
   const accountView = document.getElementById("accountView");
-  const RTDB_STORE = "https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/herstore";
+  const VPS_API_ORIGIN = "https://api.herstore.fun";
+  const IS_PAGES_ORIGIN = /\.pages\.dev$/i.test(window.location.hostname || "") || /^(?:herstore\.fun|www\.herstore\.fun)$/i.test(window.location.hostname || "");
+  async function apiJsonFetch(pathAndQuery, options = {}) {
+    const urls = IS_PAGES_ORIGIN ? [`${VPS_API_ORIGIN}${pathAndQuery}`, pathAndQuery] : [`${VPS_API_ORIGIN}${pathAndQuery}`];
+    let lastErr = null;
+    for (const u of urls) {
+      try {
+        const res = await fetchWithTimeout(u, { cache: "no-store", ...options });
+        if (res.ok) return res;
+        lastErr = res;
+        if (res.status >= 400 && res.status < 500) return res;
+      } catch (e) {
+        lastErr = e;
+      }
+    }
+    if (lastErr instanceof Response) return lastErr;
+    throw lastErr || new Error("API unavailable");
+  }
   const IS_MIRROR_HOST = !/\.pages\.dev$/i.test(window.location.hostname || "") && !/^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname || "");
   function mirrorizeUrl(url) {
     if (!IS_MIRROR_HOST || typeof url !== "string") return url;
@@ -27,7 +44,6 @@
         firebase.initializeApp({
           apiKey: "AIzaSyCNgBSYNdVmwewbW-8yybKvpxweZZjLhsY",
           authDomain: "hermax-app.firebaseapp.com",
-          databaseURL: "https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app",
           projectId: "hermax-app",
           appId: "1:526126871825:web:e91072e8c0f77e177548b0"
         });
@@ -39,8 +55,14 @@
         fbUser = u || null;
         if (fbUser) {
           try {
-            const res = await fetch(`${RTDB_STORE}/uidMap/${fbUser.uid}.json`, { cache: "no-store" });
-            const mapped = res.ok ? await res.json() : null;
+            const tok = await fbUser.getIdToken();
+            const res = await apiJsonFetch("/api/store", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Authorization": "Bearer " + tok },
+              body: JSON.stringify({ action: "googleSession" })
+            });
+            const payload = res.ok ? await res.json() : null;
+            const mapped = payload && payload.ok ? payload.mapped : null;
             if (mapped && mapped.handle) {
               const previous = getUser();
               localStorage.setItem("herstore_user", JSON.stringify({
@@ -143,8 +165,13 @@
     const clean = String(key || "").toLowerCase().trim();
     return BADGE_DEFS[clean] || BADGE_DEFS[BADGE_ALIASES[clean]] || null;
   }
-  function renderBadgesHtml(badgeMap, isDev) {
-    const map = Object.assign({}, badgeMap || {});
+  function renderBadgesHtml(badgeMapOrArr, isDev) {
+    const map = {};
+    if (Array.isArray(badgeMapOrArr)) {
+      badgeMapOrArr.forEach((b) => { if (b && b.id) map[b.id] = true; });
+    } else if (badgeMapOrArr && typeof badgeMapOrArr === "object") {
+      Object.assign(map, badgeMapOrArr);
+    }
     if (isDev) { map.owner = true; map.dev = true; map.verified = true; map.hermax = true; map.flame = true; }
     const keys = Object.keys(map).filter((k) => map[k] && resolveBadgeDef(k));
     if (!keys.length) return "";
@@ -185,29 +212,29 @@
       authorHandle: "dlz10",
       category: "messenger",
       name: "HerMax",
-      base: "MAX 26.34.1",
-      baseVersion: "26.34.1",
-      version: "2.7.2",
+      base: "MAX 26.46.1",
+      baseVersion: "26.46.1",
+      version: "2.8.0",
       packageName: "ru.oneme.app",
       minAndroid: "Android 8.0+",
-      sizeMb: "75.5 МБ",
-      publishedAt: "2026-12-26",
+      sizeMb: "112.7 МБ",
+      publishedAt: "2026-12-27",
       available: true,
       statusType: "available",
-      statusLabel: "v2.7.2 · Скачать",
+      statusLabel: "v2.8.0 · Скачать",
       icon: "assets/icons/icon_hermax.svg",
-      apkUrl: "https://herstore.fun/download/HerMax.apk?v=272",
-      mirrorUrl: "https://github.com/10dlz/HerMax/releases/download/v2.7.2/HerMax.apk",
+      apkUrl: "https://herstore.fun/download/HerMax.apk?v=280r4",
+      mirrorUrl: "https://github.com/10dlz/HerMax/releases/download/v2.8.0/HerMax.apk",
       repoUrl: "https://github.com/10dlz/HerMax",
       telegramUrl: "https://t.me/HerMaxs",
       telegramLabel: "@HerMaxs",
-      sha256: "425852b5c6f9cc6481df7841c7cbbfd65f15c09c9d1e7495c44a91ba42d2ff73",
+      sha256: "0e56ee894748953064f3d842c0e8766a29b0a1ed353cb6f13bb38710a70efed6",
       variants: [
-        { label: "64-bit (arm64-v8a) · 39.0 МБ", apkUrl: "https://herstore.fun/download/HerMax-arm64-v8a.apk?v=272" },
-        { label: "32-bit (armeabi-v7a) · 38.0 МБ", apkUrl: "https://herstore.fun/download/HerMax-armeabi-v7a.apk?v=272" }
+        { label: "64-bit (arm64-v8a) · 43.0 МБ", apkUrl: "https://herstore.fun/download/HerMax-arm64-v8a.apk?v=280r4" },
+        { label: "32-bit (armeabi-v7a) · 37.9 МБ", apkUrl: "https://herstore.fun/download/HerMax-armeabi-v7a.apk?v=280r4" }
       ],
-      shortDesc: "Мод MAX 26.34.1: M3 Expressive и Bubble Studio, раскрытие аватарки как в Telegram, музыка во всех профилях, удалённые сообщения в чате, сейф по биометрии и виджет огоньков.",
-      tags: ["MAX 26.34.1", "64+32 bit", "75.5 МБ", "ru.oneme.app"],
+      shortDesc: "Мод MAX 26.46.1 на собственном сервере в Москве (без Firebase и VPN): M3 Expressive и Bubble Studio, музыка во всех профилях, удалённые сообщения, сейф и виджет огоньков.",
+      tags: ["MAX 26.46.1", "64+32 bit", "112.7 МБ", "ru.oneme.app"],
       features: [
         { title: "M3 Expressive, Liquid Glass и Bubble Studio", text: "Пружинные анимации 120 Гц, стеклянная капсула ввода, 4 шейдера пузырей с живым превью, 8 палитр + RGB, каталог тем и .ttf шрифтов прямо в настройках и ссылки hermax://theme." },
         { title: "Профили, музыка и 3D-значки", text: "Свайп вниз в профиле плавно раскрывает аватарку на весь экран как в Telegram, музыка и 34 значка стабильно отображаются во всех профилях, группах и каналах." },
@@ -222,11 +249,22 @@
       ],
       changelog: [
         {
+          tag: "v2.8.0",
+          date: "2026-12-27",
+          items: [
+            "Хотфикс v2.8.0 (r4): пересобраны все три APK (Universal, arm64-v8a и armeabi-v7a) с единой проверкой подлинности клиента — полностью исправлен вход по SMS/коду для 64-bit и 32-bit устройств",
+            "Фикс v2.8.0 (r3): исправлена загрузка сообщений в чатах и сессия в MAX 26.46.1, 100% синхронизация и активация промокодов значков, Анти-редактирование и Анти-удаление на уровне БД",
+            "Приватность: закрыты публичные дампы ID на сервере и в моде, точечная загрузка значков, теги/публикация стиля по умолчанию отключены, убраны нерабочие заглушки в настройках",
+            "Музыка в профиле: полные версии треков (без ограничения 30 сек) и почти все русские и зарубежные артисты с автоподбором треков в профилях",
+            "Переезд на свежую базу MAX 26.46.1 + собственный московский собственный сервер в Москве без Firebase и без VPN (ставится поверх HerMax 2.7.x / 2.8.0)"
+          ]
+        },
+        {
           tag: "v2.7.2",
           date: "2026-12-26",
           items: [
             "Приватность облака: убрана автоотправка ID при запуске мода — профиль передаётся только при настроенной музыке с треком, вайбе или цветах, добавлен тумблер «Облачная синхронизация стиля»",
-            "Без VPN в РФ: коды, облако и загрузки работают через api.herstore.fun",
+            "Без VPN в РФ: коды, облако и загрузки работают через собственный сервер в Москве",
             "Устанавливается поверх HerMax 2.7.0 / 2.7.1 без удаления (до удаления официального MAX обязательно поставьте пароль для входа)"
           ]
         },
@@ -234,7 +272,7 @@
           tag: "v2.7.1",
           date: "2026-12-25",
           items: [
-            "100% без VPN в РФ: активация кодов значков и синхронизация облачных значков переведены на московский сервер api.herstore.fun с автоматическим резервом",
+            "100% без VPN в РФ: активация кодов значков и синхронизация облачных значков переведены на московский сервер с автоматическим резервом",
             "OTA-обновления, каталог дополнений и ссылки внутри приложения переведены на herstore.fun и быстрое московское зеркало загрузок",
             "Устанавливается поверх HerMax 2.7.0 без потери данных (официальный MAX перед первой установкой нужно удалить)"
           ]
@@ -330,7 +368,7 @@
       installSteps: [
         "ВАЖНО (ДО удаления оригинального MAX!): зайдите в официальный MAX → Настройки → Безопасность → Пароль для входа и обязательно поставьте пароль (и по возможности войдите в web.max.ru). Если удалить MAX без пароля, сервер самого MAX потом потребует подтверждение через Госуслуги даже в обычном MAX! Мы не несём ответственности за ваши аккаунты при несоблюдении инструкции.",
         "После создания пароля полностью удалите оригинальный MAX (подписи пакетов различаются). Проверьте «Клонирование / Двойные приложения» и «Второе пространство», чтобы не осталось дубликата.",
-        "Скачайте HerMax.apk с HerStore (без VPN через московский сервер) и разрешите установку. Если уже стоит HerMax 2.7.0 — просто ставьте 2.7.1 поверх без удаления.",
+        "Скачайте HerMax.apk с HerStore (без VPN через московский сервер) и разрешите установку. Если уже стоит HerMax 2.7.x — просто ставьте 2.8.0 поверх без удаления.",
         "Последующие обновления приходят автоматически при запуске или через HerMax Studio → Система."
       ]
     },
@@ -344,30 +382,39 @@
       name: "HerMax PC",
       base: "Windows 10/11 · x64",
       baseVersion: "MAX Desktop Native",
-      version: "2.7.0",
-      packageName: "HerMax-PC-v2.7.0-Setup.exe",
+      version: "2.8.0",
+      packageName: "HerMax-PC-v2.8.0-Setup.exe",
       minAndroid: "Windows 10/11 (x64)",
-      sizeMb: "208.5 МБ",
-      publishedAt: "2026-12-23",
+      sizeMb: "208.6 МБ",
+      publishedAt: "2026-12-26",
       available: true,
       statusType: "available",
-      statusLabel: "v2.7.0 · PC",
+      statusLabel: "v2.8.0 · PC",
       icon: "assets/icons/icon_hermax_pc.svg",
-      apkUrl: "https://herstore.fun/download/HerMax-PC-v2.7.0-Setup.exe",
-      mirrorUrl: "https://github.com/10dlz/HerMax/releases/download/v2.7.0/HerMax-PC-v2.7.0-Setup.exe",
-      repoUrl: "https://github.com/10dlz/HerMax/releases/tag/v2.7.0",
+      apkUrl: "https://herstore.fun/download/HerMax-PC-v2.8.0-Setup.exe",
+      mirrorUrl: "https://github.com/10dlz/HerMax/releases/download/v2.8.0/HerMax-PC-v2.8.0-Setup.exe",
+      repoUrl: "https://github.com/10dlz/HerMax/releases/tag/v2.8.0",
       telegramUrl: "https://t.me/HerMaxs",
       telegramLabel: "@HerMaxs",
-      sha256: "1e44ce4808821304e16cfcc1f998aa3bcd00373fb77df6a4d34cf1ceded4128d",
-      shortDesc: "Нативный HerMax v2.7.0 для Windows PC (без Electron): обои чатов, гирлянда, снег и угольки, Котики Her 2.0, 7 форм аватарок + 9 рамок, островок музыки, свои шрифты .ttf, Призрак, Анти-удаление и Сейф по PIN.",
-      tags: ["Windows 10/11", "x64 Native", "208.5 МБ", "Setup.exe"],
+      sha256: "2e6968007b54617df1748c081ea356766f3aaa6efd133db78ee69194cc626dad",
+      shortDesc: "Нативный HerMax v2.8.0 для Windows PC на собственном сервере в Москве (без Firebase и VPN): обои чатов, гирлянда, снег и угольки, Котики Her 2.0, 7 форм аватарок + 9 рамок, островок музыки, свои шрифты .ttf, Призрак и Сейф по PIN.",
+      tags: ["Windows 10/11", "x64 Native", "208.6 МБ", "Setup.exe"],
       features: [
-        { title: "Нативный C++ / Qt 6 · Без Electron и браузера", text: "Встроен прямо в официальный ПК-клиент MAX: нативные звонки, стикеры, кэш, мгновенный запуск и отдельная вкладка «HerMax PC» в настройках с полным переносом функций v2.7.0 с телефона." },
+        { title: "Нативный C++ / Qt 6 · Без Electron и браузера", text: "Встроен прямо в официальный ПК-клиент MAX: нативные звонки, стикеры, кэш, мгновенный запуск и отдельная вкладка «HerMax PC» в настройках с полным переносом функций v2.8.0 с телефона." },
         { title: "Котики Her 2.0, обои, гирлянда и M3 Expressive", text: "9 оригинальных спрайтов котиков Her, гирлянда Эдисон, снег/иней/угольки, 7 форм аватарок с 9 рамками по контуру, островок музыки, свой шрифт .ttf, масштаб интерфейса и наборы HMX2:." },
-        { title: "Призрак, Анти-удаление и Сейф чатов по PIN", text: "Отключение отчётов прочтения и набора, доверенные чаты, сохранение удалённых сообщений и истории правок, подтверждение звонка, скрытый Сейф по PIN и облачные значки профиля." }
+        { title: "Призрак, Анти-удаление и Сейф чатов по PIN", text: "Отключение отчётов прочтения и набора, доверенные чаты, сохранение удалённых сообщений и истории правок, подтверждение звонка, скрытый Сейф по PIN и облачные значки без Firebase." }
       ],
       screens: [],
       changelog: [
+        {
+          tag: "v2.8.0",
+          date: "2026-12-26",
+          items: [
+            "Полный уход от Firebase RTDB на собственный московский сервер: облачные значки, профили музыки и вайба, активация кодов и проверка обновлений работают в РФ без VPN",
+            "Приватность: убрана отправка ID при пустых параметрах — профиль передаётся только при реально включённой музыке с треком или статусе вайба, общие списки пользователей закрыты",
+            "Свежие иконки и ресурсы RCC, обновлённые ссылки на herstore.fun и диалог «Что нового в HerMax v2.8.0»"
+          ]
+        },
         {
           tag: "v2.7.0",
           date: "2026-12-23",
@@ -380,7 +427,7 @@
         }
       ],
       installSteps: [
-        "Скачайте установщик HerMax-PC-v2.7.0-Setup.exe (208.5 МБ) с HerStore или GitHub Releases.",
+        "Скачайте установщик HerMax-PC-v2.8.0-Setup.exe (208.6 МБ) с HerStore (быстрое зеркало без VPN) или GitHub Releases.",
         "Если Windows SmartScreen покажет предупреждение «Неизвестный издатель» — нажмите «Подробнее» → «Выполнить в любом случае» и дождитесь распаковки.",
         "Запустите HerMax с ярлыка на рабочем столе; настройки мода открываются в Настройки → HerMax PC."
       ]
@@ -521,8 +568,8 @@
       version: "3.1.2",
       packageName: "com.zhiliaoapp.musically",
       minAndroid: "Android 6.0+ · arm64",
-      sizeMb: "487.4 МБ",
-      publishedAt: "2026-12-22",
+      sizeMb: "487.7 МБ",
+      publishedAt: "2026-12-27",
       available: true,
       statusType: "available",
       statusLabel: "v3.1.2 · Скачать",
@@ -532,9 +579,9 @@
       repoUrl: "https://github.com/10dlz/HerTok",
       telegramUrl: "https://t.me/HerT0k",
       telegramLabel: "@HerT0k",
-      sha256: "1fc9b1cea9e69acb2b57d119e97103fb02caab48d94860a44afc878033560cb6",
-      shortDesc: "TikTok 48.0.3 с настоящим живым iOS 26 Liquid Glass (преломление реального экрана, оптическая капля вкладки, 6 зон без нагрева, ползунки радуги/преломления/блюра), плагинами HerPlugin, Pixel Material You и 8 иконками.",
-      tags: ["TikTok 48.0.3", "487.4 МБ", "Liquid Glass", "com.zhiliaoapp.musically"],
+      sha256: "7de7771ca49ec5dba48c195ebb93661e6ae0d99a856efddc78b26802eceebdf6",
+      shortDesc: "TikTok 48.0.3 с настоящим живым iOS 26 Liquid Glass (RU/EN и любой язык TikTok, оптическая капля вкладки, 6 зон без нагрева, ползунки радуги/преломления/блюра), плагинами HerPlugin, Pixel Material You и 8 иконками.",
+      tags: ["TikTok 48.0.3", "487.7 МБ", "Liquid Glass", "Auto RU/EN", "com.zhiliaoapp.musically"],
       features: [
         { title: "Живой iOS 26 Liquid Glass (AGSL + RenderNode)", text: "Под панелью вживую преломляется настоящий контент ленты, чатов и сетки профиля без полос и лагов; оптическая капля вкладки, радуга по краям, слипание капель, 6 тумблеров «Где использовать liquid glass» (без нагрева) и ползунки радуги, преломления и блюра." },
         { title: "Платформа плагинов HerPlugin (.htp / .htjs / .htui)", text: "Компилируемые DEX-плагины (.htp), скрипты прямо на телефоне (.htjs), пакеты стилей (.htui), онлайн-каталог и 7 рабочих встроенных модулей: обход запрета скриншотов, массовое скачивание профиля, сохранение медиа/ГС ЛС, Motion Blur, чистый экран, стиль удалённых ЛС и фиксер 48.0.3." },
@@ -550,8 +597,10 @@
       changelog: [
         {
           "tag": "v3.1.2",
-          "date": "2026-12-22",
+          "date": "2026-12-27",
           "items": [
+            "Исправлена работа Liquid Glass на английском и глобальном TikTok (Redmi Note 15 Pro и др.): распознавание вкладок на любом языке, 5-слотный fallback и повторная привязка после холодного старта",
+            "Добавлен автоперевод интерфейса HerTok (Auto RU/EN) и быстрый переключатель [RU]/[EN] в HerTok Studio и настройках (Dock, меню и HerPlugin)",
             "Исправлено падение ника и описания видео под нижнюю панель и на полосу перемотки при сдвиге ленты — позиция инфо жёстко фиксируется без провалов и скачков",
             "Увеличен чистый зазор между описанием видео и бегунком перемотки (замер реальной нижней границы текста desc/title)",
             "Исправлено залипание даты публикации при переиспользовании карточек видео в ленте"
@@ -1087,8 +1136,8 @@
   let lastCatalogIds = "";
   let lastCatalogSig = "";
   const APP_PRESENTATION = {
-    hermax: { category: 'Мессенджер', caption: 'MAX 26.34.1 · Темы, значки и AyuGram', motif: 'spark' },
-    "hermax-pc": { category: 'Windows PC', caption: 'Windows 10/11 x64 · Нативный клиент v2.7.0', motif: 'spark' },
+    hermax: { category: 'Мессенджер', caption: 'MAX 26.46.1 · Темы, значки и AyuGram', motif: 'spark' },
+    "hermax-pc": { category: 'Windows PC', caption: 'Windows 10/11 x64 · Нативный клиент v2.8.0', motif: 'spark' },
     hergram: { category: 'Мессенджер', caption: 'Telegram 13.1.1 · Отдельный пакет', motif: 'send' },
     hertok: { category: 'Видео', caption: 'TikTok 48.0.3 · Выбор качества и HerStore UI', motif: 'play' },
     hertube: { category: 'Видео', caption: 'YouTube Натив · Liquid Glass и Без VPN', motif: 'play' },
@@ -1615,7 +1664,7 @@
           <div class="trust-callout-text">
             <strong>ДО удаления оригинального MAX</strong> обязательно зайдите в нём в <strong>Настройки → Безопасность → Пароль для входа</strong> и придумайте пароль (и желательно зайдите в <code>web.max.ru</code> на ПК/браузере).<br />
             Если удалить официальный MAX без пароля, <strong>сервер самого MAX</strong> заблокирует повторный вход и потребует <strong>Госуслуги</strong> даже в обычном MAX (а кнопка «Нет доступа к устройству» требует отключить VPN / Частный DNS и включить мобильный интернет с SIM-карты).<br />
-            <em>Если уже стоит HerMax 2.7.0 — удалять ничего не нужно, обновляйтесь прямо поверх.</em><br />
+            <em>Если уже стоит HerMax 2.7.x — удалять ничего не нужно, обновляйтесь прямо поверх.</em><br />
             <strong>Мы не несём ответственности за потерю доступа к вашим аккаунтам при несоблюдении этой инструкции.</strong>
           </div>
         </div>
@@ -2115,10 +2164,12 @@
 
   async function loadReviews(appId) {
     try {
-      const res = await fetchWithTimeout(`${RTDB_STORE}/reviews/${appId}.json`, { cache: "no-store" });
+      const res = await apiJsonFetch(`/api/store?reviews=${encodeURIComponent(appId)}`);
       if (!res.ok) throw new Error("reviews unavailable");
       const data = await res.json();
-      const arr = data ? Object.entries(data).filter(([, x]) => x && x.text).map(([k, x]) => ({ ...x, _key: k })).sort((a, b) => (b.ts || 0) - (a.ts || 0)) : [];
+      const arr = data && Array.isArray(data.reviews)
+        ? data.reviews.map((x) => ({ ...x, _key: x.key || x._key || "" })).sort((a, b) => (b.ts || 0) - (a.ts || 0))
+        : [];
       reviewsCache[appId] = arr;
     } catch (_) {
       reviewErrors[appId] = true;
@@ -2358,11 +2409,13 @@
         </div>
       `;
       if(window.HSAccount)window.HSAccount.mountAccount(accountView);
-      fetchWithTimeout(`${RTDB_STORE}/badges/${encodeURIComponent(user.handle)}.json`, { cache: "no-store" })
+      apiJsonFetch(`/api/store?profile=${encodeURIComponent(user.handle)}`)
         .then((r) => (r.ok ? r.json() : null))
-        .then((bData) => {
+        .then((pData) => {
           const box = accountView && accountView.querySelector("[data-account-badges]");
-          if (box && bData) box.innerHTML = renderBadgesHtml(bData, user.handle === "dlz10");
+          if (box && pData && pData.ok && pData.profile && Array.isArray(pData.profile.badges)) {
+            box.innerHTML = renderBadgesHtml(pData.profile.badges, user.handle === "dlz10");
+          }
         })
         .catch(() => {});
       const saveNewAvatar = async (avVal) => {
@@ -2375,15 +2428,7 @@
             if(window.location.hash==="#account") renderAccount();
             return;
           }
-          const q = fbUser ? `?auth=${encodeURIComponent(await fbUser.getIdToken())}` : "";
-          const body = { avatar: avVal };
-          if (user.tgId) body.tgId = user.tgId;
-          const res = await fetch(`${RTDB_STORE}/accounts/${user.handle}.json${q}`, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(body)
-          });
-          if (!res.ok) throw new Error("avatar save failed");
+          await storeApiRequest({ action: "profile", avatar: avVal });
           user.avatar = avVal;
           localStorage.setItem("herstore_user", JSON.stringify(user));
           showSnackbar("Аватарка обновлена!");
@@ -2468,41 +2513,29 @@
           }
           cBtn.disabled = true;
           cBtn.textContent = "Сохранение...";
-          if (cStat) cStat.textContent = "Проверка юзернейма...";
+          if (cStat) cStat.textContent = "Сохранение профиля на сервер HerStore...";
           try {
-            const check = await fetch(`${RTDB_STORE}/accounts/${handle}.json`, { cache: "no-store" });
-            const existing = check.ok ? await check.json() : null;
-            if (existing) {
-              const msg = "Этот юзернейм уже занят!";
-              if (cStat) cStat.textContent = msg;
-              showSnackbar(msg);
-              cBtn.disabled = false;
-              cBtn.textContent = "Сохранить профиль";
-              return;
-            }
-            if (cStat) cStat.textContent = "Сохранение в Firebase...";
             const tok = await fbUser.getIdToken(true);
-            const q = `?auth=${encodeURIComponent(tok)}`;
-            const accRes = await fetch(`${RTDB_STORE}/accounts/${handle}.json${q}`, {
-              method: "PUT",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ uid: fbUser.uid, handle, name, avatar: fbUser.photoURL || "", createdAt: Date.now() })
+            const accRes = await apiJsonFetch("/api/store", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Authorization": "Bearer " + tok },
+              body: JSON.stringify({ action: "claimGoogleProfile", handle, name })
             });
-            if (!accRes.ok) {
-              const errTxt = await accRes.text().catch(() => "");
-              throw new Error(`account ${accRes.status}: ${errTxt}`);
+            const accPayload = await accRes.json().catch(() => null);
+            if (!accRes.ok || !accPayload || !accPayload.ok) {
+              const errMsg = (accPayload && accPayload.error) ? accPayload.error : `account ${accRes.status}`;
+              if (accRes.status === 409) {
+                if (cStat) cStat.textContent = errMsg;
+                showSnackbar(errMsg);
+                cBtn.disabled = false;
+                cBtn.textContent = "Сохранить профиль";
+                return;
+              }
+              throw new Error(errMsg);
             }
-            const mapRes = await fetch(`${RTDB_STORE}/uidMap/${fbUser.uid}.json${q}`, {
-              method: "PUT",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ handle, name })
-            });
-            if (!mapRes.ok) {
-              const errTxt = await mapRes.text().catch(() => "");
-              throw new Error(`uidMap ${mapRes.status}: ${errTxt}`);
-            }
-            localStorage.setItem("herstore_user", JSON.stringify({ uid: fbUser.uid, handle, name }));
-            showSnackbar(`Профиль @${handle} создан!`);
+            const realHandle = accPayload.handle || handle;
+            localStorage.setItem("herstore_user", JSON.stringify({ uid: fbUser.uid, handle: realHandle, name }));
+            showSnackbar(`Профиль @${realHandle} создан!`);
             if (window.location.hash === "#account") renderAccount();
           } catch (e) {
             const msg = "Ошибка регистрации: " + ((e && e.message) ? e.message : "проверьте соединение");
@@ -2592,29 +2625,27 @@
     if (routeChanged) accountView.innerHTML = `<div class="settings-page"><div class="settings-head"><a class="m3-btn m3-btn-tonal" href="#/">← В каталог</a><h1>Профиль</h1></div><div class="surface-card profile-card" aria-busy="true"><span class="skeleton skeleton-avatar"></span><span class="skeleton skeleton-line w-40" style="margin:16px auto 0;height:20px;"></span><span class="skeleton skeleton-line w-70" style="margin:12px auto 0;"></span><p class="sr-only">Загрузка профиля @${escapeHtml(clean)}...</p></div></div>`;
 
     let acc = null;
+    let badges = {};
+    const userReviews = [];
     try {
-      const r = await fetch(`${RTDB_STORE}/accounts/${clean}.json`, { cache: "no-store" });
-      if (r.ok) acc = await r.json();
+      const r = await apiJsonFetch(`/api/store?profile=${encodeURIComponent(clean)}`);
+      if (r.ok) {
+        const pData = await r.json();
+        if (pData && pData.ok && pData.profile) {
+          acc = pData.profile;
+          if (Array.isArray(pData.profile.badges)) {
+            pData.profile.badges.forEach((b) => { if (b && b.id) badges[b.id] = true; });
+          }
+        }
+        if (pData && Array.isArray(pData.reviews)) {
+          userReviews.push(...pData.reviews);
+          userReviews.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        }
+      }
     } catch (_) {}
 
     const isDev = clean === "dlz10";
     const displayName = (acc && acc.name) ? acc.name : (isDev ? "dlz10" : clean);
-    const userReviews = [];
-    try {
-      const rr = await fetch(`${RTDB_STORE}/reviews.json`, { cache: "no-store" });
-      const allRevs = rr.ok ? await rr.json() : null;
-      if (allRevs) {
-        Object.keys(allRevs).forEach((appId) => {
-          const map = allRevs[appId] || {};
-          Object.values(map).forEach((rev) => {
-            if (rev && String(rev.handle || "").toLowerCase() === clean) {
-              userReviews.push({ appId, ...rev });
-            }
-          });
-        });
-        userReviews.sort((a, b) => (b.ts || 0) - (a.ts || 0));
-      }
-    } catch (_) {}
 
     const showUnverified = showUnverifiedMods();
     const authorApps = allCatalogItems().filter((a) => {
@@ -2642,15 +2673,9 @@
       </div>
     ` : (!showUnverified && hiddenAuthorUnverified > 0 ? `<div class="surface-card" style="margin-bottom:14px;"><div class="info-text" style="margin:0;">У @${escapeHtml(clean)} есть непроверенные моды (${hiddenAuthorUnverified}). <a href="#settings" style="color:var(--md-primary);">Включите отображение в Настройках</a>, чтобы увидеть их.</div></div>` : "");
 
-    let badges = {};
-    try {
-      const br = await fetch(`${RTDB_STORE}/badges/${clean}.json`, { cache: "no-store" });
-      if (br.ok) badges = (await br.json()) || {};
-    } catch (_) {}
-
     if (requestId !== profileRequest || window.location.hash.toLowerCase() !== profileRoute) return;
     const me = getUser();
-    const hasVerified = isDev || Boolean(badges.verified);
+    const hasVerified = isDev || Boolean(badges.verified) || Boolean(acc && acc.verified);
 
     accountView.innerHTML = `
       <div class="settings-page no-enter">
@@ -2862,19 +2887,6 @@
       } catch (_) {
         hadNetworkError = true;
       }
-      try {
-        const resp = await fetchWithTimeout(`https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/${candidateApp}/codes/${encodeURIComponent(codeStr)}.json`, { cache: "no-store" });
-        if (resp.ok) {
-          const doc = await resp.json();
-          if (doc && (doc.cid || doc.m || doc.presets || doc.preset)) {
-            return { candidateApp, doc, claims: null, networkError: false };
-          }
-          return { candidateApp, doc: null, claims: null, networkError: false };
-        }
-        hadNetworkError = true;
-      } catch (_) {
-        hadNetworkError = true;
-      }
       return { candidateApp, doc: null, claims: null, networkError: hadNetworkError };
     }
 
@@ -2919,16 +2931,23 @@
           const cData = hit.claims;
           if (Array.isArray(cData)) used = cData.filter(Boolean).length;
           else if (cData && typeof cData === "object") used = Object.keys(cData).length;
-        } else if (doc.cid) {
-          try {
-            const cResp = await fetchWithTimeout(`https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/${targetApp}/vclaims/${encodeURIComponent(doc.cid)}/s.json`, { cache: "no-store" });
-            const cData = cResp.ok ? await cResp.json() : null;
-            if (Array.isArray(cData)) used = cData.filter(Boolean).length;
-            else if (cData && typeof cData === "object") used = Object.keys(cData).length;
-          } catch (_) {}
         }
         const max = Math.max(1, Number(doc.max || 1));
-        const left = Math.max(0, max - used);
+        const expiresAt = Number(doc.expiresAt || 0);
+        const isExpired = Boolean(doc.expired || (expiresAt > 0 && Date.now() >= expiresAt));
+        const isRevoked = Boolean(doc.revoked);
+        const isUnlimited = max >= 10000;
+        const left = isRevoked || isExpired ? 0 : Math.max(0, max - used);
+        const limitLabel = isRevoked
+          ? "Отозван"
+          : (isExpired
+            ? "Срок истёк"
+            : (isUnlimited
+              ? `Безлимит (активировали: ${used})`
+              : (left > 0 ? `Осталось ${left} из ${max}` : `Исчерпан (${used}/${max})`)));
+        const expiresLabel = expiresAt > 0 && !isExpired && !isRevoked
+          ? new Date(expiresAt).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
+          : "";
         const rawPresets = String(doc.presets || doc.preset || "supporter").split(/[,\s]+/).filter(Boolean);
         const badgePills = rawPresets.map((p) => {
           const def = resolveBadgeDef(p);
@@ -2956,7 +2975,8 @@
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               ${badgePills}
               <span class="badge-pill">${escapeHtml(title)}</span>
-              <span class="badge-pill" id="appCodeRemainingPill">${left > 0 ? `Осталось ${left} из ${max}` : `Исчерпан (${used}/${max})`}</span>
+              <span class="badge-pill" id="appCodeRemainingPill">${limitLabel}</span>
+              ${expiresLabel ? `<span class="badge-pill">До ${escapeHtml(expiresLabel)}</span>` : ""}
               ${targetApp !== "hertok" ? `<span class="badge-pill">${allowChats ? "Профиль / Группа / Канал" : "Только профиль"}</span>` : ""}
             </div>
             <div class="info-text" style="margin:0;">${escapeHtml(about)}</div>
@@ -3024,7 +3044,11 @@
               if (!payload.already) {
                 const pill = document.getElementById("appCodeRemainingPill");
                 const nextLeft = Math.max(0, left - 1);
-                if (pill) pill.textContent = nextLeft > 0 ? `Осталось ${nextLeft} из ${max}` : `Исчерпан (${max}/${max})`;
+                if (pill) {
+                  pill.textContent = isUnlimited
+                    ? `Безлимит (активировали: ${used + 1})`
+                    : (nextLeft > 0 ? `Осталось ${nextLeft} из ${max}` : `Исчерпан (${max}/${max})`);
+                }
               }
             } else {
               const errMsg = escapeHtml(payload.error || payload.message || "Не удалось активировать код.");
@@ -3432,12 +3456,6 @@
         if (wrap && wrap.ok && wrap.version) data = wrap.version;
       }
     } catch (_) {}
-    if (!data) {
-      try {
-        const res = await fetchWithTimeout("https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/hergram/version.json", { cache: "no-store" });
-        if (res.ok) data = await res.json();
-      } catch (_) {}
-    }
 
     const hg = APPS.hergram;
     if (data && typeof data === "object") {

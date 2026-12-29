@@ -12,16 +12,16 @@ INDEX_PATH = HERSTORE / "index.html"
 SITEMAP_PATH = HERSTORE / "sitemap.xml"
 BASE_URL = "https://herstore.fun"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "53"
+ASSET_VER = "56"
 
 SEO_META = {
     "hermax": {
-        "title": "Скачать HerMax 2.7.1 APK — мод MAX 26.34.1 без VPN | HerStore",
-        "h1": "HerMax 2.7.1 — скачать APK",
-        "meta_desc": "Скачать HerMax 2.7.1 APK (MAX 26.34.1): активация кодов, облачные значки и обновления без VPN в РФ через московский сервер, обои чатов, гирлянда, Котики Her 2.0, M3 Expressive и Анти-удаление Pro.",
-        "keywords": "HerMax, скачать HerMax, HerMax 2.7.1, HerMax 2.7, HerMax APK, мод MAX, MAX 26.34.1 мод, HerMax Studio, ru.oneme.app, ХерМакс, ХерСтор, dlzher",
+        "title": "Скачать HerMax 2.8.0 APK — мод MAX 26.46.1 без VPN и Firebase | HerStore",
+        "h1": "HerMax 2.8.0 — скачать APK",
+        "meta_desc": "Скачать HerMax 2.8.0 APK (база MAX 26.46.1): полный уход от Firebase на собственный сервер в Москве, работа в РФ без VPN, обои чатов, гирлянда, Котики Her 2.0, M3 Expressive и Анти-удаление Pro.",
+        "keywords": "HerMax, скачать HerMax, HerMax 2.8.0, HerMax 2.8, HerMax APK, мод MAX, MAX 26.46.1 мод, HerMax Studio, ru.oneme.app, ХерМакс, ХерСтор, dlzher",
         "category_schema": "CommunicationApplication",
-        "lead": "Мод клиента MAX (база 26.34.1): обои чатов, интерактивная гирлянда, снег и угольки, Котики Her 2.0, 7 форм аватарок и лоадер M3 Expressive, 8 иконок, островок музыки и Анти-удаление Pro.",
+        "lead": "Мод клиента MAX (свежая база 26.46.1, собственный сервер в Москве без Firebase): обои чатов, интерактивная гирлянда, снег и угольки, Котики Her 2.0, 7 форм аватарок и лоадер M3 Expressive, 8 иконок, островок музыки и Анти-удаление Pro.",
         "faq": [
             ("Как установить HerMax и не потерять доступ к аккаунту (Госуслуги)?", "ВАЖНО: ДО удаления официального MAX обязательно зайдите в нём в Настройки → Безопасность → Пароль для входа и поставьте пароль (и по возможности войдите в web.max.ru). Только после этого удаляйте оригинальный MAX и ставьте HerMax.apk. Если удалить MAX без пароля, сервер самого MAX потребует подтверждение через Госуслуги даже в обычном MAX! Мы не несём ответственности за ваши аккаунты при несоблюдении инструкции."),
             ("Где открыть настройки HerMax Studio?", "Откройте вкладку настроек внутри MAX и нажмите на верхнюю карточку HerMax Studio."),
@@ -29,15 +29,15 @@ SEO_META = {
         ],
     },
     "hermax-pc": {
-        "title": "Скачать HerMax PC 2.7.0 для Windows — нативный клиент MAX | HerStore",
-        "h1": "HerMax PC 2.7.0 — скачать для Windows",
-        "meta_desc": "Скачать HerMax PC v2.7.0 (Setup.exe, Windows 10/11 x64): нативный C++/Qt клиент MAX с обоями чатов, гирляндой, снегом, Котиками Her 2.0, 7 формами аватарок, островком музыки, Призраком и Сейфом по PIN.",
-        "keywords": "HerMax PC, скачать HerMax на ПК, HerMax Windows, HerMax Setup.exe, мод MAX на компьютер, HerMax 2.7.0 PC, dlz10",
+        "title": "Скачать HerMax PC 2.8.0 для Windows — нативный клиент MAX без Firebase | HerStore",
+        "h1": "HerMax PC 2.8.0 — скачать для Windows",
+        "meta_desc": "Скачать HerMax PC v2.8.0 (Setup.exe, Windows 10/11 x64): нативный C++/Qt клиент MAX на собственном сервере в Москве без Firebase и VPN, с обоями чатов, гирляндой, снегом, Котиками Her 2.0, Призраком и Сейфом по PIN.",
+        "keywords": "HerMax PC, скачать HerMax на ПК, HerMax Windows, HerMax Setup.exe, мод MAX на компьютер, HerMax 2.8.0 PC, dlz10",
         "category_schema": "CommunicationApplication",
-        "lead": "Нативный клиент HerMax v2.7.0 для Windows 10/11 (x64) на базе официального ПК-клиента MAX: все функции мобильной версии 2.7.0 без Electron и браузера.",
+        "lead": "Нативный клиент HerMax v2.8.0 для Windows 10/11 (x64) на базе официального ПК-клиента MAX: полный перенос на собственный сервер в Москве без Firebase и без VPN.",
         "faq": [
             ("Есть ли в HerMax PC исходный код?", "Нет, исходный код десктопной сборки на C++/QML закрыт. Для аудита открыты только .smali-модули Android-версии."),
-            ("Как установить HerMax PC на Windows 10/11?", "Скачайте HerMax-PC-v2.7.0-Setup.exe (208.5 МБ), при появлении SmartScreen выберите «Подробнее» → «Выполнить в любом случае»."),
+            ("Как установить HerMax PC на Windows 10/11?", "Скачайте HerMax-PC-v2.8.0-Setup.exe (208.6 МБ), при появлении SmartScreen выберите «Подробнее» → «Выполнить в любом случае»."),
             ("Где находятся настройки HerMax PC?", "Откройте Настройки внутри клиента и выберите вкладку «HerMax PC».")
         ],
     },
@@ -55,16 +55,16 @@ SEO_META = {
         ],
     },
     "hertok": {
-        "title": "Скачать HerTok 3.1.2 APK — мод TikTok 48.0.3 с живым Liquid Glass и плагинами | HerStore",
-        "h1": "HerTok 3.1.2 — скачать APK",
-        "meta_desc": "Скачать HerTok 3.1.2 APK на базе TikTok 48.0.3: живой iOS 26 Liquid Glass с преломлением экрана и оптической каплей вкладки, фикс описания видео над полосой перемотки и точные даты, 6 тумблеров зон стекла, ползунки оптики и OTA.",
-        "keywords": "HerTok, скачать HerTok, HerTok 3.1.2, HerTok APK, мод TikTok, плагины TikTok, TikTok 48.0.3 мод, TikTok Liquid Glass, TikTok без водяного знака, TikTok Material You, com.zhiliaoapp.musically, dlz10",
+        "title": "Скачать HerTok 3.2.1 APK — мод TikTok 48.0.3 с Bento, Анти-отменой и Liquid Glass | HerStore",
+        "h1": "HerTok 3.2.1 — скачать APK",
+        "meta_desc": "Скачать HerTok 3.2.1 APK на базе TikTok 48.0.3: Bento Studio 2×2 (RU/EN), Анти-отмена отправки ЛС со значком мусорки, фоновый Режим подкаста, очередь «Посмотреть позже», лента из ЛС, сортировка видео профиля, HerBlock и iOS 26 Liquid Glass.",
+        "keywords": "HerTok, скачать HerTok, HerTok 3.2.1, HerTok APK, мод TikTok, плагины TikTok, TikTok 48.0.3 мод, TikTok Liquid Glass, TikTok антиудаление, TikTok без водяного знака, TikTok Material You, com.zhiliaoapp.musically, dlz10",
         "category_schema": "MultimediaApplication",
-        "lead": "Флагманский мод TikTok 48.0.3 для Android arm64: настоящий iOS 26 Liquid Glass с живым преломлением ленты, чатов и профиля без полос, оптической каплей активной вкладки, 6 тумблерами зон без нагрева и ползунками радуги/преломления/блюра, плюс плагины HerPlugin и Pixel Material You.",
+        "lead": "Флагманский мод TikTok 48.0.3 для Android arm64: Bento Studio 2×2 (Auto RU/EN), Анти-отмена отправки ЛС со значком мусорки и живым превью, фоновый «Режим подкаста» с выкл. экраном, приватная очередь «Посмотреть позже», лента из ЛС, сортировка профиля, HerBlock и отключаемый iOS 26 Liquid Glass.",
         "faq": [
-            ("Как установить HerTok?", "Поверх старого HerTok (v2.4.x / v3.0.0) обновляется без удаления и с сохранением аккаунта. Если стоит официальный TikTok — удалите его перед установкой HerTok.apk (arm64)."),
-            ("Как настроить Liquid Glass под свой телефон?", "Откройте HerTok Studio → Нижняя панель → «Где использовать liquid glass» (отдельные тумблеры для Ленты, Друзей, Входящих, Профиля, Комментариев и Капли) и ползунки «Сила радуги», «Сила преломления», «Блюр»."),
-            ("Как работают плагины в HerTok?", "Откройте HerTok Studio → Плагины. Доступны 7 встроенных модулей, редактор .htjs-скриптов прямо на телефоне, импорт .htp/.htui и онлайн-каталог.")
+            ("Как установить HerTok?", "Поверх старого HerTok (v2.4.x / v3.0.0 / v3.1.x / v3.2.x) обновляется без удаления и с сохранением аккаунта. Если стоит официальный TikTok — удалите его перед установкой HerTok.apk (arm64)."),
+            ("Как работает Анти-отмена отправки в ЛС?", "Включите «Анти-отмена сообщений» в Bento или Приватности: если собеседник (или вы сами в течение часа) нажмёт «Отменить отправку», сообщение и медиа останутся в чате со значком мусорки и попадут в локальный архив."),
+            ("Как настроить стиль интерфейса и плагины?", "Откройте HerTok Studio (вкладка в настройках TikTok или кнопка быстрого доступа): можно выбрать стандартный TikTok с фиолетовым акцентом, Material You 3 или iOS 26 Liquid Glass, а также включить встроенные модули и .htjs-скрипты.")
         ],
     },
     "hertube": {

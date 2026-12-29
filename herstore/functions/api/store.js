@@ -1,5 +1,5 @@
 import catalog from '../../catalog.json' with { type: 'json' };
-import { ApiError, fail, json, authenticate, database, read, write, publicUser, isAllowedOrigin } from './messages.js';
+import { ApiError, fail, json, authenticate, verifyGoogleToken, database, read, write, publicUser, isAllowedOrigin } from './messages.js';
 
 const BADGE_LABELS = {
   verified: 'Проверенный', owner: 'Создатель', dev: 'Разработчик', team: 'Команда HerMax',
@@ -844,34 +844,38 @@ async function releases(env) {
     authorName: 'dlz10',
     authorVerified: true
   }));
-  const sources = [
-    ['hermax', 'https://herstore.pages.dev/hermax/version.json'],
-    ['hergram', 'https://hermax-app-default-rtdb.europe-west1.firebasedatabase.app/hergram/version.json']
-  ];
   let reviewsMap = {};
   let dirMap = {};
+  const applyVersionManifest = (id, data) => {
+    if (!data || typeof data !== 'object') return;
+    const app = apps.find((a) => a.id === id);
+    const version = data.modVersionName || data.version;
+    if (!app || typeof version !== 'string' || version.length > 40) return;
+    const changed = app.version !== version;
+    app.version = version;
+    const apk = data.apkUrl || data.apk || data.url;
+    if (typeof apk === 'string' && /^https:\/\//.test(apk)) app.apkUrl = apk;
+    if (typeof data.sha256 === 'string' && /^[a-fA-F0-9]{64}$/.test(data.sha256)) app.sha256 = data.sha256.toLowerCase();
+    else if (changed) app.sha256 = '';
+    if (data.sizeMb) app.sizeMb = String(data.sizeMb).slice(0, 40);
+    if (data.publishedAt) app.publishedAt = String(data.publishedAt).slice(0, 40);
+    if (Array.isArray(data.changelog) && data.changelog.every((x) => typeof x === 'string')) {
+      app.changelog = [{ tag: 'v' + version, date: app.publishedAt, items: data.changelog.slice(0, 50) }, ...app.changelog.filter((x) => x.tag !== 'v' + version)];
+    }
+  };
   await Promise.all([
-    ...sources.map(async ([id, url]) => {
+    (async () => {
       try {
-        const response = await fetch(url, { signal: AbortSignal.timeout(4000) });
-        if (!response.ok) return;
-        const data = await response.json();
-        const app = apps.find((a) => a.id === id);
-        const version = data.modVersionName || data.version;
-        if (!app || typeof version !== 'string' || version.length > 40) return;
-        const changed = app.version !== version;
-        app.version = version;
-        const apk = data.apkUrl || data.apk || data.url;
-        if (typeof apk === 'string' && /^https:\/\//.test(apk)) app.apkUrl = apk;
-        if (typeof data.sha256 === 'string' && /^[a-fA-F0-9]{64}$/.test(data.sha256)) app.sha256 = data.sha256.toLowerCase();
-        else if (changed) app.sha256 = '';
-        if (data.sizeMb) app.sizeMb = String(data.sizeMb).slice(0, 40);
-        if (data.publishedAt) app.publishedAt = String(data.publishedAt).slice(0, 40);
-        if (Array.isArray(data.changelog) && data.changelog.every((x) => typeof x === 'string')) {
-          app.changelog = [{ tag: 'v' + version, date: app.publishedAt, items: data.changelog.slice(0, 50) }, ...app.changelog.filter((x) => x.tag !== 'v' + version)];
-        }
+        const response = await fetch('https://herstore.pages.dev/hermax/version.json', { signal: AbortSignal.timeout(4000) });
+        if (response.ok) applyVersionManifest('hermax', await response.json());
       } catch (_) {}
-    }),
+    })(),
+    (async () => {
+      try {
+        const hgVer = await read(env, 'hergram/version');
+        if (hgVer) applyVersionManifest('hergram', hgVer);
+      } catch (_) {}
+    })(),
     (async () => {
       try {
         reviewsMap = await allReviewsMap(env);
@@ -981,7 +985,17 @@ export async function onRequest({ request, env }) {
               appName,
               rating: Math.max(1, Math.min(5, Math.round(Number(r.rating) || 5))),
               text: String(r.text || '').slice(0, 600),
-              ts: Number(r.ts || 0)
+              ts: Number(r.ts || 0),
+              ...(r.reply && typeof r.reply === 'object' && r.reply.text ? {
+                reply: {
+                  handle: String(r.reply.handle || '').toLowerCase(),
+                  name: String(r.reply.name || r.reply.handle || 'Автор').slice(0, 64),
+                  avatar: typeof r.reply.avatar === 'string' ? r.reply.avatar : '',
+                  role: String(r.reply.handle || '').toLowerCase() === 'dlz10' ? 'owner' : 'author',
+                  text: String(r.reply.text).slice(0, 500),
+                  ts: Number(r.reply.ts || 0)
+                }
+              } : {})
             });
           }
         }
@@ -1019,9 +1033,6 @@ export async function onRequest({ request, env }) {
     }
 
     if (!['GET', 'POST'].includes(request.method)) fail(405, 'METHOD', 'Метод не поддерживается.');
-    const me = await authenticate(env, request);
-    const path = `herstorePrivate/preferences/${me.id}`;
-    let preferences = (await read(env, path)) || { messagePolicy: 'everyone', subscriptions: [] };
 
     if (request.method === 'POST') {
       const native = request.headers.get('Authorization')?.startsWith('Bearer HS1.');
@@ -1034,6 +1045,49 @@ export async function onRequest({ request, env }) {
       let body;
       try { body = JSON.parse(raw); } catch (_) { fail(400, 'JSON', 'Некорректный JSON.'); }
       if (!body || typeof body !== 'object' || Array.isArray(body)) fail(400, 'JSON', 'Некорректный запрос.');
+
+      if (body.action === 'googleSession') {
+        const authHdr = request.headers.get('Authorization') || '';
+        if (!authHdr.startsWith('Bearer ')) fail(401, 'LOGIN', 'Войдите в аккаунт заново.');
+        const verified = await verifyGoogleToken(authHdr.slice(7));
+        const mapped = await read(env, `herstore/uidMap/${encodeURIComponent(verified.localId)}`);
+        return json({ ok: true, uid: verified.localId, mapped: mapped || null });
+      }
+
+      if (body.action === 'claimGoogleProfile') {
+        const authHdr = request.headers.get('Authorization') || '';
+        if (!authHdr.startsWith('Bearer ')) fail(401, 'LOGIN', 'Войдите в аккаунт заново.');
+        const verified = await verifyGoogleToken(authHdr.slice(7));
+        const handle = cleanHandle(typeof body.handle === 'string' ? body.handle.trim().toLowerCase().replace(/^@+/, '') : '');
+        if (!/^[a-z0-9_]{3,24}$/.test(handle)) fail(400, 'HANDLE', 'Юзернейм: 3–24 символа (латиница, цифры, _).');
+        const name = (typeof body.name === 'string' ? body.name.trim() : '').slice(0, 40) || handle;
+        const uidKey = encodeURIComponent(verified.localId);
+        const existingMap = await read(env, `herstore/uidMap/${uidKey}`);
+        if (existingMap && existingMap.handle) {
+          const existingAcc = await read(env, `herstore/accounts/${existingMap.handle}`);
+          return json({ ok: true, handle: existingMap.handle, account: existingAcc || existingMap });
+        }
+        const accPath = `herstore/accounts/${handle}`;
+        const accCheck = await database(env, accPath, { headers: { 'X-Firebase-ETag': 'true' } });
+        const accExisting = await accCheck.json();
+        if (accExisting) fail(409, 'HANDLE_TAKEN', 'Этот юзернейм уже занят!');
+        const candidate = {
+          uid: verified.localId,
+          handle,
+          name,
+          avatar: typeof verified.photoUrl === 'string' ? verified.photoUrl : '',
+          createdAt: Date.now()
+        };
+        const saved = await write(env, accPath, candidate, { 'If-Match': accCheck.headers.get('ETag') });
+        if (saved.status === 412) fail(409, 'HANDLE_TAKEN', 'Этот юзернейм уже занят!');
+        await write(env, `herstore/uidMap/${uidKey}`, { handle, name });
+        cachedDirectory = null;
+        return json({ ok: true, handle, account: candidate });
+      }
+
+      const me = await authenticate(env, request);
+      const path = `herstorePrivate/preferences/${me.id}`;
+      let preferences = (await read(env, path)) || { messagePolicy: 'everyone', subscriptions: [] };
 
       if (body.action === 'verifyMod') {
         const apkUrl = cleanModUrl(body.apkUrl, { required: true, fieldName: 'Ссылка на APK' });
@@ -1421,8 +1475,12 @@ export async function onRequest({ request, env }) {
         subscriptions: [...new Set(body.subscriptions ?? preferences.subscriptions ?? [])]
       };
       await write(env, path, preferences);
+      return json({ ok: true, user: publicUser(me), preferences });
     }
 
+    const me = await authenticate(env, request);
+    const path = `herstorePrivate/preferences/${me.id}`;
+    const preferences = (await read(env, path)) || { messagePolicy: 'everyone', subscriptions: [] };
     return json({ ok: true, user: publicUser(me), preferences });
   } catch (error) {
     return json(

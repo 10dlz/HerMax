@@ -10,7 +10,7 @@
       "description_ru": "Демонстрационный скомпилированный DEX-плагин (.htp) для разработчиков HerPlugin SDK.",
       "format": "htp",
       "category": "utility",
-      "url": "https://herstore.pages.dev/hertok/plugins/hertok.example.hello.htp"
+      "url": "https://herstore.fun/hertok/plugins/hertok.example.hello.htp"
     },
     {
       "id": "hertok.style.liquid_aero",
@@ -20,7 +20,7 @@
       "description_ru": "Готовый пакет оформления Liquid Aero с прозрачными панелями и мягкими бликами.",
       "format": "htui",
       "category": "visual",
-      "url": "https://herstore.pages.dev/hertok/plugins/liquid_aero.htui"
+      "url": "https://herstore.fun/hertok/plugins/liquid_aero.htui"
     }
   ]
 }
