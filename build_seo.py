@@ -23,7 +23,10 @@ SEO_META = {
         "category_schema": "CommunicationApplication",
         "lead": "Мод клиента MAX (свежая база 26.46.1, собственный сервер в Москве без Firebase): обои чатов, интерактивная гирлянда, снег и угольки, Котики Her 2.0, 7 форм аватарок и лоадер M3 Expressive, 8 иконок, островок музыки и Анти-удаление Pro.",
         "faq": [
-            ("Как установить HerMax и не потерять доступ к аккаунту (Госуслуги)?", "ВАЖНО: ДО удаления официального MAX обязательно зайдите в нём в Настройки → Безопасность → Пароль для входа и поставьте пароль (и по возможности войдите в web.max.ru). Только после этого удаляйте оригинальный MAX и ставьте HerMax.apk. Если удалить MAX без пароля, сервер самого MAX потребует подтверждение через Госуслуги даже в обычном MAX! Мы не несём ответственности за ваши аккаунты при несоблюдении инструкции."),
+            ("Относится ли HerMax к официальному MAX или Госуслугам?", "Нет. HerMax и HerStore — независимые неофициальные проекты. Мы не связаны с ООО «Коммуникационная Платформа» (официальным MAX), Госуслугами (ЕСИА) или VK. Использование модификации — на ваш страх и риск."),
+            ("Почему при входе просит Госуслуги и как этого избежать?", "Проверку включает сам сервер MAX (чаще всего при отсутствии «Пароля для входа», частых сбросах сессий, смене IP/VPN или удалении приложения). ДО удаления официального MAX обязательно включите Настройки → Безопасность → Пароль для входа и по возможности войдите в web.max.ru. После перехода обновляйте HerMax только поверх, не удаляя его."),
+            ("У меня нет Госуслуг, а MAX не пускает — можете снять проверку?", "Нет, мы не можем отключить серверную проверку Госуслуг или восстановить доступ к аккаунту, так как не имеем отношения к серверам MAX. Из легальных вариантов: попробуйте вход через web.max.ru или другое уже авторизованное устройство (QR), повторите попытку позже без VPN с обычной мобильной сети либо обратитесь в официальную поддержку MAX."),
+            ("Как установить HerMax и не потерять доступ к аккаунту?", "ДО удаления официального MAX поставьте «Пароль для входа» (Настройки → Безопасность) и войдите в web.max.ru. После этого удалите оригинал и ставьте HerMax.apk. Поверх HerMax 2.7.x / 2.8.0 обновление ставится без удаления и без повторного входа."),
             ("Где открыть настройки HerMax Studio?", "Откройте вкладку настроек внутри MAX и нажмите на верхнюю карточку HerMax Studio."),
             ("Как активировать код значка?", "Нажмите «Ввести код» в HerMax Studio или активируйте напрямую на herstore.fun по MAX ID (работает в РФ без VPN).")
         ],
@@ -36,6 +39,8 @@ SEO_META = {
         "category_schema": "CommunicationApplication",
         "lead": "Нативный клиент HerMax v2.8.0 для Windows 10/11 (x64) на базе официального ПК-клиента MAX: полный перенос на собственный сервер в Москве без Firebase и без VPN.",
         "faq": [
+            ("Относится ли HerMax PC к официальному MAX или Госуслугам?", "Нет. HerMax PC и HerStore — независимые неофициальные проекты, не связанные с ООО «Коммуникационная Платформа» (официальным MAX), Госуслугами или VK. Мы не можем отключать серверные проверки или восстанавливать доступ к аккаунтам."),
+            ("Что делать, если при входе просит Госуслуги?", "Проверку включает сервер MAX (часто после частых сбросов сессий, смены IP/VPN или отсутствия «Пароля для входа»). Включите пароль в настройках безопасности MAX, попробуйте вход через web.max.ru или другое уже авторизованное устройство без VPN, либо обратитесь в официальную поддержку MAX."),
             ("Есть ли в HerMax PC исходный код?", "Нет, исходный код десктопной сборки на C++/QML закрыт. Для аудита открыты только .smali-модули Android-версии."),
             ("Как установить HerMax PC на Windows 10/11?", "Скачайте HerMax-PC-v2.8.0-Setup.exe (208.6 МБ), при появлении SmartScreen выберите «Подробнее» → «Выполнить в любом случае»."),
             ("Где находятся настройки HerMax PC?", "Откройте Настройки внутри клиента и выберите вкладку «HerMax PC».")
@@ -147,11 +152,20 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
       </section>"""
 
     changelog_items = []
-    for rel in (app.get("changelog") or [])[:3]:
-        lis = "".join(f"<li>{esc(it)}</li>" for it in rel.get("items", []))
+    raw_cl = app.get("changelog") or []
+    if raw_cl and isinstance(raw_cl[0], str):
+        lis = "".join(f"<li>{esc(it)}</li>" for it in raw_cl)
         changelog_items.append(
-            f'<article class="surface-card"><h3>{esc(rel["tag"])} <span class="badge-pill">{esc(rel.get("date", ""))}</span></h3><ul class="plain-list">{lis}</ul></article>'
+            f'<article class="surface-card"><h3>v{esc(app["version"])} <span class="badge-pill">{esc(app.get("publishedAt", ""))}</span></h3><ul class="plain-list">{lis}</ul></article>'
         )
+    else:
+        for rel in raw_cl[:3]:
+            if not isinstance(rel, dict):
+                continue
+            lis = "".join(f"<li>{esc(it)}</li>" for it in rel.get("items", []))
+            changelog_items.append(
+                f'<article class="surface-card"><h3>{esc(rel["tag"])} <span class="badge-pill">{esc(rel.get("date", ""))}</span></h3><ul class="plain-list">{lis}</ul></article>'
+            )
     changelog_html = "\n".join(changelog_items)
 
     install_lis = "\n".join(f"<li>{esc(st)}</li>" for st in app.get("installSteps", []))
@@ -416,9 +430,12 @@ def render_app_page(app: dict, all_apps: list[dict]) -> str:
   </main>
 
   <footer class="site-footer-shell">
-    <div class="container site-footer">
-      <span>HerStore · @HerDlz10</span>
-      <a href="../">Весь каталог</a>
+    <div class="container site-footer" style="flex-direction:column;align-items:flex-start;gap:8px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;width:100%;gap:12px;">
+        <span>HerStore · @HerDlz10</span>
+        <a href="../">Весь каталог</a>
+      </div>
+      <p style="margin:0;font-size:12px;line-height:1.45;color:var(--md-ink-muted);max-width:78ch;">Дисклеймер: HerStore и опубликованные модификации — независимые неофициальные проекты. Мы не связаны с ООО «Коммуникационная Платформа» (MAX), Госуслугами (ЕСИА), VK, Telegram, TikTok, YouTube или Google, не контролируем их серверы и не можем отключать проверки входа или восстанавливать доступ к аккаунтам.</p>
     </div>
   </footer>
 
