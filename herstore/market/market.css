@@ -969,3 +969,65 @@ html[data-theme="light"] .mhero.is-tint {
   .og-2 { left: 0; } .og-3 { right: 0; }
   .ftr { padding-bottom: 82px; }
 }
+
+/* Economy 2.0 Notice Banner & Live Her Rate Card */
+.econ-banner {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 15px; margin-bottom: 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(41, 152, 242, 0.14), rgba(245, 183, 0, 0.08));
+  border: 1px solid rgba(41, 152, 242, 0.32);
+  color: var(--ink);
+}
+.econ-banner-ico {
+  width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+  display: grid; place-items: center;
+  background: rgba(41, 152, 242, 0.18); color: var(--link);
+}
+.econ-banner-body { flex: 1; min-width: 0; }
+.econ-banner-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 3px; }
+.econ-banner-title { font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; }
+.econ-ver-pill {
+  font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 99px;
+  background: var(--blue-bright); color: #fff;
+}
+.econ-banner-txt { margin: 0; font-size: 12.2px; color: var(--muted); line-height: 1.45; }
+
+.rate-card {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px;
+  padding: 16px 18px; margin-bottom: 14px;
+  border-radius: 13px;
+  background: var(--card); border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.rate-l { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-width: 0; }
+.rate-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rate-k { font-size: 11.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.rate-pill {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 99px;
+  background: var(--green-soft); color: var(--green);
+}
+.rate-pill.is-down { background: var(--red-soft); color: var(--red); }
+.rate-val-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.rate-val { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); display: inline-flex; align-items: center; gap: 6px; }
+.rate-rub { font-size: 13px; color: var(--muted); font-weight: 600; }
+.rate-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.rate-stat { padding: 8px 10px; border-radius: 9px; background: var(--card-2); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rate-stat span { font-size: 10.6px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rate-stat strong { font-size: 12.8px; font-weight: 700; color: var(--ink); }
+.rate-chart-wrap { display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 0; }
+.rate-svg { width: 100%; height: 106px; display: block; overflow: visible; }
+.rate-note { font-size: 10.8px; color: var(--dim); text-align: right; }
+.cur-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.cur-opt {
+  height: 36px; border-radius: 9px; font-size: 12.5px; font-weight: 700;
+  border: 1px solid var(--line); background: var(--card-2); color: var(--muted);
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.cur-opt.is-active { background: var(--blue-soft); border-color: var(--blue-bright); color: var(--link); }
+.cur-opt.is-active.is-coin { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-ink); }
+@media (max-width: 960px) {
+  .rate-card { grid-template-columns: minmax(0, 1fr); }
+  .rate-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rate-note { text-align: left; }
+}

@@ -74,6 +74,8 @@
     upgradeConfig: cached.upgradeConfig || null,
     activity: [],
     stats: cached.stats || null,
+    rate: cached.rate || null,
+    economyNotice: cached.economyNotice || null,
     starsPackages: cached.starsPackages || [25, 50, 100, 250, 500, 1000],
     botUsername: cached.botUsername || 'hermoderbot',
     market: Array.isArray(cached.market) ? cached.market : [],
@@ -87,6 +89,7 @@
     // Market (P2P user listings — default landing tab)
     p2pQuery: '',
     p2pKind: 'all',
+    p2pCur: 'all',
     p2pBd: 'all',
     p2pModel: 'all',
     p2pPattern: 'all',
@@ -658,12 +661,13 @@
     const bds = state.upgradeConfig?.backdrops || [];
     const models = state.upgradeConfig?.models || [];
     const patterns = state.upgradeConfig?.patterns || [];
-    const allP2p = state.market.filter((it) => it && (it.currency === 'stars' || it.isNft || it.kind === 'nft_username'));
+      const allP2p = state.market.filter((it) => Boolean(it));
     const q = (state.p2pQuery || '').trim().toLowerCase();
     const minP = state.p2pMin !== '' ? Math.max(0, Number(state.p2pMin) || 0) : null;
     const maxP = state.p2pMax !== '' ? Math.max(0, Number(state.p2pMax) || 0) : null;
 
     let items = allP2p.filter((it) => {
+      if (state.p2pCur !== 'all' && it.currency !== state.p2pCur) return false;
       if (state.p2pKind === 'fav' && !state.watch.has('lot:' + it.id)) return false;
       if (state.p2pKind === 'black' && !isBlackBg(it)) return false;
       if ((state.p2pKind === 'gift' || state.p2pKind === 'nft_username') && it.kind !== state.p2pKind) return false;
@@ -704,7 +708,12 @@
       if (x.patternName) ptCounts[x.patternName.toLowerCase()] = (ptCounts[x.patternName.toLowerCase()] || 0) + 1;
     }
 
+    const coinsCnt = allP2p.filter((x) => x.currency === 'coins').length;
+    const starsCnt = allP2p.filter((x) => x.currency === 'stars').length;
     const chips = [];
+    if (state.p2pCur !== 'all') {
+      chips.push({ k: 'cur', label: state.p2pCur === 'coins' ? 'Валюта: HerCoins' : 'Валюта: HerStars' });
+    }
     if (state.p2pKind !== 'all') {
       const kLbl = { gift: 'NFT-подарки', nft_username: 'NFT-ники', black: 'Onyx Black', fav: 'Избранное' }[state.p2pKind] || state.p2pKind;
       chips.push({ k: 'kind', label: kLbl });
@@ -721,6 +730,7 @@
     if (q) chips.push({ k: 'q', label: `Поиск: ${state.p2pQuery}` });
 
     el.innerHTML = `
+      ${renderHerRateCard()}
       ${renderTelemetry(allP2p)}
       <div class="split">
         <aside class="side ${state.mobFiltersMarket ? '' : 'is-mob-hidden'}">
@@ -728,6 +738,17 @@
             ${SVG.search}
             <input id="pSearch" placeholder="Лот, продавец, фон, #номер..." value="${esc(state.p2pQuery)}" autocomplete="off" />
             ${state.p2pQuery ? `<button type="button" class="inp-clr" id="pSearchClr" aria-label="Очистить">${SVG.x}</button>` : ''}
+          </div>
+
+          <div class="sbox">
+            <div class="sbox-h"><span>Валюта лотов</span><span class="cnt mono">${allP2p.length}</span></div>
+            <div class="sbox-body">
+              <div class="slist" style="max-height:none;">
+                <button type="button" class="sitem ${state.p2pCur === 'all' ? 'is-active' : ''}" data-pcur="all"><span class="sname">Все валюты</span><span class="scnt mono">${allP2p.length}</span></button>
+                <button type="button" class="sitem ${state.p2pCur === 'coins' ? 'is-active' : ''}" data-pcur="coins"><span class="sname">HerCoins (P2P)</span><span class="scnt mono">${coinsCnt}</span></button>
+                <button type="button" class="sitem ${state.p2pCur === 'stars' ? 'is-active' : ''}" data-pcur="stars"><span class="sname">HerStars</span><span class="scnt mono">${starsCnt}</span></button>
+              </div>
+            </div>
           </div>
 
           <div class="sbox">
@@ -896,6 +917,7 @@
     el.querySelectorAll('[data-acc]').forEach((b) => {
       b.onclick = () => { state.collapsed[b.dataset.acc] = !state.collapsed[b.dataset.acc]; renderMarket(); };
     });
+    el.querySelectorAll('[data-pcur]').forEach((b) => { b.onclick = () => { state.p2pCur = b.dataset.pcur; renderMarket(); }; });
     el.querySelectorAll('[data-pk]').forEach((b) => { b.onclick = () => { state.p2pKind = b.dataset.pk; renderMarket(); }; });
     el.querySelectorAll('[data-pb]').forEach((b) => { b.onclick = () => { state.p2pBd = b.dataset.pb; renderMarket(); }; });
     el.querySelectorAll('[data-pm]').forEach((b) => { b.onclick = () => { state.p2pModel = b.dataset.pm; renderMarket(); }; });
@@ -910,14 +932,15 @@
       };
     });
     const resetMarketFilters = () => {
-      state.p2pKind = 'all'; state.p2pBd = 'all'; state.p2pModel = 'all'; state.p2pPattern = 'all';
+      state.p2pKind = 'all'; state.p2pCur = 'all'; state.p2pBd = 'all'; state.p2pModel = 'all'; state.p2pPattern = 'all';
       state.p2pMin = ''; state.p2pMax = ''; state.p2pQuery = '';
       renderMarket();
     };
     el.querySelectorAll('[data-rmchip]').forEach((b) => {
       b.onclick = () => {
         const k = b.dataset.rmchip;
-        if (k === 'kind') state.p2pKind = 'all';
+        if (k === 'cur') state.p2pCur = 'all';
+      if (k === 'kind') state.p2pKind = 'all';
         else if (k === 'bd') state.p2pBd = 'all';
         else if (k === 'model') state.p2pModel = 'all';
         else if (k === 'pattern') state.p2pPattern = 'all';
@@ -1545,9 +1568,9 @@
     const extraNfts = (isSelf && state.wallet?.nfts?.length)
       ? state.wallet.nfts.filter((n) => n.name !== (d.activeNftUn || '').toLowerCase()).map((n) => n.displayName || n.name)
       : (d.extraNfts || []);
-    const userLots = state.market.filter((m) => String(m.sellerUid) === String(d.uid));
+    const userLots = state.market.filter((m) => String(m.sellerPublicId || '') === String(d.publicId || ''));
     const estVal = estimatePortfolioStars(gifts, allNftsList);
-    const name = d.displayName || d.activeNftUn || ('ID ' + d.uid);
+    const name = d.displayName || d.activeNftUn || (d.publicId || 'Участник MAXMENT');
     const initial = (name.replace(/^@/, '')[0] || 'M').toUpperCase();
     const wornImg = orbit[0] ? giftImg(orbit[0]) : '';
     const glow = orbit[0]?.accent ? rgba(orbit[0].accent, 0.30) : 'rgba(36,129,204,0.24)';
@@ -1572,7 +1595,7 @@
             ${extraNfts.length ? `<br />а также ${extraNfts.map((n) => `<button type="button" class="u" data-copy="@${esc(n)}">@${esc(n)}</button>`).join(', ')}` : ''}
           </div>` : ''}
         <div class="pstats mono">
-          <span class="pstat"><span class="lvl-badge">${fmt(d.giftCount ?? gifts.length)}</span><span>ID ${esc(d.uid)}</span></span>
+          <span class="pstat"><span class="lvl-badge">${fmt(d.giftCount ?? gifts.length)}</span><span>${esc(d.publicId || 'MAXMENT')}</span></span>
           ${blackCnt > 0 ? `<span class="pstat">Onyx Black <strong>${fmt(blackCnt)}</strong></span>` : ''}
           <span class="pstat">NFT-ники <strong>${fmt(isSelf ? (state.wallet?.nfts?.length || 0) : (d.nftCount || 0))}</strong></span>
           ${estVal > 0 ? `<span class="pstat" title="Ориентировочная оценка по минимальным ценам лимиток и ников">Оценка <strong>${SVG.star}${fmt(estVal)}</strong></span>` : ''}
@@ -2230,7 +2253,7 @@
 
   function openMarketModal(it) {
     if (!it) return;
-    const mine = state.session && String(it.sellerUid) === String(state.session.uid);
+    const mine = state.session && it.sellerPublicId && state.wallet?.publicId ? it.sellerPublicId === state.wallet.publicId : (state.session && String(it.sellerUid || '') === String(state.session.uid));
     const st = it.currency === 'stars';
     const bdLabel = it.backdropName || (isBlackBg(it) ? 'Onyx Black' : '');
     const swBg = isBlackBg(it) ? '#08080a' : (it.backdropBg1 || it.accent || '#2481cc');
@@ -2251,7 +2274,7 @@
       </div>
       <div class="mbody">
         <div class="kv">
-          <div class="kvr"><span class="kvk">Продавец</span><button type="button" class="kvv" id="mkSeller" style="color:var(--link);">${esc(it.sellerName || ('ID ' + it.sellerUid))} ${SVG.chev}</button></div>
+          <div class="kvr"><span class="kvk">Продавец</span><span class="kvv" id="mkSeller" style="color:var(--ink);">${esc(it.sellerName || it.sellerPublicId || 'Игрок')}${it.sellerPublicId ? ` <span class="kv-pct mono">${esc(it.sellerPublicId)}</span>` : ''}</span></div>
           ${bdLabel ? `<div class="kvr"><span class="kvk">Фон</span><span class="kvv"><span class="sw" style="background:${esc(swBg)}"></span>${esc(bdLabel)}${it.backdropPct ? `<span class="kv-pct mono">${it.backdropPct}%</span>` : ''}</span></div>` : ''}
           ${it.modelName ? `<div class="kvr"><span class="kvk">Модель</span><span class="kvv">${esc(it.modelName)}${it.modelPct ? `<span class="kv-pct mono">${it.modelPct}%</span>` : ''}</span></div>` : ''}
           ${it.patternName ? `<div class="kvr"><span class="kvk">Узор</span><span class="kvv">${esc(it.patternName)}${it.patternPct ? `<span class="kv-pct mono">${it.patternPct}%</span>` : ''}</span></div>` : ''}
@@ -2286,41 +2309,126 @@
     };
   }
 
-  function openListModal(kind, itemId, label, starsOnly) {
-    const floor = state.market.filter((x) => x.currency === 'stars').reduce((m, x) => Math.min(m, Number(x.price || 999999)), 999999);
-    const feeRate = state.marketFeePct / 100;
-    showModal(`
-      <div class="mbody" style="padding-top:18px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:16px;">Выставить: ${esc(label)}</strong><button type="button" class="mx" data-close style="position:static;">${SVG.x}</button></div>
-        <span style="font-size:12.4px;color:var(--muted);">Валюта: ${starsOnly ? 'HerStars' : 'HerCoins'} · комиссия ${state.marketFeePct}%${floor < 999999 && starsOnly ? ` · текущий floor ${fmt(floor)} Stars` : ''}</span>
-        <input id="lPr" class="inp mono" type="number" min="5" max="10000000" placeholder="Цена (5 – 10 000 000)" />
-        <div class="payout-box mono" id="lCalc">
-          <div class="payout-row"><span>Комиссия Маркета (${state.marketFeePct}%)</span><strong id="lFee">0</strong></div>
-          <div class="payout-row"><span>Вы получите на руки</span><strong id="lNet" style="color:var(--green);">0 ${starsOnly ? 'Stars' : 'Coins'}</strong></div>
+  function renderEconBanner() {
+    const box = $('#econBanner');
+    if (!box) return;
+    const n = state.economyNotice || state.rate?.notice || state.stats?.economyNotice;
+    if (!n || !n.active) { box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = `
+      <div class="econ-banner-ico">${SVG.spark}</div>
+      <div class="econ-banner-body">
+        <div class="econ-banner-top">
+          <span class="econ-banner-title">${esc(n.title || 'Экономика 2.0')}</span>
+          <span class="econ-ver-pill mono">v${esc(n.version || '2.0')}</span>
         </div>
-        <button type="button" class="btn lg" id="lGo">Выставить на Маркет</button>
-      </div>`);
-    const inp = $('#lPr');
-    const updCalc = () => {
-      const p = Math.max(0, Math.floor(Number(inp.value) || 0));
-      const bad = p > 10000000;
-      inp.classList.toggle('inp-err', bad);
-      const clamped = bad ? 10000000 : p;
-      const net = clamped >= 5 ? Math.max(1, Math.floor(clamped * (1 - feeRate))) : 0;
-      const fee = clamped >= 5 ? (clamped - net) : 0;
-      $('#lFee').textContent = `-${fmt(fee)}`;
-      $('#lNet').textContent = `${fmt(net)} ${starsOnly ? 'Stars' : 'Coins'}`;
+        <p class="econ-banner-txt">${esc(n.text || '')}</p>
+      </div>`;
+  }
+
+  function renderHerRateCard() {
+    const r = state.rate || state.stats?.rate;
+    if (!r || !r.herPer1kStars) return '';
+    const hist = Array.isArray(r.history) && r.history.length >= 2 ? r.history : [{ r: r.herPer1kStars }, { r: r.herPer1kStars }];
+    const vals = hist.map((p) => Number(p.r) || r.herPer1kStars);
+    const minV = Math.min(...vals);
+    const maxV = Math.max(...vals);
+    const span = Math.max(0.4, maxV - minV);
+    const W = 360;
+    const H = 96;
+    const pts = vals.map((v, i) => {
+      const x = (i / Math.max(1, vals.length - 1)) * W;
+      const y = H - 8 - ((v - minV) / span) * (H - 18);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    });
+    const linePath = `M${pts.join(' L')}`;
+    const areaPath = `${linePath} L${W},${H} L0,${H} Z`;
+    const chg = Number(r.change24hPct || 0);
+    const isDown = chg < 0;
+    const strokeCol = isDown ? '#f06565' : '#38c976';
+    const lastPt = pts[pts.length - 1].split(',');
+    return `
+      <div class="rate-card">
+        <div class="rate-l">
+          <div class="rate-head">
+            <span class="rate-k">Курс Her · 1 000 HC</span>
+            <span class="rate-pill mono ${isDown ? 'is-down' : ''}">${chg >= 0 ? '+' : ''}${chg.toFixed(1)}%</span>
+          </div>
+          <div class="rate-val-row">
+            <span class="rate-val mono">${SVG.star}${Number(r.herPer1kStars).toFixed(2)} HS</span>
+            <span class="rate-rub mono">≈ ${Number(r.rubPer1k).toFixed(2)} ₽</span>
+          </div>
+          <div class="rate-meta">
+            <div class="rate-stat"><span>В обороте</span><strong class="mono">${fmt(r.circulatingCoins)} HC</strong></div>
+            <div class="rate-stat"><span>Сожжено</span><strong class="mono">${fmt(r.burnedCoins)} HC</strong></div>
+            <div class="rate-stat"><span>Лотов HC</span><strong class="mono">${fmt(r.activeCoinsLots)}</strong></div>
+            <div class="rate-stat"><span>Кликер</span><strong class="mono">${r.maxCps || 8} CPS · ${fmt(r.dailyFarmCap || 5000)}/д</strong></div>
+          </div>
+        </div>
+        <div class="rate-chart-wrap">
+          <svg class="rate-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="График курса Her">
+            <defs>
+              <linearGradient id="herRateGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${strokeCol}" stop-opacity="0.32" />
+                <stop offset="100%" stop-color="${strokeCol}" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+            <path d="${areaPath}" fill="url(#herRateGrad)" />
+            <path d="${linePath}" fill="none" stroke="${strokeCol}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+            <circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="4" fill="${strokeCol}" stroke="var(--card)" stroke-width="2" />
+          </svg>
+          <div class="rate-note">Игровой индекс (зависит от оборота, сжигания и сделок P2P) · без вывода в реал</div>
+        </div>
+      </div>`;
+  }
+
+  function openListModal(kind, itemId, label, starsOnly) {
+    let cur = starsOnly ? 'stars' : 'coins';
+    const feeRate = state.marketFeePct / 100;
+    const renderList = () => {
+      const floor = state.market.filter((x) => x.currency === cur).reduce((m, x) => Math.min(m, Number(x.price || 999999)), 999999);
+      const curLbl = cur === 'stars' ? 'Stars' : 'HerCoins';
+      showModal(`
+        <div class="mbody" style="padding-top:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:16px;">Выставить: ${esc(label)}</strong><button type="button" class="mx" data-close style="position:static;">${SVG.x}</button></div>
+          ${starsOnly ? '' : `
+            <div class="cur-toggle">
+              <button type="button" class="cur-opt is-coin ${cur === 'coins' ? 'is-active' : ''}" id="lcCoins">${SVG.coin}За HerCoins</button>
+              <button type="button" class="cur-opt ${cur === 'stars' ? 'is-active' : ''}" id="lcStars">${SVG.star}За HerStars</button>
+            </div>`}
+          <span style="font-size:12.4px;color:var(--muted);">Валюта: ${curLbl} · комиссия ${state.marketFeePct}% (сжигается)${floor < 999999 ? ` · floor ${fmt(floor)} ${curLbl}` : ''}</span>
+          <input id="lPr" class="inp mono" type="number" min="5" max="10000000" placeholder="Цена (5 – 10 000 000)" />
+          <div class="payout-box mono" id="lCalc">
+            <div class="payout-row"><span>Комиссия Маркета (${state.marketFeePct}%)</span><strong id="lFee">0</strong></div>
+            <div class="payout-row"><span>Вы получите на руки</span><strong id="lNet" style="color:var(--green);">0 ${curLbl}</strong></div>
+          </div>
+          <button type="button" class="btn lg ${cur === 'coins' ? 'gold' : ''}" id="lGo">Выставить за ${curLbl}</button>
+        </div>`);
+      const cBtn = $('#lcCoins'); if (cBtn) cBtn.onclick = () => { cur = 'coins'; renderList(); };
+      const sBtn = $('#lcStars'); if (sBtn) sBtn.onclick = () => { cur = 'stars'; renderList(); };
+      const inp = $('#lPr');
+      const updCalc = () => {
+        const p = Math.max(0, Math.floor(Number(inp.value) || 0));
+        const bad = p > 10000000;
+        inp.classList.toggle('inp-err', bad);
+        const clamped = bad ? 10000000 : p;
+        const net = clamped >= 5 ? Math.max(1, Math.floor(clamped * (1 - feeRate))) : 0;
+        const fee = clamped >= 5 ? (clamped - net) : 0;
+        $('#lFee').textContent = `-${fmt(fee)}`;
+        $('#lNet').textContent = `${fmt(net)} ${curLbl}`;
+      };
+      inp.oninput = updCalc;
+      setTimeout(() => inp.focus(), 30);
+      $('#lGo').onclick = async () => {
+        const price = Math.floor(Number(inp.value) || 0);
+        if (price < 5) return toast('Минимальная цена — 5', 'err');
+        if (price > 10000000) return toast('Максимальная цена — 10 000 000', 'err');
+        const res = await api('/market/list', { method: 'POST', body: { uid: state.session.uid, kind, itemId, currency: cur, price } });
+        if (!res.ok) return toast(errMsg(res), 'err');
+        closeModal(); toast('Выставлено на Маркет!', 'ok'); await refreshAll();
+      };
     };
-    inp.oninput = updCalc;
-    setTimeout(() => inp.focus(), 30);
-    $('#lGo').onclick = async () => {
-      const price = Math.floor(Number(inp.value) || 0);
-      if (price < 5) return toast('Минимальная цена — 5', 'err');
-      if (price > 10000000) return toast('Максимальная цена — 10 000 000', 'err');
-      const res = await api('/market/list', { method: 'POST', body: { uid: state.session.uid, kind, itemId, currency: starsOnly ? 'stars' : 'coins', price } });
-      if (!res.ok) return toast(errMsg(res), 'err');
-      closeModal(); toast('Выставлено на Маркет!', 'ok'); await refreshAll();
-    };
+    renderList();
   }
 
   function openBindModal(mode = 'bind') {
@@ -2441,11 +2549,12 @@
     const rb = $('#refreshBtn');
     if (rb) rb.classList.add('is-spin');
     try {
-      const [cat, mkt, act, st] = await Promise.all([
+      const [cat, mkt, act, st, rt] = await Promise.all([
         api('/catalog'),
         api('/market/list?sort=new'),
         api('/activity'),
         api('/stats'),
+        api('/rate'),
       ]);
       if (cat?.ok) {
         state.catalog = cat.gifts || [];
@@ -2453,12 +2562,18 @@
         if (cat.starsPackages) state.starsPackages = cat.starsPackages;
         if (cat.botUsername) state.botUsername = cat.botUsername;
         if (cat.marketFeePct) state.marketFeePct = Number(cat.marketFeePct);
+        if (cat.economyNotice) state.economyNotice = cat.economyNotice;
       }
       if (mkt?.ok) state.market = mkt.items || [];
       if (act?.ok) state.activity = act.items || [];
       if (st?.ok) state.stats = st;
+      if (rt?.ok) {
+        state.rate = rt;
+        if (rt.notice) state.economyNotice = rt.notice;
+      }
       state.lastSyncAt = Date.now();
       saveCache();
+      renderEconBanner();
       updateNavBadge();
       await refreshWallet();
       renderActive();
